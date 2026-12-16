@@ -42,7 +42,7 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 <p>All your favorites, one place. Delivered by Axx Express.</p>
 <input id="q" type="search" autocomplete="off" placeholder="Search by restaurant or street...">
 </div>
-<div class="meta"><span id="count"></span><label class="show"><input type="checkbox" id="showClosed"> show closed restaurants</label></div>
+<div class="meta"><span id="count"></span></div>
 <div id="list"></div>
 <div id="none" class="nf" hidden><h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p></div>
 <footer>Delivered by Axx Express &middot; <a href="https://www.axxpoc.com/axx-express">axxpoc.com/axx-express</a></footer>
@@ -95,7 +95,6 @@ function haversine(lat1,lng1,lat2,lng2){
 var userPos=null;
 function render(){
  var q=(document.getElementById('q').value||'').trim().toLowerCase();
- var showClosed=document.getElementById('showClosed').checked;
  var now=new Date();
  var rows=LOCS.map(function(L,i){
   var st=statusFor(i,now);
@@ -110,8 +109,7 @@ function render(){
  var openRows=rows.filter(function(r){return r.st.st==='open';});
  var soonRows=rows.filter(function(r){return r.st.st==='soon';});
  var shutRows=rows.filter(function(r){return r.st.st==='closed';});
- var shown=openRows.concat(soonRows);
- if(showClosed)shown=shown.concat(shutRows);
+ var shown=openRows.concat(soonRows).concat(shutRows);
  var out='';
  shown.forEach(function(r){
   var L=r.L,st=r.st;
@@ -128,11 +126,10 @@ function render(){
  document.getElementById('list').innerHTML=out;
  var any=q?rows.length:shown.length;
  document.getElementById('none').hidden=any>0;
- if(!q){document.getElementById('none').innerHTML=shown.length?'<h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p>':'<h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p>';}
+ if(q){document.getElementById('none').innerHTML='<h1>No matches</h1><p>No locations match that search. Try a street name or restaurant.</p>';}
  document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(userPos?' \u00b7 sorted by distance':'');
 }
 document.getElementById('q').addEventListener('input',render);
-document.getElementById('showClosed').addEventListener('change',render);
 render();
 if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){userPos={lat:p.coords.latitude,lng:p.coords.longitude};render();},function(){},{timeout:8000,maximumAge:300000});}
 </script>
