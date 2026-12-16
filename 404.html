@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axx Express</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232a33;--accent:#9ADB0A;--txt:#fff;--muted:#9aa4b0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}.brand a{color:inherit;text-decoration:none}
+.back{color:var(--accent);text-decoration:none;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 16px;padding:14px 16px}
+.card h1{font-size:18px;margin-bottom:2px}.card .addr{font-size:13px}.card .sub{color:var(--muted);font-size:12.5px;margin-top:8px}
+.hours{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.embed{margin:0 16px 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:72vh}
+iframe{display:block;width:100%;height:100%;border:0}
+footer{padding:10px 16px 18px;color:var(--muted);font-size:12px}footer a{color:var(--accent);text-decoration:none}
+.nf{max-width:560px;margin:60px auto;text-align:center}.nf h1{font-size:20px;margin-bottom:8px}.nf p{color:var(--muted);margin-bottom:14px}.nf a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var LOCS=[{"brand": "mcdonalds", "name": "McDonald's", "street": "7901 Woodmen Center Heights", "city": "colorado-springs", "zip": "80908", "phone": "+1 719-203-4581", "hours": "Mon-Thu 6:00 AM-12:00 AM, Fri 6:00 AM-12:00 AM, Sat-Sun Open 24 hours", "slug": "woodmen-marksheffel", "dist": 0.3}, {"brand": "mcdonalds", "name": "McDonald's", "street": "7722 Barnes Rd", "city": "colorado-springs", "zip": "80922", "phone": "", "hours": "5:00 AM-11:00 PM, every day", "slug": "barnes-marksheffel", "dist": 2.6}, {"brand": "mcdonalds", "name": "McDonald's", "street": "5450 Tutt Blvd", "city": "colorado-springs", "zip": "80922", "phone": "+1 719-591-8541", "hours": "Open 24 hours, every day", "slug": "tutt-stetson-hills", "dist": 2.7}, {"brand": "mcdonalds", "name": "McDonald's", "street": "6985 Austin Bluffs Pkwy", "city": "colorado-springs", "zip": "80923", "phone": "+1 719-653-3477", "hours": "Open 24 hours, every day", "slug": "austin-bluffs-dublin", "dist": 3.1}, {"brand": "mcdonalds", "name": "McDonald's", "street": "7255 Meridian Rd", "city": "peyton", "zip": "80831", "phone": "+1 719-494-8498", "hours": "5:00 AM-11:00 PM, every day", "slug": "meridian-flower", "dist": 4.0}, {"brand": "mcdonalds", "name": "McDonald's", "street": "3535 Hartsel Dr", "city": "colorado-springs", "zip": "80920", "phone": "+1 719-266-9772", "hours": "Open 24 hours, every day", "slug": "hartsel-woodmen", "dist": 4.1}, {"brand": "mcdonalds", "name": "McDonald's", "street": "4310 Barnes Rd", "city": "colorado-springs", "zip": "80917", "phone": "+1 719-572-1782", "hours": "Mon-Thu 5:00 AM-11:00 PM, Fri-Sat 5:00 AM-1:00 AM, Sun 5:00 AM-11:00 PM", "slug": "barnes-austin-bluffs", "dist": 4.4}, {"brand": "mcdonalds", "name": "McDonald's", "street": "4801 N Academy Blvd", "city": "colorado-springs", "zip": "80918", "phone": "+1 719-598-4982", "hours": "Open 24 hours, every day", "slug": "academy-flintridge", "dist": 5.2}, {"brand": "mcdonalds", "name": "McDonald's", "street": "5765 Constitution Ave", "city": "colorado-springs", "zip": "80915", "phone": "+1 719-637-0393", "hours": "Open 24 hours, every day", "slug": "constitution-powers", "dist": 5.2}, {"brand": "mcdonalds", "name": "McDonald's", "street": "8120 Voyager Pkwy", "city": "colorado-springs", "zip": "80920", "phone": "+1 719-593-0511", "hours": "5:00 AM-10:00 PM, every day", "slug": "voyager-razorback", "dist": 6.4}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1244 N Academy Blvd", "city": "colorado-springs", "zip": "80909", "phone": "+1 719-596-1977", "hours": "5:00 AM-11:00 PM, every day", "slug": "academy-san-miguel", "dist": 7.3}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1245 Interquest Pkwy", "city": "colorado-springs", "zip": "80921", "phone": "+1 719-424-7678", "hours": "Open 24 hours, every day", "slug": "interquest-federal", "dist": 7.3}, {"brand": "mcdonalds", "name": "McDonald's", "street": "510 N Murray Blvd", "city": "colorado-springs", "zip": "80915", "phone": "+1 719-573-1711", "hours": "Open 24 hours, every day", "slug": "murray-edison", "dist": 7.7}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1103 N Circle Dr", "city": "colorado-springs", "zip": "80909", "phone": "+1 719-698-6045", "hours": "Open 24 hours, every day", "slug": "circle-galley", "dist": 8.0}, {"brand": "mcdonalds", "name": "McDonald's", "street": "434 Garden of the Gods Rd", "city": "colorado-springs", "zip": "80907", "phone": "+1 719-599-8774", "hours": "Open 24 hours, every day", "slug": "garden-of-the-gods-sinton", "dist": 8.3}, {"brand": "mcdonalds", "name": "McDonald's", "street": "535 Airport Creek Point", "city": "colorado-springs", "zip": "80916", "phone": "+1 719-574-3477", "hours": "Mon-Thu 5:00 AM-12:00 AM, Fri-Sat 5:00 AM-1:00 AM, Sun 5:00 AM-12:00 AM", "slug": "powers-airport", "dist": 8.3}, {"brand": "mcdonalds", "name": "McDonald's", "street": "324 E Fillmore St", "city": "colorado-springs", "zip": "80907", "phone": "+1 719-375-8380", "hours": "Open 24 hours, every day", "slug": "fillmore-stone", "dist": 8.4}, {"brand": "mcdonalds", "name": "McDonald's", "street": "207 N Wahsatch Ave", "city": "colorado-springs", "zip": "80903", "phone": "+1 719-634-7589", "hours": "Open 24 hours, every day", "slug": "wahsatch-bijou", "dist": 10.1}, {"brand": "mcdonalds", "name": "McDonald's", "street": "2515 S Academy Blvd", "city": "colorado-springs", "zip": "80910", "phone": "+1 719-392-8249", "hours": "Open 24 hours, every day", "slug": "academy-astrozon", "dist": 10.7}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1824 S Nevada Ave", "city": "colorado-springs", "zip": "80906", "phone": "+1 719-633-1171", "hours": "Open 24 hours, every day", "slug": "nevada-cheyenne", "dist": 11.8}];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;');}
+(function(){
+var parts=location.pathname.replace(/^\/+|\/+$/g,'').split('/');
+var hit=null;
+if(parts.length>=4&&parts[0]==='co'){
+ var city=parts[1],brand=parts[2],slug=parts[3];
+ for(var i=0;i<LOCS.length;i++){var L=LOCS[i];
+  if(L.city===city&&L.brand===brand&&L.slug===slug){hit=L;break;}}}
+var root=document.getElementById('root');
+if(!hit){root.innerHTML='<div class="nf"><h1>Page not found</h1><p>That ordering page does not exist (yet).</p><a href="/">Back to Axx Express</a></div>';return;}
+document.title=hit.name+' | '+hit.street+' | Axx Express Ordering';
+var citytitle=hit.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+root.innerHTML=
+ '<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">\u2190 All restaurants</a></div>'+
+ '<div class="card"><h1>'+esc(hit.name)+'</h1>'+
+ '<div class="addr">'+esc(hit.street)+', '+esc(citytitle)+', CO '+esc(hit.zip)+'</div>'+
+ '<div class="sub">Delivered by Axx Express'+(hit.phone?' \u00b7 '+esc(hit.phone):'')+'</div>'+
+ '<div class="hours">Hours: '+esc(hit.hours)+'</div></div>'+
+ '<div class="embed"><iframe src="https://feefreeordering.com/order/axx-express" title="Order from '+esc(hit.name)+' - Axx Express"></iframe></div>'+
+ '<footer>Delivered by Axx Express &middot; <a href="https://www.axxpoc.com/axx-express">axxpoc.com/axx-express</a></footer>';
+})();
+</script>
+</body>
+</html>
