@@ -1,14 +1,140 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Axx Express Ordering</title>
-<style>html,body{margin:0;padding:0;overflow-x:hidden}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axx Express | Delivery near you</title>
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden}
+:root{--bg:#0e1116;--panel:#151a21;--line:#232a33;--accent:#9ADB0A;--txt:#fff;--muted:#9aa4b0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}.brand a{color:inherit;text-decoration:none}
+.hero{padding:26px 16px 10px}
+.hero h1{font-size:22px;margin-bottom:4px}
+.hero p{color:var(--muted);font-size:13.5px}
+#q{width:100%;margin-top:14px;padding:11px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:14px;outline:none}
+#q::placeholder{color:#5b6672}
+#q:focus{border-color:var(--accent)}
+.meta{padding:8px 16px 0;color:var(--muted);font-size:12.5px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 16px;padding:14px 16px;text-decoration:none;color:inherit}
+.card:active{border-color:var(--accent)}
+.logo{flex:0 0 44px}.logo img{width:44px;height:44px;object-fit:contain;display:block}
+.card .b{flex:1;min-width:0}
+.card h2{font-size:15.5px;display:inline;margin-right:8px}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.open{background:rgba(154,219,10,.15);color:var(--accent)}
+.soon{background:rgba(255,183,3,.15);color:#ffb703}
+.shut{background:rgba(154,164,176,.15);color:var(--muted)}
+.mi{color:var(--muted);font-size:12px}
+.addr{font-size:13px;color:var(--muted);margin-top:4px}
+.sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.order{color:var(--accent);font-size:13px;margin-top:8px;display:inline-block}
+.nf{max-width:560px;margin:60px auto;text-align:center}
+footer{padding:14px 16px 22px;color:var(--muted);font-size:12px}footer a{color:var(--accent);text-decoration:none}
+label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
+</style>
 </head>
 <body>
-<div style="width:100%;height:10800px;">
-<iframe src="https://feefreeordering.com/embed/widget/wgt_0vJr6A_xBf737ZpTNDU_nw" title="Axx Express Ordering" style="width:100%;height:10800px;border:0;display:block;"></iframe>
+<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div></div>
+<div class="hero">
+<h1>Order delivery near you</h1>
+<p>All your favorites, one place. Delivered by Axx Express.</p>
+<input id="q" type="search" autocomplete="off" placeholder="Search by restaurant or street...">
 </div>
+<div class="meta"><span id="count"></span><label class="show"><input type="checkbox" id="showClosed"> show closed restaurants</label></div>
+<div id="list"></div>
+<div id="none" class="nf" hidden><h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p></div>
+<footer>Delivered by Axx Express &middot; <a href="https://www.axxpoc.com/axx-express">axxpoc.com/axx-express</a></footer>
+<script>
+var LOCS=[{"brand": "mcdonalds", "name": "McDonald's", "street": "7901 Woodmen Center Heights", "city": "colorado-springs", "zip": "80908", "phone": "+1 719-203-4581", "hours": "Mon-Thu 6:00 AM-12:00 AM, Fri 6:00 AM-12:00 AM, Sat-Sun Open 24 hours", "slug": "woodmen-marksheffel", "lat": 38.941451, "lng": -104.678983}, {"brand": "mcdonalds", "name": "McDonald's", "street": "7722 Barnes Rd", "city": "colorado-springs", "zip": "80922", "phone": "", "hours": "5:00 AM-11:00 PM, every day", "slug": "barnes-marksheffel", "lat": 38.9021306, "lng": -104.6836261}, {"brand": "mcdonalds", "name": "McDonald's", "street": "5450 Tutt Blvd", "city": "colorado-springs", "zip": "80922", "phone": "+1 719-591-8541", "hours": "Open 24 hours, every day", "slug": "tutt-stetson-hills", "lat": 38.910159, "lng": -104.716735}, {"brand": "mcdonalds", "name": "McDonald's", "street": "6985 Austin Bluffs Pkwy", "city": "colorado-springs", "zip": "80923", "phone": "+1 719-653-3477", "hours": "Open 24 hours, every day", "slug": "austin-bluffs-dublin", "lat": 38.9321477, "lng": -104.7408399}, {"brand": "mcdonalds", "name": "McDonald's", "street": "7255 Meridian Rd", "city": "peyton", "zip": "80831", "phone": "+1 719-494-8498", "hours": "5:00 AM-11:00 PM, every day", "slug": "meridian-flower", "lat": 38.93751, "lng": -104.6101324}, {"brand": "mcdonalds", "name": "McDonald's", "street": "3535 Hartsel Dr", "city": "colorado-springs", "zip": "80920", "phone": "+1 719-266-9772", "hours": "Open 24 hours, every day", "slug": "hartsel-woodmen", "lat": 38.9378512, "lng": -104.76124089999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "4310 Barnes Rd", "city": "colorado-springs", "zip": "80917", "phone": "+1 719-572-1782", "hours": "Mon-Thu 5:00 AM-11:00 PM, Fri-Sat 5:00 AM-1:00 AM, Sun 5:00 AM-11:00 PM", "slug": "barnes-austin-bluffs", "lat": 38.897352999999995, "lng": -104.74648479999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "4801 N Academy Blvd", "city": "colorado-springs", "zip": "80918", "phone": "+1 719-598-4982", "hours": "Open 24 hours, every day", "slug": "academy-flintridge", "lat": 38.90188, "lng": -104.76821199999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "5765 Constitution Ave", "city": "colorado-springs", "zip": "80915", "phone": "+1 719-637-0393", "hours": "Open 24 hours, every day", "slug": "constitution-powers", "lat": 38.8708129, "lng": -104.7208589}, {"brand": "mcdonalds", "name": "McDonald's", "street": "8120 Voyager Pkwy", "city": "colorado-springs", "zip": "80920", "phone": "+1 719-593-0511", "hours": "5:00 AM-10:00 PM, every day", "slug": "voyager-razorback", "lat": 38.949715399999995, "lng": -104.80301060000001}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1244 N Academy Blvd", "city": "colorado-springs", "zip": "80909", "phone": "+1 719-596-1977", "hours": "5:00 AM-11:00 PM, every day", "slug": "academy-san-miguel", "lat": 38.8507982, "lng": -104.75788550000001}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1245 Interquest Pkwy", "city": "colorado-springs", "zip": "80921", "phone": "+1 719-424-7678", "hours": "Open 24 hours, every day", "slug": "interquest-federal", "lat": 38.9901684, "lng": -104.80523149999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "510 N Murray Blvd", "city": "colorado-springs", "zip": "80915", "phone": "+1 719-573-1711", "hours": "Open 24 hours, every day", "slug": "murray-edison", "lat": 38.8403741, "lng": -104.7484032}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1103 N Circle Dr", "city": "colorado-springs", "zip": "80909", "phone": "+1 719-698-6045", "hours": "Open 24 hours, every day", "slug": "circle-galley", "lat": 38.847957300000004, "lng": -104.7752165}, {"brand": "mcdonalds", "name": "McDonald's", "street": "434 Garden of the Gods Rd", "city": "colorado-springs", "zip": "80907", "phone": "+1 719-599-8774", "hours": "Open 24 hours, every day", "slug": "garden-of-the-gods-sinton", "lat": 38.897422, "lng": -104.8287361}, {"brand": "mcdonalds", "name": "McDonald's", "street": "535 Airport Creek Point", "city": "colorado-springs", "zip": "80916", "phone": "+1 719-574-3477", "hours": "Mon-Thu 5:00 AM-12:00 AM, Fri-Sat 5:00 AM-1:00 AM, Sun 5:00 AM-12:00 AM", "slug": "powers-airport", "lat": 38.8239721, "lng": -104.7275536}, {"brand": "mcdonalds", "name": "McDonald's", "street": "324 E Fillmore St", "city": "colorado-springs", "zip": "80907", "phone": "+1 719-375-8380", "hours": "Open 24 hours, every day", "slug": "fillmore-stone", "lat": 38.874632, "lng": -104.81592599999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "207 N Wahsatch Ave", "city": "colorado-springs", "zip": "80903", "phone": "+1 719-634-7589", "hours": "Open 24 hours, every day", "slug": "wahsatch-bijou", "lat": 38.836864999999996, "lng": -104.817323}, {"brand": "mcdonalds", "name": "McDonald's", "street": "2515 S Academy Blvd", "city": "colorado-springs", "zip": "80910", "phone": "+1 719-392-8249", "hours": "Open 24 hours, every day", "slug": "academy-astrozon", "lat": 38.7954341, "lng": -104.75694399999999}, {"brand": "mcdonalds", "name": "McDonald's", "street": "1824 S Nevada Ave", "city": "colorado-springs", "zip": "80906", "phone": "+1 719-633-1171", "hours": "Open 24 hours, every day", "slug": "nevada-cheyenne", "lat": 38.807083, "lng": -104.823043}];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toMin(h,m,ap){var v=(h%12)*60+m;if(/pm/i.test(ap))v+=720;return v;}
+function parseHours(str){
+ var days={};for(var i=0;i<7;i++)days[i]=null;
+ var parts=String(str).split(',');
+ var dmap={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+ for(var p=0;p<parts.length;p++){
+  var s=parts[p].trim();
+  if(/24\s?h/i.test(s)){for(var d2=0;d2<7;d2++)if(!days[d2])days[d2]={o:0,c:1440};continue;}
+  var m=s.match(/^(?:(sun|mon|tue|wed|thu|fri|sat)(?:[-\u2013]([a-z]{3}))?)?\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
+  if(m){
+   var list=[];
+   if(m[1]){var a=dmap[m[1].toLowerCase()],b=m[2]?dmap[m[2].toLowerCase()]:a;var d=a;list.push(d);while(d!==b){d=(d+1)%7;list.push(d);}}
+   else{list=[0,1,2,3,4,5,6];}
+   var o=toMin(+m[3],+m[4],m[5]),c=toMin(+m[6],+m[7],m[8]);
+   if(c<=o)c+=1440;
+   for(var k=0;k<list.length;k++)if(!days[list[k]])days[list[k]]={o:o,c:c};
+  }
+ }
+ return days;
+}
+var PARSED=LOCS.map(function(L){return parseHours(L.hours);});
+function fmt(min){var h=Math.floor((min%1440)/60),m=min%60,ap=h<12?'AM':'PM';h=h%12;if(h===0)h=12;return h+':'+(m<10?'0':'')+m+' '+ap;}
+function statusFor(i,now){
+ var days=PARSED[i],d=now.getDay(),t=now.getHours()*60+now.getMinutes();
+ for(var k=0;k<2;k++){
+  var dd=(d-k+7)%7,s=days[dd];if(!s)continue;
+  var start=s.o+k*1440,end=s.c+k*1440,wo=start+30,wc=end-60;
+  if(t>=wo&&t<wc)return{st:'open'};
+  if(t>=start&&t<wo)return{st:'soon',at:fmt(wo)};
+ }
+ var openAt=null;
+ for(var add=15;add<=1560&&!openAt;add+=15){
+  var t2=t+add,dd2=(d+Math.floor(t2/1440))%7;t2=t2%1440;
+  var s2=days[dd2];if(s2&&t2>=s2.o&&t2<s2.o+30)openAt=fmt(s2.o);
+ }
+ return{st:'closed',at:openAt};
+}
+function haversine(lat1,lng1,lat2,lng2){
+ function rad(x){return x*Math.PI/180;}
+ var R=3958.8,dLat=rad(lat2-lat1),dLng=rad(lng2-lng1);
+ var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
+ return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+var userPos=null;
+function render(){
+ var q=(document.getElementById('q').value||'').trim().toLowerCase();
+ var showClosed=document.getElementById('showClosed').checked;
+ var now=new Date();
+ var rows=LOCS.map(function(L,i){
+  var st=statusFor(i,now);
+  var hay=(L.name+' '+L.street+' '+L.city+' '+L.slug).toLowerCase();
+  return{L:L,i:i,st:st,hay:hay};
+ });
+ if(q)rows=rows.filter(function(r){return r.hay.indexOf(q)>=0;});
+ rows.sort(function(a,b){
+  if(userPos){var da=haversine(userPos.lat,userPos.lng,a.L.lat,a.L.lng),db=haversine(userPos.lat,userPos.lng,b.L.lat,b.L.lng);return da-db;}
+  return a.L.dist-b.L.dist;
+ });
+ var openRows=rows.filter(function(r){return r.st.st==='open';});
+ var soonRows=rows.filter(function(r){return r.st.st==='soon';});
+ var shutRows=rows.filter(function(r){return r.st.st==='closed';});
+ var shown=openRows.concat(soonRows);
+ if(showClosed)shown=shown.concat(shutRows);
+ var out='';
+ shown.forEach(function(r){
+  var L=r.L,st=r.st;
+  var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='soon'?'<span class="chip soon">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>';
+  var mi=userPos?'<span class="mi">'+haversine(userPos.lat,userPos.lng,L.lat,L.lng).toFixed(1)+' mi</span>':'';
+  out+='<a class="card" href="/co/'+esc(L.city)+'/'+esc(L.brand)+'/'+esc(L.slug)+'">'
+   +'<div class="logo"><img src="/mcdonalds.svg" alt=""></div>'
+   +'<div class="b"><h2>'+esc(L.name)+'</h2>'+chip+mi
+   +'<div class="addr">'+esc(L.street)+', '+esc(L.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}))+', CO '+esc(L.zip)+'</div>'
+   +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'<div class="sub">Delivered by Axx Express</div>')
+   +'<div class="sub">Hours: '+esc(L.hours)+'</div>'
+   +'<span class="order">Order now \u2192</span></div></a>';
+ });
+ document.getElementById('list').innerHTML=out;
+ var any=q?rows.length:shown.length;
+ document.getElementById('none').hidden=any>0;
+ if(!q){document.getElementById('none').innerHTML=shown.length?'<h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p>':'<h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p>';}
+ document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(userPos?' \u00b7 sorted by distance':'');
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('showClosed').addEventListener('change',render);
+render();
+if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){userPos={lat:p.coords.latitude,lng:p.coords.longitude};render();},function(){},{timeout:8000,maximumAge:300000});}
+</script>
 </body>
 </html>

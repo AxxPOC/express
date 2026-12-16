@@ -11,7 +11,7 @@
 .brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}.brand a{color:inherit;text-decoration:none}
 .back{color:var(--accent);text-decoration:none;font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 16px;padding:14px 16px}
-.card h1{font-size:18px;margin-bottom:2px}.card .addr{font-size:13px}.card .sub{color:var(--muted);font-size:12.5px;margin-top:8px}
+.lgo{margin-bottom:8px}.lgo img{height:36px;display:block}.card h1{font-size:18px;margin-bottom:2px}.card .addr{font-size:13px}.card .sub{color:var(--muted);font-size:12.5px;margin-top:8px}
 .hours{margin-top:8px;font-size:12.5px;color:var(--muted)}
 .embed{margin:0 16px 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:72vh}
 iframe{display:block;width:100%;height:100%;border:0}
@@ -37,7 +37,7 @@ document.title=hit.name+' | '+hit.street+' | Axx Express Ordering';
 var citytitle=hit.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
 root.innerHTML=
  '<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">\u2190 All restaurants</a></div>'+
- '<div class="card"><h1>'+esc(hit.name)+'</h1>'+
+ '<div class="card"><div class="lgo"><img src="/mcdonalds.svg" alt=""></div><h1>'+esc(hit.name)+'</h1>'+
  '<div class="addr">'+esc(hit.street)+', '+esc(citytitle)+', CO '+esc(hit.zip)+'</div>'+
  '<div class="sub">Delivered by Axx Express'+(hit.phone?' \u00b7 '+esc(hit.phone):'')+'</div>'+
  '<div class="hours">Hours: '+esc(hit.hours)+'</div></div>'+
