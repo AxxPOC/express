@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>ping test</title>
+<style>body{font-family:monospace;background:#111;color:#9f9;padding:20px;white-space:pre-wrap}</style>
+<div id=out>firing web3forms submit...</div>
+<script>
+var KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+ body:JSON.stringify({access_key:KEY,subject:'TEST ping wiring - ignore',from_name:'Axx Express Orders',name:'Wire test',email:'wire-test@axxpoc.com',message:'Client-side ping test '+new Date().toISOString(),email_cc:'jacobuslucasbrandt@fo.wajo.ai',botcheck:''})})
+.then(function(r){return r.text();}).then(function(t){document.getElementById('out').textContent=t;})
+.catch(function(e){document.getElementById('out').textContent='ERR '+e;});
+</script>

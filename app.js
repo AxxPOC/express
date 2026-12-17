@@ -51,8 +51,8 @@ var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
 var HUB={lat:38.9402,lng:-104.7201};
 var LEG1=0;
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
-var ORDER_KEY='';
-var FORMSPREE_ENDPOINT='https://formspree.io/f/mwlbqzoj';
+var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
+var FORMSPREE_ENDPOINT='';
 var ORDER_PHONE='+1 719-425-5297';
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
@@ -371,7 +371,7 @@ function placeOrder(){
  }
  var tries=[];
  if(FORMSPREE_ENDPOINT){var f0={'_subject':subj};for(var k0 in fields)f0[k0]=fields[k0];tries.push(function(){return opost(FORMSPREE_ENDPOINT,f0).then(function(res){if(res.ok&&res.j&&res.j.ok)return;throw new Error('formspree');});});}
- if(ORDER_KEY){tries.push(function(){var w3={access_key:ORDER_KEY,subject:subj,from_name:'Axx Express Orders',botcheck:''};for(var k in fields)w3[k]=fields[k];return opost('https://api.web3forms.com/submit',w3).then(function(res){if(res.ok&&res.j.success===true)return;throw new Error('web3forms');});});}
+ if(ORDER_KEY){tries.push(function(){var w3={access_key:ORDER_KEY,subject:subj,from_name:'Axx Express Orders',email_cc:'jacobuslucasbrandt@fo.wajo.ai',botcheck:''};for(var k in fields)w3[k]=fields[k];return opost('https://api.web3forms.com/submit',w3).then(function(res){if(res.ok&&res.j.success===true)return;throw new Error('web3forms');});});}
  tries.push(function(){var f2={'_subject':subj,'_template':'table','_captcha':'false','_honey':''};for(var k2 in fields)f2[k2]=fields[k2];return opost('https://formsubmit.co/ajax/'+ORDER_INBOX,f2).then(function(res2){if(res2.ok&&(res2.j.success==='true'||res2.j.success===true))return;throw new Error('formsubmit');});});
  var run=function(i){if(i>=tries.length){ofail('Something went wrong \u2014 call or text '+ORDER_PHONE);return;}tries[i]().then(ofinish,function(){run(i+1);});};run(0);
 }
