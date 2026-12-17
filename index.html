@@ -110,6 +110,8 @@ function render(){
  if(q)rows=rows.filter(function(r){return r.hay.indexOf(q)>=0;});
  if(FILTER!=='all')rows=rows.filter(function(r){return r.L.cat===FILTER;});
  var pin=rows.filter(function(r){return r.L.noloc;});
+ var pinOpen=pin.filter(function(r){return r.st.st!=='closed';});
+ var pinShut=pin.filter(function(r){return r.st.st==='closed';});
  var rest=rows.filter(function(r){return !r.L.noloc;});
  if(userPos)rest.sort(function(a,b){
   var da=haversine(userPos.lat,userPos.lng,a.L.lat,a.L.lng),db=haversine(userPos.lat,userPos.lng,b.L.lat,b.L.lng);return da-db;
@@ -117,7 +119,7 @@ function render(){
  var openRows=rest.filter(function(r){return r.st.st==='open';});
  var soonRows=rest.filter(function(r){return r.st.st==='soon';});
  var shutRows=rest.filter(function(r){return r.st.st==='closed';});
- var shown=pin.concat(openRows).concat(soonRows).concat(shutRows);
+ var shown=pinOpen.concat(openRows).concat(soonRows).concat(shutRows).concat(pinShut);
  var out='';
  shown.forEach(function(r){
   var L=r.L,st=r.st;
