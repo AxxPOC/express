@@ -168,7 +168,7 @@ function render(){
   h+='<div class="cartbar" id="cartbar"><span class="cb-n">'+cartCount()+' item'+(cartCount()>1?'s':'')+' \u00b7 '+money(cartSub())+'</span><span class="cb-go">View order \u2192</span></div>';
  }
  if(VIEW==='cart'&&!$('#cartbar')){}
- h+='<footer>Delivered by Axx Express \u00b7 <a href="https://www.axxpoc.com/axx-express">axxpoc.com/axx-express</a></footer>';
+ h+='<footer>Delivered by Axx Express, an Axx Public Operations Center partner \u00b7 <a href="https://www.axxpoc.com">axxpoc.com</a></footer>';
  root.innerHTML=h;
  if(VIEW==='menu'){renderTabs();bindMenu();var cb=$('#cartbar');if(cb)cb.onclick=function(){VIEW='cart';window.scrollTo(0,0);render();};}
  else if(VIEW==='cart'){bindCart(st,open);}
