@@ -59,7 +59,7 @@ function parseHours(str){
  var dmap={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
  for(var p=0;p<parts.length;p++){
   var s=parts[p].trim();
-  if(/24\s?h/i.test(s)){for(var d2=0;d2<7;d2++)if(!days[d2])days[d2]={o:0,c:1440};continue;}
+  if(/24\s?h/i.test(s)||/24\s?\/\s?7/i.test(s)){for(var d2=0;d2<7;d2++)if(!days[d2])days[d2]={o:0,c:1440};continue;}
   var m=s.match(/^(?:(sun|mon|tue|wed|thu|fri|sat)(?:[-\u2013]([a-z]{3}))?)?\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
   if(m){
    var list=[];
@@ -78,9 +78,9 @@ function statusFor(i,now){
  var days=PARSED[i],d=now.getDay(),t=now.getHours()*60+now.getMinutes();
  for(var k=0;k<2;k++){
   var dd=(d-k+7)%7,s=days[dd];if(!s)continue;
-  var start=s.o+k*1440,end=s.c+k*1440,wo=start+30,wc=end-60;
-  if(t>=wo&&t<wc)return{st:'open'};
-  if(t>=start&&t<wo)return{st:'soon',at:fmt(wo)};
+  var start=s.o-k*1440,end=s.c-k*1440;
+  if(t>=start&&t<end)return{st:'open'};
+  if(t>=start-30&&t<start)return{st:'soon',at:fmt(s.o)};
  }
  var openAt=null;
  for(var add=15;add<=1560&&!openAt;add+=15){
