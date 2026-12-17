@@ -223,8 +223,7 @@ function drawModal(){
  h+='<div class="mrow"><div class="stepper"><button id="m-dec">\u2212</button><span id="m-qty">'+modal.qty+'</span><button id="m-inc">+</button></div>'
   +'<button class="primary" id="m-add">Add to order \u00b7 '+money(lineUnit(it,modal)*modal.qty)+'</button></div>';
  h+='<button class="ghost" id="m-close">Cancel</button></div>';
- var holder=$('#modal-holder')||document.body;
- holder.innerHTML=h;
+ var wrap=document.createElement('div');wrap.innerHTML=h;while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
  var inputs=$('#sheet').querySelectorAll('input[type=radio],input[type=checkbox]');
  for(var k=0;k<inputs.length;k++)(function(inp){
   inp.onchange=function(){
