@@ -102,6 +102,7 @@ function render(){
  var now=new Date();
  var rows=LOCS.map(function(L,i){
   var st=statusFor(i,now);
+  if(L.noloc&&st.st==='soon')st={st:'closed'};
   if(L.from&&now<new Date(L.from+'T05:00:00-07:00'))st={st:'soon',at:'Mon, Dec 21'};
   var hay=(L.name+' '+L.street+' '+L.city+' '+L.slug+(L.cat?' '+L.cat+' store':'')).toLowerCase();
   return{L:L,i:i,st:st,hay:hay};
