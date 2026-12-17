@@ -1,0 +1,786 @@
+{
+ "brand": "raising-canes",
+ "name": "Raising Cane's",
+ "cats": [
+  {
+   "name": "Combos",
+   "items": [
+    {
+     "n": "The Box Combo",
+     "p": 17.49,
+     "d": "4 Chicken Fingers, Crinkle-Cut Fries, One Cane's Sauce, Texas Toast, Coleslaw, Regular Fountain Drink/Tea (22 oz.)",
+     "mods": [
+      {
+       "name": "Choose Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Unsweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Unsweet Tea / Half Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Tea / Half Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Zero",
+         "p": 0.0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0.0
+        },
+        {
+         "n": "Sprite",
+         "p": 0.0
+        },
+        {
+         "n": "Barq's Root Beer",
+         "p": 0.0
+        },
+        {
+         "n": "Hi-C Fruit Punch",
+         "p": 0.0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0.0
+        },
+        {
+         "n": "Bottled Water",
+         "p": 0.0
+        },
+        {
+         "n": "No Drink",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Customize",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw (NSL)",
+         "p": 0.0
+        },
+        {
+         "n": "No Toast (NT)",
+         "p": 0.0
+        },
+        {
+         "n": "No Fries (NF)",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Cane's Sauce",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Extra Cane's Sauce",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The 3 Finger Combo",
+     "p": 15.09,
+     "d": "3 Chicken Fingers, Crinkle-Cut Fries, One Cane's Sauce, Texas Toast, Regular Fountain Drink/Tea (22 oz.)",
+     "mods": [
+      {
+       "name": "Choose Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Unsweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Unsweet Tea / Half Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Tea / Half Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Zero",
+         "p": 0.0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0.0
+        },
+        {
+         "n": "Sprite",
+         "p": 0.0
+        },
+        {
+         "n": "Barq's Root Beer",
+         "p": 0.0
+        },
+        {
+         "n": "Hi-C Fruit Punch",
+         "p": 0.0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0.0
+        },
+        {
+         "n": "Bottled Water",
+         "p": 0.0
+        },
+        {
+         "n": "No Drink",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Customize",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "No Fries",
+         "p": 0.0
+        },
+        {
+         "n": "No Toast",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Cane's Sauce",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Extra Cane's Sauce",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Caniac Combo",
+     "p": 25.19,
+     "d": "6 Chicken Fingers, Crinkle-Cut Fries, 2 Cane's Sauces, Texas Toast, Coleslaw, Large Fountain Drink/Tea (32 oz.)",
+     "mods": [
+      {
+       "name": "Choose Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Unsweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Unsweet Tea / Half Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Tea / Half Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Zero",
+         "p": 0.0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0.0
+        },
+        {
+         "n": "Sprite",
+         "p": 0.0
+        },
+        {
+         "n": "Barq's Root Beer",
+         "p": 0.0
+        },
+        {
+         "n": "Hi-C Fruit Punch",
+         "p": 0.0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0.0
+        },
+        {
+         "n": "No Drink",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Customize",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw (NSL)",
+         "p": 0.0
+        },
+        {
+         "n": "No Toast (NT)",
+         "p": 0.0
+        },
+        {
+         "n": "No Fries (NF)",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Cane's Sauce",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Extra Cane's Sauce",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Sandwich Combo",
+     "p": 15.49,
+     "d": "The Sandwich with your choice of side and a Regular Fountain Drink/Tea (22 oz.)",
+     "mods": [
+      {
+       "name": "Choose Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Crinkle-Cut Fries",
+         "p": 0.0
+        },
+        {
+         "n": "Texas Toast",
+         "p": 0.0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Cane's Sauce",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Sandwich Modifications",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Lettuce",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Sauce on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Cane's Sauce",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Extra Cane's Sauce",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Kids Combo",
+     "p": 10.29,
+     "d": "2 Chicken Fingers, Crinkle-Cut Fries, Cane's Sauce, Kids Cinnamon Applesauce and a Kids Drink",
+     "mods": [
+      {
+       "name": "Choose Kids Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0.0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Unsweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Unsweet Tea / Half Sweet Tea",
+         "p": 0.0
+        },
+        {
+         "n": "Half Tea / Half Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Zero",
+         "p": 0.0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0.0
+        },
+        {
+         "n": "Sprite",
+         "p": 0.0
+        },
+        {
+         "n": "Barq's Root Beer",
+         "p": 0.0
+        },
+        {
+         "n": "Hi-C",
+         "p": 0.0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0.0
+        },
+        {
+         "n": "Juice",
+         "p": 0.0
+        },
+        {
+         "n": "Bottled Water",
+         "p": 0.0
+        },
+        {
+         "n": "No Drink",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Customize",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "No Fries",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Extras",
+   "items": [
+    {
+     "n": "Chicken Finger",
+     "p": 3.09,
+     "d": "The one and only. Marinated 24 hours, hand-battered and cooked to order."
+    },
+    {
+     "n": "Crinkle-Cut Fries",
+     "p": 3.99,
+     "d": "Crinkle-cut and perfectly salted."
+    },
+    {
+     "n": "Cane's Sauce",
+     "p": 0.79,
+     "d": "Secret recipe, made in-restaurant everyday."
+    },
+    {
+     "n": "Texas Toast",
+     "p": 2.29,
+     "d": "Golden brown and garlic buttery."
+    },
+    {
+     "n": "Coleslaw",
+     "p": 2.29,
+     "d": "Crisp, creamy and freshly prepared."
+    },
+    {
+     "n": "The Sandwich",
+     "p": 12.79,
+     "mods": [
+      {
+       "name": "Sandwich Modifications",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Lettuce",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Sauce on Side",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Lemonade",
+     "p": 4.29,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sweet Tea",
+     "p": 3.79,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.89
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fountain Drink",
+     "p": 3.79,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.89
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Zero",
+         "p": 0.0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0.0
+        },
+        {
+         "n": "Sprite",
+         "p": 0.0
+        },
+        {
+         "n": "Barq's Root Beer",
+         "p": 0.0
+        },
+        {
+         "n": "Hi-C Fruit Punch",
+         "p": 0.0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Unsweet Tea",
+     "p": 3.79,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.89
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Half Unsweet Tea / Half Sweet Tea",
+     "p": 3.79,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.89
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Half Tea / Half Lemonade",
+     "p": 4.29,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.79
+    },
+    {
+     "n": "Kids Drink",
+     "p": 1.99
+    },
+    {
+     "n": "Jug Lemonade",
+     "p": 15.39
+    },
+    {
+     "n": "Jug Sweet Tea",
+     "p": 10.29
+    },
+    {
+     "n": "Jug Unsweet Tea",
+     "p": 10.29
+    }
+   ]
+  },
+  {
+   "name": "Tailgates",
+   "items": [
+    {
+     "n": "25-Finger Tailgate",
+     "p": 59.59,
+     "d": "25 Chicken Fingers with 8 Cane's Sauces included (1.5 oz. each)"
+    },
+    {
+     "n": "50-Finger Tailgate",
+     "p": 110.99,
+     "d": "50 Chicken Fingers with 16 Cane's Sauces included (or a 22 oz. cup)"
+    },
+    {
+     "n": "75-Finger Tailgate",
+     "p": 163.69,
+     "d": "75 Chicken Fingers with 25 Cane's Sauces included (or a 32 oz. cup)"
+    },
+    {
+     "n": "100-Finger Tailgate",
+     "p": 204.29,
+     "d": "100 Chicken Fingers with 33 Cane's Sauces included (or two 22 oz. cups)"
+    },
+    {
+     "n": "200-Finger Tailgate",
+     "p": 392.29,
+     "d": "200 Chicken Fingers with 66 Cane's Sauces included (or four 22 oz. cups)"
+    },
+    {
+     "n": "300-Finger Tailgate",
+     "p": 580.19,
+     "d": "300 Chicken Fingers with 99 Cane's Sauces included (or six 22 oz. cups)"
+    }
+   ]
+  }
+ ]
+}
