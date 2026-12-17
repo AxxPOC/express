@@ -51,6 +51,8 @@ var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
 var HUB={lat:38.9402,lng:-104.7201};
 var LEG1=0;
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
+var ORDER_KEY='';
+var FORMSPREE_ENDPOINT='https://formspree.io/f/mwlbqzoj';
 var ORDER_PHONE='+1 719-425-5297';
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
@@ -298,7 +300,7 @@ function renderCart(st,open){
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum"><div><span>Items</span><span>'+money(t.sub)+'</span></div>'
    +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
-   +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
+   +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
    +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div></div>';
   h+='<div class="paynote">After you place your order, you\u2019ll get a text with a secure payment link (sent from a no-reply number). Once payment is received, your driver is dispatched to pick up and place the order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
@@ -317,7 +319,7 @@ function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=fee
 function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
-  +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
+  +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
 }
 function bindCart(st,open){
@@ -349,26 +351,29 @@ function placeOrder(){
  var t=totals();
  var btn=$('#c-place');btn.textContent='Placing order\u2026';btn.disabled=true;
  try{LS().setItem('axxaddr:'+LOC.slug,addr);}catch(e){}
- var body={
-  '_subject':'Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')',
-  '_template':'table','_captcha':'false',
+ var fields={
   'Restaurant':LOC.name+' \u2014 '+LOC.street+', '+LOC.city.replace(/-/g,' ')+', CO '+zip+' (page: '+LOC.brand+'/'+LOC.slug+')',
   'Customer name':name,'Customer phone':phone,
   'Delivery address':addr+(apt?', Apt '+apt:'')+', '+city+', CO '+zip,
   'Delivery notes':notes||'(none)',
-  'Delivery distance':'~'+d.miles.toFixed(1)+' miles (measured from the Woodmen & Powers hub)',
+  'Delivery distance':'~'+d.miles.toFixed(1)+' miles (measured from the Woodmen \u0026 Powers hub)',
   'Items':orderLines().join('\n'),
   'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),'Delivery fee':money(t.fee),'TOTAL':money(t.total),
-  'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT',
-  '_honey':''
+  'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT'
  };
- fetch('https://formsubmit.co/ajax/'+ORDER_INBOX,{
-  method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify(body)
- }).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});}).then(function(res){
-  if(res.ok&&(res.j.success==='true'||res.j.success===true)){VIEW='done';window.scrollTo(0,0);render();}
-  else{btn.disabled=false;btn.textContent='Something went wrong \u2014 call or text '+ORDER_PHONE;}
- }).catch(function(){btn.disabled=false;btn.textContent='Network issue \u2014 call or text '+ORDER_PHONE;});
+ var subj='Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')';
+ function ofinish(){VIEW='done';window.scrollTo(0,0);render();}
+ function ofail(msg){btn.disabled=false;btn.textContent=msg;}
+ function opost(url,body){
+  var req=fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  return Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})])
+   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});
+ }
+ var tries=[];
+ if(FORMSPREE_ENDPOINT){var f0={'_subject':subj};for(var k0 in fields)f0[k0]=fields[k0];tries.push(function(){return opost(FORMSPREE_ENDPOINT,f0).then(function(res){if(res.ok&&res.j&&res.j.ok)return;throw new Error('formspree');});});}
+ if(ORDER_KEY){tries.push(function(){var w3={access_key:ORDER_KEY,subject:subj,from_name:'Axx Express Orders',botcheck:''};for(var k in fields)w3[k]=fields[k];return opost('https://api.web3forms.com/submit',w3).then(function(res){if(res.ok&&res.j.success===true)return;throw new Error('web3forms');});});}
+ tries.push(function(){var f2={'_subject':subj,'_template':'table','_captcha':'false','_honey':''};for(var k2 in fields)f2[k2]=fields[k2];return opost('https://formsubmit.co/ajax/'+ORDER_INBOX,f2).then(function(res2){if(res2.ok&&(res2.j.success==='true'||res2.j.success===true))return;throw new Error('formsubmit');});});
+ var run=function(i){if(i>=tries.length){ofail('Something went wrong \u2014 call or text '+ORDER_PHONE);return;}tries[i]().then(ofinish,function(){run(i+1);});};run(0);
 }
 function renderDone(){
  var h='<div class="done"><div class="done-ic">\u2705</div><h2>Order placed!</h2>'

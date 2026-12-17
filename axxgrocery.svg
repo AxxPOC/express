@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#9ADB0A"/><text x="256" y="330" font-family="Arial,Helvetica,sans-serif" font-size="190" font-weight="700" fill="#10160a" text-anchor="middle">AG</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#000000"/>
+  
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5cb8ff"/><stop offset="0.45" stop-color="#1e7fd6"/><stop offset="1" stop-color="#083f74"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#c8d0d8"/><stop offset="1" stop-color="#6f7883"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c6f95a"/><stop offset="0.5" stop-color="#7fc412"/><stop offset="1" stop-color="#3d6b00"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe4ff"/><stop offset="1" stop-color="#1f6fb2"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  
+    <g id="chevs">
+      <g transform="rotate(0 256 276)">
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#blue)" filter="url(#glow)" opacity="0.85" transform="translate(0 6)"/>
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#blue)" stroke="#062a4e" stroke-width="7" stroke-linejoin="round"/>
+      </g>
+      <g transform="rotate(-120 256 276)">
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#silver)" filter="url(#glow)" opacity="0.8" transform="translate(0 6)"/>
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#silver)" stroke="#565f6a" stroke-width="7" stroke-linejoin="round"/>
+      </g>
+      <g transform="rotate(120 256 276)">
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#green)" filter="url(#glow)" opacity="0.85" transform="translate(0 6)"/>
+        <path d="M 256,66 L 438,296 L 362,296 L 256,168 L 150,296 L 74,296 Z" fill="url(#green)" stroke="#2c4d00" stroke-width="7" stroke-linejoin="round"/>
+      </g>
+    </g>
+  <circle cx="256" cy="276" r="60" fill="#000000" fill-opacity="0.72"/>
+  <circle cx="256" cy="276" r="60" fill="none" stroke="url(#ring)" stroke-width="15"/>
+  
+      <path d="M 256,264 C 247,251 228,251 220,264 C 210,279 215,304 228,312 C 237,317 247,317 256,310 C 265,317 275,317 284,312 C 297,304 302,279 292,264 C 284,251 265,251 256,264 Z" fill="#f4f7f9"/>
+      <path d="M 256,262 C 256,251 261,244 268,239" fill="none" stroke="#f4f7f9" stroke-width="7" stroke-linecap="round"/>
+      <path d="M 268,242 C 278,233 293,235 296,244 C 287,251 274,250 268,242 Z" fill="#d3f76a"/>
+</svg>
