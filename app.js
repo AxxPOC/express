@@ -376,7 +376,7 @@ function boot(locs){
  if(!LOC){notFound();return;}
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
- fetch('/assets/menu-'+brand+'.json').then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
+ fetch('/menu-'+brand+'.json').then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
   MENU=mj;VIEW='menu';render();
  }).catch(function(){var root=$('#app');root.innerHTML='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div></div><div class="nf"><h1>Menu unavailable</h1><p>The menu for this location is being updated. Check back in a few minutes.</p><p><a href="/">Back to all locations</a></p></div>';});
 }
@@ -385,5 +385,5 @@ function notFound(){
  root.innerHTML='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div></div>'
   +'<div class="nf"><h1>Page not found</h1><p>That page doesn\u2019t exist. Head back to the directory to pick a restaurant.</p><p><a href="/">Axx Express directory \u2192</a></p></div>';
 }
-fetch('/assets/locations.json').then(function(r){return r.json();}).then(boot).catch(function(){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p></div>';});
+fetch('/locations.json').then(function(r){return r.json();}).then(boot).catch(function(){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p></div>';});
 })();
