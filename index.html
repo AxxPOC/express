@@ -103,9 +103,8 @@ function render(){
   return{L:L,i:i,st:st,hay:hay};
  });
  if(q)rows=rows.filter(function(r){return r.hay.indexOf(q)>=0;});
- rows.sort(function(a,b){
-  var o=userPos||{lat:38.8339,lng:-104.8214};
-  var da=haversine(o.lat,o.lng,a.L.lat,a.L.lng),db=haversine(o.lat,o.lng,b.L.lat,b.L.lng);return da-db;
+ if(userPos)rows.sort(function(a,b){
+  var da=haversine(userPos.lat,userPos.lng,a.L.lat,a.L.lng),db=haversine(userPos.lat,userPos.lng,b.L.lat,b.L.lng);return da-db;
  });
  var openRows=rows.filter(function(r){return r.st.st==='open';});
  var soonRows=rows.filter(function(r){return r.st.st==='soon';});
