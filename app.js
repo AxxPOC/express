@@ -137,6 +137,9 @@ function chip(st){
 
 var VIEW='menu'; // menu | cart | done
 
+function bfastWindow(now){var q=/[?&]bf=(\d)/.exec(window.location.search);if(q)return q[1]==='1';var d=now.getDay(),mn=now.getHours()*60+now.getMinutes();var end=(d===0||d===6)?11*60:10*60+30;return mn>=6*60&&mn<end;}
+function catAvail(c,bf){return c.bf?bf:!bf;}
+
 function render(){
  var root=$('#app');
  if(!LOC){root.innerHTML='';return;}
@@ -171,12 +174,15 @@ function render(){
  else if(VIEW==='cart'){bindCart(st,open);}
 }
 function renderTabs(){
+ var bf=bfastWindow(new Date());
  var t='';for(var i=0;i<MENU.cats.length;i++){
-  t+='<button class="tab'+(i===tab?' on':'')+'" data-i="'+i+'">'+esc(MENU.cats[i].name)+'</button>';
+  var c=MENU.cats[i],av=catAvail(c,bf);
+  var tip=av?'':(c.bf?' title="Breakfast served 6:00 AM \u2013 10:30 AM weekdays, until 11:00 AM weekends"':' title="Opens after breakfast ends"');
+  t+='<button class="tab'+(i===tab?' on':'')+(av?'':' off')+'" data-i="'+i+'"'+tip+'>'+esc(c.name)+'</button>';
  }
  var el=$('#tabs');el.innerHTML=t;
  var btns=el.querySelectorAll('.tab');
- for(var k=0;k<btns.length;k++)(function(b,idx){b.onclick=function(){tab=idx;render();window.scrollTo(0,0);};})(btns[k],k);
+ for(var k=0;k<btns.length;k++)(function(b,idx){var c=MENU.cats[idx],av=catAvail(c,bf);b.onclick=function(){if(!av)return;tab=idx;render();window.scrollTo(0,0);};})(btns[k],k);
 }
 function bindMenu(){
  var cat=MENU.cats[tab];var h='';
@@ -376,7 +382,10 @@ function boot(locs){
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
  fetch('/menu-'+brand+'.json').then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
-  MENU=mj;VIEW='menu';render();
+  MENU=mj;VIEW='menu';
+  var bf0=bfastWindow(new Date());
+  for(var ti=0;ti<MENU.cats.length;ti++){if(catAvail(MENU.cats[ti],bf0)){tab=ti;break;}}
+  render();
  }).catch(function(){var root=$('#app');root.innerHTML='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div></div><div class="nf"><h1>Menu unavailable</h1><p>The menu for this location is being updated. Check back in a few minutes.</p><p><a href="/">Back to all locations</a></p></div>';});
 }
 function notFound(){
