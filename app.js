@@ -175,7 +175,10 @@ function render(){
 }
 function renderTabs(){
  var bf=bfastWindow(new Date());
- var t='';for(var i=0;i<MENU.cats.length;i++){
+ var order=[];for(var i=0;i<MENU.cats.length;i++)order.push(i);
+ order.sort(function(a,b){return (MENU.cats[a].bf?0:1)-(MENU.cats[b].bf?0:1);});
+ var t='';for(var oi=0;oi<order.length;oi++){
+  var i=order[oi];
   var c=MENU.cats[i],av=catAvail(c,bf);
   var tip=av?'':(c.bf?' title="Breakfast served 6:00 AM \u2013 10:30 AM weekdays, until 11:00 AM weekends"':' title="Opens after breakfast ends"');
   t+='<button class="tab'+(i===tab?' on':'')+(av?'':' off')+'" data-i="'+i+'"'+tip+'>'+esc(c.name)+'</button>';
