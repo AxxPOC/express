@@ -47,7 +47,8 @@ function haversine(lat1,lng1,lat2,lng2){
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
-var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
+var BASE_FEE=3.99, PER_MI=1.00, PREMIUM_FEE=9.99, SERVICE_PCT=0.10, SMALL_ORDER_FEE=5.00, SMALL_ORDER_MIN=15, MAX_MI=15, ROAD=1.25, TAX=0.082;
+function baseFee(){return (LOC&&LOC.tier==='premium')?PREMIUM_FEE:BASE_FEE;}
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
 var ORDER_PHONE='+1 719-425-5297';
 
@@ -66,8 +67,9 @@ function distanceAndFee(addr){
   if(geo.err)return{err:geo.err};
   var miles=geo.miles;
   if(miles>MAX_MI)return{out:miles};
-  var fee=Math.round((BASE_FEE+PER_MI*miles)*100)/100;
-  return{miles:miles,fee:fee};
+  var base=baseFee();
+  var fee=Math.round((base+PER_MI*miles)*100)/100;
+  return{miles:miles,cust:miles,fee:fee,base:base};
  }
  return{pending:true};
 }
@@ -125,8 +127,10 @@ function totals(){
  var d=distanceAndFee(($('#f-addr')&&$('#f-addr').value)||'');
  var fee=d.fee!=null?d.fee:null;
  var tax=sub>0?Math.round(sub*TAX*100)/100:0;
- var total=sub+tax+(fee!=null?fee:0);
- return{sub:sub,fee:fee,tax:tax,total:Math.round(total*100)/100,d:d};
+ var svc=sub>0?Math.round(sub*SERVICE_PCT*100)/100:0;
+ var small=(sub>0&&sub<SMALL_ORDER_MIN)?SMALL_ORDER_FEE:0;
+ var total=sub+tax+(fee!=null?fee:0)+svc+small;
+ return{sub:sub,fee:fee,tax:tax,svc:svc,small:small,total:Math.round(total*100)/100,d:d};
 }
 
 function chip(st){
@@ -295,7 +299,7 @@ function renderCart(st,open){
  return h;
 }
 function feeLineHtml(t){
- if(t.d.need)return '<div class="feenote">Delivery is '+money(BASE_FEE)+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
+ if(t.d.need)return '<div class="feenote">Delivery is '+money(baseFee())+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
@@ -306,6 +310,8 @@ function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
   +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
+  +'<div><span>Service fee (10%)</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
+  +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
 }
 function bindCart(st,open){

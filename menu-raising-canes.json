@@ -7,7 +7,7 @@
    "items": [
     {
      "n": "The Box Combo",
-     "p": 17.49,
+     "p": 20.99,
      "d": "4 Chicken Fingers, Crinkle-Cut Fries, One Cane's Sauce, Texas Toast, Coleslaw, Regular Fountain Drink/Tea (22 oz.)",
      "mods": [
       {
@@ -110,7 +110,7 @@
        "opts": [
         {
          "n": "Extra Cane's Sauce",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -118,7 +118,7 @@
     },
     {
      "n": "The 3 Finger Combo",
-     "p": 15.09,
+     "p": 18.11,
      "d": "3 Chicken Fingers, Crinkle-Cut Fries, One Cane's Sauce, Texas Toast, Regular Fountain Drink/Tea (22 oz.)",
      "mods": [
       {
@@ -217,7 +217,7 @@
        "opts": [
         {
          "n": "Extra Cane's Sauce",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -225,7 +225,7 @@
     },
     {
      "n": "The Caniac Combo",
-     "p": 25.19,
+     "p": 30.23,
      "d": "6 Chicken Fingers, Crinkle-Cut Fries, 2 Cane's Sauces, Texas Toast, Coleslaw, Large Fountain Drink/Tea (32 oz.)",
      "mods": [
       {
@@ -324,7 +324,7 @@
        "opts": [
         {
          "n": "Extra Cane's Sauce",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -332,7 +332,7 @@
     },
     {
      "n": "The Sandwich Combo",
-     "p": 15.49,
+     "p": 18.59,
      "d": "The Sandwich with your choice of side and a Regular Fountain Drink/Tea (22 oz.)",
      "mods": [
       {
@@ -387,7 +387,7 @@
        "opts": [
         {
          "n": "Extra Cane's Sauce",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -395,7 +395,7 @@
     },
     {
      "n": "The Kids Combo",
-     "p": 10.29,
+     "p": 12.35,
      "d": "2 Chicken Fingers, Crinkle-Cut Fries, Cane's Sauce, Kids Cinnamon Applesauce and a Kids Drink",
      "mods": [
       {
@@ -499,32 +499,32 @@
    "items": [
     {
      "n": "Chicken Finger",
-     "p": 3.09,
+     "p": 3.71,
      "d": "The one and only. Marinated 24 hours, hand-battered and cooked to order."
     },
     {
      "n": "Crinkle-Cut Fries",
-     "p": 3.99,
+     "p": 4.79,
      "d": "Crinkle-cut and perfectly salted."
     },
     {
      "n": "Cane's Sauce",
-     "p": 0.79,
+     "p": 0.95,
      "d": "Secret recipe, made in-restaurant everyday."
     },
     {
      "n": "Texas Toast",
-     "p": 2.29,
+     "p": 2.75,
      "d": "Golden brown and garlic buttery."
     },
     {
      "n": "Coleslaw",
-     "p": 2.29,
+     "p": 2.75,
      "d": "Crisp, creamy and freshly prepared."
     },
     {
      "n": "The Sandwich",
-     "p": 12.79,
+     "p": 15.35,
      "mods": [
       {
        "name": "Sandwich Modifications",
@@ -555,7 +555,7 @@
    "items": [
     {
      "n": "Lemonade",
-     "p": 4.29,
+     "p": 5.15,
      "mods": [
       {
        "name": "Size",
@@ -569,7 +569,7 @@
         },
         {
          "n": "Large",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -577,7 +577,7 @@
     },
     {
      "n": "Sweet Tea",
-     "p": 3.79,
+     "p": 4.55,
      "mods": [
       {
        "name": "Size",
@@ -591,7 +591,7 @@
         },
         {
          "n": "Large",
-         "p": 0.89
+         "p": 1.07
         }
        ]
       }
@@ -599,7 +599,7 @@
     },
     {
      "n": "Fountain Drink",
-     "p": 3.79,
+     "p": 4.55,
      "mods": [
       {
        "name": "Size",
@@ -613,7 +613,7 @@
         },
         {
          "n": "Large",
-         "p": 0.89
+         "p": 1.07
         }
        ]
       },
@@ -661,7 +661,7 @@
     },
     {
      "n": "Unsweet Tea",
-     "p": 3.79,
+     "p": 4.55,
      "mods": [
       {
        "name": "Size",
@@ -675,7 +675,7 @@
         },
         {
          "n": "Large",
-         "p": 0.89
+         "p": 1.07
         }
        ]
       }
@@ -683,7 +683,7 @@
     },
     {
      "n": "Half Unsweet Tea / Half Sweet Tea",
-     "p": 3.79,
+     "p": 4.55,
      "mods": [
       {
        "name": "Size",
@@ -697,7 +697,7 @@
         },
         {
          "n": "Large",
-         "p": 0.89
+         "p": 1.07
         }
        ]
       }
@@ -705,7 +705,7 @@
     },
     {
      "n": "Half Tea / Half Lemonade",
-     "p": 4.29,
+     "p": 5.15,
      "mods": [
       {
        "name": "Size",
@@ -719,7 +719,7 @@
         },
         {
          "n": "Large",
-         "p": 0.79
+         "p": 0.95
         }
        ]
       }
@@ -727,23 +727,23 @@
     },
     {
      "n": "Bottled Water",
-     "p": 3.79
+     "p": 4.55
     },
     {
      "n": "Kids Drink",
-     "p": 1.99
+     "p": 2.39
     },
     {
      "n": "Jug Lemonade",
-     "p": 15.39
+     "p": 18.47
     },
     {
      "n": "Jug Sweet Tea",
-     "p": 10.29
+     "p": 12.35
     },
     {
      "n": "Jug Unsweet Tea",
-     "p": 10.29
+     "p": 12.35
     }
    ]
   },
@@ -752,32 +752,32 @@
    "items": [
     {
      "n": "25-Finger Tailgate",
-     "p": 59.59,
+     "p": 71.51,
      "d": "25 Chicken Fingers with 8 Cane's Sauces included (1.5 oz. each)"
     },
     {
      "n": "50-Finger Tailgate",
-     "p": 110.99,
+     "p": 133.19,
      "d": "50 Chicken Fingers with 16 Cane's Sauces included (or a 22 oz. cup)"
     },
     {
      "n": "75-Finger Tailgate",
-     "p": 163.69,
+     "p": 196.43,
      "d": "75 Chicken Fingers with 25 Cane's Sauces included (or a 32 oz. cup)"
     },
     {
      "n": "100-Finger Tailgate",
-     "p": 204.29,
+     "p": 245.15,
      "d": "100 Chicken Fingers with 33 Cane's Sauces included (or two 22 oz. cups)"
     },
     {
      "n": "200-Finger Tailgate",
-     "p": 392.29,
+     "p": 470.75,
      "d": "200 Chicken Fingers with 66 Cane's Sauces included (or four 22 oz. cups)"
     },
     {
      "n": "300-Finger Tailgate",
-     "p": 580.19,
+     "p": 696.23,
      "d": "300 Chicken Fingers with 99 Cane's Sauces included (or six 22 oz. cups)"
     }
    ]

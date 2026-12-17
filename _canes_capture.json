@@ -1,0 +1,40 @@
+{
+  "captured": "2026-12-17",
+  "source": "order.raisingcanes.com/location/raising-canes-392 (7585 North Academy Boulevard, Colorado Springs)",
+  "combos": [
+    {"name": "The Box Combo", "price": 12.39},
+    {"name": "The 3 Finger Combo", "price": 10.69},
+    {"name": "The Caniac Combo", "price": 17.89},
+    {"name": "The Sandwich Combo", "price": 10.99},
+    {"name": "The Kids Combo", "price": 6.99}
+  ],
+  "tailgates": [
+    {"name": "25-Finger Tailgate", "price": 43.99},
+    {"name": "50-Finger Tailgate", "price": 81.99},
+    {"name": "75-Finger Tailgate", "price": 120.99},
+    {"name": "100-Finger Tailgate", "price": 150.99},
+    {"name": "200-Finger Tailgate", "price": 289.98},
+    {"name": "300-Finger Tailgate", "price": 428.97}
+  ],
+  "extras": [
+    {"name": "Chicken Finger", "price": 1.99},
+    {"name": "Crinkle-Cut Fries", "price": 2.59},
+    {"name": "Cane's Sauce", "price": 0.45},
+    {"name": "Texas Toast", "price": 1.35},
+    {"name": "Coleslaw", "price": 1.35},
+    {"name": "Sandwich", "price": 8.69}
+  ],
+  "drinks": [
+    {"name": "Lemonade", "regular": 2.79, "large": 3.19},
+    {"name": "Sweet Tea", "regular": 2.49, "large": 2.99},
+    {"name": "Fountain Drink", "regular": 2.49, "large": 2.99},
+    {"name": "Unsweet Tea", "regular": 2.49, "large": 2.99},
+    {"name": "Half Unsweet Tea / Half Sweet Tea", "regular": 2.49, "large": 2.99},
+    {"name": "Half Tea / Half Lemonade", "regular": 2.79, "large": 3.19},
+    {"name": "Bottled Water", "regular": 2.49},
+    {"name": "Kids Drink", "regular": 1.19},
+    {"name": "Jug Lemonade", "regular": 10.89},
+    {"name": "Jug Sweet Tea", "regular": 6.99},
+    {"name": "Jug Unsweet Tea", "regular": 6.99}
+  ]
+}

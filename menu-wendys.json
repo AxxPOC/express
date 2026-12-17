@@ -8,57 +8,57 @@
    "items": [
     {
      "n": "Maple Bacon Chicken Croissant",
-     "p": 9.99,
+     "p": 11.99,
      "d": "Fried chicken, applewood smoked bacon, maple butter, egg and Swiss cheese on a flaky croissant"
     },
     {
      "n": "Breakfast Baconator",
-     "p": 9.29,
+     "p": 11.15,
      "d": "Two sausage patties, six strips of applewood smoked bacon, egg and American cheese"
     },
     {
      "n": "Bacon, Egg & Swiss Croissant",
-     "p": 7.59,
+     "p": 9.11,
      "d": "Applewood smoked bacon, egg and Swiss cheese on a flaky croissant"
     },
     {
      "n": "Sausage, Egg & Swiss Croissant",
-     "p": 7.59,
+     "p": 9.11,
      "d": "Sausage patty, egg and Swiss cheese on a flaky croissant"
     },
     {
      "n": "Bacon, Egg & Cheese Biscuit",
-     "p": 6.89,
+     "p": 8.27,
      "d": "Applewood smoked bacon, egg and American cheese on a buttermilk biscuit"
     },
     {
      "n": "Sausage, Egg & Cheese Biscuit",
-     "p": 6.89,
+     "p": 8.27,
      "d": "Sausage patty, egg and American cheese on a buttermilk biscuit"
     },
     {
      "n": "Sausage Biscuit",
-     "p": 3.49,
+     "p": 4.19,
      "d": "Sausage patty on a warm buttermilk biscuit"
     },
     {
      "n": "Honey Butter Chicken Biscuit",
-     "p": 7.09,
+     "p": 8.51,
      "d": "Crispy chicken fillet with honey butter on a buttermilk biscuit"
     },
     {
      "n": "Sausage Gravy & Biscuits",
-     "p": 6.89,
+     "p": 8.27,
      "d": "Warm sausage gravy over fresh-baked buttermilk biscuits"
     },
     {
      "n": "Cinnabon Pull-Aparts",
-     "p": 6.09,
+     "p": 7.31,
      "d": "Warm cinnamon rolls topped with Cinnabon frosting"
     },
     {
      "n": "Seasoned Potatoes",
-     "p": 3.79,
+     "p": 4.55,
      "d": "Crispy, skin-on potato rounds with a savory seasoning blend"
     }
    ]
@@ -68,37 +68,37 @@
    "items": [
     {
      "n": "Dave's Single Combo",
-     "p": 14.39,
+     "p": 17.27,
      "d": "Dave's Single with natural-cut fries and a drink"
     },
     {
      "n": "Dave's Double Combo",
-     "p": 16.89,
+     "p": 20.27,
      "d": "Dave's Double with natural-cut fries and a drink"
     },
     {
      "n": "Baconator Combo",
-     "p": 16.89,
+     "p": 20.27,
      "d": "Baconator with natural-cut fries and a drink"
     },
     {
      "n": "Big Bacon Classic Combo",
-     "p": 16.89,
+     "p": 20.27,
      "d": "Big Bacon Classic with natural-cut fries and a drink"
     },
     {
      "n": "Spicy Chicken Sandwich Combo",
-     "p": 14.39,
+     "p": 17.27,
      "d": "Spicy Chicken Sandwich with natural-cut fries and a drink"
     },
     {
      "n": "Classic Chicken Sandwich Combo",
-     "p": 15.79,
+     "p": 18.95,
      "d": "Classic Chicken Sandwich with natural-cut fries and a drink"
     },
     {
      "n": "10 PC Nuggets Combo",
-     "p": 15.49,
+     "p": 18.59,
      "d": "10 PC Chicken Nuggets with natural-cut fries and a drink"
     }
    ]
@@ -108,7 +108,7 @@
    "items": [
     {
      "n": "Dave's Single",
-     "p": 9.99,
+     "p": 11.99,
      "d": "Quarter-pound fresh beef with lettuce, tomato, pickles, onion, mayo and ketchup",
      "mods": [
       {
@@ -119,27 +119,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -147,7 +147,7 @@
     },
     {
      "n": "Dave's Double",
-     "p": 12.79,
+     "p": 15.35,
      "d": "Two quarter-pound patties of fresh beef with all the Dave's fixings",
      "mods": [
       {
@@ -158,27 +158,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -186,7 +186,7 @@
     },
     {
      "n": "Dave's Triple",
-     "p": 14.39,
+     "p": 17.27,
      "d": "Three quarter-pound patties of fresh beef with all the Dave's fixings",
      "mods": [
       {
@@ -197,27 +197,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -225,7 +225,7 @@
     },
     {
      "n": "Baconator",
-     "p": 12.19,
+     "p": 14.63,
      "d": "Two quarter-pound patties, six strips of applewood smoked bacon and cheese",
      "mods": [
       {
@@ -236,27 +236,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -264,7 +264,7 @@
     },
     {
      "n": "Son of Baconator",
-     "p": 9.49,
+     "p": 11.39,
      "d": "Two junior patties, four strips of applewood smoked bacon and cheese",
      "mods": [
       {
@@ -275,27 +275,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -303,7 +303,7 @@
     },
     {
      "n": "Big Bacon Classic",
-     "p": 12.49,
+     "p": 14.99,
      "d": "Quarter-pound fresh beef, two strips of bacon, onion, lettuce and tomato",
      "mods": [
       {
@@ -314,27 +314,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -342,7 +342,7 @@
     },
     {
      "n": "Big Bacon Classic Double",
-     "p": 15.19,
+     "p": 18.23,
      "d": "Two quarter-pound patties, four strips of bacon, onion, lettuce and tomato",
      "mods": [
       {
@@ -353,27 +353,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -381,7 +381,7 @@
     },
     {
      "n": "Pretzel Baconator",
-     "p": 13.39,
+     "p": 16.07,
      "d": "Two quarter-pound patties, six strips of bacon, cheese and warm beer cheese sauce on a pretzel bun",
      "mods": [
       {
@@ -392,27 +392,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -420,7 +420,7 @@
     },
     {
      "n": "Double Stack",
-     "p": 6.29,
+     "p": 7.55,
      "d": "Two junior patties, cheese, pickles, onion, ketchup and mustard",
      "mods": [
       {
@@ -431,27 +431,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -459,7 +459,7 @@
     },
     {
      "n": "Jr. Cheeseburger",
-     "p": 4.09,
+     "p": 4.91,
      "d": "Junior patty with cheese, pickles, onion, ketchup and mustard",
      "mods": [
       {
@@ -470,27 +470,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -498,7 +498,7 @@
     },
     {
      "n": "Jr. Cheeseburger Deluxe",
-     "p": 4.89,
+     "p": 5.87,
      "d": "Jr. Cheeseburger topped with lettuce, tomato and mayo",
      "mods": [
       {
@@ -509,27 +509,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -537,7 +537,7 @@
     },
     {
      "n": "Jr. Bacon Cheeseburger",
-     "p": 5.19,
+     "p": 6.23,
      "d": "Junior patty with applewood smoked bacon, cheese, lettuce, tomato and mayo",
      "mods": [
       {
@@ -548,27 +548,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -581,7 +581,7 @@
    "items": [
     {
      "n": "Classic Chicken Sandwich",
-     "p": 8.79,
+     "p": 10.55,
      "d": "Crispy chicken fillet with lettuce, tomato and mayo",
      "mods": [
       {
@@ -592,27 +592,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -620,7 +620,7 @@
     },
     {
      "n": "Spicy Chicken Sandwich",
-     "p": 7.59,
+     "p": 9.11,
      "d": "Crispy, juicy chicken fillet with lettuce, tomato and mayo, spiced just right",
      "mods": [
       {
@@ -631,27 +631,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -659,7 +659,7 @@
     },
     {
      "n": "Grilled Chicken Sandwich",
-     "p": 10.69,
+     "p": 12.83,
      "d": "Herb-marinated grilled chicken with spring mix, tomato and smoky honey mustard",
      "mods": [
       {
@@ -670,27 +670,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -698,7 +698,7 @@
     },
     {
      "n": "Crispy Chicken Sandwich",
-     "p": 4.59,
+     "p": 5.51,
      "d": "Crispy chicken fillet with pickles and mayo on a toasted bun",
      "mods": [
       {
@@ -709,27 +709,27 @@
        "opts": [
         {
          "n": "Add Bacon",
-         "p": 2.49
+         "p": 2.99
         },
         {
          "n": "Extra Cheese",
-         "p": 1.79
+         "p": 2.15
         },
         {
          "n": "Extra Patty",
-         "p": 4.59
+         "p": 5.51
         },
         {
          "n": "Add Tomato",
-         "p": 1.19
+         "p": 1.43
         },
         {
          "n": "Add Pickles",
-         "p": 0.89
+         "p": 1.07
         },
         {
          "n": "Add Jalapeños",
-         "p": 1.29
+         "p": 1.55
         }
        ]
       }
@@ -737,27 +737,27 @@
     },
     {
      "n": "Chicken Nuggets 4 PC",
-     "p": 3.49,
+     "p": 4.19,
      "d": "Four crispy, all-white-meat chicken nuggets"
     },
     {
      "n": "Chicken Nuggets 6 PC",
-     "p": 4.69,
+     "p": 5.63,
      "d": "Six crispy, all-white-meat chicken nuggets"
     },
     {
      "n": "Chicken Nuggets 10 PC",
-     "p": 7.49,
+     "p": 8.99,
      "d": "Ten crispy, all-white-meat chicken nuggets"
     },
     {
      "n": "Spicy Chicken Nuggets 6 PC",
-     "p": 5.49,
+     "p": 6.59,
      "d": "Six crispy nuggets with a spicy kick"
     },
     {
      "n": "Spicy Chicken Nuggets 10 PC",
-     "p": 8.19,
+     "p": 9.83,
      "d": "Ten crispy nuggets with a spicy kick"
     }
    ]
@@ -767,22 +767,22 @@
    "items": [
     {
      "n": "Apple Pecan Chicken Salad",
-     "p": 13.19,
+     "p": 15.83,
      "d": "Grilled chicken, blue cheese crumbles, apples, cranberries, pecans and pomegranate vinaigrette"
     },
     {
      "n": "Southwest Avocado Chicken Salad",
-     "p": 13.19,
+     "p": 15.83,
      "d": "Grilled chicken, avocado, applewood smoked bacon, pepper jack cheese over romaine with Southwest dressing"
     },
     {
      "n": "Parmesan Caesar Salad",
-     "p": 12.49,
+     "p": 14.99,
      "d": "Grilled chicken, shaved Parmesan and cheese crisp croutons over romaine"
     },
     {
      "n": "Caesar Side Salad",
-     "p": 4.29,
+     "p": 5.15,
      "d": "Romaine, shaved Parmesan, cheese crisp croutons and Caesar dressing"
     }
    ]
@@ -792,37 +792,37 @@
    "items": [
     {
      "n": "Natural-Cut Fries Small",
-     "p": 4.29,
+     "p": 5.15,
      "d": "Skin-on, sea-salted natural-cut fries"
     },
     {
      "n": "Natural-Cut Fries Medium",
-     "p": 4.99,
+     "p": 5.99,
      "d": "Skin-on, sea-salted natural-cut fries"
     },
     {
      "n": "Natural-Cut Fries Large",
-     "p": 5.59,
+     "p": 6.71,
      "d": "Skin-on, sea-salted natural-cut fries"
     },
     {
      "n": "Baconator Fries",
-     "p": 8.49,
+     "p": 10.19,
      "d": "Natural-cut fries topped with applewood smoked bacon, cheese sauce and shredded cheese"
     },
     {
      "n": "Chili Small",
-     "p": 5.39,
+     "p": 6.47,
      "d": "Rich, meaty chili made with seasoned beef and beans"
     },
     {
      "n": "Chili Large",
-     "p": 6.89,
+     "p": 8.27,
      "d": "Rich, meaty chili made with seasoned beef and beans"
     },
     {
      "n": "Sour Cream & Chive Baked Potato",
-     "p": 4.99,
+     "p": 5.99,
      "d": "Fresh-baked potato topped with sour cream, chives and butter"
     }
    ]
@@ -832,27 +832,27 @@
    "items": [
     {
      "n": "Chocolate Frosty Small",
-     "p": 3.09,
+     "p": 3.71,
      "d": "The original thick, creamy frozen dessert"
     },
     {
      "n": "Chocolate Frosty Medium",
-     "p": 3.79,
+     "p": 4.55,
      "d": "The original thick, creamy frozen dessert"
     },
     {
      "n": "Vanilla Frosty Small",
-     "p": 3.09,
+     "p": 3.71,
      "d": "Thick, creamy vanilla frozen dessert"
     },
     {
      "n": "Vanilla Frosty Medium",
-     "p": 3.79,
+     "p": 4.55,
      "d": "Thick, creamy vanilla frozen dessert"
     },
     {
      "n": "Chocolate Chunk Cookie",
-     "p": 2.89,
+     "p": 3.47,
      "d": "Fresh-baked cookie loaded with chocolate chunks"
     }
    ]
@@ -862,61 +862,61 @@
    "items": [
     {
      "n": "Coca-Cola Small",
-     "p": 3.79
+     "p": 4.55
     },
     {
      "n": "Coca-Cola Medium",
-     "p": 4.39
+     "p": 5.27
     },
     {
      "n": "Coca-Cola Large",
-     "p": 4.89
+     "p": 5.87
     },
     {
      "n": "Sprite Large",
-     "p": 4.89
+     "p": 5.87
     },
     {
      "n": "Diet Coke Large",
-     "p": 4.89
+     "p": 5.87
     },
     {
      "n": "Dr Pepper Large",
-     "p": 4.89
+     "p": 5.87
     },
     {
      "n": "Fanta Orange Large",
-     "p": 4.89
+     "p": 5.87
     },
     {
      "n": "Sweet Tea Small",
-     "p": 3.09
+     "p": 3.71
     },
     {
      "n": "Sweet Tea Large",
-     "p": 4.09
+     "p": 4.91
     },
     {
      "n": "Freshly Brewed Iced Tea Large",
-     "p": 4.09
+     "p": 4.91
     },
     {
      "n": "All-Natural Lemonade",
-     "p": 5.39,
+     "p": 6.47,
      "d": "Fresh lemonade made with real lemon juice"
     },
     {
      "n": "Strawberry Lemonade",
-     "p": 5.39,
+     "p": 6.47,
      "d": "Fresh lemonade with strawberry purée"
     },
     {
      "n": "Bottled Water",
-     "p": 3.19
+     "p": 3.83
     },
     {
      "n": "Hot Coffee",
-     "p": 3.09
+     "p": 3.71
     }
    ]
   }

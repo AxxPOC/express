@@ -1,0 +1,309 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T21:34:56Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 36607985,
+  "center": {
+    "lat": 38.8054065,
+    "lon": -104.7575155
+  },
+  "nodes": [
+    534519066,
+    534519068,
+    534519072,
+    2097625159,
+    534520886,
+    2097625257,
+    2180540729,
+    4179773378,
+    534520839,
+    4179877589,
+    5692013260,
+    5692013261
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 42745780,
+  "center": {
+    "lat": 38.7998287,
+    "lon": -104.7576586
+  },
+  "nodes": [
+    534519059,
+    2097625709,
+    534521566
+  ],
+  "tags": {
+    "bridge": "yes",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "El Paso, CO"
+  }
+},
+{
+  "type": "way",
+  "id": 42745781,
+  "center": {
+    "lat": 38.8000977,
+    "lon": -104.7574957
+  },
+  "nodes": [
+    534521633,
+    2097624809,
+    534519066
+  ],
+  "tags": {
+    "bridge": "yes",
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "El Paso, CO"
+  }
+},
+{
+  "type": "way",
+  "id": 42784587,
+  "center": {
+    "lat": 38.7978425,
+    "lon": -104.7576725
+  },
+  "nodes": [
+    534521566,
+    2097625529,
+    2180510618,
+    2039437019,
+    534523713
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "El Paso, CO"
+  }
+},
+{
+  "type": "way",
+  "id": 43932965,
+  "center": {
+    "lat": 38.7995585,
+    "lon": -104.7577241
+  },
+  "nodes": [
+    558688113,
+    11238864375,
+    11238864376,
+    11238864377,
+    11238864378,
+    11238864379,
+    2122204265,
+    558688117,
+    2122202683,
+    558688118,
+    2122201968,
+    558688119,
+    2122201953,
+    2122202154,
+    2122202228,
+    2122204343,
+    11646014704,
+    2097625672,
+    2097624688,
+    12055749536,
+    558688120,
+    2097625731,
+    558688121,
+    7737620307,
+    558688122,
+    2097624600,
+    7866130220,
+    558688123,
+    558688124,
+    2097626130,
+    2097625680,
+    558688125,
+    2097624988,
+    2097625498,
+    558688126,
+    2097625245,
+    2097625949,
+    2097625869,
+    558688127,
+    558688128,
+    7737620304,
+    558688129,
+    2097624630,
+    2097625395
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "foot": "designated",
+    "highway": "path",
+    "name": "Sand Creek Trail",
+    "segregated": "no",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 99041527,
+  "center": {
+    "lat": 38.7979725,
+    "lon": -104.7574986
+  },
+  "nodes": [
+    534523759,
+    2039436800,
+    2180510610,
+    2097625673,
+    2097624906,
+    534521633
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt",
+    "tiger:cfcc": "A31",
+    "tiger:county": "El Paso, CO"
+  }
+},
+{
+  "type": "way",
+  "id": 99048309,
+  "center": {
+    "lat": 38.8010782,
+    "lon": -104.7597772
+  },
+  "nodes": [
+    552652674,
+    10249440146,
+    2449062445,
+    55792293,
+    810997561,
+    2449062046,
+    534962126,
+    810996815,
+    2449063110,
+    2449062843,
+    55792294,
+    4519042957,
+    4188408389,
+    4179862791,
+    7737620255
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "El Morro Road",
+    "tiger:cfcc": "A41",
+    "tiger:county": "El Paso, CO",
+    "tiger:name_base": "El Morro",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 877393577,
+  "center": {
+    "lat": 38.8026411,
+    "lon": -104.7576489
+  },
+  "nodes": [
+    534520876,
+    2097625252,
+    4188404400,
+    2180522583,
+    534519057,
+    534519059
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "name": "South Academy Boulevard",
+    "old_ref": "CO 83",
+    "oneway": "yes",
+    "source:hgv:national_network": "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658;https://hepgis-usdot.hub.arcgis.com/apps/usdot::national-network-conventional-combination-trucks-map",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1527977379,
+  "center": {
+    "lat": 38.8007427,
+    "lon": -104.7576419
+  },
+  "nodes": [
+    7737620255,
+    534519057,
+    534519068
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "El Morro Road",
+    "tiger:cfcc": "A41",
+    "tiger:county": "El Paso, CO",
+    "tiger:name_base": "El Morro",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,3868 @@
+{
+ "Menu Root | Breakfast | National Breakfast Entrees": [
+  {
+   "name": "French Toast Sticks",
+   "price": 4.19,
+   "desc": "Enjoy four thick, golden French Toast Sticks that are served warm and don't forget to add SONIC\u2019s maple-flavored syrup for dipping.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/89711795-2e0a-4a5c-5749-9247f4677200/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon BREAKFAST TOASTER\u00ae",
+   "price": 4.79,
+   "desc": "Our Bacon Breakfast Toaster\u00ae is crafted with melty cheese, crispy bacon, and fluffy eggs all stacked up on two thick slices of Texas Toast.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8f2d92d9-7166-4b61-e81d-fa9be857d500/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage BREAKFAST TOASTER\u00ae",
+   "price": 4.79,
+   "desc": "Our Sausage Breakfast Toaster\u00ae is crafted with melty cheese, savory sausage, and fluffy eggs all stacked up on two thick slices of Texas Toast.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6d085e68-b085-46e5-8db0-f3b82af97200/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon Breakfast Burrito",
+   "price": 4.19,
+   "desc": "Kick start your morning with a classic breakfast burrito. Scrambled eggs, melty cheddar cheese and crispy bacon, all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/021bfd8b-36be-4925-f511-09cc626a5900/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage Breakfast Burrito",
+   "price": 4.19,
+   "desc": "Kick start your morning with a classic breakfast burrito. Scrambled eggs, melty cheddar cheese and savory sausage, all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/a58abd24-6b3c-486d-599c-664acc415300/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Breakfast Burrito",
+   "price": 5.59,
+   "desc": "The SuperSONIC\u00ae Breakfast Burrito is a medley of savory sausage, fluffy scrambled eggs, melty cheddar cheese, golden tots, diced onions, ripe tomatoes and spicy jalape\u00f1os all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/426d7502-acef-4c5f-95ac-eb542d723400/download",
+   "sizes": []
+  },
+  {
+   "name": "Ultimate Meat & Cheese Breakfast Burrito\u2122",
+   "price": 5.59,
+   "desc": "Our Ultimate Meat & Cheese Breakfast Burrito\u2122 is made with crispy bacon, savory sausage, golden tots, fluffy scrambled eggs and zesty cheese sauce, all wrapped in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c03647dc-2046-4f60-0470-1b3248bbaa00/download",
+   "sizes": []
+  },
+  {
+   "name": "Jr Bacon, Egg and Cheese Breakfast Burrito",
+   "price": 2.69,
+   "desc": "The Jr Breakfast Burrito is packed with crispy bacon, fluffy eggs, melty cheese and all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7552fa9e-a9e1-4eee-1f5f-21686ec91100/download",
+   "sizes": []
+  },
+  {
+   "name": "Jr Sausage, Egg and Cheese Breakfast Burrito",
+   "price": 2.69,
+   "desc": "The Jr Breakfast Burrito is packed with savory sausage, fluffy eggs, melty cheese and all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c64b5cf1-5160-4dc9-f9ad-1dbf25979c00/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Breakfast | Local Breakfast Favorites": [
+  {
+   "name": "Bacon, Egg and Cheese Brioche Breakfast Sandwich",
+   "price": 4.79,
+   "desc": "Local Favorite! Fluffy egg, melty cheese and bacon between a warm, brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/17312c8e-f79f-4f0b-1f29-1343fa17c300/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage, Egg and Cheese Brioche Breakfast Sandwich",
+   "price": 4.79,
+   "desc": "Local Favorite! Fluffy egg, melty cheese and sausage between a warm, brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/361b885b-d7a9-4b62-2eeb-fa6ca1e74200/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Breakfast | Breakfast Drinks": [
+  {
+   "name": "Original Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a0c0509e-8626-4efd-d484-d81fc4653c00/download",
+   "sizes": [
+    {
+     "name": "Sm Original Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Original Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg Original Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Original Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "French Vanilla Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice, vanilla flavor and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/23f2f46e-78f9-4b70-976b-390f47fab700/download",
+   "sizes": [
+    {
+     "name": "Sm French Vanilla Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med French Vanilla Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg French Vanilla Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae French Vanilla Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Coffee",
+   "price": 1.99,
+   "desc": "Hot brewed Coffee. Enjoy it alone or add vanilla flavor.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f834a38a-d13d-4750-4b2f-a97c773a0200/download",
+   "sizes": []
+  },
+  {
+   "name": "Simply\u00ae Orange Juice",
+   "price": 2.99,
+   "desc": "100% pure-squeezed, pasteurized orange juice with a vibrant, fresh-squeezed taste. Never made from concentrate.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/e4f5d940-e653-4668-5ad8-ff47c88a2500/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Value | Bundles": [
+  {
+   "name": "$7 Big Deal Meal",
+   "price": 7,
+   "desc": "The $7 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Small Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $7! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/b27946f6-ceb8-451b-0020-1bec3fec6a00/download",
+   "sizes": []
+  },
+  {
+   "name": "$9 Big Deal Meal",
+   "price": 9,
+   "desc": "The $9 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Medium Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $9! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6a980f18-9b31-49a8-0b61-a81b21efa300/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Value | $1.99 Menu": [
+  {
+   "name": "Jr Bacon Cheeseburger",
+   "price": 1.99,
+   "desc": "Our Jr Bacon Cheeseburger features a juicy, 100% pure beef jr patty, layered with melty American cheese, bacon, pickles, ketchup, and mustard, all on a golden, toasted bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/d3c50513-d166-4094-6682-2b3561b3da00/download",
+   "sizes": []
+  },
+  {
+   "name": "Garlic Parmesan Ranch Tender Wrap",
+   "price": 1.99,
+   "desc": "An all-white meat chicken tender wrapped up in a soft flour tortilla along with crisp lettuce, tomatoes, melty cheddar cheese, and garlic parmesan ranch.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a949e68b-0142-4820-db13-088f9204b000/download",
+   "sizes": []
+  },
+  {
+   "name": "Cheesy Baja Tender Wrap",
+   "price": 1.99,
+   "desc": "An all-white meat chicken tender wrapped up in a soft, flour tortilla along with crisp lettuce, tomatoes, melty cheddar cheese, and zesty baja sauce.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/1bcb175e-4e1b-46ae-1729-0e8223c75400/download",
+   "sizes": []
+  },
+  {
+   "name": "Small BARQ\u2019S\u00ae Root Beer Float",
+   "price": 1.99,
+   "desc": "Creamy vanilla soft serve and BARQ\u2019S\u00ae Root Beer makes for the perfect drink or dessert.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/2196b9b4-de34-42a6-87e1-2c981b719900/download",
+   "sizes": []
+  },
+  {
+   "name": "Vanilla Soft Serve Cup",
+   "price": 1.99,
+   "desc": "Creamy, vanilla soft serve served in a cup.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6b1c3a58-c97f-429d-1f27-cb61bb649400/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Limited Time | Value": [
+  {
+   "name": "$7 Big Deal Meal",
+   "price": 7,
+   "desc": "The $7 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Small Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $7! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/b27946f6-ceb8-451b-0020-1bec3fec6a00/download",
+   "sizes": []
+  },
+  {
+   "name": "$9 Big Deal Meal",
+   "price": 9,
+   "desc": "The $9 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Medium Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $9! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6a980f18-9b31-49a8-0b61-a81b21efa300/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Limited Time | Burgers": [
+  {
+   "name": "Smoked Gouda and Bacon SONIC Smasher\u2122",
+   "price": 8.39,
+   "desc": "Two juicy, hand-smashed patties made with Angus beef, layered with melty smoked Gouda cheese, grilled onions, crispy bacon, and black pepper aioli, served on a toasted pillowy soft potato bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6b3b91ca-fa6a-41a7-b2ea-a662be00e600/download",
+   "sizes": []
+  },
+  {
+   "name": "Smoked Gouda and Bacon Triple SONIC Smasher\u2122",
+   "price": 9.49,
+   "desc": "Three juicy, hand-smashed patties made with Angus beef, layered with melty smoked Gouda cheese, grilled onions, crispy bacon, and black pepper aioli, served on a toasted pillowy soft potato bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/edc0c850-50f3-4dd9-8395-49f9423e2800/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Limited Time | Drinks": [
+  {
+   "name": "Santa Slush Float",
+   "price": 2.99,
+   "desc": "A festive icy Slush swirled with merry cherry and sweet vanilla flavors, layered with creamy vanilla soft serve, and finished with a cherry on top. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/92f228da-0d7d-464f-1bab-63ad54cbc400/download",
+   "sizes": []
+  },
+  {
+   "name": "Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+   "price": 0,
+   "desc": "A blend of sweet cream and vanilla flavor infused in your crisp Coca-Cola\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/d23fd4a2-60b6-4fc6-d043-1ef797426800/download",
+   "sizes": [
+    {
+     "name": "Mini Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.19,
+     "default": false
+    },
+    {
+     "name": "Sm Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 4.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+   "price": 0,
+   "desc": "A blend of sweet cream and vanilla flavor infused in your crisp Coca-Cola\u00ae Zero - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ddb0fad8-f757-4984-a02b-f53248d3bf00/download",
+   "sizes": [
+    {
+     "name": "Mini Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.19,
+     "default": false
+    },
+    {
+     "name": "Sm Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 4.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Merry Berry Fizz made with Sprite\u00ae",
+   "price": 0,
+   "desc": "Cranberry flavor infused in your crisp Sprite\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/bebd160c-ca7c-48a6-1dca-b73d91ac1d00/download",
+   "sizes": [
+    {
+     "name": "Mini Merry Berry Fizz made with Sprite\u00ae",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Merry Berry Fizz made with Sprite\u00ae",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Med Merry Berry Fizz made with Sprite\u00ae",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Merry Berry Fizz made with Sprite\u00ae",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Merry Berry Fizz made with Sprite\u00ae",
+     "price": 4.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Merry Berry Fizz made with Sprite Zero\u00ae",
+   "price": 0,
+   "desc": "Cranberry flavor infused in your crisp Sprite Zero\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/15e293da-efaa-4cc8-089e-883e6259c000/download",
+   "sizes": [
+    {
+     "name": "Mini Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Med Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 4.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Passion Fruit Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of passion fruit puree, real strawberry pieces, and green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/7fb2b25c-e637-45b7-f32f-4b9e56036700/download",
+   "sizes": [
+    {
+     "name": "Sm Strawberry Passion Fruit Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Passion Fruit Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Passion Fruit Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Passion Fruit Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Mango Peach Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of mango and peach purees with green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ad30f852-7f7a-4b62-7bf1-f614cca22b00/download",
+   "sizes": [
+    {
+     "name": "Sm Mango Peach Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Mango Peach Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Mango Peach Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Mango Peach Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Berry Citrus Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of wildberry and blueberry purees with real lemon and green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/415a9b96-193a-437a-f986-97626fbb3d00/download",
+   "sizes": [
+    {
+     "name": "Sm Berry Citrus Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Berry Citrus Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Berry Citrus Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Berry Citrus Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Combos | National Combos": [
+  {
+   "name": "$7 Big Deal Meal",
+   "price": 7,
+   "desc": "The $7 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Small Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $7! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/b27946f6-ceb8-451b-0020-1bec3fec6a00/download",
+   "sizes": []
+  },
+  {
+   "name": "$9 Big Deal Meal",
+   "price": 9,
+   "desc": "The $9 Big Deal Meal includes our SONIC\u00ae Cheeseburger, Medium Premium Chicken Bites, a Medium Drink, and your choice of Medium Tots or Fries \u2014 all for just $9! Price may vary based on modifications.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6a980f18-9b31-49a8-0b61-a81b21efa300/download",
+   "sizes": []
+  },
+  {
+   "name": "Smoked Gouda and Bacon SONIC Smasher\u2122 Combo",
+   "price": 12.89,
+   "desc": "The Smoked Gouda and Bacon SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ce22d5c7-30bb-4597-55c9-609a2f86b800/download",
+   "sizes": []
+  },
+  {
+   "name": "Smoked Gouda and Bacon Triple SONIC Smasher\u2122 Combo",
+   "price": 13.99,
+   "desc": "The Smoked Gouda and Bacon Triple SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/cb5aaa62-ccbb-4671-4935-5c3f68553200/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American SONIC Smasher\u2122 Combo",
+   "price": 11.89,
+   "desc": "The All-American SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/33b88218-1d1e-4094-ab86-8fe1c0f63f00/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Triple SONIC Smasher\u2122 Combo",
+   "price": 12.99,
+   "desc": "The All-American Triple SONIC Smasher\u2122  served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/80d2b0d3-197d-4e54-009f-acb697161300/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Bacon SONIC Smasher\u2122 Combo",
+   "price": 12.89,
+   "desc": "The All-American Bacon SONIC Smasher\u2122 Combo served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8dae2865-139c-40e3-28ef-f190bd884900/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Bacon Triple SONIC Smasher\u2122 Combo",
+   "price": 13.99,
+   "desc": "The All-American Bacon Triple SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/d62ac139-348b-42bc-c2e7-cddd4ccd3700/download",
+   "sizes": []
+  },
+  {
+   "name": "Original SONIC Smasher\u2122 Combo",
+   "price": 11.89,
+   "desc": "The Original SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f2b859c7-ba47-437a-a65d-b82a3c9a6f00/download",
+   "sizes": []
+  },
+  {
+   "name": "Original Triple SONIC Smasher\u2122 Combo",
+   "price": 12.99,
+   "desc": "The Original Triple SONIC Smasher\u2122 served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/70e20fdd-4c0f-4dab-2e3e-4bab354e8e00/download",
+   "sizes": []
+  },
+  {
+   "name": "Plain SONIC\u00ae Cheeseburger Combo",
+   "price": 10.89,
+   "desc": "Plain SONIC\u00ae Cheeseburger Combo",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/03316123-64e6-41d8-201e-b3b28af25000/download",
+   "sizes": []
+  },
+  {
+   "name": "SONIC\u00ae Cheeseburger Combo",
+   "price": 10.89,
+   "desc": "The SONIC\u00ae Cheeseburger served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/1d0a5635-b45d-419a-e8de-1a2213b88800/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Double Cheeseburger Combo",
+   "price": 12.59,
+   "desc": "The SuperSONIC\u00ae Double Cheeseburger served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/c079adf3-dfa1-4717-265b-e6970ea65100/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Bacon Double Cheeseburger Combo",
+   "price": 13.59,
+   "desc": "The SuperSONIC\u00ae Bacon Double Cheeseburger served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/71a7b5a0-34d1-48c9-7b9a-6ebbee5af000/download",
+   "sizes": []
+  },
+  {
+   "name": "Chili Cheese Coney Combo",
+   "price": 8.79,
+   "desc": "The Chili Cheese Coney served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/0fabba3f-49b2-40a4-36c0-3cfb55aa5600/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Hot Dog Combo",
+   "price": 8.79,
+   "desc": "The All-American Hot Dog served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f0913e4e-a78e-4172-c518-540fe6ad5700/download",
+   "sizes": []
+  },
+  {
+   "name": "Footlong Quarter Pound Coney Combo",
+   "price": 10.79,
+   "desc": "Footlong Quarter Pound Coney served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/47f6f8da-87ee-45f3-87cf-0e7dd5671f00/download",
+   "sizes": []
+  },
+  {
+   "name": "Med Premium Chicken Bites Combo",
+   "price": 10.49,
+   "desc": "Tender and juicy white-meat chicken lightly coated in a seasoned breading served with your choice of Tots or Groovy Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/a34148f3-d7e9-4b20-b14a-e8ebee234100/download",
+   "sizes": []
+  },
+  {
+   "name": "Lg Premium Chicken Bites Combo",
+   "price": 11.79,
+   "desc": "Tender and juicy white-meat chicken lightly coated in a seasoned breading served with your choice of Tots or Groovy Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ad39c94f-f01f-4b2c-3c9e-a85b78a35800/download",
+   "sizes": []
+  },
+  {
+   "name": "3 Piece Chicken Tenders Combo",
+   "price": 9.79,
+   "desc": "Three Chicken Tenders served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/99413241-1c81-4a90-86aa-167bf6f89100/download",
+   "sizes": []
+  },
+  {
+   "name": "5 Piece Chicken Tenders Combo",
+   "price": 11.79,
+   "desc": "Five Chicken Tenders served with your choice of Tots or Fries and a Medium Drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/3958bc31-beda-4553-c370-f9a40e302800/download",
+   "sizes": []
+  },
+  {
+   "name": "Crispy Chicken Sandwich Combo",
+   "price": 10.79,
+   "desc": "The Crispy Chicken Sandwich served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/3011d443-3011-45f2-9d33-53cd45b60f00/download",
+   "sizes": []
+  },
+  {
+   "name": "Ultimate Meat & Cheese Breakfast Burrito\u2122 Combo",
+   "price": 9.09,
+   "desc": "The Ultimate Meat & Cheese Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/4159656f-f73b-4dc2-780f-b13341bb5100/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Breakfast Burrito Combo",
+   "price": 9.09,
+   "desc": "The SuperSONIC\u00ae Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/194c4036-872d-48fe-349e-0136b8dbcf00/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon Breakfast Burrito Combo",
+   "price": 8.09,
+   "desc": "The Bacon Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/84fd93b0-31cb-4cea-aa75-8e85305a4400/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage Breakfast Burrito Combo",
+   "price": 8.09,
+   "desc": "The Sausage Breakfast Burrito served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/0f2f4181-4fc3-4c01-b006-c3d7e3e70700/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon Breakfast TOASTER\u00ae Combo",
+   "price": 9.09,
+   "desc": "The Bacon Breakfast TOASTER\u00ae served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/0ec75774-db9f-499d-0862-310324832300/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage Breakfast TOASTER\u00ae Combo",
+   "price": 9.09,
+   "desc": "The Sausage Breakfast TOASTER\u00ae served with your choice of Tots or Fries and a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/98a9666a-a64b-48b2-6d18-9aa9df8aeb00/download",
+   "sizes": []
+  },
+  {
+   "name": "French Toast Sticks Combo",
+   "price": 5.99,
+   "desc": "French Toast Sticks served with a Medium Drink",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/9a8fbc77-b180-4e20-73ee-c896b2530400/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Refreshers": [
+  {
+   "name": "Strawberry Passion Fruit Refresher",
+   "price": 0,
+   "desc": "A refreshing mix of passion fruit puree, real strawberry pieces, and green tea \u2014 lightly caffeinated and boosted with electrolytes to help you hydrate. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8179f275-55d5-4612-1ddd-69ee6caa1200/download",
+   "sizes": [
+    {
+     "name": "Sm Strawberry Passion Fruit Refresher",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Passion Fruit Refresher",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Passion Fruit Refresher",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Passion Fruit Refresher",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Passion Fruit Sparkling Refresher",
+   "price": 0,
+   "desc": "A refreshing mix of passion fruit puree, real strawberry pieces, and sparkling green tea \u2014 lightly caffeinated and boosted with electrolytes to help you hydrate. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/daaa99c4-bb96-4851-3757-059c6799d000/download",
+   "sizes": [
+    {
+     "name": "Sm Strawberry Passion Fruit Sparkling Refresher",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Passion Fruit Sparkling Refresher",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Passion Fruit Sparkling Refresher",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Passion Fruit Sparkling Refresher",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Passion Fruit Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of passion fruit puree, real strawberry pieces, and green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/7fb2b25c-e637-45b7-f32f-4b9e56036700/download",
+   "sizes": [
+    {
+     "name": "Sm Strawberry Passion Fruit Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Passion Fruit Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Passion Fruit Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Passion Fruit Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Mango Peach Refresher",
+   "price": 0,
+   "desc": "A sunny blend of mango and peach purees with a green tea for a smooth, fruit lift. Lightly caffeinated and boosted with electrolytes for hydration, it's the perfect balance of sweet, juicy, and refreshing. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/496c557a-e39b-4720-0dc8-559451534f00/download",
+   "sizes": []
+  },
+  {
+   "name": "Mango Peach Sparkling Refresher",
+   "price": 0,
+   "desc": "A sunny blend of mango and peach purees with sparkling green tea. Lightly caffeinated and boosted with electrolytes for hydration, it's the perfect balance of sweet, juicy, and refreshing. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f6bd7ca2-e256-4051-2663-f08732962900/download",
+   "sizes": [
+    {
+     "name": "Sm Mango Peach Sparkling Refresher",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Mango Peach Sparkling Refresher",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Mango Peach Sparkling Refresher",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Mango Peach Sparkling Refresher",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Mango Peach Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of mango and peach purees with green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ad30f852-7f7a-4b62-7bf1-f614cca22b00/download",
+   "sizes": [
+    {
+     "name": "Sm Mango Peach Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Mango Peach Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Mango Peach Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Mango Peach Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Berry Citrus Refresher",
+   "price": 0,
+   "desc": "A juicy blend of wildberry and blueberry purees with real lemon \u2014 hydrating with electrolytes and naturally powered by caffeine derived from green tea. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/3253e2f6-3546-4ed3-cd6d-7abf6894dc00/download",
+   "sizes": [
+    {
+     "name": "Sm Berry Citrus Refresher",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Berry Citrus Refresher",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Berry Citrus Refresher",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Berry Citrus Refresher",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Berry Citrus Sparkling Refresher",
+   "price": 0,
+   "desc": "A sparkling, juicy blend of wildberry and blueberry purees with real lemon \u2014 hydrating with electrolytes and naturally powered by caffeine derived from green tea. Sip to that!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2f4e32df-0d37-4650-408e-b7f332abd200/download",
+   "sizes": [
+    {
+     "name": "Sm Berry Citrus Sparkling Refresher",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Berry Citrus Sparkling Refresher",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Berry Citrus Sparkling Refresher",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Berry Citrus Sparkling Refresher",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Berry Citrus Frozen Refresher",
+   "price": 0,
+   "desc": "A sweet, refreshing mix of wildberry and blueberry purees with real lemon and green tea, frozen into a SONIC\u00ae Slush for an icy Refresher with a light caffeine lift.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/415a9b96-193a-437a-f986-97626fbb3d00/download",
+   "sizes": [
+    {
+     "name": "Sm Berry Citrus Frozen Refresher",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Berry Citrus Frozen Refresher",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Berry Citrus Frozen Refresher",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Berry Citrus Frozen Refresher",
+     "price": 5.29,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Sodas": [
+  {
+   "name": "Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+   "price": 0,
+   "desc": "A blend of sweet cream and vanilla flavor infused in your crisp Coca-Cola\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/d23fd4a2-60b6-4fc6-d043-1ef797426800/download",
+   "sizes": [
+    {
+     "name": "Mini Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.19,
+     "default": false
+    },
+    {
+     "name": "Sm Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Holiday Creamy Vanilla made with Coca-Cola\u00ae",
+     "price": 4.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+   "price": 0,
+   "desc": "A blend of sweet cream and vanilla flavor infused in your crisp Coca-Cola\u00ae Zero - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/ddb0fad8-f757-4984-a02b-f53248d3bf00/download",
+   "sizes": [
+    {
+     "name": "Mini Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.19,
+     "default": false
+    },
+    {
+     "name": "Sm Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Med Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Holiday Creamy Vanilla made with Coca-Cola\u00ae Zero",
+     "price": 4.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Merry Berry Fizz made with Sprite\u00ae",
+   "price": 0,
+   "desc": "Cranberry flavor infused in your crisp Sprite\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/bebd160c-ca7c-48a6-1dca-b73d91ac1d00/download",
+   "sizes": [
+    {
+     "name": "Mini Merry Berry Fizz made with Sprite\u00ae",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Merry Berry Fizz made with Sprite\u00ae",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Med Merry Berry Fizz made with Sprite\u00ae",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Merry Berry Fizz made with Sprite\u00ae",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Merry Berry Fizz made with Sprite\u00ae",
+     "price": 4.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Merry Berry Fizz made with Sprite Zero\u00ae",
+   "price": 0,
+   "desc": "Cranberry flavor infused in your crisp Sprite Zero\u00ae - the perfect holiday sip!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/15e293da-efaa-4cc8-089e-883e6259c000/download",
+   "sizes": [
+    {
+     "name": "Mini Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Med Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Merry Berry Fizz made with Sprite Zero\u00ae",
+     "price": 4.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Coca-Cola\u00ae",
+   "price": 0,
+   "desc": "Coca-Cola\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f3dcb011-806d-4678-ed5f-ae22e89ffc00/download",
+   "sizes": [
+    {
+     "name": "Mini Coca-Cola\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Coca-Cola\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Coca-Cola\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Coca-Cola\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Coca-Cola\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Diet Coke\u00ae",
+   "price": 0,
+   "desc": "Diet Coke\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/9d4c891a-ab6f-419b-df4d-79d0dababd00/download",
+   "sizes": [
+    {
+     "name": "Mini Diet Coke\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Diet Coke\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Diet Coke\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Diet Coke\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Diet Coke\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Coca-Cola\u00ae Zero",
+   "price": 0,
+   "desc": "Coca-Cola\u00ae Zero Sugar served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/9d4c891a-ab6f-419b-df4d-79d0dababd00/download",
+   "sizes": [
+    {
+     "name": "Mini Coca-Cola\u00ae Zero",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Coca-Cola\u00ae Zero",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Coca-Cola\u00ae Zero",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Coca-Cola\u00ae Zero",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Coca-Cola\u00ae Zero",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Dr Pepper\u00ae",
+   "price": 0,
+   "desc": "Dr Pepper\u00ae served served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/bfa1fc39-117d-4ed6-f563-4a009e443500/download",
+   "sizes": [
+    {
+     "name": "Mini Dr Pepper\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Dr Pepper\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Dr Pepper\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Dr Pepper\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Dr Pepper\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Diet Dr Pepper\u00ae",
+   "price": 0,
+   "desc": "Diet Dr Pepper\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/76c4d9b0-759c-4fe1-82d6-3a0153187a00/download",
+   "sizes": [
+    {
+     "name": "Mini Diet Dr Pepper\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Diet Dr Pepper\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Diet Dr Pepper\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Diet Dr Pepper\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Diet Dr Pepper\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "BARQ'S\u00ae Root Beer",
+   "price": 0,
+   "desc": "BARQ'S\u00ae Root Beer served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/92bfd536-8e1b-46af-c683-180e6d542600/download",
+   "sizes": [
+    {
+     "name": "Mini BARQ'S\u00ae Root Beer",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm BARQ'S\u00ae Root Beer",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med BARQ'S\u00ae Root Beer",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg BARQ'S\u00ae Root Beer",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae BARQ'S\u00ae Root Beer",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Sprite\u00ae",
+   "price": 0,
+   "desc": "Sprite\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c57c56c6-a375-4cef-63a4-2645078af900/download",
+   "sizes": [
+    {
+     "name": "Mini Sprite\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Sprite\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Sprite\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Sprite\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Sprite\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Sprite Zero\u00ae",
+   "price": 0,
+   "desc": "Sprite Zero\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c57c56c6-a375-4cef-63a4-2645078af900/download",
+   "sizes": [
+    {
+     "name": "Mini Sprite Zero\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Sprite Zero\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Sprite Zero\u00ae",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Sprite Zero\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Sprite Zero\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Hi-C\u00ae Fruit Punch",
+   "price": 0,
+   "desc": "Hi-C\u00ae Fruit Punch served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/66f85347-08a4-46c8-49e3-61eb7a332700/download",
+   "sizes": [
+    {
+     "name": "Mini Hi-C\u00ae Fruit Punch",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Hi-C\u00ae Fruit Punch",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Hi-C\u00ae Fruit Punch",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Hi-C\u00ae Fruit Punch",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Hi-C\u00ae Fruit Punch",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Fanta\u00ae Orange",
+   "price": 0,
+   "desc": "Fanta\u00ae Orange served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/36cc5915-9c72-4216-a72c-2e98a235ec00/download",
+   "sizes": [
+    {
+     "name": "Mini Fanta\u00ae Orange",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Fanta\u00ae Orange",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Fanta\u00ae Orange",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Fanta\u00ae Orange",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Fanta\u00ae Orange",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+   "price": 0,
+   "desc": "POWERADE\u00ae Mountain Berry Blast\u00ae served cold and refreshing over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/093bef60-8e86-43d6-fe5a-1a39691c3e00/download",
+   "sizes": [
+    {
+     "name": "Mini POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae POWERADE\u00ae Mountain Berry Blast\u00ae Drink",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Canada Dry\u00ae",
+   "price": 0,
+   "desc": "Refreshing Canada Dry\u00ae Ginger Ale served over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f223a1b0-9948-45fe-1883-92cfd3ce6b00/download",
+   "sizes": [
+    {
+     "name": "Mini Canada Dry\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Canada Dry\u00ae",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Canada Dry\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "Lg Canada Dry\u00ae",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Canada Dry\u00ae",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Dirty Dr Pepper\u00ae",
+   "price": 0,
+   "desc": "The sweet flavor of coconut, cream, and lime infused in your Dr Pepper\u00ae.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/48a63312-df28-45de-a88d-ea1623097e00/download",
+   "sizes": [
+    {
+     "name": "Mini Dirty Dr Pepper\u00ae",
+     "price": 3.59,
+     "default": false
+    },
+    {
+     "name": "Sm Dirty Dr Pepper\u00ae",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Dirty Dr Pepper\u00ae",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "Lg Dirty Dr Pepper\u00ae",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Dirty Dr Pepper\u00ae",
+     "price": 5.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Twisted Flamingo",
+   "price": 0,
+   "desc": "A refreshing twist of Sprite, cherry vanilla, and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/1693dafb-8c1b-449a-8b71-3141430e6f00/download",
+   "sizes": [
+    {
+     "name": "Mini Twisted Flamingo",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Sm Twisted Flamingo",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "Med Twisted Flamingo",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "Lg Twisted Flamingo",
+     "price": 4.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Twisted Flamingo",
+     "price": 5.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Ocean Water\u00ae",
+   "price": 0,
+   "desc": "Our signature Ocean Water is sweet and refreshing with the hint of Blue Coconut flavor, served over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8fb45110-623f-4725-8792-838041357200/download",
+   "sizes": [
+    {
+     "name": "Mini Ocean Water\u00ae",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Ocean Water\u00ae",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Med Ocean Water\u00ae",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Ocean Water\u00ae",
+     "price": 3.59,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Ocean Water\u00ae",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Shark Bite",
+   "price": 0,
+   "desc": "A blend of blue coconut and vanilla poured over SONIC\u2019s signature ice, topped with real strawberries and crisp Sprite.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/b596b686-897e-45ee-a68d-489953872100/download",
+   "sizes": [
+    {
+     "name": "Mini Shark Bite",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Sm Shark Bite",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Med Shark Bite",
+     "price": 3.99,
+     "default": false
+    },
+    {
+     "name": "Lg Shark Bite",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Shark Bite",
+     "price": 4.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cocoberry Cream",
+   "price": 0,
+   "desc": "A blend of coconut and vanilla poured over SONIC\u2019s signature ice, topped with real strawberries, crisp Sprite, and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/dd38b402-4873-451d-d0cc-f0d8f30c8600/download",
+   "sizes": [
+    {
+     "name": "Mini Cocoberry Cream",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Sm Cocoberry Cream",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Med Cocoberry Cream",
+     "price": 4.19,
+     "default": false
+    },
+    {
+     "name": "Lg Cocoberry Cream",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cocoberry Cream",
+     "price": 4.99,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Slushes": [
+  {
+   "name": "Santa Slush Float",
+   "price": 2.99,
+   "desc": "A festive icy Slush swirled with merry cherry and sweet vanilla flavors, layered with creamy vanilla soft serve, and finished with a cherry on top. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/92f228da-0d7d-464f-1bab-63ad54cbc400/download",
+   "sizes": []
+  },
+  {
+   "name": "Strawberry Cream Slush",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve blended with our icy Strawberry Slush makes for the perfect drink or dessert.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/7bdd0aa9-d105-451c-1d74-0805146a1c00/download",
+   "sizes": [
+    {
+     "name": "Sm Strawberry Cream Slush",
+     "price": 4.19,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Cream Slush",
+     "price": 4.89,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Cream Slush",
+     "price": 5.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cherry Cream Slush",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve blended with our icy Cherry Slush makes for the perfect drink or dessert.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/08949fe4-49ca-4870-e9ba-ba0bc5b0ba00/download",
+   "sizes": [
+    {
+     "name": "Sm Cherry Cream Slush",
+     "price": 4.19,
+     "default": false
+    },
+    {
+     "name": "Med Cherry Cream Slush",
+     "price": 4.89,
+     "default": false
+    },
+    {
+     "name": "Lg Cherry Cream Slush",
+     "price": 5.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Blue Coconut Cream Slush",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve blended with our icy Blue Coconut Slush makes for the perfect drink or dessert.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/4e82006e-960a-479a-d148-5ad52faba100/download",
+   "sizes": [
+    {
+     "name": "Sm Blue Coconut Cream Slush",
+     "price": 4.19,
+     "default": false
+    },
+    {
+     "name": "Med Blue Coconut Cream Slush",
+     "price": 4.89,
+     "default": false
+    },
+    {
+     "name": "Lg Blue Coconut Cream Slush",
+     "price": 5.69,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cherry Slush",
+   "price": 0,
+   "desc": "Sweet cherry icy slush",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/770a6220-62a2-4674-feb9-75fd3c522f00/download",
+   "sizes": [
+    {
+     "name": "Mini Cherry Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Cherry Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Cherry Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Cherry Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cherry Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Blue Raspberry Slush",
+   "price": 0,
+   "desc": "Sweet and tangy blue raspberry icy slush",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7e4699da-8080-4d7e-c4c4-dca771bba600/download",
+   "sizes": [
+    {
+     "name": "Mini Blue Raspberry Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Blue Raspberry Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Blue Raspberry Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Blue Raspberry Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Blue Raspberry Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Blue Coconut Slush",
+   "price": 0,
+   "desc": "Tropical blue coconut icy slush.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/0dedb6f4-ff09-4f23-dc23-b6a4cc257800/download",
+   "sizes": [
+    {
+     "name": "Mini Blue Coconut Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Blue Coconut Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Blue Coconut Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Blue Coconut Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Blue Coconut Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Grape Slush",
+   "price": 0,
+   "desc": "The sweet flavor of Grape in an icy Slush",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/dc0d4973-f818-48e3-2a58-0fa3ca49d800/download",
+   "sizes": [
+    {
+     "name": "Mini Grape Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Grape Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Grape Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Grape Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Grape Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cranberry Slush",
+   "price": 0,
+   "desc": "Cranberry slush made with Minute Maid\u00ae Cranberry juice",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/bd4dabb0-44e5-477e-dace-253118e77600/download",
+   "sizes": [
+    {
+     "name": "Mini Cranberry Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Cranberry Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Cranberry Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Cranberry Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cranberry Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Peach Slush",
+   "price": 0,
+   "desc": "Peach flavor and icy Slush",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/098aa264-e65c-4da4-2c17-6e5c1784d700/download",
+   "sizes": [
+    {
+     "name": "Mini Peach Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Peach Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Peach Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Peach Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Peach Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Mango Slush",
+   "price": 0,
+   "desc": "Mango flavor and icy Slush.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6244e66f-dc66-4e2d-fb79-62cd11afee00/download",
+   "sizes": [
+    {
+     "name": "Mini Mango Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Mango Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med Mango Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg Mango Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Mango Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+   "price": 0,
+   "desc": "Icy slush infused with Powerade\u00ae Mountain Berry Blast\u00ae",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/9c37a5f9-b294-47cd-60f4-8f21c8e6e900/download",
+   "sizes": [
+    {
+     "name": "Mini POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+     "price": 2.69,
+     "default": false
+    },
+    {
+     "name": "Med POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Lg POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae POWERADE\u00ae Mountain Berry Blast\u00ae Slush",
+     "price": 4.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Slush",
+   "price": 0,
+   "desc": "Strawberry icy slush with real strawberries",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/1d366d9e-f62c-4410-0aa9-941e85570c00/download",
+   "sizes": [
+    {
+     "name": "Mini Strawberry Slush",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Sm Strawberry Slush",
+     "price": 3.29,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Slush",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Slush",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Slush",
+     "price": 4.79,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Lemonades & Limeades": [
+  {
+   "name": "Cherry Limeade",
+   "price": 0,
+   "desc": "Our iconic Cherry Limeade infuses fresh-squeezed lime and sweet cherry flavor and is poured over SONIC's famous ice!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/54ae234a-542c-49f9-8176-ecb9d6c32500/download",
+   "sizes": [
+    {
+     "name": "Mini Cherry Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Cherry Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Cherry Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Cherry Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cherry Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Diet Cherry Limeade",
+   "price": 0,
+   "desc": "Limeade made with real lime and low-calorie diet cherry flavoring.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/54ae234a-542c-49f9-8176-ecb9d6c32500/download",
+   "sizes": [
+    {
+     "name": "Mini Diet Cherry Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Diet Cherry Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Diet Cherry Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Diet Cherry Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Diet Cherry Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Limeade",
+   "price": 0,
+   "desc": "Strawberry limeade made with lime and real strawberry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/c6060cac-102e-45a0-6e22-a619b77a9c00/download",
+   "sizes": [
+    {
+     "name": "Mini Strawberry Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Strawberry Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cranberry Limeade",
+   "price": 0,
+   "desc": "Limeade made with real lime and cranberry flavoring.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/87b21afe-f441-40ad-5c35-633afa8b8400/download",
+   "sizes": [
+    {
+     "name": "Mini Cranberry Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Cranberry Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Cranberry Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Cranberry Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cranberry Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Limeade",
+   "price": 0,
+   "desc": "Sonic\u2019s signature limeade made with lime and Sprite\u00ae\n",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/0be603dd-9725-4b9e-3d78-be614e9e0300/download",
+   "sizes": [
+    {
+     "name": "Mini Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Diet Limeade",
+   "price": 0,
+   "desc": "Signature drink made with lime and Sprite Zero\u00ae\n",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/0be603dd-9725-4b9e-3d78-be614e9e0300/download",
+   "sizes": [
+    {
+     "name": "Mini Diet Limeade",
+     "price": 2.59,
+     "default": false
+    },
+    {
+     "name": "Sm Diet Limeade",
+     "price": 2.89,
+     "default": false
+    },
+    {
+     "name": "Med Diet Limeade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Diet Limeade",
+     "price": 3.79,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Diet Limeade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "All Natural Lemonade",
+   "price": 0,
+   "desc": "All natural Lemonade, made with real fruit lemons.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/ef218444-03fd-45cf-2088-a4547b1fbf00/download",
+   "sizes": [
+    {
+     "name": "Mini All Natural Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Sm All Natural Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med All Natural Lemonade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg All Natural Lemonade",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae All Natural Lemonade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Strawberry Lemonade",
+   "price": 0,
+   "desc": "Tart all-natural lemonade, mixed with real strawberries.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8e6984be-debe-460a-70fe-e26f93d2a000/download",
+   "sizes": [
+    {
+     "name": "Mini Strawberry Lemonade",
+     "price": 3.09,
+     "default": false
+    },
+    {
+     "name": "Sm Strawberry Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Lemonade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Lemonade",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Strawberry Lemonade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Blue Raspberry Lemonade",
+   "price": 0,
+   "desc": "Tart all-natural lemonade, mixed with blue raspberry syrup.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/44ad976a-d389-4226-54bf-361edd671b00/download",
+   "sizes": [
+    {
+     "name": "Mini Blue Raspberry Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Sm Blue Raspberry Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Blue Raspberry Lemonade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Blue Raspberry Lemonade",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Blue Raspberry Lemonade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cranberry Lemonade",
+   "price": 0,
+   "desc": "Tart all-natural lemonade, mixed with Cranberry flavor.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d254bb07-12a8-4cf7-da72-df690fd51800/download",
+   "sizes": [
+    {
+     "name": "Mini Cranberry Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Sm Cranberry Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Cranberry Lemonade",
+     "price": 3.49,
+     "default": false
+    },
+    {
+     "name": "Lg Cranberry Lemonade",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cranberry Lemonade",
+     "price": 4.49,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Tea & Coffee": [
+  {
+   "name": "Sweet Iced Tea",
+   "price": 0,
+   "desc": "Freshly brewed sweet tea served over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/335ba53d-3e4d-4018-da92-2a482f8a1500/download",
+   "sizes": [
+    {
+     "name": "Mini Sweet Iced Tea",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Sweet Iced Tea",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Sweet Iced Tea",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Sweet Iced Tea",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Sweet Iced Tea",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Unsweet Iced Tea",
+   "price": 0,
+   "desc": "Freshly brewed unsweet tea served over SONIC's famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/335ba53d-3e4d-4018-da92-2a482f8a1500/download",
+   "sizes": [
+    {
+     "name": "Mini Unsweet Iced Tea",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Unsweet Iced Tea",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Unsweet Iced Tea",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Unsweet Iced Tea",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Unsweet Iced Tea",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Half Sweet Tea / Half Lemonade",
+   "price": 0,
+   "desc": "Freshly brewed sweet tea and all natural Lemonade served over SONIC\u2019s famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f760f576-54e6-4e49-0205-e5d3feaa1400/download",
+   "sizes": [
+    {
+     "name": "Mini Half Sweet Tea / Half Lemonade",
+     "price": 0,
+     "default": false
+    },
+    {
+     "name": "Sm Half Sweet Tea / Half Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Half Sweet Tea / Half Lemonade",
+     "price": 2.79,
+     "default": false
+    },
+    {
+     "name": "Lg Half Sweet Tea / Half Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Half Sweet Tea / Half Lemonade",
+     "price": 3.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Half Sweet Tea / Half Unsweet Tea",
+   "price": 0,
+   "desc": "Freshly brewed sweet tea and unsweet tea combined and served over SONIC\u2019s famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f4603b0c-78d5-44cd-1658-a0d7ecfe8c00/download",
+   "sizes": [
+    {
+     "name": "Mini Half Sweet Tea / Half Unsweet Tea",
+     "price": 2.29,
+     "default": false
+    },
+    {
+     "name": "Sm Half Sweet Tea / Half Unsweet Tea",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Half Sweet Tea / Half Unsweet Tea",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Half Sweet Tea / Half Unsweet Tea",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Half Sweet Tea / Half Unsweet Tea",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Half Unsweet Tea / Half Lemonade",
+   "price": 0,
+   "desc": "Freshly brewed unsweet tea and all natural Lemonade served over SONIC\u2019s famous ice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f760f576-54e6-4e49-0205-e5d3feaa1400/download",
+   "sizes": [
+    {
+     "name": "Mini Half Unsweet Tea / Half Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Sm Half Unsweet Tea / Half Lemonade",
+     "price": 2.49,
+     "default": false
+    },
+    {
+     "name": "Med Half Unsweet Tea / Half Lemonade",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Lg Half Unsweet Tea / Half Lemonade",
+     "price": 3.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Half Unsweet Tea / Half Lemonade",
+     "price": 3.79,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Original Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a0c0509e-8626-4efd-d484-d81fc4653c00/download",
+   "sizes": [
+    {
+     "name": "Sm Original Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Original Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg Original Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Original Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "French Vanilla Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice, vanilla flavor and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/23f2f46e-78f9-4b70-976b-390f47fab700/download",
+   "sizes": [
+    {
+     "name": "Sm French Vanilla Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med French Vanilla Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg French Vanilla Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae French Vanilla Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Coffee",
+   "price": 1.99,
+   "desc": "Hot brewed Coffee. Enjoy it alone or add vanilla flavor.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f834a38a-d13d-4750-4b2f-a97c773a0200/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Other Drinks": [
+  {
+   "name": "Simply\u00ae Orange Juice",
+   "price": 2.99,
+   "desc": "100% pure-squeezed, pasteurized orange juice with a vibrant, fresh-squeezed taste. Never made from concentrate.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/e4f5d940-e653-4668-5ad8-ff47c88a2500/download",
+   "sizes": []
+  },
+  {
+   "name": "Bottled Water",
+   "price": 2.19,
+   "desc": "16.9 oz of pure, crisp, and refreshing water.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/7b2838cc-2bd0-4355-d3d5-1a724a5dba00/download",
+   "sizes": []
+  },
+  {
+   "name": "Water",
+   "price": 0,
+   "desc": "",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/2a3e9ae1-6c2c-4eda-2b1a-f3dcc16ada00/download",
+   "sizes": [
+    {
+     "name": "Mini Water",
+     "price": 0.49,
+     "default": false
+    },
+    {
+     "name": "Sm Water",
+     "price": 0.69,
+     "default": false
+    },
+    {
+     "name": "Med Water",
+     "price": 0.89,
+     "default": false
+    },
+    {
+     "name": "Lg Water",
+     "price": 0.99,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Water",
+     "price": 1.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Minute Maid\u00ae 100% Apple Juice Box",
+   "price": 1.99,
+   "desc": "Served pre-packaged in a 6.75fl oz container. Get the best of both worlds with MINUTE MAID\u00ae 100% Apple Juice.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/9dd0c7d6-21c8-4c05-c0aa-e10b1a967600/download",
+   "sizes": []
+  },
+  {
+   "name": "1% Milk",
+   "price": 1.99,
+   "desc": "Served pre-packaged in a 8fl oz. jug, it's a perfect cold and creamy addition to any Combo or Wacky Pack\u00ae meal.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6f655ee9-cc89-447f-aec3-f1f462adf500/download",
+   "sizes": []
+  },
+  {
+   "name": "Cup of Ice",
+   "price": 0,
+   "desc": "",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/a1e03c20-7049-4668-03a9-cd7075a6e200/download",
+   "sizes": [
+    {
+     "name": "Mini Cup of Ice",
+     "price": 0.49,
+     "default": false
+    },
+    {
+     "name": "Sm Cup of Ice",
+     "price": 0.69,
+     "default": false
+    },
+    {
+     "name": "Med Cup of Ice",
+     "price": 0.89,
+     "default": false
+    },
+    {
+     "name": "Lg Cup of Ice",
+     "price": 0.99,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Cup of Ice",
+     "price": 1.19,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Burgers | National Burgers": [
+  {
+   "name": "Smoked Gouda and Bacon SONIC Smasher\u2122",
+   "price": 8.39,
+   "desc": "Two juicy, hand-smashed patties made with Angus beef, layered with melty smoked Gouda cheese, grilled onions, crispy bacon, and black pepper aioli, served on a toasted pillowy soft potato bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/6b3b91ca-fa6a-41a7-b2ea-a662be00e600/download",
+   "sizes": []
+  },
+  {
+   "name": "Smoked Gouda and Bacon Triple SONIC Smasher\u2122",
+   "price": 9.49,
+   "desc": "Three juicy, hand-smashed patties made with Angus beef, layered with melty smoked Gouda cheese, grilled onions, crispy bacon, and black pepper aioli, served on a toasted pillowy soft potato bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/edc0c850-50f3-4dd9-8395-49f9423e2800/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American SONIC Smasher\u2122",
+   "price": 7.39,
+   "desc": "Two patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8fac6668-f28c-4f25-10bb-3b30afce7300/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Triple SONIC Smasher\u2122",
+   "price": 8.49,
+   "desc": "Three patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with three slices of melty American cheese, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/04720ee1-adfd-4ec1-ba70-eb78c4d7bc00/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Bacon SONIC Smasher\u2122",
+   "price": 8.39,
+   "desc": "Two patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with two slices of melty American cheese, crispy bacon, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d4d721cf-c38e-498e-9c04-2845e2440800/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Bacon Triple SONIC Smasher\u2122",
+   "price": 9.49,
+   "desc": "Three patties made with Angus beef, seasoned, smashed and seared, crispy on the edges, and juicy in the middle. Layered with three slices of melty American cheese, crispy bacon, crinkle-cut pickles, ketchup, onions, creamy mayo, lettuce, and tomato, served on a pillowy soft potato bun. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/940b4f2f-5be7-44cd-6a49-1438f6e71100/download",
+   "sizes": []
+  },
+  {
+   "name": "Original SONIC Smasher\u2122",
+   "price": 7.39,
+   "desc": "The Original SONIC Smasher\u2122 has two patties made with Angus beef, seasoned patties smashed and seared, crispy on the edges and juicy in the middle. It\u2019s then layered with two slices of melty American cheese, a creamy, tangy Smasher sauce, crinkle-cut pickles, diced onions, and served on a pillowy soft potato bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7cfda31c-49a7-4e74-5c78-bc9daf98b200/download",
+   "sizes": []
+  },
+  {
+   "name": "Original Triple SONIC Smasher\u2122",
+   "price": 8.49,
+   "desc": "The Original Triple SONIC Smasher\u2122 has three patties made with Angus beef, seasoned patties smashed and seared, crispy on the edges and juicy in the middle. It\u2019s then layered with three slices of melty American cheese, a creamy, tangy Smasher sauce, crinkle-cut pickles, diced onions, and served on a pillowy soft potato bun. ",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d560ca02-54d3-4308-b94a-419781bc6e00/download",
+   "sizes": []
+  },
+  {
+   "name": "SONIC\u00ae Cheeseburger",
+   "price": 6.39,
+   "desc": "A 100% pure seasoned beef patty layered with melty American cheese, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/f2adc4c9-bd65-431a-b058-ec8d7c819b00/download",
+   "sizes": []
+  },
+  {
+   "name": "Plain SONIC\u00ae Cheeseburger",
+   "price": 6.39,
+   "desc": "The Plain SONIC\u00ae Cheeseburger is a juicy 100% pure beef patty and melty American cheese.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7595e14c-1f36-4e9b-170f-696fe8a6ff00/download",
+   "sizes": []
+  },
+  {
+   "name": "Jr Double Cheeseburger",
+   "price": 4.19,
+   "desc": "Our Jr Double Cheeseburger starts with two juicy, 100% pure beef patties, seasoned and layered with a slice of melty American cheese, pickles, ketchup, and mustard, all on a golden, toasted bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/69546e16-cd1f-46ff-009b-28a3212d7400/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Double Cheeseburger",
+   "price": 8.39,
+   "desc": "Two 100% pure seasoned beef patties layered with two slices of melty American cheese, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/1b0c6cf0-68ca-4f08-e07f-0fe96ba7e800/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Bacon Double Cheeseburger",
+   "price": 9.39,
+   "desc": "Two 100% pure seasoned beef patties layered with two slices of melty American cheese, bacon, crinkle cut pickles, ketchup, onions, creamy mayo, lettuce, and tomatoes on a golden, toasted bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/08caac92-147c-4dea-d31c-a70d1d600100/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Burgers | Local Burgers": [
+  {
+   "name": "Hatch Green Chile Cheeseburger",
+   "price": 6.79,
+   "desc": "Local Favorite! Mustard, hatch green chiles, lettuce, tomatoes, and melty cheese on a warm bakery bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/35f882b9-ca74-4099-f040-ad7da7ada300/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Snacks & Sides | Sides": [
+  {
+   "name": "Mozzarella Sticks",
+   "price": 0,
+   "desc": "Crispy on the outside, gooey on the inside! Our Mozzarella Sticks are made with melty, real mozzarella cheese breaded and perfectly fried.  Add a sauce of your choice for dipping!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/18d126e6-5366-4b5d-f42e-75ad0e3a5900/download",
+   "sizes": [
+    {
+     "name": "Sm (4pc) Mozzarella Sticks",
+     "price": 4.29,
+     "default": false
+    },
+    {
+     "name": "Med (6pc) Mozzarella Sticks",
+     "price": 5.29,
+     "default": false
+    },
+    {
+     "name": "Lg (8pc) Mozzarella Sticks",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Groovy Fries",
+   "price": 0,
+   "desc": "Fried thin and golden brown with grooves designed for dipping! They\u2019re served hot, crispy, and perfectly salted. Add a side of our new Groovy Sauce for dipping!\u200b",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/be7cfd1d-240f-4043-945a-d5cd7b761900/download",
+   "sizes": [
+    {
+     "name": "Sm Groovy Fries",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Groovy Fries",
+     "price": 3.59,
+     "default": false
+    },
+    {
+     "name": "Lg Groovy Fries",
+     "price": 3.99,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Tots",
+   "price": 0,
+   "desc": "Crispy tots fried to a golden brown and lightly seasoned with salt.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/20972c6c-430e-4a56-496a-9c7596ecc500/download",
+   "sizes": [
+    {
+     "name": "Sm Tots",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Tots",
+     "price": 3.59,
+     "default": false
+    },
+    {
+     "name": "Lg Tots",
+     "price": 3.99,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chili Cheese Tots",
+   "price": 0,
+   "desc": "Crispy, golden tots smothered with warm chili and melty cheddar cheese.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/cbb82088-e436-45d2-2f08-40a6d9b64c00/download",
+   "sizes": [
+    {
+     "name": "Sm Chili Cheese Tots",
+     "price": 4.89,
+     "default": false
+    },
+    {
+     "name": "Med Chili Cheese Tots",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Lg Chili Cheese Tots",
+     "price": 5.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Ched 'R' Peppers",
+   "price": 0,
+   "desc": "Fried until crispy, these breaded jalapeno peppers are filled with melty cheddar cheese and add a sauce of your choice for dipping!",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/b1236616-6c9f-4504-9c32-84bf8a010200/download",
+   "sizes": [
+    {
+     "name": "Sm (4pc) Ched 'R' Peppers",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Med (6pc) Ched 'R' Peppers",
+     "price": 5.79,
+     "default": false
+    },
+    {
+     "name": "Lg (8pc) Ched 'R' Peppers",
+     "price": 7.29,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Onion Rings",
+   "price": 0,
+   "desc": "Crispy and golden Onion Rings.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/fc98f6ed-6094-410b-836e-aee5d783e800/download",
+   "sizes": [
+    {
+     "name": "Sm Onion Rings",
+     "price": 3.59,
+     "default": false
+    },
+    {
+     "name": "Med Onion Rings",
+     "price": 4.19,
+     "default": false
+    },
+    {
+     "name": "Lg Onion Rings",
+     "price": 4.99,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cheese Tots",
+   "price": 0,
+   "desc": "Crispy tots fried to a golden brown and topped with melted cheese",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/426d2107-7015-4b88-ab3a-3503d8187500/download",
+   "sizes": [
+    {
+     "name": "Sm Cheese Tots",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Med Cheese Tots",
+     "price": 4.49,
+     "default": false
+    },
+    {
+     "name": "Lg Cheese Tots",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chili Cheese Groovy Fries",
+   "price": 0,
+   "desc": "Fried thin and golden brown smothered in warm chili and topped with cheddar cheese.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/a67ee224-fe57-4aab-eaba-084d5425c400/download",
+   "sizes": [
+    {
+     "name": "Sm Chili Cheese Groovy Fries",
+     "price": 4.89,
+     "default": false
+    },
+    {
+     "name": "Med Chili Cheese Groovy Fries",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Lg Chili Cheese Groovy Fries",
+     "price": 5.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cheese Groovy Fries",
+   "price": 0,
+   "desc": "Fried thin and golden brown topped with melted cheese.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/20701f31-db35-4e61-68e1-51f4ed8d3b00/download",
+   "sizes": [
+    {
+     "name": "Sm Cheese Groovy Fries",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Med Cheese Groovy Fries",
+     "price": 4.49,
+     "default": false
+    },
+    {
+     "name": "Lg Cheese Groovy Fries",
+     "price": 4.89,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Snacks & Sides | Snacks": [
+  {
+   "name": "Corn Dog",
+   "price": 2.49,
+   "desc": "A delicious dog wrapped in sweet corn batter fried to a crispy golden-brown. Don't forget the ketchup or mustard.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/5375195b-af55-4a0b-6f48-f1ce97ec9300/download",
+   "sizes": []
+  },
+  {
+   "name": "Soft Pretzel Twist",
+   "price": 2.19,
+   "desc": "A tasty twist on a classic. Enjoy a warm butter-flavored soft pretzel topped with salt. Enjoy it by itself, or pair it with one of SONIC's great dipping sauce options.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/fb4284b7-3d50-4b63-37cd-831f369a5e00/download",
+   "sizes": []
+  },
+  {
+   "name": "Premium Chicken Bites",
+   "price": 0,
+   "desc": "",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/100dfddf-5c4c-4c1b-d7cb-4b3816949e00/download",
+   "sizes": [
+    {
+     "name": "Sm Premium Chicken Bites",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Med Premium Chicken Bites",
+     "price": 6.19,
+     "default": false
+    },
+    {
+     "name": "Lg Premium Chicken Bites",
+     "price": 7.49,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Hot Dogs | National Hot Dogs": [
+  {
+   "name": "Chili Cheese Coney",
+   "price": 4.19,
+   "desc": "SONIC's Chili Cheese Coney is a hot dog topped with warm chili and melty cheddar cheese served in a soft, warm bakery bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/1c7adbbf-a2af-44eb-a2be-a574ecacdf00/download",
+   "sizes": []
+  },
+  {
+   "name": "All-American Dog",
+   "price": 4.19,
+   "desc": "SONIC's All-American Dog is topped with ketchup, yellow mustard, relish, diced onions and served in a soft, warm bakery bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a11fb789-4762-49ed-7366-b821c7c51b00/download",
+   "sizes": []
+  },
+  {
+   "name": "Footlong Quarter Pound Coney",
+   "price": 6.19,
+   "desc": "SONIC's Footlong Quarter Pound Coney is a grilled hot dog topped with warm chili and melty cheddar cheese served in a soft, warm bakery bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/9f1a780b-a5cd-4a6d-e3e5-f04416287500/download",
+   "sizes": []
+  },
+  {
+   "name": "Corn Dog",
+   "price": 2.49,
+   "desc": "A delicious dog wrapped in sweet corn batter fried to a crispy golden-brown. Don't forget the ketchup or mustard.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/5375195b-af55-4a0b-6f48-f1ce97ec9300/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Chicken | National Chicken": [
+  {
+   "name": "Premium Chicken Bites",
+   "price": 0,
+   "desc": "",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/100dfddf-5c4c-4c1b-d7cb-4b3816949e00/download",
+   "sizes": [
+    {
+     "name": "Sm Premium Chicken Bites",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Med Premium Chicken Bites",
+     "price": 6.19,
+     "default": false
+    },
+    {
+     "name": "Lg Premium Chicken Bites",
+     "price": 7.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chicken Tenders - 3 Piece",
+   "price": 6.69,
+   "desc": "Three 100% all-white meat chicken tenders are crispy and packed with flavor. Enjoy them by themself, or pair them with SONIC's great dipping sauce options.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/4afd492e-c8d6-4c03-6af6-a3a06a1ef000/download",
+   "sizes": []
+  },
+  {
+   "name": "Chicken Tenders - 5 Piece",
+   "price": 8.69,
+   "desc": "Five 100% all-white meat chicken tenders are crispy and packed with flavor. Enjoy them by themself, or pair them with SONIC's great dipping sauce options.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/9d577ef5-487f-4cc3-e789-6c7367e60f00/download",
+   "sizes": []
+  },
+  {
+   "name": "Crispy Chicken Sandwich",
+   "price": 6.39,
+   "desc": "A crispy chicken fillet with pickles, lettuce, and mayonnaise on a brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d87a5a68-81f6-43b6-26d8-def986a6a800/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Sweets | SONIC Blasts\u00ae": [
+  {
+   "name": "SONIC Blast\u00ae\u00a0made with OREO\u00ae\u00a0Cookie Pieces",
+   "price": 0,
+   "desc": "OREO\u00ae Cookie pieces swirled with SONIC\u2019s creamy vanilla soft serve & topped with more Oreo\u00ae Cookie pieces",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/ce235294-a6bd-4f9b-f3e5-8235aa8e2000/download",
+   "sizes": [
+    {
+     "name": "Mini SONIC Blast\u00ae made with OREO\u00ae Cookie Pieces",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm SONIC Blast\u00ae made with OREO\u00ae Cookie Pieces",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med SONIC Blast\u00ae made with OREO\u00ae Cookie Pieces",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "SONIC Blast\u00ae made with REESE\u2019S",
+   "price": 0,
+   "desc": "REESE\u2019S Peanut Butter Cups swirled with SONIC\u2019s creamy vanilla soft serve & topped with more REESE\u2019S Peanut Butter Cups",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/66d19fca-7e7e-4a6d-2a1e-ea8c33cc7200/download",
+   "sizes": [
+    {
+     "name": "Mini SONIC Blast\u00ae made with REESE\u2019S",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm SONIC Blast\u00ae made with REESE\u2019S",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med SONIC Blast\u00ae made with REESE\u2019S",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "SONIC Blast\u00ae made with M&M\u2019S\u00ae Chocolate Candies",
+   "price": 0,
+   "desc": "Mini M&M\u2019S\u00ae Chocolate Candies blended in SONIC\u2019s creamy vanilla soft serve & topped with more Mini M&M\u2019S\u00ae Chocolate Candies.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/45a4808f-b87e-4a59-d532-d4976979a700/download",
+   "sizes": [
+    {
+     "name": "Mini SONIC Blast\u00ae made with M&M\u2019S\u00ae Chocolate Candies",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm SONIC Blast\u00ae made with M&M\u2019S\u00ae Chocolate Candies",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med SONIC Blast\u00ae made with M&M\u2019S\u00ae Chocolate Candies",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chocolate Chip Cookie Dough Blast",
+   "price": 0,
+   "desc": "Chocolate Chip Cookie Dough pieces blended in SONIC\u2019s creamy vanilla soft serve & topped with more Chocolate Chip Cookie Dough pieces.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/0f1b0790-f45a-41f9-1dc2-8ff63eea6d00/download",
+   "sizes": [
+    {
+     "name": "Mini Chocolate Chip Cookie Dough Blast",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm Chocolate Chip Cookie Dough Blast",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med Chocolate Chip Cookie Dough Blast",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chocolate Chunk Brownie Blast",
+   "price": 0,
+   "desc": "Rich, fudgy brownie pieces & chocolate chunks swirled with SONIC\u2019s creamy vanilla soft serve & topped with more fudgy brownie & chocolate chunk.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d4a411bc-d057-4256-5a82-e1463084e400/download",
+   "sizes": [
+    {
+     "name": "Mini Chocolate Chunk Brownie Blast",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm Chocolate Chunk Brownie Blast",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med Chocolate Chunk Brownie Blast",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Turtle Truffle Nut Blast",
+   "price": 0,
+   "desc": "Praline toasted almonds & caramel filled chocolate truffles swirled with SONIC\u2019s creamy vanilla soft serve & topped with more praline almonds & caramel truffles.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7cfc2fa4-8059-4a35-0d2c-2c8cb59aef00/download",
+   "sizes": [
+    {
+     "name": "Mini Turtle Truffle Nut Blast",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm Turtle Truffle Nut Blast",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med Turtle Truffle Nut Blast",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "SONIC Blast\u00ae made with HEATH\u00ae",
+   "price": 0,
+   "desc": "Crunchy HEATH\u00ae bar pieces with buttery English Toffee & milk chocolate blended in SONIC\u2019s creamy vanilla soft serve & topped with more HEATH\u00ae pieces.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/115d0ffb-ce12-49e9-e5a2-3158c1c9ae00/download",
+   "sizes": [
+    {
+     "name": "Mini SONIC Blast\u00ae made with HEATH\u00ae",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Sm SONIC Blast\u00ae made with HEATH\u00ae",
+     "price": 5.49,
+     "default": false
+    },
+    {
+     "name": "Med SONIC Blast\u00ae made with HEATH\u00ae",
+     "price": 6.49,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Sweets | Signature Shakes": [
+  {
+   "name": "Strawberry Cheesecake Master Shake\u00ae",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs and real strawberries into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/277972b9-766d-4312-ec44-9dd19c2a5700/download",
+   "sizes": [
+    {
+     "name": "Mini Strawberry Cheesecake Master Shake\u00ae",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Sm Strawberry Cheesecake Master Shake\u00ae",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Cheesecake Master Shake\u00ae",
+     "price": 5.69,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Cheesecake Master Shake\u00ae",
+     "price": 7.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "OREO\u00ae Cheesecake Master Shake\u00ae",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs and OREO\u00ae Cookie Pieces into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d2c03630-fb1f-4577-c4a3-c1bdfb43c600/download",
+   "sizes": [
+    {
+     "name": "Mini OREO\u00ae Cheesecake Master Shake\u00ae",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Sm OREO\u00ae Cheesecake Master Shake\u00ae",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Med OREO\u00ae Cheesecake Master Shake\u00ae",
+     "price": 5.69,
+     "default": false
+    },
+    {
+     "name": "Lg OREO\u00ae Cheesecake Master Shake\u00ae",
+     "price": 7.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "OREO\u00ae Chocolate Master Shake\u00ae",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve mixed with OREO\u00ae Cookie Pieces and chocolate syrup into a thick and creamy shake, finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/90e87b2d-214a-4c2c-e2a1-f48d49f32700/download",
+   "sizes": [
+    {
+     "name": "Mini OREO\u00ae Chocolate Master Shake\u00ae",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Sm OREO\u00ae Chocolate Master Shake\u00ae",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Med OREO\u00ae Chocolate Master Shake\u00ae",
+     "price": 5.69,
+     "default": false
+    },
+    {
+     "name": "Lg OREO\u00ae Chocolate Master Shake\u00ae",
+     "price": 7.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "OREO\u00ae Peanut Butter Master Shake\u00ae",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve mixed with peanut butter and OREO\u00ae Cookie Pieces into a thick and creamy shake, finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/320f0b1e-14bb-4fd9-e187-12447d330300/download",
+   "sizes": [
+    {
+     "name": "Mini OREO\u00ae Peanut Butter Master Shake\u00ae",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Sm OREO\u00ae Peanut Butter Master Shake\u00ae",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Med OREO\u00ae Peanut Butter Master Shake\u00ae",
+     "price": 5.69,
+     "default": false
+    },
+    {
+     "name": "Lg OREO\u00ae Peanut Butter Master Shake\u00ae",
+     "price": 7.09,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Cheesecake Master Shake\u00ae",
+   "price": 0,
+   "desc": "Creamy vanilla soft serve mixed with the rich flavor of cheesecake, graham cracker crumbs into a thick and creamy shake, finished with whipped topping, more graham cracker crumbs and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/899c5889-973c-44cd-6913-a4bd694eb300/download",
+   "sizes": [
+    {
+     "name": "Mini Cheesecake Master Shake\u00ae",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "Sm Cheesecake Master Shake\u00ae",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Med Cheesecake Master Shake\u00ae",
+     "price": 5.69,
+     "default": false
+    },
+    {
+     "name": "Lg Cheesecake Master Shake\u00ae",
+     "price": 7.09,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Sweets | Classic Shakes": [
+  {
+   "name": "Strawberry Classic Shake",
+   "price": 0,
+   "desc": "Our Strawberry Shake is made with creamy vanilla soft serve, real strawberries, and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/15ddec4e-4d3f-4493-77f0-4c6c87f9ec00/download",
+   "sizes": [
+    {
+     "name": "Mini Strawberry Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Strawberry Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Strawberry Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Strawberry Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Chocolate Classic Shake",
+   "price": 0,
+   "desc": "Our Chocolate Shake is made with creamy vanilla soft serve, rich chocolate sauce, and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/4e7576bc-a0fd-433c-b430-0f2b16d19200/download",
+   "sizes": [
+    {
+     "name": "Mini Chocolate Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Chocolate Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Chocolate Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Chocolate Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Vanilla Classic Shake",
+   "price": 0,
+   "desc": "Our Vanilla Shake is made with creamy vanilla soft serve and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/b6ebeb24-53c7-4f63-7ecc-23fecf83c400/download",
+   "sizes": [
+    {
+     "name": "Mini Vanilla Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Vanilla Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Vanilla Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Vanilla Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Banana Classic Shake",
+   "price": 0,
+   "desc": "Our Banana Shake is made with creamy vanilla soft serve, bananas and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8b707628-27df-43c1-abdc-a164487c7b00/download",
+   "sizes": [
+    {
+     "name": "Mini Banana Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Banana Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Banana Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Banana Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Peanut Butter Classic Shake",
+   "price": 0,
+   "desc": "Our Peanut Butter Shake is made with sweet vanilla soft serve, creamy peanut butter and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/47745a83-d60d-4d45-8431-e989881be100/download",
+   "sizes": [
+    {
+     "name": "Mini Peanut Butter Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Peanut Butter Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Peanut Butter Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Peanut Butter Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Hot Fudge Classic Shake",
+   "price": 0,
+   "desc": "Our Hot Fudge Shake is made with creamy vanilla soft serve, rich hot fudge flavor and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/eda0d166-8e8f-4820-3ed9-677ac3a96d00/download",
+   "sizes": [
+    {
+     "name": "Mini Hot Fudge Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Hot Fudge Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Hot Fudge Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Hot Fudge Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Caramel Classic Shake",
+   "price": 0,
+   "desc": "Our Caramel Shake is made with creamy vanilla soft serve, rich caramel flavor and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/5d3aabd4-975e-4646-4257-74cdd3368100/download",
+   "sizes": [
+    {
+     "name": "Mini Caramel Classic Shake",
+     "price": 3.89,
+     "default": false
+    },
+    {
+     "name": "Sm Caramel Classic Shake",
+     "price": 4.59,
+     "default": false
+    },
+    {
+     "name": "Med Caramel Classic Shake",
+     "price": 5.19,
+     "default": false
+    },
+    {
+     "name": "Lg Caramel Classic Shake",
+     "price": 6.89,
+     "default": false
+    }
+   ]
+  }
+ ],
+ "Menu Root | Sweets | Sundaes": [
+  {
+   "name": "Hot Fudge Sundae",
+   "price": 3.49,
+   "desc": "Our Hot Fudge Sundaes start with creamy, vanilla soft serve swirled together with hot fudge, and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/cf680b3b-b83c-4ee0-d434-4d0792b10500/download",
+   "sizes": []
+  },
+  {
+   "name": "Caramel Sundae",
+   "price": 3.49,
+   "desc": "Caramel Sundaes start with creamy, vanilla soft serve swirled together with caramel and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/54ec35ab-2b4f-421e-2dc4-bd52513e0b00/download",
+   "sizes": []
+  },
+  {
+   "name": "Strawberry Sundae",
+   "price": 3.49,
+   "desc": "Strawberry Sundaes start with creamy, vanilla soft serve swirled together with strawberry and finished with whipped topping and a cherry.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d9a49c9a-3a3d-4fd6-da45-3908efa14600/download",
+   "sizes": []
+  },
+  {
+   "name": "Vanilla Soft Serve Cup",
+   "price": 1.99,
+   "desc": "Creamy, vanilla soft serve served in a cup.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6b1c3a58-c97f-429d-1f27-cb61bb649400/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Extra Sauces": [
+  {
+   "name": "Ranch",
+   "price": 0.25,
+   "desc": "A bright and creamy ranch blended with herbs.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/b3e0e97c-a182-4111-e183-e9ae7ace1700/download",
+   "sizes": []
+  },
+  {
+   "name": "Groovy Sauce",
+   "price": 0.25,
+   "desc": "A creamy sauce with a savory flavor and a kick of heat.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/f1f1250c-b81e-465e-e83d-eec27ae0d900/download",
+   "sizes": []
+  },
+  {
+   "name": "Marinara",
+   "price": 0.25,
+   "desc": "A rich blend of tomatoes and herbs.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/378dc1a9-a212-4c7a-40fc-c5bcaa7c6700/download",
+   "sizes": []
+  },
+  {
+   "name": "Honey Mustard",
+   "price": 0.25,
+   "desc": "A sweet and tangy blend of honey and mustard.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/2f967707-6343-4748-df97-7f23b4681700/download",
+   "sizes": []
+  },
+  {
+   "name": "BBQ",
+   "price": 0.25,
+   "desc": "A bold, smoky sweetness with a hint of tang.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/8ba82b31-41b8-4e14-fbfd-4ad315985500/download",
+   "sizes": []
+  },
+  {
+   "name": "Jalape\u00f1o Ranch",
+   "price": 0.25,
+   "desc": "Ranch and jalape\u00f1os come together in this slightly spicy, herby, creamy ranch.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/d306e464-f1c2-44b6-1515-eefd44b43100/download",
+   "sizes": []
+  },
+  {
+   "name": "Signature Cheese Sauce",
+   "price": 0.5,
+   "desc": "A smooth and creamy cheese sauce.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/412ae894-632e-4f6a-dd19-31ef15bd2500/download",
+   "sizes": []
+  },
+  {
+   "name": "Asian Style Sweet Chili",
+   "price": 0.25,
+   "desc": "A sweet and spicy glaze with notes of soy sauce, sesame, garlic, and ginger.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/e18db3dc-013f-4694-a90d-abb066d86300/download",
+   "sizes": []
+  },
+  {
+   "name": "Buffalo",
+   "price": 0.25,
+   "desc": "A creamy classic buffalo sauce with mild heat.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/140593ef-45d3-4a18-f4b0-8b44c3f58200/download",
+   "sizes": []
+  },
+  {
+   "name": "Syrup",
+   "price": 0.25,
+   "desc": "A maple flavored buttery sweet syrup.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/62eb3deb-ce73-402c-a1b2-dd646ff3bf00/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Breakfast All Day | National Breakfast Entrees": [
+  {
+   "name": "French Toast Sticks",
+   "price": 4.19,
+   "desc": "Enjoy four thick, golden French Toast Sticks that are served warm and don't forget to add SONIC\u2019s maple-flavored syrup for dipping.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/89711795-2e0a-4a5c-5749-9247f4677200/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon BREAKFAST TOASTER\u00ae",
+   "price": 4.79,
+   "desc": "Our Bacon Breakfast Toaster\u00ae is crafted with melty cheese, crispy bacon, and fluffy eggs all stacked up on two thick slices of Texas Toast.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/8f2d92d9-7166-4b61-e81d-fa9be857d500/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage BREAKFAST TOASTER\u00ae",
+   "price": 4.79,
+   "desc": "Our Sausage Breakfast Toaster\u00ae is crafted with melty cheese, savory sausage, and fluffy eggs all stacked up on two thick slices of Texas Toast.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/6d085e68-b085-46e5-8db0-f3b82af97200/download",
+   "sizes": []
+  },
+  {
+   "name": "Bacon Breakfast Burrito",
+   "price": 4.19,
+   "desc": "Kick start your morning with a classic breakfast burrito. Scrambled eggs, melty cheddar cheese and crispy bacon, all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/021bfd8b-36be-4925-f511-09cc626a5900/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage Breakfast Burrito",
+   "price": 4.19,
+   "desc": "Kick start your morning with a classic breakfast burrito. Scrambled eggs, melty cheddar cheese and savory sausage, all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/a58abd24-6b3c-486d-599c-664acc415300/download",
+   "sizes": []
+  },
+  {
+   "name": "SuperSONIC\u00ae Breakfast Burrito",
+   "price": 5.59,
+   "desc": "The SuperSONIC\u00ae Breakfast Burrito is a medley of savory sausage, fluffy scrambled eggs, melty cheddar cheese, golden tots, diced onions, ripe tomatoes and spicy jalape\u00f1os all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/426d7502-acef-4c5f-95ac-eb542d723400/download",
+   "sizes": []
+  },
+  {
+   "name": "Ultimate Meat & Cheese Breakfast Burrito\u2122",
+   "price": 5.59,
+   "desc": "Our Ultimate Meat & Cheese Breakfast Burrito\u2122 is made with crispy bacon, savory sausage, golden tots, fluffy scrambled eggs and zesty cheese sauce, all wrapped in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c03647dc-2046-4f60-0470-1b3248bbaa00/download",
+   "sizes": []
+  },
+  {
+   "name": "Jr Bacon, Egg and Cheese Breakfast Burrito",
+   "price": 2.69,
+   "desc": "The Jr Breakfast Burrito is packed with crispy bacon, fluffy eggs, melty cheese and all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/7552fa9e-a9e1-4eee-1f5f-21686ec91100/download",
+   "sizes": []
+  },
+  {
+   "name": "Jr Sausage, Egg and Cheese Breakfast Burrito",
+   "price": 2.69,
+   "desc": "The Jr Breakfast Burrito is packed with savory sausage, fluffy eggs, melty cheese and all wrapped up in a warm flour tortilla.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/c64b5cf1-5160-4dc9-f9ad-1dbf25979c00/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Breakfast All Day | Local Breakfast Favorites": [
+  {
+   "name": "Bacon, Egg and Cheese Brioche Breakfast Sandwich",
+   "price": 4.79,
+   "desc": "Local Favorite! Fluffy egg, melty cheese and bacon between a warm, brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/17312c8e-f79f-4f0b-1f29-1343fa17c300/download",
+   "sizes": []
+  },
+  {
+   "name": "Sausage, Egg and Cheese Brioche Breakfast Sandwich",
+   "price": 4.79,
+   "desc": "Local Favorite! Fluffy egg, melty cheese and sausage between a warm, brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/361b885b-d7a9-4b62-2eeb-fa6ca1e74200/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Breakfast All Day | Breakfast Drinks": [
+  {
+   "name": "Original Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a0c0509e-8626-4efd-d484-d81fc4653c00/download",
+   "sizes": [
+    {
+     "name": "Sm Original Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med Original Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg Original Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae Original Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "French Vanilla Cold Brew Iced Coffee",
+   "price": 0,
+   "desc": "SONIC\u2019s smooth iced coffee poured over SONIC\u00ae ice, vanilla flavor and sweet cream.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/23f2f46e-78f9-4b70-976b-390f47fab700/download",
+   "sizes": [
+    {
+     "name": "Sm French Vanilla Cold Brew Iced Coffee",
+     "price": 2.99,
+     "default": false
+    },
+    {
+     "name": "Med French Vanilla Cold Brew Iced Coffee",
+     "price": 3.69,
+     "default": false
+    },
+    {
+     "name": "Lg French Vanilla Cold Brew Iced Coffee",
+     "price": 4.39,
+     "default": false
+    },
+    {
+     "name": "RT 44\u00ae French Vanilla Cold Brew Iced Coffee",
+     "price": 5.19,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "Coffee",
+   "price": 1.99,
+   "desc": "Hot brewed Coffee. Enjoy it alone or add vanilla flavor.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/f834a38a-d13d-4750-4b2f-a97c773a0200/download",
+   "sizes": []
+  },
+  {
+   "name": "Simply\u00ae Orange Juice",
+   "price": 2.99,
+   "desc": "100% pure-squeezed, pasteurized orange juice with a vibrant, fresh-squeezed taste. Never made from concentrate.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/e4f5d940-e653-4668-5ad8-ff47c88a2500/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Wacky Pack\u00ae Kids Meals": [
+  {
+   "name": "Hamburger Wacky Pack\u00ae",
+   "price": 5.19,
+   "desc": "A juicy Jr. patty topped with tangy ketchup, mustard, crinkle-cut pickles and served with your choice of small Fries, small Tots or Tree Top\u00ae Applesauce and a drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/3cdd185f-4c02-4568-ac78-cb2fba6bcb00/download",
+   "sizes": []
+  },
+  {
+   "name": "Chicken Tenders Wacky Pack\u00ae",
+   "price": 5.39,
+   "desc": "Two perfectly breaded 100% all-white meat Chicken Tenders and served with your choice of small Fries, small Tots or Tree Top\u00ae Applesauce and a drink. The Chicken Tenders Wacky Pack\u00ae with Tree Top\u00ae Applesauce and milk or water is part of the Kids LiveWell program and has been verified by the National Restaurant Association to meet specific nutrition criteria established by leading health organizations\u2019 scientific guidelines.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/a69736aa-bc12-481c-eebe-8a2772a89200/download",
+   "sizes": []
+  },
+  {
+   "name": "Hot Dog Wacky Pack\u00ae",
+   "price": 4.99,
+   "desc": "A Premium Beef All-American Dog made with 100% pure beef and served with your choice of small Fries, small Tots or Tree Top\u00ae Applesauce and a drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/f0d455e5-04d6-4d7f-2ba8-fce6e4f46600/download",
+   "sizes": []
+  },
+  {
+   "name": "Corn Dog Wacky Pack\u00ae",
+   "price": 5.19,
+   "desc": "A delicious dog wrapped in sweet corn batter fried to a crispy golden-brown. Don\u2019t forget the mustard! Served with your choice of small Fries, small Tots or Tree Top\u00ae Applesauce and a drink.\n\nThe Corn Dog Wacky Pack\u00ae served with mustard, Tree Top\u00ae Applesauce, and milk or water is part of the Kids LiveWell program and has been verified by the National Restaurant Association to meet specific nutrition criteria established by leading health organizations\u2019 scientific guidelines.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/c7cfaed0-ae99-4320-1456-0b4e87d49500/download",
+   "sizes": []
+  },
+  {
+   "name": "Grilled Cheese Wacky Pack\u00ae",
+   "price": 4.99,
+   "desc": "Warm, melty American Cheese on Texas Toast and served with your choice of small Fries, small Tots or Tree Top\u00ae Applesauce and a drink.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/sonic-menu/57fc3052-de92-482c-7d9c-2bf441bce700/download",
+   "sizes": []
+  }
+ ],
+ "Menu Root | Sandwiches | National Sandwiches": [
+  {
+   "name": "Grilled Cheese Sandwich",
+   "price": 2.59,
+   "desc": "Warm, melty American Cheese on Texas Toast.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/2ddd2ad7-6723-41b9-6093-3def78793b00/download",
+   "sizes": []
+  },
+  {
+   "name": "Crispy Chicken Sandwich",
+   "price": 6.39,
+   "desc": "A crispy chicken fillet with pickles, lettuce, and mayonnaise on a brioche bun.",
+   "img": "https://imagedelivery.net/cyuZzWywsYlsu7DPQZIgOg/d87a5a68-81f6-43b6-26d8-def986a6a800/download",
+   "sizes": []
+  }
+ ]
+}

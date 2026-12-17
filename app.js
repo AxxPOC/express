@@ -47,7 +47,8 @@ function haversine(lat1,lng1,lat2,lng2){
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
-var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
+var BASE_FEE=3.99, PER_MI=1.00, PREMIUM_FEE=9.99, SERVICE_PCT=0.10, SMALL_ORDER_FEE=5.00, SMALL_ORDER_MIN=15, MAX_MI=15, ROAD=1.25, TAX=0.082;
+function baseFee(){return (LOC&&LOC.tier==='premium')?PREMIUM_FEE:BASE_FEE;}
 var HUB={lat:38.9402,lng:-104.7201};
 var LEG1=0;
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
@@ -71,10 +72,9 @@ function distanceAndFee(addr){
   if(geo.err)return{err:geo.err};
   var cust=geo.miles;
   if(cust>MAX_MI)return{out:cust};
-  var base=(LOC&&LOC.base)||BASE_FEE;
-  var miles=Math.round((LEG1+cust)*100)/100;
-  var fee=Math.round((base+PER_MI*miles)*100)/100;
-  return{miles:miles,cust:cust,fee:fee,base:base};
+  var base=baseFee();
+  var fee=Math.round((base+PER_MI*cust)*100)/100;
+  return{miles:cust,cust:cust,fee:fee,base:base};
  }
  return{pending:true};
 }
@@ -87,7 +87,8 @@ function geocode(addr){
   if(!js||!js.length){geo={addr:a,err:true};}
   else{
    var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
-   var miles=Math.round(haversine(lat,lng,LOC.lat,LOC.lng)*ROAD*10)/10;
+   var dLat2=(LOC.lat!=null?LOC.lat:HUB.lat),dLng2=(LOC.lng!=null?LOC.lng:HUB.lng);
+   var miles=Math.round(haversine(lat,lng,dLat2,dLng2)*ROAD*10)/10;
    geo={addr:a,miles:miles};
   }
   renderFee();
@@ -132,8 +133,10 @@ function totals(){
  var d=distanceAndFee(($('#f-addr')&&$('#f-addr').value)||'');
  var fee=d.fee!=null?d.fee:null;
  var tax=sub>0?Math.round(sub*TAX*100)/100:0;
- var total=sub+tax+(fee!=null?fee:0);
- return{sub:sub,fee:fee,tax:tax,total:Math.round(total*100)/100,d:d};
+ var svc=sub>0?Math.round(sub*SERVICE_PCT*100)/100:0;
+ var small=(sub>0&&sub<SMALL_ORDER_MIN)?SMALL_ORDER_FEE:0;
+ var total=sub+tax+(fee!=null?fee:0)+svc+small;
+ return{sub:sub,fee:fee,tax:tax,svc:svc,small:small,total:Math.round(total*100)/100,d:d};
 }
 
 function chip(st){
@@ -300,28 +303,27 @@ function renderCart(st,open){
   h+='<div class="frow2"><div><label>Apt / unit</label><input id="f-apt" placeholder="Optional"></div><div><label>City</label><input id="f-city" value="Colorado Springs"></div><div><label>ZIP</label><input id="f-zip" inputmode="numeric" placeholder="80900"></div></div>';
   h+='<div class="frow"><label>Food requests / delivery instructions</label><textarea id="f-notes" rows="2" placeholder="Orders are left at the provided address\u2019s front porch unless specified."></textarea></div>';
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
-  h+='<div class="sum"><div><span>Items</span><span>'+money(t.sub)+'</span></div>'
-   +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
-   +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
-   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div></div>';
-  h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
+  h+='<div class="sum">'+sumRows(t)+'</div>';
+  h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. A 10% service fee applies, and a $5.00 small-order fee is added to orders under $15.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
  return h;
 }
 function feeLineHtml(t){
- if(t.d.need)return '<div class="feenote">Delivery is '+money((LOC&&LOC.base)||BASE_FEE)+' plus '+money(PER_MI)+' per mile, measured from our Woodmen & Powers hub to the restaurant and on to you, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
+ if(t.d.need)return '<div class="feenote">Delivery is '+money(baseFee())+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. Type your address to see the exact fee.</div>';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
- return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.d.fee)+' ('+money(t.d.base)+' + '+money(PER_MI)+'/mile from our Woodmen & Powers hub).</div>';
+ return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.d.fee)+' ('+money(t.d.base)+' + '+money(PER_MI)+'/mile'+(LOC&&LOC.noloc?' from our Woodmen & Powers hub':'')+').</div>';
 }
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';}}
 function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
   +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
+  +'<div><span>Service fee (10%)</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
+  +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
 }
 function bindCart(st,open){
@@ -358,9 +360,9 @@ function placeOrder(){
   'Customer name':name,'Customer phone':phone,
   'Delivery address':addr+(apt?', Apt '+apt:'')+', '+city+', CO '+zip,
   'Delivery notes':notes||'(none)',
-  'Delivery distance':'~'+d.miles.toFixed(1)+' miles (measured from the Woodmen \u0026 Powers hub)',
+  'Delivery distance':'~'+d.cust.toFixed(1)+' miles'+(LOC&&LOC.noloc?' (from our Woodmen & Powers hub)':' (from the restaurant)'),
   'Items':orderLines().join('\n'),
-  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),'Delivery fee':money(t.fee),'TOTAL':money(t.total),
+  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),'Delivery fee':money(t.fee),'Service fee (10%)':money(t.svc),'Small order fee':t.small?money(t.small):'(none)','TOTAL':money(t.total),
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT'
  };
  var subj='Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')';
@@ -381,7 +383,7 @@ function placeOrder(){
  if(!stale)tries.push(function(){
   return opost(PAY_API+'/create-session'+(forcePay?'?mode=test':''),{
    brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,
-   base:d.base,miles:d.cust,leg1:LEG1,
+   base:d.base,miles:d.cust,leg1:0,
    customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},
    items:items
   }).then(function(res){
@@ -422,7 +424,6 @@ function boot(locs){
   if(L.city.toLowerCase()===city&&L.brand.toLowerCase()===brand&&L.slug.toLowerCase()===slug){LOC=L;break;}
  }
  if(!LOC){notFound();return;}
- LEG1=Math.round(haversine(HUB.lat,HUB.lng,LOC.lat,LOC.lng)*ROAD*10)/10;
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
  fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){if(mj.brand==='taco-bell'){BF={s:7*60+30,eWd:11*60,eWe:11*60};}
