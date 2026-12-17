@@ -125,13 +125,13 @@ function render(){
   if(L.noloc){
    out+='<a class="card" href="/'+esc(L.slug)+'">'
     +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
-    +'<div class="b"><h2>'+esc(L.name)+'</h2>'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>)
+    +'<div class="b"><h2>'+esc(L.name)+'</h2>'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>')
     +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'')
     +'<div class="sub">'+(L.cat==='convenience'?'Convenience store':'Grocery store')+' \u00b7 Hours: '+esc(L.hours)+'</div>'
     +'<span class="order">Order now \u2192</span></div></a>';
    return;
   }
-  var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>;
+  var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>';
   var mi=userPos?'<span class="mi">'+haversine(userPos.lat,userPos.lng,L.lat,L.lng).toFixed(1)+' mi</span>':'';
   out+='<a class="card" href="/co/'+esc(L.city)+'/'+esc(L.brand)+'/'+esc(L.slug)+'">'
    +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
