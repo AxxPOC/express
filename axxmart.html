@@ -102,6 +102,7 @@ var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
 var HUB={lat:38.9402,lng:-104.7201};
 var STORE={name:'AxxMart',kind:'Convenience store'};
 var ORDER_INBOX='dispatch.axxguard@gmail.com';var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
+var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var ORDER_PHONE='+1 719-425-5297';
 var MENU=null,CART=[],tab=0,modal=null,geo=null,geoBusy=false,geoVal='';
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
@@ -324,6 +325,10 @@ function placeOrder(){
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT',
   '_honey':''
  };
+ var items=[];for(var ci=0;ci<CART.length;ci++)items.push({n:CART[ci].n,qty:CART[ci].qty,mods:[]});
+ var forcePay=/[?&]pay=stripe/.test(location.search);
+ var stripeGo=fetch(PAY_API+'/create-session'+(forcePay?'?mode=test':''),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({brand:BRAND,slug:'',restaurant:STORE.name,street:'',city:'',base:BASE_FEE,miles:d.miles,leg1:0,customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},items:items,cancel:'/axxmart.html'})}).then(function(r){return r.json();}).then(function(j){if(j&&j.url){btn.textContent='Opening secure checkout\u2026';location.href=j.url;return new Promise(function(){});}throw new Error('pay');});
+ stripeGo.catch(function(){
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify((function(){var w={'access_key':ORDER_KEY,'subject':body._subject,'from_name':'Axx Express Orders','email_cc':'jacobuslucasbrandt@fo.wajo.ai','botcheck':''};for(var k in body){if(k.indexOf('_')!==0)w[k]=body[k];}return w;})())}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});},function(){return{ok:false,j:{}};}).then(function(wres){if(wres.ok&&wres.j.success===true){VIEW='done';window.scrollTo(0,0);render();return;}fetch('https://formsubmit.co/ajax/'+ORDER_INBOX,{
   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
   body:JSON.stringify(body)
@@ -331,7 +336,7 @@ function placeOrder(){
   if(res.ok&&(res.j.success==='true'||res.j.success===true)){VIEW='done';window.scrollTo(0,0);render();}
   else{btn.disabled=false;btn.textContent='Something went wrong \u2014 call or text '+ORDER_PHONE;}
  }).catch(function(){btn.disabled=false;btn.textContent='Network issue \u2014 call or text '+ORDER_PHONE;});
-}
+});}
 function renderDone(){
  var h='<div class="done"><div class="done-ic">\u2705</div><h2>Order placed!</h2>'
   +'<p>We\u2019ve got your order for '+esc(STORE.name)+'.</p>'

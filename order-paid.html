@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axx Express | Payment</title>
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232a33;--accent:#9ADB0A;--txt:#fff;--muted:#9aa4b0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}
+.box{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:420px;width:100%;padding:28px 22px;text-align:center}
+.ic{font-size:44px;margin-bottom:10px}
+h1{font-size:20px;margin-bottom:8px}
+p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-bottom:10px}
+.tot{font-size:15px;color:var(--txt);margin:6px 0 14px}
+.tot b{color:var(--accent)}
+a.primary{display:inline-block;margin-top:6px;background:var(--accent);color:#0e1116;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px}
+.sub{font-size:12px;color:#5b6672;margin-top:14px}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="brand">AXX <span>EXPRESS</span></div></div>
+<div class="box"><div class="card" id="c"><div class="spin"></div><h1>Checking your payment&hellip;</h1></div></div>
+<script>
+(function(){
+'use strict';
+var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
+var PHONE='+1 719-425-5297';
+var m=window.location.search.match(/[?&]session_id=(cs_[A-Za-z0-9_-]+)/);
+var c=document.getElementById('c');
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function money(n){return '$'+(Math.round(Number(n)*100)/100).toFixed(2);}
+function show(html){c.innerHTML=html;}
+function done(d){
+ var h='<div class="ic">&#9989;</div><h1>Payment received!</h1>'
+  +'<p>We&rsquo;re on it. A driver is dispatched to pick up and place your order'+(d.restaurant?' from <b style="color:#fff">'+esc(d.restaurant)+'</b>':'')+'.</p>'
+  +(d.total?'<div class="tot">Paid <b>'+money(d.total)+'</b></div>':'')
+  +'<p class="sub">Questions? Call or text '+PHONE+'.</p>'
+  +'<a class="primary" href="/">Order from somewhere else</a>';
+ show(h);
+}
+function pending(d){
+ var h='<div class="ic">&#8987;</div><h1>Payment not completed yet</h1>'
+  +(d&&d.restaurant?'<p>'+esc(d.restaurant)+' order.</p>':'')
+  +'<p>We didn&rsquo;t see a completed payment for this order. If you just finished, give it a moment. Otherwise you can go back and try checkout again &mdash; your cart is saved.</p>'
+  +'<p class="sub">Questions? Call or text '+PHONE+'.</p>'
+  +'<a class="primary" href="/">Back to ordering</a>';
+ show(h);
+}
+function fail(){
+ var h='<div class="ic">&#9888;&#65039;</div><h1>We couldn&rsquo;t check this order</h1>'
+  +'<p>The payment link looks incomplete. Don&rsquo;t pay twice &mdash; call or text us and we&rsquo;ll sort it out.</p>'
+  +'<p class="sub">Call or text '+PHONE+'.</p>'
+  +'<a class="primary" href="/">Back to ordering</a>';
+ show(h);
+}
+if(!m){fail();return;}
+var tries=0,n=0;
+function check(){
+ fetch(API+'/confirm?session_id='+encodeURIComponent(m[1])).then(function(r){return r.json();}).then(function(d){
+  if(d&&d.paid){done(d);return;}
+  if(d&&d.error&&!d.restaurant){fail();return;}
+  n++;
+  if(n<6){setTimeout(check,3000);return;}
+  pending(d);
+ }).catch(function(){n++;if(n<4){setTimeout(check,3000);return;}fail();});
+}
+check();
+})();
+</script>
+</body>
+</html>

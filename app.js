@@ -54,6 +54,7 @@ var ORDER_INBOX='dispatch.axxguard@gmail.com';
 var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
 var FORMSPREE_ENDPOINT='';
 var ORDER_PHONE='+1 719-425-5297';
+var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
@@ -108,7 +109,7 @@ function addToCart(item,mods,qty){
  for(var i=0;i<mods.length;i++)for(var j=0;j<mods[i].sel.length;j++){var o=mods[i].sel[j];unit+=o.p;lbl.push(o.n+(o.p>0?' +'+money(o.p):''));}
  unit=Math.round(unit*100)/100;
  for(var k=0;k<CART.length;k++){if(CART[k].key===key){CART[k].qty+=qty;saveCart();return;}}
- CART.push({key:key,n:item.n,img:item.img||'',unit:unit,mods:lbl.join(', '),qty:qty});
+ CART.push({key:key,n:item.n,img:item.img||'',unit:unit,mods:lbl.join(', '),sel:mods.map(function(m){return m.sel.map(function(o){return o.n;});}),qty:qty});
  saveCart();
 }
 function setQty(idx,d){
@@ -369,7 +370,24 @@ function placeOrder(){
   return Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'));},25000);})])
    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});
  }
+ var forcePay=/[?&]pay=stripe/.test(location.search);
+ var items=[],stale=false;
+ for(var ci=0;ci<CART.length;ci++){var cc=CART[ci],mods=[];
+  if(cc.sel){for(var gi=0;gi<cc.sel.length;gi++)if(cc.sel[gi]&&cc.sel[gi].length)mods.push({sel:cc.sel[gi]});}
+  else if(cc.mods)stale=true;
+  items.push({n:cc.n,qty:cc.qty,mods:mods});}
  var tries=[];
+ if(!stale)tries.push(function(){
+  return opost(PAY_API+'/create-session'+(forcePay?'?mode=test':''),{
+   brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,
+   base:d.base,miles:d.cust,leg1:LEG1,
+   customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},
+   items:items
+  }).then(function(res){
+   if(res.ok&&res.j&&res.j.url){btn.textContent='Opening secure checkout\u2026';location.href=res.j.url;return new Promise(function(){});}
+   throw new Error('pay');
+  });
+ });
  if(FORMSPREE_ENDPOINT){var f0={'_subject':subj};for(var k0 in fields)f0[k0]=fields[k0];tries.push(function(){return opost(FORMSPREE_ENDPOINT,f0).then(function(res){if(res.ok&&res.j&&res.j.ok)return;throw new Error('formspree');});});}
  if(ORDER_KEY){tries.push(function(){var w3={access_key:ORDER_KEY,subject:subj,from_name:'Axx Express Orders',email_cc:'jacobuslucasbrandt@fo.wajo.ai',botcheck:''};for(var k in fields)w3[k]=fields[k];return opost('https://api.web3forms.com/submit',w3).then(function(res){if(res.ok&&res.j.success===true)return;throw new Error('web3forms');});});}
  tries.push(function(){var f2={'_subject':subj,'_template':'table','_captcha':'false','_honey':''};for(var k2 in fields)f2[k2]=fields[k2];return opost('https://formsubmit.co/ajax/'+ORDER_INBOX,f2).then(function(res2){if(res2.ok&&(res2.j.success==='true'||res2.j.success===true))return;throw new Error('formsubmit');});});
@@ -388,6 +406,13 @@ function renderDone(){
 
 function boot(locs){
  var path=window.location.pathname.replace(/\/+$/,'');
+ if(/[?&]canceled=1/.test(location.search)){
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  var cb=document.createElement('div');cb.className='feenote';
+  cb.style.cssText='border:1px solid #ffb703;color:#ffb703;margin:10px 16px 0;border-radius:8px;padding:8px 12px;font-size:13px';
+  cb.textContent='Checkout was canceled \u2014 your cart is saved. Finish it when you\u2019re ready.';
+  document.body.insertBefore(cb,document.body.firstChild);
+ }
  var mm=path.match(/^\/([a-z]{2})\/([a-z0-9-]+)\/([a-z0-9-]+)\/([a-z0-9-]+)$/i);
  if(!mm){notFound();return;}
  var state=mm[1].toLowerCase(),city=mm[2].toLowerCase(),brand=mm[3].toLowerCase(),slug=mm[4].toLowerCase();
