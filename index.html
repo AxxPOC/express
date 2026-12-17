@@ -134,7 +134,7 @@ function render(){
   if(L.noloc){
    out+='<a class="card" href="/'+esc(L.slug)+'">'
     +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
-    +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span></div>')
+    +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>')+'</div>'
     +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'')
     +'<div class="sub">'+(L.cat==='convenience'?'Convenience store':'Grocery store')+' \u00b7 Hours: '+esc(L.hours)+'</div>'
     +'<span class="order">Order now \u2192</span></div></a>';
