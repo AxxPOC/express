@@ -143,7 +143,7 @@ function chip(st){
 
 var VIEW='menu'; // menu | cart | done
 
-function bfastWindow(now){var q=/[?&]bf=(\d)/.exec(window.location.search);if(q)return q[1]==='1';var d=now.getDay(),mn=now.getHours()*60+now.getMinutes();var end=(d===0||d===6)?11*60:10*60+30;return mn>=6*60&&mn<end;}
+var BF={s:6*60,eWd:10*60+30,eWe:11*60};function bftext(){var f=function(m){var h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM';return (h%12||12)+':'+(mm<10?'0':'')+mm+' '+ap;};return f(BF.s)+' \u2013 '+f(Math.min(BF.eWd,BF.eWe));}function bfastWindow(now){var q=/[?&]bf=(\d)/.exec(window.location.search);if(q)return q[1]==='1';var d=now.getDay(),mn=now.getHours()*60+now.getMinutes();var end=(d===0||d===6)?BF.eWe:BF.eWd;return mn>=BF.s&&mn<end;}
 function catAvail(c,bf){return c.bf?bf:!bf;}
 
 function render(){
@@ -191,7 +191,7 @@ function renderTabs(){
  var t='';for(var oi=0;oi<order.length;oi++){
   var i=order[oi];
   var c=MENU.cats[i],av=catAvail(c,bf);
-  var tip=av?'':(c.bf?' title="Breakfast served 6:00 AM \u2013 10:30 AM weekdays, until 11:00 AM weekends"':' title="Opens after breakfast ends"');
+  var tip=av?'':(c.bf?' title="Breakfast served '+bftext()+'"':' title="Opens after breakfast ends"');
   t+='<button class="tab'+(i===tab?' on':'')+(av?'':' off')+'" data-i="'+i+'"'+tip+'>'+esc(c.name)+'</button>';
  }
  var el=$('#tabs');el.innerHTML=t;
@@ -399,7 +399,7 @@ function boot(locs){
  LEG1=Math.round(haversine(HUB.lat,HUB.lng,LOC.lat,LOC.lng)*ROAD*10)/10;
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
- fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
+ fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){if(mj.brand==='taco-bell'){BF={s:7*60+30,eWd:11*60,eWe:11*60};}
   MENU=mj;VIEW='menu';
   var bf0=bfastWindow(new Date());
   for(var ti=0;ti<MENU.cats.length;ti++){if(catAvail(MENU.cats[ti],bf0)){tab=ti;break;}}
