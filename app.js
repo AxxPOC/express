@@ -144,6 +144,8 @@ function render(){
  var root=$('#app');
  if(!LOC){root.innerHTML='';return;}
  var st=statusFor(LOC.hours,new Date());
+ var fromOpen=!(LOC.from&&new Date(LOC.from+'T05:00:00-07:00')>new Date());
+ if(LOC.from&&!fromOpen)st={st:'soon',at:'Mon, Dec 21'};
  var logo='/'+LOC.brand+'.svg';
  var open=st.st==='open';
  var h='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">All locations</a></div>';
@@ -153,6 +155,9 @@ function render(){
    +'<div class="addr">'+esc(LOC.street)+', '+esc(LOC.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}))+', CO '+esc(LOC.zip)+'</div>'
    +(LOC.phone?'<div class="sub">'+esc(LOC.phone)+' \u00b7 Delivered by Axx Express</div>':'<div class="sub">Delivered by Axx Express</div>')
    +'<div class="sub">Hours: '+esc(LOC.hours)+'</div></div></div>';
+ if(!open&&LOC.from&&!fromOpen){
+  h+='<div class="notice">Grand opening Monday, December 21. You can browse the menu now \u2014 ordering opens that day.</div>';
+ }
  if(!open){
   h+='<div class="notice">This location is closed right now'+(st.at?' \u2014 orders open at '+st.at+'.':'')+' You can browse the menu, but ordering opens when the location opens.</div>';
  }
@@ -207,7 +212,7 @@ function openModal(item){
   var g=item.mods[i];
   var single=g.max===1;
   var sel=[];
-  if(single&&g.opts.length)sel=[{n:g.opts[0].n,p:g.opts[0].p}];
+  if(single&&g.req&&g.opts.length)sel=[{n:g.opts[0].n,p:g.opts[0].p}];
   modal.mods.push({name:g.name,req:!!g.req,max:g.max||99,single:single,sel:sel,opts:g.opts});
  }
  drawModal();
