@@ -1,0 +1,147 @@
+{
+ "brand": "axxmart",
+ "name": "AxxMart",
+ "cats": [
+  {
+   "name": "Beverages",
+   "items": [
+    {
+     "n": "GOFAST\u00ae Tango Energy Drink \u2013 16 fl oz",
+     "p": 4.59,
+     "d": "Experience the bold flavor of GOFAST\u00ae Tango, a special-edition energy drink honoring the men and women who serve with courage, discipline, and dedication.\n\nFeaturing caffeine, taurine, guarana, Panax ginseng, D-ribose, B vitamins, and honey.\n\nIncludes one 16 fl oz (473 mL) can featuring a limited-edition military-inspired camouflage design.\n\nContains caffeine. Not recommended for children, pregnant or nursing individuals, or those sensitive to caffeine.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://gofast.com.\n\nPersonally delivered by AxxMart\u2122 | Axx Express\u2122.",
+     "img": "/assets/axxmart/gofast-tango-energy-drink-16-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Monster Energy\u00ae Original Green \u2013 16 fl oz",
+     "p": 5.29,
+     "d": "Enjoy the classic Monster Energy\u00ae Original Green, featuring a bold, sweet citrus flavor with caffeine, taurine, ginseng, and B vitamins.\n\nIncludes one 16 fl oz (473 mL) can.\n\nContains 160 mg of caffeine. Not recommended for children, pregnant or nursing individuals, or those sensitive to caffeine.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.monsterenergy.com.\n\nPersonally delivered by AxxMart\u2122 | Axx Express\u2122.",
+     "img": "/assets/axxmart/monster-energy-original-green-16-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Red Bull\u00ae Original Energy Drink \u2013 8.4 fl oz",
+     "p": 4.59,
+     "d": "Enjoy the classic, refreshing taste of Red Bull\u00ae Original Energy Drink, featuring caffeine, taurine, and B vitamins.\n\nIncludes one 8.4 fl oz (250 mL) can containing 80 mg of caffeine.\n\nNot recommended for children, pregnant or nursing individuals, or those sensitive to caffeine.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.redbull.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/red-bull-original-energy-drink-8-4-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Coca-Cola\u00ae Original Taste \u2013 20 fl oz",
+     "p": 4.29,
+     "d": "Enjoy the classic, refreshing taste of Coca-Cola\u00ae Original Taste. A delicious carbonated soft drink perfect for pairing with your favorite meal or enjoying on its own.\n\nIncludes one 20 fl oz (591 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.coca-cola.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/coca-cola-original-taste-20-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Dr Pepper\u00ae Original \u2013 20 fl oz",
+     "p": 4.29,
+     "d": "Enjoy the uniquely refreshing taste of Dr Pepper\u00ae Original, featuring its signature blend of 23 flavors.\n\nIncludes one 20 fl oz (591 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.drpepper.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/dr-pepper-original-20-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Mountain Dew\u00ae Original \u2013 20 fl oz",
+     "p": 4.29,
+     "d": "Enjoy the bold, refreshing citrus flavor of Mountain Dew\u00ae Original. A classic carbonated soft drink perfect for enjoying on its own or pairing with your favorite meal.\n\nIncludes one 20 fl oz (591 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.mountaindew.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/mountain-dew-original-20-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Sprite\u00ae Lemon-Lime \u2013 20 fl oz",
+     "p": 4.29,
+     "d": "Enjoy the crisp, refreshing lemon-lime flavor of Sprite\u00ae. This caffeine-free carbonated soft drink is perfect for enjoying on its own or pairing with your favorite meal.\n\nIncludes one 20 fl oz (591 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.coca-cola.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/sprite-lemon-lime-20-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Gatorade\u00ae Cool Blue \u2013 28 fl oz",
+     "p": 4.99,
+     "d": "Stay refreshed with Gatorade\u00ae Cool Blue, a refreshing sports drink formulated with electrolytes to help replenish those lost through sweat during physical activity.\n\nIncludes one 28 fl oz (828 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.gatorade.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/gatorade-cool-blue-28-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "DASANI\u00ae Purified Water \u2013 16.9 fl oz",
+     "p": 2.99,
+     "d": "Enjoy the clean, refreshing taste of DASANI\u00ae purified drinking water, enhanced with minerals for taste. Perfect for everyday hydration, work, travel, or physical activity.\n\nIncludes one 16.9 fl oz (500 mL) bottle.\n\nFor nutritional and ingredient information, refer to the product packaging or visit https://www.coca-cola.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/dasani-purified-water-16-9-fl-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Pepsi\u00ae Original \u2013 20 fl oz",
+     "p": 4.29,
+     "d": "Enjoy the bold, refreshing cola flavor of Pepsi\u00ae Original. A classic carbonated soft drink perfect for enjoying on its own or pairing with your favorite meal.\n\nIncludes one 20 fl oz (591 mL) bottle.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.pepsi.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/pepsi-original-20-fl-oz.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Snacks & Candy",
+   "items": [
+    {
+     "n": "Doritos\u00ae Nacho Cheese Tortilla Chips \u2013 2.625 oz",
+     "p": 4.59,
+     "d": "Enjoy the bold nacho cheese flavor and signature crunch of Doritos\u00ae Nacho Cheese Tortilla Chips. Perfect for satisfying your snack cravings or pairing with your favorite beverage.\n\nIncludes one 2.625 oz (74.4 g) bag.\n\nContains milk ingredients.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.doritos.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/doritos-nacho-cheese-tortilla-chips-2-625-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Cheetos\u00ae Crunchy Cheddar \u2013 2.875 oz",
+     "p": 4.59,
+     "d": "Enjoy the bold cheddar cheese flavor and signature crunch of Cheetos\u00ae Crunchy. Made with real cheese, these classic snacks are perfect for satisfying your cravings.\n\nIncludes one 2.875 oz (81.5 g) bag.\n\nContains milk ingredients.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.cheetos.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/cheetos-crunchy-cheddar-2-875-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Lay's\u00ae Classic Potato Chips \u2013 2.5 oz",
+     "p": 4.59,
+     "d": "Enjoy the timeless flavor of Lay's\u00ae Classic Potato Chips. Made with potatoes, vegetable oil, and salt, these light and crispy chips deliver a satisfying crunch with every bite.\n\nIncludes one 2.5 oz (70.9 g) bag.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.lays.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/lay-s-classic-potato-chips-2-5-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Reese's\u00ae Milk Chocolate Peanut Butter Cups \u2013 2.8 oz",
+     "p": 5.29,
+     "d": "Enjoy the classic combination of smooth milk chocolate and creamy peanut butter with Reese's\u00ae Peanut Butter Cups. This king-size package offers four delicious peanut butter cups, perfect for sharing or satisfying your sweet and salty cravings.\n\nIncludes one 2.8 oz (79 g) package containing four peanut butter cups.\n\nContains peanuts, milk, and soy ingredients.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.hersheyland.com/reeses.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/reese-s-milk-chocolate-peanut-butter-cups-2-8.png",
+     "mods": []
+    },
+    {
+     "n": "Snickers\u00ae King Size Milk Chocolate Candy Bar \u2013 3.29 oz",
+     "p": 5.29,
+     "d": "Satisfy your cravings with the classic combination of roasted peanuts, creamy caramel, soft nougat, and smooth milk chocolate. The Snickers\u00ae King Size candy bar offers two delicious pieces, perfect for sharing or enjoying on your own.\n\nIncludes one 3.29 oz (93.3 g) king-size package containing two pieces.\n\nContains peanuts, milk, eggs, and soy ingredients.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging or visit https://www.snickers.com.\n\nPersonally delivered by Axx Express\u2122. Subject to local retailer availability.",
+     "img": "/assets/axxmart/snickers-king-size-milk-chocolate-candy-bar-3.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Bagged Ice",
+   "items": [
+    {
+     "n": "Bagged Cubed Ice \u2013 7 lb",
+     "p": 4.99,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. Perfect for parties, gatherings, road trips, camping, outdoor activities, and everyday use.\n\nIncludes one 7 lb (112 oz / 3.18 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxmart/bagged-cubed-ice-7-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Bagged Cubed Ice \u2013 10 lb",
+     "p": 6.49,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. Perfect for parties, gatherings, road trips, camping, outdoor activities, and everyday use.\n\nIncludes one 10 lb (160 oz / 4.54 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.\nIncludes one 7 lb (112 oz / 3.18 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxmart/bagged-cubed-ice-10-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Bagged Cubed Ice \u2013 20 lb",
+     "p": 9.99,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. This large 20 lb bag is ideal for parties, large gatherings, camping, sporting events, road trips, outdoor activities, and everyday cooling needs.\n\nIncludes one 20 lb (320 oz / 9.07 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxmart/bagged-cubed-ice-20-lb.png",
+     "mods": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "brand": "axxgrocery",
+ "name": "AxxGrocery",
+ "cats": [
+  {
+   "name": "Fresh Fruits",
+   "items": [
+    {
+     "n": "Fresh Yellow Banana \u2013 1 Count",
+     "p": 0.39,
+     "d": "Enjoy a fresh yellow banana, perfect for everyday snacking, smoothies, breakfast, or baking. Naturally sweet and a source of potassium and dietary fiber.\n\nIncludes one fresh banana. Size, weight, and ripeness may vary naturally.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-yellow-banana-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Gala Apple \u2013 1 Count",
+     "p": 1.49,
+     "d": "Enjoy the naturally sweet flavor and crisp texture of a fresh Gala apple. Perfect for everyday snacking, lunchboxes, salads, and baking.\n\nIncludes one fresh Gala apple. Size, weight, and coloration may vary naturally.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-gala-apple-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Navel Orange \u2013 1 Count",
+     "p": 1.89,
+     "d": "Enjoy the naturally sweet, juicy, and refreshing flavor of a fresh navel orange. Naturally seedless and a source of vitamin C, navel oranges are perfect for everyday snacking, breakfast, and fruit salads.\n\nIncludes one fresh navel orange. Size, weight, and coloration may vary naturally.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-navel-orange-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Strawberries \u2013 1 lb",
+     "p": 6.99,
+     "d": "Enjoy the naturally sweet and juicy flavor of fresh strawberries. A delicious source of vitamin C, strawberries are perfect for everyday snacking, smoothies, desserts, fruit salads, and breakfast.\n\nIncludes one 1 lb (16 oz / 454 g) package of fresh strawberries. Berry size, coloration, and quantity may vary naturally. Refrigerate after delivery and wash before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-strawberries-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Seedless Green Grapes \u2013 1 lb",
+     "p": 4.89,
+     "d": "Enjoy the refreshing sweetness and crisp texture of fresh seedless green grapes. Perfect for everyday snacking, fruit salads, lunchboxes, and entertaining.\n\nIncludes 1 lb (16 oz / 454 g) of fresh seedless green grapes. Grape size, coloration, and quantity may vary naturally. Refrigerate after delivery and wash before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-seedless-green-grapes-1-lb.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Fresh Vegetables",
+   "items": [
+    {
+     "n": "Fresh Russet Potato \u2013 1 Count",
+     "p": 1.49,
+     "d": "Enjoy the versatility of a fresh russet potato. With its fluffy interior and hearty texture when cooked, russet potatoes are perfect for baking, mashing, roasting, homemade French fries, and everyday meal preparation.\n\nIncludes one fresh russet potato. Size, weight, and coloration may vary naturally. Store in a cool, dry, dark place and wash before preparation.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-russet-potato-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Yellow Onion \u2013 1 Count",
+     "p": 1.49,
+     "d": "Enjoy the rich flavor and versatility of a fresh yellow onion. Perfect for soups, sauces, burgers, stir-fries, caramelizing, and everyday meal preparation.\n\nIncludes one fresh yellow onion. Size, weight, and coloration may vary naturally. Store in a cool, dry, well-ventilated place.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-yellow-onion-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Whole Carrots \u2013 1 lb",
+     "p": 2.29,
+     "d": "Enjoy the naturally sweet flavor and satisfying crunch of fresh whole carrots. A source of vitamin A and dietary fiber, carrots are perfect for snacking, roasting, soups, salads, and everyday meal preparation.\n\nIncludes one 1 lb (16 oz / 454 g) package of fresh whole carrots. Size, coloration, and quantity may vary naturally. Refrigerate after delivery and wash before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-whole-carrots-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Broccoli Crown \u2013 1 Count",
+     "p": 2.99,
+     "d": "Enjoy the fresh flavor and tender-crisp texture of a broccoli crown. Naturally rich in vitamin C and a source of dietary fiber, broccoli is perfect for steaming, roasting, stir-fries, soups, salads, and everyday meal preparation.\n\nIncludes one fresh broccoli crown. Size, weight, and coloration may vary naturally. Refrigerate after delivery and wash before preparation.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-broccoli-crown-1-count.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Green Bell Pepper \u2013 1 Count",
+     "p": 1.49,
+     "d": "Enjoy the crisp texture and mild, earthy flavor of a fresh green bell pepper. Naturally rich in vitamin C, green bell peppers are perfect for fajitas, salads, stuffed peppers, stir-fries, pizza toppings, and everyday meal preparation.\n\nIncludes one fresh green bell pepper. Size, weight, and coloration may vary naturally. Refrigerate after delivery and wash before preparation.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-green-bell-pepper-1-count.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Meat & Seafood",
+   "items": [
+    {
+     "n": "Fresh Boneless Skinless Chicken Breasts \u2013 1 lb",
+     "p": 6.99,
+     "d": "Enjoy fresh, boneless, skinless chicken breasts, perfect for grilling, baking, roasting, stir-fries, salads, and everyday meal preparation. A versatile source of lean protein.\n\nIncludes 1 lb (16 oz / 454 g) of raw boneless, skinless chicken breasts. Individual piece sizes and quantities may vary naturally.\n\nKeep refrigerated at 40\u00b0F or below. Cook thoroughly to an internal temperature of 165\u00b0F before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-boneless-skinless-chicken-breasts-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Ground Beef \u2013 80% Lean / 20% Fat \u2013 1 lb",
+     "p": 9.49,
+     "d": "Enjoy the rich flavor and versatility of fresh 80% lean, 20% fat ground beef. Perfect for juicy hamburgers, tacos, meatloaf, spaghetti, chili, meatballs, and everyday meal preparation.\n\nIncludes one 1 lb (16 oz / 454 g) package of raw ground beef.\n\nKeep refrigerated at 40\u00b0F or below. Cook thoroughly to an internal temperature of 160\u00b0F before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-ground-beef-80-lean-20-fat-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Boneless Pork Chops \u2013 1 lb",
+     "p": 6.29,
+     "d": "Enjoy the tender texture and delicious flavor of fresh boneless pork chops. Perfect for grilling, pan-searing, baking, roasting, and everyday meal preparation. A versatile source of protein for the whole family.\n\nIncludes 1 lb (16 oz / 454 g) of raw boneless pork chops. Individual chop sizes, thickness, and quantities may vary naturally.\n\nKeep refrigerated at 40\u00b0F or below. Cook to an internal temperature of at least 145\u00b0F and allow to rest for three minutes before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-boneless-pork-chops-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Fresh Atlantic Salmon Fillets \u2013 1 lb",
+     "p": 16.99,
+     "d": "Enjoy the rich, buttery flavor and tender texture of fresh Atlantic salmon. Naturally rich in omega-3 fatty acids and protein, Atlantic salmon is perfect for grilling, baking, broiling, pan-searing, and everyday meal preparation.\n\nIncludes 1 lb (16 oz / 454 g) of raw, farm-raised Atlantic salmon fillets. Individual fillet sizes, thickness, and quantities may vary naturally.\n\nContains fish (salmon).\n\nKeep refrigerated at 40\u00b0F or below. Cook to an internal temperature of at least 145\u00b0F before consumption.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/fresh-atlantic-salmon-fillets-1-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Classic Sliced Pork Bacon \u2013 16 oz",
+     "p": 9.49,
+     "d": "Enjoy the rich, savory, and smoky flavor of classic sliced pork bacon. Perfect for breakfast, sandwiches, burgers, salads, baked potatoes, and everyday meal preparation.\n\nIncludes one 16 oz (1 lb / 454 g) package of regular-cut, uncooked pork bacon. Slice thickness and quantity may vary by manufacturer.\n\nKeep refrigerated at 40\u00b0F or below. Cook thoroughly before consumption and follow the preparation instructions on the product packaging.\n\nFor nutritional, ingredient, and allergen information, refer to the product packaging.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/classic-sliced-pork-bacon-16-oz.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Dairy & Eggs",
+   "items": [
+    {
+     "n": "Whole Milk \u2013 1 Gallon",
+     "p": 5.59,
+     "d": "Enjoy the rich, creamy taste of whole milk. A source of calcium and protein, whole milk is perfect for drinking, cereal, coffee, smoothies, cooking, and baking.\n\nIncludes one 1-gallon (128 fl oz / 3.78 L) container of pasteurized, homogenized whole milk with approximately 3.25% milkfat.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional information and expiration dates.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/whole-milk-1-gallon.png",
+     "mods": []
+    },
+    {
+     "n": "2% Reduced Fat Milk \u2013 1 Gallon",
+     "p": 5.39,
+     "d": "Enjoy the smooth, creamy taste of 2% reduced fat milk. A source of calcium and protein, this everyday dairy essential is perfect for drinking, cereal, coffee, smoothies, cooking, and baking.\n\nIncludes one 1-gallon (128 fl oz / 3.78 L) container of pasteurized, homogenized 2% reduced fat milk.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional information and expiration dates.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/2-reduced-fat-milk-1-gallon.png",
+     "mods": []
+    },
+    {
+     "n": "Large Grade A White Eggs \u2013 12 Count",
+     "p": 5.59,
+     "d": "Enjoy fresh Grade A large white eggs, a versatile source of protein and an everyday kitchen essential. Perfect for breakfast, omelets, sandwiches, baking, and everyday meal preparation.\n\nIncludes one carton of 12 large Grade A white chicken eggs.\n\nContains eggs.\n\nKeep refrigerated at 40\u00b0F or below. Cook thoroughly before consumption. Refer to the product packaging for nutritional information and expiration dates.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/large-grade-a-white-eggs-12-count.png",
+     "mods": []
+    },
+    {
+     "n": "Salted Sweet Cream Butter \u2013 16 oz",
+     "p": 6.29,
+     "d": "Enjoy the rich, creamy flavor of salted sweet cream butter. Perfect for spreading on toast, cooking, baking, saut\u00e9ing, and adding flavor to your favorite meals.\n\nIncludes one 16 oz (1 lb / 454 g) package containing four 4 oz sticks of salted sweet cream butter.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional, ingredient, and expiration information.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/salted-sweet-cream-butter-16-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Shredded Mild Cheddar Cheese \u2013 8 oz",
+     "p": 4.19,
+     "d": "Enjoy the smooth, creamy flavor of shredded mild cheddar cheese. Conveniently shredded and ready to use, this everyday dairy essential is perfect for tacos, nachos, casseroles, baked potatoes, omelets, salads, and homemade macaroni and cheese.\n\nIncludes one 8 oz (227 g) package of shredded mild cheddar cheese.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional, ingredient, allergen, and expiration information.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/shredded-mild-cheddar-cheese-8-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Sliced American Cheese \u2013 16 oz",
+     "p": 6.29,
+     "d": "Enjoy the smooth, creamy flavor and easy-melting texture of classic American cheese slices. Perfect for grilled cheese sandwiches, cheeseburgers, breakfast sandwiches, and everyday meal preparation.\n\nIncludes one 16 oz (1 lb / 454 g) package of yellow American cheese slices. Slice count and individual wrapping may vary by manufacturer.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional, ingredient, allergen, and expiration information.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/sliced-american-cheese-16-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Original Sour Cream \u2013 16 oz",
+     "p": 4.19,
+     "d": "Enjoy the rich, creamy texture and tangy flavor of original sour cream. Perfect for tacos, baked potatoes, nachos, dips, casseroles, soups, and everyday cooking.\n\nIncludes one 16 oz (1 lb / 454 g) container of regular, full-fat sour cream.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional, ingredient, allergen, and expiration information.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/original-sour-cream-16-oz.png",
+     "mods": []
+    },
+    {
+     "n": "Traditional Vanilla Yogurt \u2013 32 oz",
+     "p": 5.59,
+     "d": "Enjoy the smooth, creamy texture and delicious vanilla flavor of traditional yogurt. Perfect for breakfast, smoothies, fruit parfaits, granola, desserts, and everyday snacking.\n\nIncludes one 32 oz (2 lb / 907 g) container of traditional vanilla-flavored dairy yogurt.\n\nContains milk.\n\nKeep refrigerated at 40\u00b0F or below. Refer to the product packaging for nutritional, ingredient, allergen, and expiration information.\n\nAxxGrocery\u2122 products are personally sourced from local grocery retailers by Axx Express\u2122. Unless a specific brand is advertised, product brands and packaging may vary based on retailer availability. Products will meet the advertised quantity and specifications. Product prices may differ from in-store retail prices.",
+     "img": "/assets/axxgrocery/traditional-vanilla-yogurt-32-oz.png",
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Frozen Foods & Ice",
+   "items": [
+    {
+     "n": "Bagged Cubed Ice \u2013 7 lb",
+     "p": 4.99,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. Perfect for parties, gatherings, road trips, camping, outdoor activities, and everyday use.\n\nIncludes one 7 lb (112 oz / 3.18 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxgrocery/bagged-cubed-ice-7-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Bagged Cubed Ice \u2013 10 lb",
+     "p": 6.49,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. Perfect for parties, gatherings, road trips, camping, outdoor activities, and everyday use.\n\nIncludes one 10 lb (160 oz / 4.54 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.\nIncludes one 7 lb (112 oz / 3.18 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxgrocery/bagged-cubed-ice-10-lb.png",
+     "mods": []
+    },
+    {
+     "n": "Bagged Cubed Ice \u2013 20 lb",
+     "p": 9.99,
+     "d": "Keep your beverages cold and your coolers stocked with refreshing, food-grade bagged ice. This large 20 lb bag is ideal for parties, large gatherings, camping, sporting events, road trips, outdoor activities, and everyday cooling needs.\n\nIncludes one 20 lb (320 oz / 9.07 kg) bag of ice suitable for beverage consumption and cooling.\n\nKeep frozen until ready to use.\n\nAxxGrocery\u2122 ice products are personally sourced from local commercial ice vending stations, grocery retailers, convenience stores, and other commercial ice suppliers by Axx Express\u2122. Brands, packaging, and ice cube shapes may vary based on supplier availability. Products will meet the advertised weight and specifications. Product prices may differ from the supplier's retail prices.",
+     "img": "/assets/axxgrocery/bagged-cubed-ice-20-lb.png",
+     "mods": []
+    }
+   ]
+  }
+ ]
+}

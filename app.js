@@ -48,6 +48,8 @@ function haversine(lat1,lng1,lat2,lng2){
 }
 
 var BASE_FEE=9.99, PER_MI=2.00, MAX_MI=15, ROAD=1.25, TAX=0.082;
+var HUB={lat:38.9402,lng:-104.7201};
+var LEG1=0;
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
 var ORDER_PHONE='+1 719-425-5297';
 
@@ -64,10 +66,12 @@ function distanceAndFee(addr){
  if(!addr||addr.trim().length<8)return{need:true};
  if(geo&&geo.addr===addr.trim()){
   if(geo.err)return{err:geo.err};
-  var miles=geo.miles;
-  if(miles>MAX_MI)return{out:miles};
-  var fee=Math.round((BASE_FEE+PER_MI*miles)*100)/100;
-  return{miles:miles,fee:fee};
+  var cust=geo.miles;
+  if(cust>MAX_MI)return{out:cust};
+  var base=(LOC&&LOC.base)||BASE_FEE;
+  var miles=Math.round((LEG1+cust)*100)/100;
+  var fee=Math.round((base+PER_MI*miles)*100)/100;
+  return{miles:miles,cust:cust,fee:fee,base:base};
  }
  return{pending:true};
 }
@@ -303,11 +307,11 @@ function renderCart(st,open){
  return h;
 }
 function feeLineHtml(t){
- if(t.d.need)return '<div class="feenote">Delivery is '+money(BASE_FEE)+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
+ if(t.d.need)return '<div class="feenote">Delivery is '+money((LOC&&LOC.base)||BASE_FEE)+' plus '+money(PER_MI)+' per mile, measured from our Woodmen & Powers hub to the restaurant and on to you, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
- return '<div class="feenote ok">About '+t.d.miles.toFixed(1)+' miles \u00b7 delivery '+money(t.d.fee)+' ('+money(BASE_FEE)+' + '+money(PER_MI)+'/mile).</div>';
+ return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.d.fee)+' ('+money(t.d.base)+' + '+money(PER_MI)+'/mile from our Woodmen & Powers hub).</div>';
 }
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';}}
 function sumRows(t){
@@ -352,7 +356,7 @@ function placeOrder(){
   'Customer name':name,'Customer phone':phone,
   'Delivery address':addr+(apt?', Apt '+apt:'')+', '+city+', CO '+zip,
   'Delivery notes':notes||'(none)',
-  'Delivery distance':'~'+d.miles.toFixed(1)+' miles',
+  'Delivery distance':'~'+d.miles.toFixed(1)+' miles (measured from the Woodmen & Powers hub)',
   'Items':orderLines().join('\n'),
   'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),'Delivery fee':money(t.fee),'TOTAL':money(t.total),
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT',
@@ -387,6 +391,7 @@ function boot(locs){
   if(L.city.toLowerCase()===city&&L.brand.toLowerCase()===brand&&L.slug.toLowerCase()===slug){LOC=L;break;}
  }
  if(!LOC){notFound();return;}
+ LEG1=Math.round(haversine(HUB.lat,HUB.lng,LOC.lat,LOC.lng)*ROAD*10)/10;
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
  fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
