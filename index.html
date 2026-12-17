@@ -79,15 +79,14 @@ function statusFor(i,now){
  for(var k=0;k<2;k++){
   var dd=(d-k+7)%7,s=days[dd];if(!s)continue;
   var start=s.o-k*1440,end=s.c-k*1440;
-  if(t>=start&&t<end)return{st:'open'};
-  if(t>=start-30&&t<start)return{st:'soon',at:fmt(s.o)};
+  if(t>=start&&t<end){
+   if(!(s.o===0&&s.c===1440)&&end-t<=30)return{st:'closing'};
+   return{st:'open'};
+  }
  }
- var openAt=null;
- for(var add=15;add<=1560&&!openAt;add+=15){
-  var t2=t+add,dd2=(d+Math.floor(t2/1440))%7;t2=t2%1440;
-  var s2=days[dd2];if(s2&&t2>=s2.o&&t2<s2.o+30)openAt=fmt(s2.o);
- }
- return{st:'closed',at:openAt};
+ var s0=days[d];
+ if(s0&&t<s0.o)return{st:'soon',at:fmt(s0.o)};
+ return{st:'closed'};
 }
 function haversine(lat1,lng1,lat2,lng2){
  function rad(x){return x*Math.PI/180;}
@@ -116,7 +115,7 @@ function render(){
  if(userPos)rest.sort(function(a,b){
   var da=haversine(userPos.lat,userPos.lng,a.L.lat,a.L.lng),db=haversine(userPos.lat,userPos.lng,b.L.lat,b.L.lng);return da-db;
  });
- var openRows=rest.filter(function(r){return r.st.st==='open';});
+ var openRows=rest.filter(function(r){return r.st.st==='open'||r.st.st==='closing';});
  var soonRows=rest.filter(function(r){return r.st.st==='soon';});
  var shutRows=rest.filter(function(r){return r.st.st==='closed';});
  var shown=pinOpen.concat(openRows).concat(soonRows).concat(shutRows).concat(pinShut);
@@ -126,13 +125,13 @@ function render(){
   if(L.noloc){
    out+='<a class="card" href="/'+esc(L.slug)+'">'
     +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
-    +'<div class="b"><h2>'+esc(L.name)+'</h2>'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='soon'?'<span class="chip soon">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>')
+    +'<div class="b"><h2>'+esc(L.name)+'</h2>'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>)
     +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'')
     +'<div class="sub">'+(L.cat==='convenience'?'Convenience store':'Grocery store')+' \u00b7 Hours: '+esc(L.hours)+'</div>'
     +'<span class="order">Order now \u2192</span></div></a>';
    return;
   }
-  var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='soon'?'<span class="chip soon">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>';
+  var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed</span>;
   var mi=userPos?'<span class="mi">'+haversine(userPos.lat,userPos.lng,L.lat,L.lng).toFixed(1)+' mi</span>':'';
   out+='<a class="card" href="/co/'+esc(L.city)+'/'+esc(L.brand)+'/'+esc(L.slug)+'">'
    +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
