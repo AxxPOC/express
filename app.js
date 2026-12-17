@@ -30,7 +30,7 @@ function statusFor(hours,now){
  for(var k=0;k<2;k++){
   var dd=(d-k+7)%7,s=days[dd];if(!s)continue;
   var start=s.o-k*1440,end=s.c-k*1440;
-  if(t>=start&&t<end)return{st:'open'};
+  if(t>=start&&t<end){if(!(s.o===0&&s.c===1440)&&end-t<=30)return{st:'closing'};return{st:'open'};}
   if(t>=start-30&&t<start)return{st:'soon',at:fmt(s.o)};
  }
  var openAt=null;
@@ -138,7 +138,8 @@ function totals(){
 
 function chip(st){
  if(st.st==='open')return '<span class="chip open">Open</span>';
- if(st.st==='soon')return '<span class="chip soon">Opens for orders '+st.at+'</span>';
+ if(st.st==='closing')return '<span class="chip soon">Closing Soon</span>';
+ if(st.st==='soon')return '<span class="chip shut">Opens for orders '+st.at+'</span>';
  return '<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>';
 }
 
@@ -158,7 +159,7 @@ function render(){
  var h='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">All locations</a></div>';
  h+='<div class="wrap">';
  h+='<div class="rhead"><div class="lgo"><img src="'+logo+'" alt="" onerror="this.style.display=\'none\'"></div>'
-   +'<div class="rh"><h1>'+esc(LOC.name)+'</h1>'+chip(st)
+   +'<div class="rh"><h1>'+esc(LOC.name)+'</h1><div class="chiprow">'+chip(st)+'</div>'
    +'<div class="addr">'+esc(LOC.street)+', '+esc(LOC.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}))+', CO '+esc(LOC.zip)+'</div>'
    +(LOC.phone?'<div class="sub">'+esc(LOC.phone)+' \u00b7 Delivered by Axx Express</div>':'<div class="sub">Delivered by Axx Express</div>')
    +'<div class="sub">Hours: '+esc(LOC.hours)+'</div></div></div>';
@@ -439,5 +440,5 @@ function notFound(){
 }
 window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#5b1010;color:#fff;font:11px monospace;padding:6px 8px;z-index:9999;white-space:pre-wrap';d.textContent='ERR '+(e.message||'')+' @'+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d);}catch(_){}},true);
 window.addEventListener('unhandledrejection',function(ev){try{var r=ev.reason,d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#5b1010;color:#fff;font:11px monospace;padding:6px 8px;z-index:9999;white-space:pre-wrap';d.textContent='REJ '+(r&&(r.message||r));document.body.appendChild(d);}catch(_){}},true);
-fetch('/locations.json').then(function(r){return r.json();}).then(boot).catch(function(e){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p><p style="color:#ff7b7b;font-size:11px">'+((e&&e.message)?e.message:String(e))+'</p></div>';});
+fetch('/locations.json?t='+Date.now()).then(function(r){return r.json();}).then(boot).catch(function(e){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p><p style="color:#ff7b7b;font-size:11px">'+((e&&e.message)?e.message:String(e))+'</p></div>';});
 })();
