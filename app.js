@@ -52,7 +52,7 @@ var ORDER_INBOX='dispatch.axxguard@gmail.com';
 var ORDER_PHONE='+1 719-425-5297';
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
-var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}}();
+var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
 
 function cartKey(){return 'axxcart:'+LOC.slug;}
 function loadCart(){var raw=LS().getItem(cartKey());try{CART=raw?JSON.parse(raw):[];}catch(e){CART=[];}if(!CART.length)CART=[];}
