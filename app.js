@@ -303,7 +303,7 @@ function renderCart(st,open){
    +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
    +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
    +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div></div>';
-  h+='<div class="paynote">You\u2019ll pay by card at checkout. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
+  h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
