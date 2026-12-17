@@ -336,7 +336,7 @@ function placeOrder(){
   if(res.ok&&(res.j.success==='true'||res.j.success===true)){VIEW='done';window.scrollTo(0,0);render();}
   else{btn.disabled=false;btn.textContent='Something went wrong \u2014 call or text '+ORDER_PHONE;}
  }).catch(function(){btn.disabled=false;btn.textContent='Network issue \u2014 call or text '+ORDER_PHONE;});
-});}
+});});}
 function renderDone(){
  var h='<div class="done"><div class="done-ic">\u2705</div><h2>Order placed!</h2>'
   +'<p>We\u2019ve got your order for '+esc(STORE.name)+'.</p>'
