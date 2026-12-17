@@ -385,5 +385,7 @@ function notFound(){
  root.innerHTML='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div></div>'
   +'<div class="nf"><h1>Page not found</h1><p>That page doesn\u2019t exist. Head back to the directory to pick a restaurant.</p><p><a href="/">Axx Express directory \u2192</a></p></div>';
 }
-fetch('/locations.json').then(function(r){return r.json();}).then(boot).catch(function(){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p></div>';});
+window.addEventListener('error',function(e){try{var d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#5b1010;color:#fff;font:11px monospace;padding:6px 8px;z-index:9999;white-space:pre-wrap';d.textContent='ERR '+(e.message||'')+' @'+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d);}catch(_){}},true);
+window.addEventListener('unhandledrejection',function(ev){try{var r=ev.reason,d=document.createElement('div');d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#5b1010;color:#fff;font:11px monospace;padding:6px 8px;z-index:9999;white-space:pre-wrap';d.textContent='REJ '+(r&&(r.message||r));document.body.appendChild(d);}catch(_){}},true);
+fetch('/locations.json').then(function(r){return r.json();}).then(boot).catch(function(e){var root=$('#app');root.innerHTML='<div class="nf"><h1>Loading\u2026</h1><p>Refresh the page in a moment.</p><p style="color:#ff7b7b;font-size:11px">'+((e&&e.message)?e.message:String(e))+'</p></div>';});
 })();
