@@ -171,14 +171,15 @@ function totals(){
 
 var VIEW='menu';
 
+function storeOpen(){var n=new Date(),h=n.getHours()+n.getMinutes()/60;return h>=10&&h<22;}
 function render(){
  var root=$('#app');
  var h='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">All locations</a></div>';
  h+='<div class="wrap">';
  h+='<div class="rhead"><div class="lgo"><img src="/'+BRAND+'.svg" alt="" onerror="this.style.display=\'none\'"></div>'
-   +'<div class="rh"><h1>'+esc(STORE.name)+'</h1><span class="chip open">Open</span>'
+   +'<div class="rh"><h1>'+esc(STORE.name)+'</h1>'+(storeOpen()?'<span class="chip open">Open</span>':'<span class="chip shut">Closed \u00b7 opens 10:00 AM</span>')+'
    +'<div class="sub">'+esc(STORE.kind)+' \u00b7 Delivered by Axx Express</div>'
-   +'<div class="sub">Hours: Open 24/7</div></div></div>';
+   +'<div class="sub">Hours: 10:00 AM - 10:00 PM, every day</div></div></div>';
  if(VIEW==='menu'){
   h+='<div class="tabs" id="tabs"></div><div id="items"></div>';
  } else if(VIEW==='cart'){
