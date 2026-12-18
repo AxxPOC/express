@@ -33,6 +33,15 @@ html,body{margin:0;padding:0;overflow-x:hidden}
 .flabel{font-size:11px;color:var(--muted);margin-right:2px}
 .fbtn{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .fbtn.on{background:var(--accent);border-color:var(--accent);color:#10160a;font-weight:600}
+.fbar{display:flex;gap:8px;padding:10px 16px 2px}
+.fbar .fbtn{display:inline-flex;align-items:center;gap:6px}
+.fbadge{background:var(--accent);color:#10160a;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;display:none}
+.ov{position:fixed;inset:0;background:rgba(8,10,14,.72);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;width:100%;max-height:78vh;overflow:auto;padding:14px 16px 20px}
+.fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fhead strong{font-size:16px}
+.fhead .fbtn.done{background:var(--accent);border-color:var(--accent);color:#10160a;font-weight:600}
+.fsec{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;font-weight:700}
 .addr{font-size:13px;color:var(--muted);margin-top:4px}
 .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
 .order{color:var(--accent);font-size:13px;margin-top:8px;display:inline-block}
@@ -54,7 +63,7 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 </div>
 <div class="verse" id="verse" hidden><div class="vlabel">Verse of the Day</div><div class="vtext" id="vtext"></div><div class="vref" id="vref"></div></div>
 <div class="meta"><span id="count"></span></div>
-<div class="filters" id="filters"></div><div id="list"></div>
+<div class="fbar"><button class="fbtn" id="fopen">Filters<span class="fbadge" id="fbadge"></span></button></div><div class="ov" id="fov" hidden><div class="sheet"><div class="fhead"><strong>Filters</strong><span><button class="fbtn" id="fclear">Clear all</button> <button class="fbtn done" id="fdone">Done</button></span></div><div id="fbody"></div></div></div><div id="list"></div>
 <div id="none" class="nf" hidden><h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p></div>
 <footer>Delivered by Axx Express, an Axx Public Operations Center partner &middot; <a href="https://www.axxpoc.com">axxpoc.com</a></footer>
 <script>
@@ -170,15 +179,22 @@ function row(label,arr,sel,attr){
  return h+'</div>';
 }
 function drawFilters(){
- var f=document.getElementById('filters');
- f.innerHTML=row('',CATS,FILTER,'cat')+row('Cuisine',CUL,FC,'cui')+row('Popular items',ITL,FI,'item');
+ var f=document.getElementById('fbody');
+ f.innerHTML='<div class="fsec">Type</div>'+row('',CATS,FILTER,'cat')+'<div class="fsec">Cuisine</div>'+row('',CUL,FC,'cui')+'<div class="fsec">Popular items</div>'+row('',ITL,FI,'item');
  var bs=f.querySelectorAll('.fbtn');
  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){
   var r=this.getAttribute('data-r'),v=this.getAttribute('data-f');
   if(r==='cat')FILTER=v;else if(r==='cui')FC=v;else FI=v;
   drawFilters();render();
  };
+ var n=(FILTER!=='all'?1:0)+(FC!=='allc'?1:0)+(FI!=='alli'?1:0);
+ var b=document.getElementById('fbadge');
+ if(n>0){b.style.display='inline';b.textContent=n;}else b.style.display='none';
 }
+document.getElementById('fopen').onclick=function(){document.getElementById('fov').hidden=false;};
+document.getElementById('fdone').onclick=function(){document.getElementById('fov').hidden=true;};
+document.getElementById('fov').onclick=function(e){if(e.target===this)this.hidden=true;};
+document.getElementById('fclear').onclick=function(){FILTER='all';FC='allc';FI='alli';drawFilters();render();};
 drawFilters();
 document.getElementById('q').addEventListener('input',render);
 render();
