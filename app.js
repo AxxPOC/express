@@ -59,7 +59,7 @@ var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
 var FORMSPREE_ENDPOINT='';
 var ORDER_PHONE='+1 719-425-5297';
 var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-(function(){var t=document.createElement('script');t.src='/accounts.js?v=1';t.defer=true;document.head.appendChild(t);})();
+(function(){var t=document.createElement('script');t.src='/accounts.js?v=2';t.defer=true;document.head.appendChild(t);})();
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};

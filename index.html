@@ -30,7 +30,11 @@ html,body{margin:0;padding:0;overflow-x:hidden}
 #q::placeholder{color:#5b6672}
 #q:focus{border-color:var(--accent)}
 .meta{padding:8px 16px 0;color:var(--muted);font-size:12.5px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 16px;padding:14px 16px;text-decoration:none;color:inherit}
+.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 16px;padding:14px 16px;text-decoration:none;color:inherit;position:relative}
+.favbtn{position:absolute;top:10px;right:10px;background:rgba(20,23,18,.72);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}
+.favbtn svg{width:19px;height:19px;fill:none;stroke:#e7eae3;stroke-width:2;stroke-linejoin:round}
+.favbtn.on{background:rgba(20,23,18,.9);border-color:#ff3b30}
+.favbtn.on svg{fill:#ff3b30;stroke:#ff3b30}
 .card:active{border-color:var(--accent)}
 .logo{flex:0 0 44px}.logo img{width:44px;height:44px;object-fit:contain;display:block}
 .card .b{flex:1;min-width:0}
@@ -191,13 +195,15 @@ function render(){
  var out='';
  shown.forEach(function(r){
   var L=r.L,st=r.st;
+  var fid=L.noloc?('/'+L.slug):('/co/'+L.city+'/'+L.brand+'/'+L.slug);
+  var heart='<button class="favbtn'+(window.AXA&&AXA.isFav&&AXA.isFav(fid)?' on':'')+'" data-fav="'+esc(fid)+'" data-fn="'+esc(L.name)+'" aria-label="Save to favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>';
   if(L.noloc){
    out+='<a class="card" href="/'+esc(L.slug)+'">'
     +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
     +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>')+'</div>'
     +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'')
     +'<div class="sub">'+(L.cat==='convenience'?'Convenience store':'Grocery store')+' \u00b7 Hours: '+esc(L.hours)+'</div>'
-    +'<span class="order">Order now \u2192</span></div></a>';
+    +heart+'<span class="order">Order now \u2192</span></div></a>';
    return;
   }
   var chip=st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>';
@@ -208,9 +214,22 @@ function render(){
    +'<div class="addr">'+esc(L.street)+', '+esc(L.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}))+', CO '+esc(L.zip)+'</div>'
    +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'<div class="sub">Delivered by Axx Express</div>')
    +'<div class="sub">Hours: '+esc(L.hours)+'</div>'
-   +'<span class="order">Order now \u2192</span></div></a>';
+   +heart+'<span class="order">Order now \u2192</span></div></a>';
  });
  document.getElementById('list').innerHTML=out;
+if(!window.__favWired){window.__favWired=true;
+ document.getElementById('list').addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.favbtn'):null;
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  var id=b.getAttribute('data-fav'),nm=b.getAttribute('data-fn');
+  if(!(window.AXA&&AXA.tok&&AXA.me)){if(window.AXA&&AXA.openModal)AXA.openModal('Sign in to save this location to your favorites.');return;}
+  var on=!AXA.isFav(id);
+  AXA.setFav(id,on,nm).then(function(){render();});
+ });
+ document.addEventListener('axx:favs',function(){render();});
+ document.addEventListener('axx:auth',function(){render();});
+}
  var any=q?rows.length:shown.length;
  document.getElementById('none').hidden=any>0;
  if(q){document.getElementById('none').innerHTML='<h1>No matches</h1><p>No locations match that search. Try a street name or restaurant.</p>';}
@@ -306,6 +325,6 @@ document.getElementById('howclose').onclick=function(){document.getElementById('
 <script>
 fetch('verses.json?v=1').then(function(r){return r.json()}).then(function(v){var keys=Object.keys(v);if(!keys.length)return;var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/864e5);var ref=keys[doy%keys.length];document.getElementById('vtext').textContent=v[ref];document.getElementById('vref').textContent=ref+' (NLT)';document.getElementById('verse').hidden=false;}).catch(function(){});
 </script>
-<script src="/accounts.js?v=1" defer></script>
+<script src="/accounts.js?v=2" defer></script>
 </body>
 </html>

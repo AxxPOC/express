@@ -250,7 +250,7 @@ function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||''));}
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));const ts=u.tokens||{};for(const t in ts)await env.ACCOUNTS.put('t:'+t,u.e);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',addresses:u.addrs||[],orders:u.orders||[]};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[]};}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
   const tok=String(b.token||'');
@@ -319,6 +319,16 @@ async function accountsApi(request,env,url){
   }
   if(path==='/api/orders'){
     return json({ok:true,orders:(u.orders||[]).slice().reverse()});
+  }
+  if(path==='/api/fav'){
+    const id=String(a.body.id||'').slice(0,200),nm=String(a.body.name||'').trim().slice(0,120),on=a.body.on;
+    if(!id)return json({error:'missing id'},400);
+    u.favs=u.favs||[];
+    u.favs=u.favs.filter(function(x){return x&&x.id!==id;});
+    if(on!==false)u.favs.push({id:id,name:nm});
+    if(u.favs.length>60)u.favs=u.favs.slice(-60);
+    await putUser(env,u);
+    return json({ok:true,favs:u.favs});
   }
   return json({error:'not found'},404);
 }

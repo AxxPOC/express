@@ -22,6 +22,8 @@ function refresh(){
   }).catch(function(){});
 }
 AXA.api=api;AXA.refresh=refresh;AXA.save=save;AXA.fire=fire;window.AXA=AXA;
+AXA.isFav=function(id){var f=(AXA.me&&AXA.me.favs)||[];for(var i=0;i<f.length;i++){if(f[i]&&f[i].id===id)return true;}return false;};
+AXA.setFav=function(id,on,name){if(!AXA.tok)return Promise.resolve(false);return api('/api/fav',{id:id,on:on!==false,name:name||''}).then(function(res){if(res.ok&&res.j&&res.j.ok){AXA.me=AXA.me||{};AXA.me.favs=res.j.favs;save();fire();return true;}return false;});};
 
 /* styles */
 var css='@media(max-width:640px){.axx-acctbtn{padding:8px 12px!important}}'
@@ -53,7 +55,7 @@ function drawBtn(){
   var b=document.createElement('button');
   b.id='axx-acctbtn';b.className='axx-acctbtn';
   b.textContent=AXA.me&&AXA.me.email?('Account'):'Sign in';
-  b.onclick=openModal;
+  b.onclick=function(){if(AXA.me&&AXA.me.email){location.href='/account.html';}else{openModal();}};
   var btns=bar.querySelector('.bbtns');
   if(btns)btns.appendChild(b);else bar.appendChild(b);
 }
@@ -64,7 +66,7 @@ function close(){}
 var ov=null,sh=null;
 function closeModal(){if(ov)ov.remove();if(sh)sh.remove();ov=null;sh=null;}
 AXA.closeModal=closeModal;
-function openModal(){build('signin');}
+function openModal(msg){build('signin',msg);}
 AXA.openModal=openModal;
 function build(view,msg){
   closeModal();
@@ -73,7 +75,7 @@ function build(view,msg){
   var h='<button class="axx-x" data-c="1">\u00d7</button>';
   if(!AXA.me){
     h+='<h3 class="axx-h">'+(view==='signup'?'Create your account':'Welcome back')+'</h3>';
-    h+='<p class="axx-sub">Save your addresses and reorder your favorites in one tap.</p>';
+    h+='<p class="axx-sub">'+(msg?esc(msg):'Save your addresses, keep favorites and reorder in one tap.')+'</p>';
     h+='<div class="axx-tabs"><button data-v="signin" class="'+(view==='signin'?'on':'')+'">Sign in</button><button data-v="signup" class="'+(view==='signup'?'on':'')+'">Create account</button></div>';
     h+='<div class="axx-f"><label>Email</label><input id="axx-em" type="email" autocomplete="email" placeholder="you@example.com"></div>';
     h+='<div class="axx-f"><label>Password</label><input id="axx-pw" type="password" autocomplete="current-password" placeholder="'+(view==='signup'?'At least 6 characters':'Your password')+'"></div>';
