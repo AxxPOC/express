@@ -1,0 +1,480 @@
+{
+ "source": "kfc.com menu, store 2835 New Center Point, Colorado Springs CO 80922 selected as pickup (browser session f560e31a-e4c5-4fdc-8a08-0a73b88a8baa, tab-1); prices read from DOM menu cards, Fri Dec 18 2026 ~3:20 AM MST",
+ "store": {
+  "name": "KFC 2835 New Center Point",
+  "address": "2835 New Center Point, Colorado Springs, CO 80922",
+  "phone": "(719) 597-5815",
+  "hours_note": "Closed. Opens 10:00 am (at 3:20 AM check)"
+ },
+ "categories_seen": [
+  "Deals",
+  "The Latest",
+  "Combos",
+  "Family Meals",
+  "Fried Chicken & Wings",
+  "Tenders",
+  "Nuggets",
+  "Sandwiches",
+  "Pot Pies & Bowls",
+  "Sides, Sweets, Sauces",
+  "Drinks"
+ ],
+ "combos": [
+  {
+   "name": "KFC Snacker Combo",
+   "price": 9.29
+  },
+  {
+   "name": "$7 Box Feast",
+   "price": 7.0
+  },
+  {
+   "name": "$9 Box Feast",
+   "price": 9.0
+  },
+  {
+   "name": "$11 Box Feast",
+   "price": 11.0
+  },
+  {
+   "name": "Wings & Wedges Combo",
+   "price": 12.99
+  },
+  {
+   "name": "3 pc Mike's Hot Honey Chicken Combo",
+   "price": 12.19
+  },
+  {
+   "name": "4 pc Mike's Hot Honey Tenders Combo",
+   "price": 13.29
+  },
+  {
+   "name": "Mike's Hot Honey Chicken Sandwich Combo",
+   "price": 10.49
+  },
+  {
+   "name": "Meal for Two: 2 Sandwiches + 4 pc Tenders Combo",
+   "price": 17.0
+  },
+  {
+   "name": "Meal for Two: 2 Sandwiches + 10 pc Nuggets Combo",
+   "price": 21.99
+  },
+  {
+   "name": "Meal for Two: 5 pc Chicken Combo",
+   "price": 15.0
+  },
+  {
+   "name": "Chicken Combo (2/3/4 pc, starting)",
+   "price": 9.89
+  },
+  {
+   "name": "3 pc Chicken Big Box Meal",
+   "price": 13.29
+  },
+  {
+   "name": "Tenders Combos (3/4/5 pc, starting)",
+   "price": 11.79
+  },
+  {
+   "name": "5 pc Tenders Big Box Meal",
+   "price": 16.79
+  },
+  {
+   "name": "Classic Chicken Sandwich Combo",
+   "price": 9.79
+  },
+  {
+   "name": "Spicy Chicken Sandwich Combo",
+   "price": 9.79
+  },
+  {
+   "name": "Classic Chicken Sandwich + Nuggets Big Box Meal",
+   "price": 11.79
+  },
+  {
+   "name": "Spicy Chicken Sandwich + Nuggets Big Box Meal",
+   "price": 11.79
+  },
+  {
+   "name": "Famous Bowl Combo",
+   "price": 8.19
+  },
+  {
+   "name": "Mac & Cheese Bowl Combo",
+   "price": 6.99
+  },
+  {
+   "name": "Pot Pie Combo",
+   "price": 7.89
+  }
+ ],
+ "family_meals": [
+  {
+   "name": "10 pc Family Feast",
+   "price": 29.99
+  },
+  {
+   "name": "10 pc Meal Deal",
+   "price": 19.99
+  },
+  {
+   "name": "Chicken & Nuggets Family Meal",
+   "price": 24.99
+  },
+  {
+   "name": "Wings and Wedges Fan Favorites Box",
+   "price": 20.0
+  },
+  {
+   "name": "Fan Favorites Box",
+   "price": 20.0
+  },
+  {
+   "name": "Mike's Hot Honey Fan Favorite's Box",
+   "price": 25.0
+  },
+  {
+   "name": "Chicken & Tenders Feast: 6 pc Chicken + 6 pc Tenders",
+   "price": 30.0
+  },
+  {
+   "name": "6 pc Chicken + 12 pc Nuggets Family Meal",
+   "price": 27.99
+  },
+  {
+   "name": "Chicken Meal (8/12/16 pc, starting)",
+   "price": 30.49
+  },
+  {
+   "name": "Tenders Meals (8/12/16 pc, starting)",
+   "price": 29.99
+  },
+  {
+   "name": "Chicken Only (8/12/16 pc, starting)",
+   "price": 22.99
+  },
+  {
+   "name": "Tenders Only (8/12/16 pc, starting)",
+   "price": 22.99
+  },
+  {
+   "name": "5 pc Nugget Kids Meal",
+   "price": 6.79
+  },
+  {
+   "name": "2 pc Tenders Kids Meal",
+   "price": 6.79
+  }
+ ],
+ "fried_chicken_wings": [
+  {
+   "name": "10 pc Family Feast",
+   "price": 29.99
+  },
+  {
+   "name": "10 pc Meal Deal",
+   "price": 19.99
+  },
+  {
+   "name": "Double Crispy Hot Wings Go Bucket",
+   "price": 3.49
+  },
+  {
+   "name": "6 pc Double Crispy Hot Wings",
+   "price": 8.99
+  },
+  {
+   "name": "12 pc Double Crispy Hot Wings",
+   "price": 16.49
+  },
+  {
+   "name": "20 pc Double Crispy Hot Wings",
+   "price": 24.99
+  },
+  {
+   "name": "Meal for Two: 5 pc Chicken Combo",
+   "price": 15.0
+  },
+  {
+   "name": "Chicken Combo (2/3/4 pc, starting)",
+   "price": 9.89
+  },
+  {
+   "name": "3 pc Chicken Big Box Meal",
+   "price": 13.29
+  },
+  {
+   "name": "Chicken Meal (8/12/16 pc, starting)",
+   "price": 30.49
+  },
+  {
+   "name": "Chicken Only (8/12/16 pc, starting)",
+   "price": 22.99
+  },
+  {
+   "name": "Chicken Breast (a la carte)",
+   "price": 3.99
+  },
+  {
+   "name": "Chicken Drum (a la carte)",
+   "price": 2.59
+  },
+  {
+   "name": "Chicken Thigh (a la carte)",
+   "price": 2.99
+  },
+  {
+   "name": "Chicken Wing (a la carte)",
+   "price": 1.99
+  }
+ ],
+ "tenders": [
+  {
+   "name": "Tender Go Bucket",
+   "price": 3.49
+  },
+  {
+   "name": "4 pc Mike's Hot Honey Tenders Combo",
+   "price": 13.29
+  },
+  {
+   "name": "Tenders Combo (3/4/5 pc, starting)",
+   "price": 11.79
+  },
+  {
+   "name": "5 pc Tenders Big Box Meal",
+   "price": 16.79
+  },
+  {
+   "name": "Tenders Meal (8/12/16 pc, starting)",
+   "price": 29.99
+  },
+  {
+   "name": "Tenders Only (8/12/16 pc, starting)",
+   "price": 22.99
+  },
+  {
+   "name": "2 pc Tenders Kids Meal",
+   "price": 6.79
+  },
+  {
+   "name": "Chicken Tender (a la carte)",
+   "price": 3.89
+  }
+ ],
+ "nuggets": [
+  {
+   "name": "Nuggets Go Bucket",
+   "price": 3.49
+  },
+  {
+   "name": "Meal for Two: 2 Sandwiches + 10 pc Nuggets Combo",
+   "price": 21.99
+  },
+  {
+   "name": "Nuggets Combo (8/12 pc, starting)",
+   "price": 9.99
+  },
+  {
+   "name": "Nuggets Only (5,8,10,12,24,36,50 pc, starting)",
+   "price": 5.79
+  },
+  {
+   "name": "5 pc Nugget Kids Meal",
+   "price": 6.79
+  }
+ ],
+ "sandwiches": [
+  {
+   "name": "Chicken Sandwich",
+   "price": 5.49
+  },
+  {
+   "name": "Spicy Chicken Sandwich",
+   "price": 5.49
+  },
+  {
+   "name": "KFC Snacker",
+   "price": 2.99
+  },
+  {
+   "name": "KFC Snacker with Coleslaw",
+   "price": 2.99
+  },
+  {
+   "name": "Spicy KFC Snacker",
+   "price": 2.99
+  },
+  {
+   "name": "Spicy KFC Snacker with Coleslaw",
+   "price": 2.99
+  }
+ ],
+ "pot_pies_bowls": [
+  {
+   "name": "Mac & Cheese Bowl Combo",
+   "price": 6.99
+  },
+  {
+   "name": "Famous Bowl Combo",
+   "price": 8.19
+  },
+  {
+   "name": "Mac & Cheese Bowl",
+   "price": 6.0
+  },
+  {
+   "name": "Famous Bowl",
+   "price": 6.29
+  },
+  {
+   "name": "Pot Pie Combo",
+   "price": 7.89
+  },
+  {
+   "name": "Pot Pie",
+   "price": 6.69
+  }
+ ],
+ "sides_sweets_sauces": [
+  {
+   "name": "Chocolate Chunk Cookie",
+   "price": 0.99
+  },
+  {
+   "name": "Biscuit",
+   "price": 1.69
+  },
+  {
+   "name": "Potato Wedges",
+   "price": 3.49
+  },
+  {
+   "name": "Secret Recipe Fries",
+   "price": 3.49
+  },
+  {
+   "name": "Mashed Potatoes and Gravy",
+   "price": 3.49
+  },
+  {
+   "name": "Mac & Cheese",
+   "price": 3.49
+  },
+  {
+   "name": "Cole Slaw",
+   "price": 3.49
+  },
+  {
+   "name": "Signature Brown Gravy",
+   "price": 2.79
+  },
+  {
+   "name": "Sweet Corn",
+   "price": 3.49
+  },
+  {
+   "name": "Mashed Potatoes",
+   "price": 3.49
+  },
+  {
+   "name": "Chocolate Chip Cake",
+   "price": 5.99
+  },
+  {
+   "name": "Comeback Sauce",
+   "price": 0.29
+  },
+  {
+   "name": "Sticky Chicky Sweet 'n Sour Sauce",
+   "price": 0.29
+  },
+  {
+   "name": "KFC Sauce",
+   "price": 0.29
+  },
+  {
+   "name": "Classic Ranch",
+   "price": 0.29
+  },
+  {
+   "name": "Buffalo Ranch",
+   "price": 0.29
+  },
+  {
+   "name": "Honey BBQ",
+   "price": 0.29
+  },
+  {
+   "name": "Honey Mustard",
+   "price": 0.29
+  },
+  {
+   "name": "Honey Sauce",
+   "price": 0.0
+  },
+  {
+   "name": "Hot Sauce",
+   "price": 0.0
+  },
+  {
+   "name": "Ketchup",
+   "price": 0.0
+  }
+ ],
+ "drinks": [
+  {
+   "name": "Pepsi Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "KFC Signature Lemonade",
+   "price": 2.99
+  },
+  {
+   "name": "Lemonade Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "Mountain Dew Sweet Lightning",
+   "price": 2.99
+  },
+  {
+   "name": "Mountain Dew Sweet Lightning Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "Pepsi Zero Sugar",
+   "price": 2.99
+  },
+  {
+   "name": "Pepsi Zero Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "Pepsi",
+   "price": 2.99
+  },
+  {
+   "name": "Starry",
+   "price": 2.99
+  },
+  {
+   "name": "Starry Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "Mountain Dew",
+   "price": 2.99
+  },
+  {
+   "name": "Mountain Dew Dirty Soda",
+   "price": 3.99
+  },
+  {
+   "name": "Aquafina Bottled Water",
+   "price": 2.79
+  }
+ ]
+}
