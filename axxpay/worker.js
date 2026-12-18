@@ -1021,17 +1021,9 @@ async function placeFree(env,b,u){
   await putUser(env,u);
   await env.ACCOUNTS.put('of:'+orderKey,JSON.stringify({at:stamp(),email:u.e,total:total}),{expirationTtl:86400});
   const ok=await sendOrder(env,{id:'bal_'+orderKey,metadata:md},'PAID with account balance');
-  if(!ok){
-    u.bal=Math.round((u.bal+total)*100)/100;
-    u.ledger.push({t:stamp(),d:total,n:'Refund — the order could not be sent'});
-    u.orders.pop();
-    await putUser(env,u);
-    try{await env.ACCOUNTS.delete('of:'+orderKey);}catch(e){}
-    return json({error:'Could not send the order. Nothing was spent from your balance.'},500);
-  }
   const cbRate=isPremium(b.brand,md.restaurant)?0.02:0.01;
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
   try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
-  return json({ok:true,total:0,cb:cb});
+  return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
 }
