@@ -72,7 +72,7 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
  var ors=(me.orders||[]).slice().reverse();
  h+='<section class="psec"><h2>Order history</h2><div id="orlist">';
  if(!ors.length)h+='<p class="muted">Orders you place while signed in show up here with one-tap reorder.</p>';
- ors.slice(0,20).forEach(function(o){var n=0;(o.items||[]).forEach(function(it){n+=it.qty;});h+='<div class="orcard"><b>'+esc(o.restaurant)+'</b>'+(o.street?' &#183; '+esc(o.street):'')+'<br><span class="adsub">'+esc(o.date)+' &#183; '+n+(n===1?' item':' items')+(o.total?' &#183; '+money(o.total):'')+'</span><br><button class="reob" data-reorder="'+esc(o.id)+'">Reorder</button></div>';});
+ ors.slice(0,20).forEach(function(o){var n=0;(o.items||[]).forEach(function(it){n+=it.qty;});h+='<div class="orcard"><b>'+esc(o.restaurant)+'</b>'+(o.street?' &#183; '+esc(o.street):'')+'<br><span class="adsub">'+esc(o.date)+' &#183; '+n+(n===1?' item':' items')+(o.total?' &#183; '+money(o.total):'')+'</span><br><button class="reob" data-reorder="'+esc(o.id)+'">Reorder</button><span class="adsub" id="ost-'+esc(o.id)+'"></span></div>';});
  h+='</div></section>';
  h+='<button class="outb" id="outb">Sign out</button>';
  app.innerHTML=h;
@@ -89,6 +89,32 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
   try{sessionStorage.setItem('axxreorder',JSON.stringify(found));}catch(e){}
   location.href=found.url||('/co/'+(found.city||'colorado-springs')+'/'+found.brand+'/'+found.slug);
  };})(els[i]);
+ loadOrderStatus();
+}
+function loadOrderStatus(){
+ var me=(window.AXA&&AXA.me)||null;
+ if(!me||!me.orders||!me.orders.length)return;
+ var ids=[],seen={};
+ me.orders.forEach(function(o){if(o&&o.id&&!seen[o.id]&&ids.length<10){seen[o.id]=1;ids.push(String(o.id));}});
+ if(!ids.length)return;
+ api('/api/order-status',{oids:ids}).then(function(res){
+  if(!res.ok||!res.j||!res.j.ok)return;
+  var st=res.j.status||{};
+  ids.forEach(function(id){
+   var el=document.getElementById('ost-'+id);if(!el)return;
+   var x=st[id];if(!x||!x.st)return;
+   if(x.st==='delivered'){el.textContent=' · Delivered';
+    if(x.photo){var a=document.createElement('a');a.href='#';a.textContent='View delivery photo';a.style.marginLeft='6px';a.onclick=function(ev){ev.preventDefault();showPhoto(id);};el.appendChild(a);}}
+   else if(x.st==='on the way'){el.textContent=' · Driver is on the way';}
+   else if(x.st==='finding a driver'){el.textContent=' · Finding a driver';}
+  });
+ });
+}
+function showPhoto(oid){
+ api('/api/driver-photo',{oid:oid}).then(function(res){
+  var j=res.j||res;
+  if(j&&j.ok&&j.photo){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;flex-direction:column';d.innerHTML='<img src="'+j.photo+'" style="max-width:100%;max-height:88vh;border-radius:10px" alt="Delivery photo"><button style="margin-top:12px;background:#222;color:#fff;border:0;border-radius:20px;padding:8px 16px;font-size:14px">Close</button>';d.querySelector('button').onclick=function(){d.remove();};document.body.appendChild(d);}
+ });
 }
 function walletDraw(res){
  var box=document.getElementById('wallet');if(!box)return;

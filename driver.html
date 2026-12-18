@@ -1,0 +1,212 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Axx Express Driver</title>
+<style>
+:root{--bg:#0b0d0c;--card:#151815;--line:#242824;--txt:#e8eae7;--sub:#9aa39b;--acc:#8fbf6f;--warn:#f2c14e;--bad:#e06c5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:540px;margin:0 auto;padding:18px 16px 46px}
+h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:16px 0 6px}h3{font-size:15px;margin:10px 0 4px}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.btn{display:inline-block;width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#1d211d;color:var(--txt);font-size:16px;font-weight:600;margin:8px 0 0;cursor:pointer;text-align:center}
+.btn.acc{background:var(--acc);color:#0c120a;border-color:var(--acc)}
+.btn.deny{background:transparent;color:var(--bad)}
+.btn.small{padding:9px;font-size:14px}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#101310;color:var(--txt);font-size:15px;margin:4px 0 10px}
+label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:#1d211d;border:1px solid var(--line);color:var(--sub);margin:0 6px 6px 0}
+.pill.on{background:#182a12;border-color:#3c5a2a;color:var(--acc)}
+.pill.warn{background:#2a2412;border-color:#5a4a2a;color:var(--warn)}
+.big{font-size:26px;font-weight:700;margin:2px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+td{padding:6px 4px;border-top:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+.bar{height:8px;border-radius:6px;background:#1d211d;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:var(--acc)}
+.ok{color:var(--acc)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+</style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
+<script>
+var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
+var TOK=localStorage.getItem('axxdrv_tok')||'';
+var ME=null,POS=null,POLLT=null,BUSY=false;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
+function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:TOK},b||{}))}).then(function(r){return r.json();}).catch(function(){return {error:'Network hiccup, trying again'};});}
+function geo(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};cb(POS);},function(){cb(null);},{enableHighAccuracy:true,timeout:8000,maximumAge:30000});}
+function dirs(addr){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr);}
+function stopPoll(){if(POLLT){clearInterval(POLLT);POLLT=null;}}
+function startPoll(){stopPoll();POLLT=setInterval(poll,8000);poll();}
+function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){if(j&&j.status==='approved'){ME=ME||{};ME.av=!!j.av;ME.offers=j.offers||[];ME.active=j.active||null;render();}});});}
+function boot(){
+ if(!TOK){renderLogin();return;}
+ api('/api/driver-me').then(function(j){
+  if(!j||j.error){TOK='';localStorage.removeItem('axxdrv_tok');renderLogin();return;}
+  ME=j;render();
+  if(j.status==='approved')startPoll();
+ });
+}
+function renderLogin(){
+ $('app').innerHTML='<h1>Axx Express Driver</h1><div class=card><h2>Sign in</h2>'
+ +'<label>Email</label><input id=le type=email autocomplete=email>'
+ +'<label>Password</label><input id=lp type=password>'
+ +'<button class="btn acc" onclick=doLogin()>Sign in</button>'
+ +'<div class=sub style="margin-top:10px">Need an account? <a href="/account.html">Create one first</a>, then apply here.</div></div>';
+}
+function doLogin(){
+ var e=$('le').value.trim(),p=$('lp').value;
+ fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json();}).then(function(j){
+  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxdrv_tok',TOK);}catch(x){}boot();}
+  else alert((j&&j.error)||'Sign-in failed');
+ });
+}
+function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');}catch(x){}renderLogin();}
+function render(){
+ if(!ME)return;
+ var h='';
+ if(ME.status==='none'){h=hero()+applyForm();}
+ else if(ME.status==='pending'){h=hero()+'<div class=card><h2>Application in review</h2><div class=sub>We got it. Dispatch reviews new drivers as soon as they can. This page turns on the moment you are approved.</div></div>';}
+ else if(ME.status==='denied'){h='<div class=card><h2>Application not approved</h2><div class=sub>Thanks for applying. Dispatch decided not to move forward right now.</div></div>';}
+ else{h=dash();}
+ $('app').innerHTML=h;
+}
+function hero(){
+ return '<h1>Axx Express Driver</h1><div class=card>'
+ +'<h2>Drive with Axx Express</h2><div class=big>$20<span style="font-size:14px;color:var(--sub)"> /hour while on an order</span></div>'
+ +'<div class=sub>From the moment you accept an order until you drop it off.</div>'
+ +'<ul><li>1099 independent contractor, pick the orders you want</li>'
+ +'<li>$20/hr active time on every run</li>'
+ +'<li>Comp card: $50 at 15\u201330 weekly active hours, $75 at 31+</li>'
+ +'<li>Earnings land in your Axx Express account</li></ul></div>';
+}
+function applyForm(){
+ return '<div class=card><h2>Apply to drive</h2>'
+ +'<label>Your name</label><input id=an>'
+ +'<label>Phone number</label><input id=aph type=tel>'
+ +'<label>Vehicle</label><select id=av><option>Own car</option><option>SUV</option><option>Pickup truck</option><option>Van</option><option>Motorcycle / scooter</option></select>'
+ +'<label>Areas you can cover</label><input id=aa value="Colorado Springs, CO">'
+ +'<button class="btn acc" onclick=doApply()>Submit application</button>'
+ +'<div class=sub style="margin-top:8px">Applications go to Axx Express dispatch for approval.</div></div>';
+}
+function doApply(){
+ var b={phone:$('aph').value.trim(),vehicle:$('av').value,areas:$('aa').value.trim()||'Colorado Springs, CO'};
+ if(!b.phone){alert('Enter your phone number');return;}
+ BUSY=true;api('/api/driver-apply',b).then(function(j){BUSY=false;
+  if(j&&j.ok){ME.status=j.status;render();}
+  else alert((j&&j.error)||'Could not submit');
+ });
+}
+function dash(){
+ var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Driver</h1><a href=# onclick=logout();return false>Sign out</a></div>';
+ h+='<div class=card><div style="display:flex;justify-content:space-between;align-items:center">'
+ +'<div><div class=sub>Status</div><span class="pill '+(ME.av?'on':'')+'">'+(ME.av?'Available \u2014 watching for orders':'Off duty')+'</span></div>'
+ +'<button class="btn '+(ME.av?'deny':'acc')+'" style="width:auto;padding:10px 16px" onclick=toggleAv()>'+(ME.av?'Go off duty':'Go available')+'</button></div>'
+ +'<div class=row style="margin-top:10px"><div><div class=sub>Earned</div><div class=big>'+money(ME.earned||0)+'</div></div>'
+ +'<div><div class=sub>Runs</div><div class=big>'+(ME.runs||0)+'</div></div>'
+ +'<div><div class=sub>This week</div><div class=big>'+(ME.weekHrs||0)+'<span style="font-size:13px;color:var(--sub)"> hrs</span></div></div></div></div>';
+ if(ME.active)h+=activeCard(ME.active);
+ else if(ME.av){
+  if((ME.offers||[]).length){h+='<h2>New orders near you</h2>';for(var i=0;i<ME.offers.length;i++)h+=offerCard(ME.offers[i]);}
+  else h+='<div class=card><div class=sub>Watching for orders\u2026 they pop up here the moment a customer pays. Keep this page open.</div></div>';
+ }
+ h+=compCard();
+ return h;
+}
+function offerCard(o){
+ return '<div class=card><h3>'+esc(o.r)+'</h3><div class=sub>'+esc(o.raddr||'')+'</div>'
+ +'<div style="margin:6px 0"><span class=pill>'+(o.miles!=null?o.miles+' mi total':'')+'</span><span class=pill>'+o.mins+' min</span><span class="pill on">'+money(o.payC/100)+' for this run</span></div>'
+ +'<div class=sub>For: '+esc(o.cname||'customer')+' \u00b7 '+esc((o.items||'').slice(0,90))+(o.items&&o.items.length>90?'\u2026':'')+'</div>'
+ +'<div class=row><div><button class="btn acc" onclick=claim("'+o.oid+'",true)>Accept</button></div><div><button class="btn deny" onclick=claim("'+o.oid+'",false)>Deny</button></div></div></div>';
+}
+function activeCard(o){
+ var step1=!o.pickedMs;
+ var h='<div class=card style="border-color:#3c5a2a"><span class="pill on">Active order</span><h2>'+esc(o.r)+'</h2>'
+ +'<div class=sub>Pick up: '+esc(o.raddr||'')+'</div>'
+ +'<div class=sub>Deliver to: '+esc(o.caddr||'')+'</div>'
+ +'<div class=sub>For: '+esc(o.cname||'')+(o.cphone?' \u00b7 '+esc(o.cphone):'')+'</div>'
+ +(o.cnotes?'<div class=warn style="font-size:13px">Notes: '+esc(o.cnotes)+'</div>':'')
+ +'<div style="margin:6px 0"><span class=pill>'+(o.miles!=null?o.miles+' mi total':'')+'</span><span class=pill>'+o.mins+' min</span><span class="pill on">'+money(o.payC/100)+'</span></div>';
+ if(o.caddr)h+='<a class=btn href="'+dirs(o.caddr)+'" target=_blank>Directions</a>';
+ if(step1){
+  h+='<a class=btn href="'+dirs(o.raddr||'')+'" target=_blank>Directions to '+esc(o.r||'the restaurant')+'</a>'
+  +'<button class="btn acc" onclick=picked("'+o.oid+'")>I picked it up</button>';
+ }else{
+  h+='<button class="btn acc" onclick=$("pf").click()>Delivered \u2014 snap a photo of it on the porch</button>'
+  +'<input type=file id=pf accept="image/*" capture=environment style="display:none" onchange=sendPhoto("'+o.oid+'",this)>';
+ }
+ return h+'</div>';
+}
+function toggleAv(){
+ var on=!ME.av;
+ geo(function(pos){
+  BUSY=true;api('/api/driver-avail',{on:on,lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){BUSY=false;
+   if(j&&j.ok){ME.av=on;if(on)startPoll();else{stopPoll();ME.offers=[];ME.active=null;}render();}
+   else alert((j&&j.error)||'Could not update');
+  });
+ });
+}
+function claim(oid,accept){
+ BUSY=true;api('/api/driver-claim',{oid:oid,accept:accept}).then(function(j){BUSY=false;
+  if(j&&j.ok){if(j.active)ME.active=j.active;poll();}
+  else{alert((j&&j.error)||'Could not claim');poll();}
+ });
+}
+function picked(oid){
+ BUSY=true;api('/api/driver-picked',{oid:oid}).then(function(j){BUSY=false;
+  if(j&&j.ok){if(ME.active)ME.active.pickedMs=1;render();}
+  else alert((j&&j.error)||'Could not update');
+ });
+}
+function sendPhoto(oid,inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var c=document.createElement('canvas');var w=Math.min(1100,img.width),hh=Math.round(img.height*w/img.width);
+   c.width=w;c.height=hh;c.getContext('2d').drawImage(img,0,0,w,hh);
+   var data=c.toDataURL('image/jpeg',0.72);
+   BUSY=true;api('/api/driver-delivered',{oid:oid,photo:data}).then(function(j){BUSY=false;
+    if(j&&j.ok){ME.active=null;ME.earned=(ME.earned||0)+j.pay;ME.runs=(ME.runs||0)+1;alert('Delivered! '+money(j.pay)+' added to your earnings.');poll();}
+    else alert((j&&j.error)||'Upload failed');
+   });
+  };
+  img.src=r.result;
+ };
+ r.readAsDataURL(f);
+}
+function compCard(){
+ var h='<div class=card><h2>Comp card</h2>'
+ +'<table><tr><td>Under 15 hours</td><td>$0</td></tr><tr><td>15\u201330 hours</td><td>$50</td></tr><tr><td>31+ hours</td><td>$75</td></tr></table>';
+ var wh=ME.weekHrs||0;
+ if(ME.compStatus==='approved'&&ME.compCode){
+  h+='<div class="ok" style="font-weight:600">Your $'+ME.compTier+' comp card is ready</div><div style="font-size:20px;font-weight:700;letter-spacing:1px;margin:4px 0">'+esc(ME.compCode)+'</div><div class=sub>Redeem it on your account page, or it is on its way as a physical card if you picked that.</div>';
+ }else if(ME.compStatus==='applied'){
+  h+='<div class="warn" style="font-weight:600">Request sent for this week\u2019s $'+ME.compTier+' card</div><div class=sub>Dispatch reviews and issues it. You will see the code here.</div>';
+ }else if(wh>=15){
+  var tier=wh>=31?75:50;
+  h+='<div class=ok style="font-weight:600">'+wh+' active hours this week \u2014 $'+tier+' card unlocked</div>'+compForm(tier);
+ }else{
+  var need=15-wh;
+  h+='<div class=sub>'+wh+' of 15 active hours this week. '+Math.ceil(need)+' more hours of active order time unlocks the $50 card.</div>'
+  +'<div class=bar><i style="width:'+Math.min(100,Math.round(wh/15*100))+'%"></i></div>';
+ }
+ return h+'</div>';
+}
+function compForm(tier){
+ return '<div class=row style="margin-top:6px"><div><label>Paid as</label><select id=cm onchange=$("cf").style.display=this.value==="card"?"block":"none"><option value=balance>Balance credit (rolls over)</option><option value=card>Physical card by mail</option></select><div class=sub id=cterm></div></div></div>'
+ +'<div id=cf style="display:none"><div class=sub>Physical card terms: the money is for this week only, it does not roll over, and it can only be spent on gas or wear-and-tear purchases.</div><label>Legal name (for the card)</label><input id=cl>'
+ +'<label>Delivery address for the card</label><input id=ca placeholder="Street, city, state, ZIP"></div>'
+ +'<button class="btn small" onclick=doCompApply()>Apply for this week\u2019s $'+tier+' comp card</button>';
+}
+function doCompApply(){
+ var b={method:$('cm').value,legalName:$('cl')?$('cl').value.trim():'',address:$('ca')?$('ca').value.trim():''};
+ if(b.method==='card'&&(!b.legalName||!b.address)){alert('Legal name and delivery address are needed for a physical card');return;}
+ BUSY=true;api('/api/driver-comp-apply',b).then(function(j){BUSY=false;
+  if(j&&j.ok){ME.compStatus='applied';ME.compTier=j.tier;render();}
+  else alert((j&&j.error)||'Could not apply');
+ });
+}
+boot();
+</script></body></html>

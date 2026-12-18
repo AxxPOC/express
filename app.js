@@ -93,7 +93,7 @@ function geocode(addr){
    var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
    var dLat2=(LOC.lat!=null?LOC.lat:HUB.lat),dLng2=(LOC.lng!=null?LOC.lng:HUB.lng);
    var miles=Math.round(haversine(lat,lng,dLat2,dLng2)*ROAD*10)/10;
-   geo={addr:a,miles:miles};
+   geo={addr:a,miles:miles,lat:lat,lng:lng};
   }
   renderFee();
  }).catch(function(){geoBusy=false;if(geoVal===a){geo={addr:a,err:true};renderFee();}
@@ -404,7 +404,7 @@ function placeOrder(){
   items.push({n:cc.n,qty:cc.qty,mods:mods});}
  if(wantBal>0&&wantBal>=t.total){
   btn.textContent='Placing with your balance\u2026';
-  opost(PAY_API+'/api/place-free',{orderKey:'ck'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,leg1:0,customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},items:items}).then(function(res){
+  opost(PAY_API+'/api/place-free',{orderKey:'ck'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,leg1:0,base:d.base,miles:d.cust,rlat:(LOC.lat!=null?LOC.lat:null),rlng:(LOC.lng!=null?LOC.lng:null),clat:(geo&&geo.lat!=null?geo.lat:null),clng:(geo&&geo.lng!=null?geo.lng:null),customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},items:items}).then(function(res){
    if(res.ok&&res.j&&res.j.ok){try{sessionStorage.setItem('axxpaidwith','balance');}catch(e){}ofinish();return;}
    btn.disabled=false;
    btn.textContent=(res.j&&res.j.error)?String(res.j.error).slice(0,60):'Could not pay with your balance. Try again.';
@@ -415,7 +415,7 @@ function placeOrder(){
  if(!stale)tries.push(function(){
   return opost(PAY_API+'/create-session'+(forcePay?'?mode=test':''),{
    brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,
-   base:d.base,miles:d.cust,leg1:0,
+   base:d.base,miles:d.cust,leg1:0,rlat:(LOC.lat!=null?LOC.lat:null),rlng:(LOC.lng!=null?LOC.lng:null),clat:(geo&&geo.lat!=null?geo.lat:null),clng:(geo&&geo.lng!=null?geo.lng:null),
    customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},
    items:items,
    acct:(window.AXA&&AXA.tok)?AXA.tok:undefined,
