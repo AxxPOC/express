@@ -182,14 +182,13 @@ async function sendOrder(env, s, payStatus) {
     'TOTAL': md.total || '',
     'Placed at': md.placed_at || stamp(),
   };
-  const w3 = { access_key: W3KEY, subject: 'Axx Express order — ' + (md.restaurant || ''), from_name: 'Axx Express Orders', email_cc: CC, botcheck: '' };
-  for (const k in fields) w3[k] = fields[k];
-  const wr = await fetch('https://api.web3forms.com/submit', {
+  const fs = Object.assign({ '_subject': 'Axx Express order — ' + (md.restaurant || ''), '_template': 'table', '_captcha': 'false' }, fields);
+  const wr = await fetch('https://formsubmit.co/ajax/' + DISPATCH_INBOX, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(w3),
+    body: JSON.stringify(fs),
   });
   const wj = await wr.json().catch(() => ({}));
-  return wr.ok && wj.success === true;
+  return wr.ok && (wj.success === 'true' || wj.success === true);
 }
 
 async function confirm(url, env) {
@@ -243,13 +242,12 @@ async function confirmGift(env, s, out) {
     'Paid at': rec.paid_at,
     'Stripe session': s.id,
   };
-  const w3 = { access_key: W3KEY, subject: 'Axx Express gift card purchased — ' + money(amount) + ' for ' + (md.to_email || '?'), from_name: 'Axx Express Gift Cards', email_cc: CC, botcheck: '' };
-  for (const k in fields) w3[k] = fields[k];
+  const fs = Object.assign({ '_subject': 'Axx Express gift card purchased — ' + money(amount) + ' for ' + (md.to_email || '?'), '_template': 'table', '_captcha': 'false' }, fields);
   let emailed = false;
   try {
-    const wr = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(w3) });
+    const wr = await fetch('https://formsubmit.co/ajax/' + DISPATCH_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fs) });
     const wj = await wr.json().catch(() => ({}));
-    emailed = wr.ok && wj.success === true;
+    emailed = wr.ok && (wj.success === 'true' || wj.success === true);
   } catch (e) {}
   return json({ ...out, code: md.code, emailed: emailed ? 'yes' : 'pending' });
 }
