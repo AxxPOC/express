@@ -50,8 +50,8 @@ function haversine(lat1,lng1,lat2,lng2){
 var BASE_ZIPS=['80913','80914','80840','80950','80902'];
 var BASE_RE=/fort carson|usafa|u\.s\. air force academy|air force academy|schriever|peterson s\.?f\.?b\.?|peterson space force|peterson air force base|peterson afb|space force base|butts army/i;
 function isOnBase(txt,zip){zip=(zip||'').trim();if(BASE_ZIPS.indexOf(zip)>=0)return true;return BASE_RE.test(String(txt||'').toLowerCase());}
-var BASE_FEE=3.99, PER_MI=1.00, PREMIUM_FEE=9.99, SERVICE_PCT=0.10, SMALL_ORDER_FEE=5.00, SMALL_ORDER_MIN=15, MAX_MI=15, ROAD=1.25, TAX=0.082;
-function baseFee(){return (LOC&&LOC.tier==='premium')?PREMIUM_FEE:BASE_FEE;}
+var BASE_FEE=3.99, PER_MI=1.00, PLUS_FEE=6.99, PREMIUM_FEE=9.99, SERVICE_PCT=0.10, SMALL_ORDER_FEE=5.00, SMALL_ORDER_MIN=15, MAX_MI=15, ROAD=1.25, TAX=0.082;
+function baseFee(){if(LOC&&LOC.tier==='premium')return PREMIUM_FEE;if(LOC&&LOC.tier==='plus')return PLUS_FEE;return BASE_FEE;}
 var HUB={lat:38.9402,lng:-104.7201};
 var LEG1=0;
 var ORDER_INBOX='dispatch.axxguard@gmail.com';

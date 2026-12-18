@@ -3835,7 +3835,7 @@
   "lat": 38.8587003,
   "lng": -104.7207398,
   "cat": "food",
-  "tier": "premium",
+  "tier": "plus",
   "dining": "sit-down"
  },
  {
@@ -3851,7 +3851,7 @@
   "lat": 38.9412486,
   "lng": -104.7266337,
   "cat": "food",
-  "tier": "premium",
+  "tier": "plus",
   "dining": "sit-down"
  },
  {
