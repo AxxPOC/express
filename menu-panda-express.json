@@ -1,0 +1,2363 @@
+{
+ "brand": "panda-express",
+ "name": "Panda Express",
+ "cats": [
+  {
+   "name": "Build Your Meal",
+   "items": [
+    {
+     "n": "Bowl",
+     "p": 10.74,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Plate",
+     "p": 13.14,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bigger Plate",
+     "p": 15.54,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Build Your Own Plate",
+     "p": 13.14,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Panda Bundles",
+   "items": [
+    {
+     "n": "Bigger Plate Bundle",
+     "p": 18.66,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 0.48
+        },
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 0.96
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 0.96
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Plate Bundle",
+     "p": 16.26,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 0.48
+        },
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 0.96
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 0.96
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bowl Bundle",
+     "p": 13.86,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 2.7
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 2.1
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 2.1
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 0.48
+        },
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 0.48
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 0.96
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 0.96
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Panda Cub Meal",
+   "items": [
+    {
+     "n": "Orange Chicken Panda Cub Meal",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Honest Kids Appley Ever After - 6oz Box",
+         "p": 0.0
+        },
+        {
+         "n": "Kids Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Small Fountain Drink",
+         "p": 1.68
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 2.16
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 2.16
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 3.12
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 3.12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Teriyaki Chicken Panda Cub Meal",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Honest Kids Appley Ever After - 6oz Box",
+         "p": 0.0
+        },
+        {
+         "n": "Kids Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Small Fountain Drink",
+         "p": 1.68
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 2.16
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 2.16
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 3.12
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 3.12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Broccoli Beef Panda Cub Meal",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Honest Kids Appley Ever After - 6oz Box",
+         "p": 0.0
+        },
+        {
+         "n": "Kids Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Small Fountain Drink",
+         "p": 1.68
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 2.16
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 2.16
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 3.12
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 3.12
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Build Your Own Panda Cub Meal",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 1.8
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 1.5
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 1.5
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Included Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dasani - 16oz Bottle",
+         "p": 0.0
+        },
+        {
+         "n": "Watermelon Mango Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Peach Lychee Flavored Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Pomegranate Pineapple Flavored Lemonade",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry Dragonfruit Refresher",
+         "p": 0.0
+        },
+        {
+         "n": "Honest Kids Appley Ever After - 6oz Box",
+         "p": 0.0
+        },
+        {
+         "n": "Kids Fountain Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Small Fountain Drink",
+         "p": 1.68
+        },
+        {
+         "n": "Medium Fountain Drink",
+         "p": 2.16
+        },
+        {
+         "n": "Large Fountain Drink",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Fruit Punch - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Powerade Berry Blast - 20oz Bottle",
+         "p": 2.64
+        },
+        {
+         "n": "Coca Cola - 20oz Bottle",
+         "p": 2.16
+        },
+        {
+         "n": "Coke Mexico - 12oz Bottle",
+         "p": 3.12
+        },
+        {
+         "n": "Smartwater - 700ml Bottle",
+         "p": 3.12
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Balanced Protein Meals",
+   "items": [
+    {
+     "n": "Double Protein Plate",
+     "p": 13.14,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Harmonious Macros Plate",
+     "p": 13.14,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Family Meal",
+   "items": [
+    {
+     "n": "5 Person Family Meal",
+     "p": 56.4,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 8.1
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 6.3
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 6.3
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "A La Carte Sides",
+   "items": [
+    {
+     "n": "White Steamed Rice",
+     "p": 5.52,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 2.34
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fried Rice",
+     "p": 5.52,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 2.34
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chow Mein",
+     "p": 5.52,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 2.34
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Super Greens",
+     "p": 5.52,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 2.34
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rangoon Nachos",
+   "items": [
+    {
+     "n": "Teriyaki Chicken Rangoon Nachos",
+     "p": 10.44,
+     "mods": []
+    },
+    {
+     "n": "BBQ Brisket Rangoon Nachos",
+     "p": 13.14,
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Dr Pepper",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Coke",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola Zero Sugar",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Barq's Root Beer",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fanta Orange",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Minute Maid Lemonade",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Powerade Mountain Berry Blast",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sprite",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola Cherry",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fanta Strawberry",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Black Tea",
+     "p": 3.36,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.48
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Peach Lychee Flavored Refresher",
+     "p": 4.44,
+     "mods": []
+    },
+    {
+     "n": "Pomegranate Pineapple Flavored Lemonade",
+     "p": 4.44,
+     "mods": []
+    },
+    {
+     "n": "Watermelon Mango Flavored Refresher",
+     "p": 4.44,
+     "mods": []
+    },
+    {
+     "n": "Strawberry Dragonfruit Refresher",
+     "p": 4.44,
+     "mods": []
+    },
+    {
+     "n": "Dasani",
+     "p": 3.36,
+     "mods": []
+    },
+    {
+     "n": "Powerade Fruit Punch",
+     "p": 3.84,
+     "mods": []
+    },
+    {
+     "n": "Powerade Berry Blast",
+     "p": 3.84,
+     "mods": []
+    },
+    {
+     "n": "Coke Mexico",
+     "p": 4.32,
+     "mods": []
+    },
+    {
+     "n": "Monster Energy",
+     "p": 4.32,
+     "mods": []
+    },
+    {
+     "n": "Smartwater",
+     "p": 4.32,
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Catering",
+   "items": [
+    {
+     "n": "Party Size Base",
+     "p": 28.8,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Party Size Entree",
+     "p": 55.2,
+     "mods": [
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hot Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 27.0
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 21.6
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 21.6
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": -26.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Party Size Appetizers",
+     "p": 55.2,
+     "mods": [
+      {
+       "name": "Appetizer",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Veggie Spring Roll (48 pcs)",
+         "p": 0.0
+        },
+        {
+         "n": "Chicken Egg Roll (24 pcs)",
+         "p": 0.0
+        },
+        {
+         "n": "Cream Cheese Rangoon (48 pcs)",
+         "p": -14.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "12-16 Person Party Bundle",
+     "p": 151.2,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 4,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Hot Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 27.0
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 21.6
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 21.6
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "18-22 Person Party Bundle",
+     "p": 214.8,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 6,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Hot Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 27.0
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 21.6
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 21.6
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "26-30 Person Party Bundle",
+     "p": 268.8,
+     "mods": [
+      {
+       "name": "Base",
+       "req": true,
+       "min": 1,
+       "max": 8,
+       "opts": [
+        {
+         "n": "White Steamed Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Rice",
+         "p": 0.0
+        },
+        {
+         "n": "Chow Mein",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Entr\u00e9e",
+       "req": true,
+       "min": 1,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Hot Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Cantonese BBQ Brisket",
+         "p": 27.0
+        },
+        {
+         "n": "Honey Walnut Shrimp",
+         "p": 21.6
+        },
+        {
+         "n": "Black Pepper Sirloin Steak",
+         "p": 21.6
+        },
+        {
+         "n": "Mushroom Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Kung Pao Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "String Bean Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "The Original Orange Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "SweetFire Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Sesame Chicken Breast",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Teriyaki Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Broccoli Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Beijing Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Super Greens",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
