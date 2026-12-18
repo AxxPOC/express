@@ -102,9 +102,6 @@ async function createSession(request, env, url) {
   if (!cu.name || !cu.phone || !cu.address || !cu.city || !cu.zip)
     return json({ error: 'missing customer details' }, 400);
   let refdisc = 0;
-  if (acctUser && acctUser.refby && !(acctUser.orders || []).length) {
-    refdisc = Math.round(total * 0.10) / 100;
-  }
   let applied = 0;
   if (acctUser && Number(body.useBal) > 0) {
     applied = Math.min(Number(body.useBal) || 0, Number(acctUser.bal) || 0, (total - Math.round(refdisc * 100) - 50) / 100);
@@ -129,7 +126,6 @@ async function createSession(request, env, url) {
     placed_at: stamp(),
   };
   if (acctUser && acctUser.plus) md.plus = 'Express+ member: half-off delivery fee, 8% service fee';
-  if (refdisc > 0) { md.refby = acctUser.refby; md.refdisc = money(refdisc); }
   let remC = Math.round((applied + refdisc) * 100);
   const parts = [
     { name: (md.restaurant + ' — food total').slice(0, 120), desc: priced.lines.join('; ').slice(0, 400), amt: cents(priced.sub) },
@@ -344,20 +340,12 @@ async function v4credits(env,s){
     const rate=isPremium(p.brand,p.restaurant)?(mp?0.03:0.02):(mp?0.02:0.01);
     const cr=Math.round(Number(p.total||0)*rate*100)/100;
     if(cr>0&&bu){
-      bu.bal=Math.round(((Number(bu.bal)||0)+cr)*100)/100;led(bu,cr,'Cash back — '+(p.restaurant||'')+' ('+Math.round(rate*100)+'%)');await putUser(env,bu);
+      bu.bal=Math.round(((Number(bu.bal)||0)+cr)*100)/100;led(bu,cr,'Cash back — '+(p.restaurant||'')+' ('+Math.round(rate*100)+'%)');
     }
+    if(bu){bu.spend=Math.round(((Number(bu.spend)||0)+Number(p.total||0))*100)/100;await refReward(env,bu);await putUser(env,bu);}
     await env.ACCOUNTS.put('loy:'+sid,String(cr||0),{expirationTtl:604800});
   }
-  if(md.refby&&!(await env.ACCOUNTS.get('rb:'+sid))){
-    const totD=p?Number(p.total||0):(Number(String(md.total||'').replace(/[^0-9.]/g,''))||0);
-    const bn=Math.round(totD*0.05*100)/100;
-    if(bn>0){
-      const r=await getUser(env,String(md.refby));
-      if(r){r.bal=Math.round(((Number(r.bal)||0)+bn)*100)/100;led(r,bn,'Referral bonus — friend order '+money(totD));await putUser(env,r);}
-    }
-    await env.ACCOUNTS.put('rb:'+sid,String(bn||0),{expirationTtl:604800});
   }
-}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -396,7 +384,7 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
 async function plusSync(env,u){
   if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
   let su=null;
@@ -411,6 +399,20 @@ async function plusSync(env,u){
 }
 function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
 async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{const k=frKey(x,y);let v=await env.ACCOUNTS.get(k);if(v)return true;await new Promise(function(r){setTimeout(r,400);});v=await env.ACCOUNTS.get(k);return !!v;}catch(e){return false;}}
+async function linkFriends(env,a,b){
+  if(!env.ACCOUNTS)return false;
+  if(!a.an)await ensureAn(env,a);
+  if(!b.an)await ensureAn(env,b);
+  if(!a.an||!b.an||a.an===b.an)return false;
+  const lo=a.an<b.an?a.an:b.an,hi=a.an<b.an?b.an:a.an;
+  const na=(lo===a.an)?(b.n||'friend'):(a.n||'friend');
+  const nb=(hi===a.an)?(b.n||'friend'):(a.n||'friend');
+  try{await env.ACCOUNTS.put('fr:'+lo+'_'+hi,JSON.stringify({n:na,at:stamp()}));}catch(e){}
+  try{await env.ACCOUNTS.put('fr:'+hi+'_'+lo,JSON.stringify({n:nb,at:stamp()}));}catch(e){}
+  a.friends=(a.friends||[]).filter(function(f){return f&&f.an!==b.an;});a.friends.push({an:b.an,n:b.n||'friend'});
+  b.friends=(b.friends||[]).filter(function(f){return f&&f.an!==a.an;});b.friends.push({an:a.an,n:a.n||'friend'});
+  return true;
+}
 async function friendViews(env,u){
   const an=u.an||'';
   const out={friends:(u.friends||[]).slice(),fin:(u.fin||[]).slice(),fout:(u.fout||[]).slice(),sin:(u.sin||[]).slice()};
@@ -511,10 +513,18 @@ async function accountsApi(request,env,url){
     const hash=await hashPassword(pw,salt);
     const tok=newToken();
     const u={e:email,n:name,ph:phone,hash,salt,created:new Date().toISOString(),addrs:[],orders:[],tokens:{}};
-    if(b.ref&&env.ACCOUNTS){const rc=normalizeCode(b.ref);if(rc){const rE=await env.ACCOUNTS.get('rc:'+rc);if(rE&&rE!==email)u.refby=rE;}}
+    if(b.ref&&env.ACCOUNTS){const rc=normalizeCode(b.ref);if(rc){const rE=await env.ACCOUNTS.get('rc:'+rc);if(rE&&rE!==email){const rr0=await getUser(env,rE);if(rr0)u.refby=rE;}}}
     u.tokens[tok]=new Date().toISOString();
     await putUser(env,u);
     await putToken(env,email,tok);
+    if(u.refby){
+      try{
+        u.bal=Math.round(((Number(u.bal)||0)+5)*100)/100;led(u,5,'Referral welcome credit');
+        const rr=await getUser(env,u.refby);
+        if(rr){rr.reflist=(rr.reflist||[]).filter(function(x){return x&&x.e!==u.e;});rr.reflist.push({e:u.e,at:stamp(),paid:0});if(rr.reflist.length>50)rr.reflist=rr.reflist.slice(-50);await linkFriends(env,u,rr);await putUser(env,rr);}
+      }catch(e){}
+      await putUser(env,u);
+    }
     return json({ok:true,token:tok,...pubUser(u)});
   }
   if(path==='/api/login'){
@@ -1036,6 +1046,16 @@ async function fileOrder(env,sid){
 /* ===== Wallet v3: balance, top-ups (+5% bonus), gift cards ===== */
 const DEVK='ca144ae3211bd4f8c7db41c90e1a7d5e47970894';
 function led(u,d,n){u.ledger=u.ledger||[];u.ledger.push({t:stamp(),d:Math.round(d*100)/100,n:String(n||'').slice(0,80)});if(u.ledger.length>30)u.ledger=u.ledger.slice(-30);}
+async function refReward(env,u){
+  try{
+    if(!u.refby||u.refPaid)return;
+    if(!((Number(u.spend)||0)>=15))return;
+    u.refPaid=1;
+    const r=await getUser(env,u.refby);
+    if(r){r.bal=Math.round(((Number(r.bal)||0)+5)*100)/100;led(r,5,'Referral reward - a friend hit $15');await putUser(env,r);led(u,5,'Referral reward paid to your friend');}
+  }catch(e){}
+}
+
 function newCode(){var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=chars[a[i]%32];return 'AXX-'+s.slice(0,4)+'-'+s.slice(4);}
 function normalizeCode(c){var x=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.length===11&&x.slice(0,3)==='AXX')return 'AXX-'+x.slice(3,7)+'-'+x.slice(7);return null;}
 async function startTopup(env,b,u){
@@ -1137,6 +1157,7 @@ async function placeFree(env,b,u){
   };
   u.bal=Math.round((bal-total)*100)/100;
   led(u,-total,'Order at '+(md.restaurant||''));
+  u.spend=Math.round(((Number(u.spend)||0)+total)*100)/100;
   u.orders=u.orders||[];
   const oidPF=newId();
   u.orders.push({id:oidPF,date:stamp(),brand:String(b.brand||''),slug:String(b.slug||''),restaurant:md.restaurant,street:md.street||'',city:String(b.city||''),items:(b.items||[]).map(function(it){return {n:it.n,qty:it.qty,mods:it.mods||[]};}),total:0,url:'/co/'+String(b.city||'co')+'/'+String(b.brand||'')+'/'+String(b.slug||'')});
@@ -1147,6 +1168,7 @@ async function placeFree(env,b,u){
   const cbRate=isPremium(b.brand,md.restaurant)?(u&&u.plus?0.03:0.02):(u&&u.plus?0.02:0.01);
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
+  await refReward(env,u);if(u.refPaid)await putUser(env,u);
   try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
   return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
 }

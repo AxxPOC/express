@@ -51,6 +51,7 @@ main{max-width:640px;margin:0 auto;padding:18px 18px 60px}
 <script src="/accounts.js?v=2" defer></script>
 <script>
 (function(){
+try{var _q=new URLSearchParams(location.search),_r=_q.get('ref');if(_r){try{localStorage.setItem('axxref',_r);}catch(e){}_q.delete('ref');var _ns=location.pathname+(_q.toString()?'?'+_q.toString():'')+location.hash;try{history.replaceState(null,'',_ns);}catch(e){}}}catch(e){}
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function money(n){n=Number(n)||0;return '$'+n.toFixed(2);}
@@ -152,7 +153,10 @@ function walletDraw(res){
  h+='<p class="adsub">Top-ups earn a 5% bonus credit: +$20 loads $21.00.</p>';
  h+='<p class="adsub">'+((window.AXA&&AXA.me&&AXA.me.plus)?'Every order earns 1% extra cash back as an Express+ member (2% standard, 3% at premium locations)':'Every order earns 1% cash back (2% at premium locations)')+', added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
  var rc=(window.AXA&&AXA.me&&AXA.me.refc)||'';
- h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get 10% off their first order, you earn 5% back when they order.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">'+(rc?esc(rc):'<span class="adsub">making your code\u2026</span>')+'</span>'+(rc?' <button class="unfav" id="refcopy">Copy</button>':'')+'</div>';
+ var rlink=rc?'https://express.axxpoc.com/?ref='+encodeURIComponent(rc):'';
+ var refs=(window.AXA&&AXA.me&&AXA.me.refs)||[];
+ var rpend=refs.filter(function(r){return !r.paid;}).length,rdone=refs.length-rpend;
+ h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get $5 credit when they join with your link, and you get $5 once they have spent $15.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:0.5px;font-size:12px">'+(rlink?esc(rlink):'<span class="adsub">making your link\u2026</span>')+'</span>'+(rlink?' <button class="unfav" id="refcopy">Copy link</button>':'')+(refs.length?'<br><span class="adsub">'+refs.length+' friend'+(refs.length===1?' has':'s have')+' joined'+(rpend?' \u00b7 $'+(rpend*5)+' pending':'')+(rdone?' \u00b7 $'+(rdone*5)+' earned':'')+'</span>':'')+'</div>';
   var widnow=(window.AXA&&AXA.me&&AXA.me.wid)||'';
  h+='<div class="orcard" style="margin-top:10px"><b>Wallet ID</b><br><span class="adsub">Give this ID to support if you ever need help with your balance.</span><br><span id="widval" style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022</span> <button class="unfav" id="widshow">Show</button></div>';
 h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
@@ -185,7 +189,7 @@ h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift car
  var bg=document.getElementById('buygc');
  if(bg)bg.onclick=function(){var f=document.getElementById('gcform');f.style.display=(f.style.display==='none'?'block':'none');};
  var rc=document.getElementById('refcopy');
- if(rc)rc.onclick=function(){var t=(window.AXA&&AXA.me&&AXA.me.refc)||'';if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){rc.textContent='Copied';setTimeout(function(){rc.textContent='Copy';},1500);});};
+ if(rc)rc.onclick=function(){var t='';try{t='https://express.axxpoc.com/?ref='+encodeURIComponent((window.AXA&&AXA.me&&AXA.me.refc)||'');}catch(e){}if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){rc.textContent='Copied';setTimeout(function(){rc.textContent='Copy link';},1500);});};
  if(window.AXA&&AXA.me&&!AXA.me.refc)api('/api/myref',{}).then(function(r){if(r.ok&&r.j&&r.j.ok&&r.j.code){AXA.me.refc=r.j.code;AXA.save();draw();}}).catch(function(){});
  var gg=document.getElementById('gcgo');
  if(gg)gg.onclick=function(){
@@ -243,7 +247,7 @@ function drawOut(){
  h+='<div class="tabs"><button data-v="signin" class="'+(view==='signin'?'on':'')+'">Sign in</button><button data-v="signup" class="'+(view==='signup'?'on':'')+'">Create account</button></div>';
  h+='<div class="f"><label>Email</label><input id="axx-em" type="email" autocomplete="email" placeholder="you@example.com"></div>';
  h+='<div class="f"><label>Password</label><input id="axx-pw" type="password" autocomplete="current-password"></div>';
- if(view==='signup'){h+='<div class="f"><label>Name (optional)</label><input id="axx-nm" autocomplete="name"></div><div class="f"><label>Phone (optional)</label><input id="axx-ph" type="tel" autocomplete="tel"></div><div class="f"><label>Friend\u2019s referral code (optional)</label><input id="axx-ref" placeholder="AXX-XXXX-XXXX"></div>';}
+ if(view==='signup'){h+='<div class="f"><label>Name (optional)</label><input id="axx-nm" autocomplete="name"></div><div class="f"><label>Phone (optional)</label><input id="axx-ph" type="tel" autocomplete="tel"></div><div class="f"><label>Friend\u2019s referral code (optional)</label><input id="axx-ref" placeholder="AXX-XXXX-XXXX" value="'+esc((function(){try{return localStorage.getItem('axxref')||'';}catch(e){return '';}})())+'"></div>';}
  h+='<div class="err" id="axx-err"></div><button class="go" id="axx-go">'+(view==='signup'?'Create account':'Sign in')+'</button>';
  h+='<ul class="ben"><li>Save favorite restaurants and stores</li><li>Keep delivery addresses ready</li><li>Reorder past orders in one tap</li></ul>';
  h+='<p class="muted">Want to drive for Axx Express? <a href="/driver.html">Apply here</a>.</p>';
@@ -259,7 +263,7 @@ function drawOut(){
   var body={email:em,password:pw};
   if(view==='signup'){var nb=document.getElementById('axx-nm'),pb=document.getElementById('axx-ph'),rb=document.getElementById('axx-ref');body.name=nb?nb.value:'';body.phone=pb?pb.value:'';if(rb&&rb.value.trim())body.ref=rb.value.trim();}
   api(view==='signup'?'/api/signup':'/api/login',body).then(function(res){
-   if(res.ok&&res.j&&res.j.ok){AXA.tok=res.j.token;AXA.me=res.j;AXA.save();draw();}
+   if(res.ok&&res.j&&res.j.ok){try{localStorage.removeItem('axxref');}catch(e){}AXA.tok=res.j.token;AXA.me=res.j;AXA.save();draw();}
    else{go.disabled=false;go.textContent=view==='signup'?'Create account':'Sign in';er.textContent=(res.j&&res.j.error)||'Something went wrong. Try again.';}
   }).catch(function(){go.disabled=false;go.textContent=view==='signup'?'Create account':'Sign in';er.textContent='Connection problem. Try again.';});
  };
