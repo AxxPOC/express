@@ -768,17 +768,23 @@ async function accountsApi(request,env,url){
     const ph=String(a.body.phone||'').trim().slice(0,30);
     const veh=String(a.body.vehicle||'').trim().slice(0,80);
     const ar=String(a.body.areas||'Colorado Springs, CO').trim().slice(0,200);
+    const lic=String(a.body.lic||'');
+    const prof=String(a.body.prof||'');
     if(!ph)return json({error:'Enter a phone number'},400);
     if(!veh)return json({error:'Tell us about your vehicle'},400);
+    if(lic.indexOf('data:image/')!==0||lic.length>700000)return json({error:'Add a clear photo of your driver\u2019s license'},400);
+    if(prof.indexOf('data:image/')!==0||prof.length>70000)return json({error:'Add a profile photo of yourself'},400);
     let d=await getDrv(env,u.e);
     const wasNew=!d;
     if(!d)d={e:u.e,n:u.n||'',applied:stamp()};
     d.n=u.n||d.n||'';d.ph=ph;d.veh=veh;d.areas=ar;
     if(d.status!=='approved'&&d.status!=='denied')d.status='pending';
-    d.appliedAt=stamp();
+    d.appliedAt=stamp();d.lic=1;d.prof=1;
+    try{await env.ACCOUNTS.put('dlic:'+u.e,lic);}catch(e){}
+    try{await env.ACCOUNTS.put('dprof:'+u.e,prof);}catch(e){}
     await putDrv(env,d);
     if(wasNew||d.status==='pending'){
-      try{await mailDispatch(env,{'_subject':'New Axx Express driver application - '+(d.n||u.e),'_template':'table','_captcha':'false','Name':d.n||u.e,'Email':u.e,'Phone':ph,'Vehicle':veh,'Areas':ar,'Account':'#'+(u.an||''),'Applied':stamp()});}catch(e){}
+      try{await mailDispatch(env,{'_subject':'New Axx Express driver application - '+(d.n||u.e),'_template':'table','_captcha':'false','Name':d.n||u.e,'Email':u.e,'Phone':ph,'Vehicle':veh,'Areas':ar,'Account':'#'+(u.an||''),'ID photos':'License and profile photo on file','Applied':stamp()});}catch(e){}
     }
     return json({ok:true,status:d.status});
   }
@@ -921,7 +927,7 @@ async function accountsApi(request,env,url){
     const dl=await env.ACCOUNTS.list({prefix:'drv:'});
     for(const k of dl.keys){
       const d=await getDrv(env,k.name.slice(4));if(!d)continue;
-      const rec={email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'pending',av:!!d.av,applied:d.appliedAt||'',lastSeen:d.locatMs?Math.round((Date.now()-d.locatMs)/60000)+'m ago':'',earned:Math.round((d.earned||[]).reduce(function(s,x){return s+(Number(x.amt)||0);},0)*100)/100,weekHrs:Math.round(weekMins(d)/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compMethod:d.compMethod||'',compApplied:d.compAppliedAt||''};
+      const rec={email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'pending',av:!!d.av,applied:d.appliedAt||'',lastSeen:d.locatMs?Math.round((Date.now()-d.locatMs)/60000)+'m ago':'',earned:Math.round((d.earned||[]).reduce(function(s,x){return s+(Number(x.amt)||0);},0)*100)/100,weekHrs:Math.round(weekMins(d)/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compMethod:d.compMethod||'',compApplied:d.compAppliedAt||'',lic:d.lic?1:0,prof:d.prof?1:0};
       (d.status==='approved'?out.drivers:out.apps).push(rec);
     }
     const ol=await env.ACCOUNTS.list({prefix:'off:'});
@@ -955,6 +961,14 @@ async function accountsApi(request,env,url){
       return json({ok:true,code:code,email:em,amount:tier});
     }
     return json({error:'unknown op'},400);
+  }
+  if(path==='/api/admin-dphoto'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    const em=String(a.body.email||'').toLowerCase().trim();
+    const ty=String(a.body.type||'lic');
+    if(!em||(ty!=='lic'&&ty!=='prof'))return json({error:'bad request'},400);
+    let img=null;try{img=await env.ACCOUNTS.get((ty==='lic'?'dlic:':'dprof:')+em);}catch(e){}
+    return json({ok:true,photo:img||''});
   }
   if(path==='/api/driver-help'){
     const msg=String(a.body.text||'').trim().slice(0,2000);

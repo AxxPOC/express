@@ -25,11 +25,12 @@ td:last-child{text-align:right;font-weight:600}
 .bar{height:8px;border-radius:6px;background:#1d211d;overflow:hidden;margin:6px 0}
 .bar>i{display:block;height:100%;background:var(--acc)}
 .ok{color:var(--acc)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.photoprev{margin:2px 0 10px}.photoprev img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var TOK=localStorage.getItem('axxdrv_tok')||'';
-var ME=null,POS=null,POLLT=null,BUSY=false;
+var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='';
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
@@ -70,6 +71,22 @@ function render(){
  else if(ME.status==='denied'){h='<div class=card><h2>Application not approved</h2><div class=sub>Thanks for applying. Dispatch decided not to move forward right now.</div></div>';}
  else{h=dash();}
  $('app').innerHTML=h;
+ if($('licpick'))wireApplyPhotos();
+}
+function shrink(file,maxSide,q,cb){
+ var img=new Image();var ur=URL.createObjectURL(file);
+ img.onload=function(){var w=img.width,hh=img.height;var sc=Math.min(1,maxSide/Math.max(w,hh));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(hh*sc));var cx=c.getContext('2d');cx.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(ur);cb(c.toDataURL('image/jpeg',q));};
+ img.onerror=function(){cb(null);};
+ img.src=ur;
+}
+function wireApplyPhotos(){
+ var mk=function(btnId,prevId,maxSide,q,setv){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;$(prevId).innerHTML='';shrink(f,maxSide,q,function(d){if(!d){$(prevId).innerHTML='<span class=bad>Could not read that photo, try another</span>';setv('');return;}setv(d);$(prevId).innerHTML='<img src="'+d+'" alt="Photo preview">';});};
+  $(btnId).onclick=function(){inp.click();};
+ };
+ mk('licpick','licprev',1100,0.72,function(d){LIC=d;});
+ mk('profpick','profprev',320,0.8,function(d){PROF=d;});
 }
 function hero(){
  return '<h1>Axx Express Driver</h1><div class=card>'
@@ -86,12 +103,19 @@ function applyForm(){
  +'<label>Phone number</label><input id=aph type=tel>'
  +'<label>Vehicle</label><select id=av><option>Own car</option><option>SUV</option><option>Pickup truck</option><option>Van</option><option>Motorcycle / scooter</option></select>'
  +'<label>Areas you can cover</label><input id=aa value="Colorado Springs, CO">'
+ +'<label>Photo of your driver\u2019s license <span class=bad>required</span> \u2014 used for identity verification</label>'
+ +'<div id=licpick class=btn style="padding:10px;font-size:14px">Add license photo</div><div id=licprev class=photoprev></div>'
+ +'<label>Profile photo of you <span class=bad>required</span> \u2014 shown on your driver account</label>'
+ +'<div id=profpick class=btn style="padding:10px;font-size:14px">Add profile photo</div><div id=profprev class=photoprev></div>'
  +'<button class="btn acc" onclick=doApply()>Submit application</button>'
  +'<div class=sub style="margin-top:8px">Applications go to Axx Express dispatch for approval.</div></div>';
 }
 function doApply(){
  var b={phone:$('aph').value.trim(),vehicle:$('av').value,areas:$('aa').value.trim()||'Colorado Springs, CO'};
  if(!b.phone){alert('Enter your phone number');return;}
+ if(!LIC){alert('Add a photo of your driver\u2019s license');return;}
+ if(!PROF){alert('Add a profile photo of yourself');return;}
+ b.lic=LIC;b.prof=PROF;
  BUSY=true;api('/api/driver-apply',b).then(function(j){BUSY=false;
   if(j&&j.ok){ME.status=j.status;render();}
   else alert((j&&j.error)||'Could not submit');

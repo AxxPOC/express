@@ -37,6 +37,7 @@ function boot(){
  });
 }
 function load(){api('/api/admin-overview').then(function(j){if(j&&j.ok){DATA=j;render();}});}
+function drvPhoto(em,ty){api('/api/admin-dphoto',{email:em,type:ty}).then(function(j){if(j&&j.ok&&j.photo){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<img src="'+j.photo+'" style="max-width:100%;max-height:85vh;border-radius:10px" alt="Driver ID photo">';d.onclick=function(){d.remove();};document.body.appendChild(d);}else alert('No photo on file');});}
 function login(){
  $('app').innerHTML='<h1>Axx Express Admin</h1><div class=card><label>Email</label><input id=le type=email><label>Password</label><input id=lp type=password><button class="btn acc" onclick=doLogin()>Sign in</button><div class=sub style="margin-top:8px">Locked to the owner account.</div></div>';
 }
@@ -65,7 +66,7 @@ function render(){
  var apps=DATA.apps||[];
  h+='<div class=card><h2>Driver applications ('+apps.length+')</h2>';
  if(!apps.length)h+='<div class=sub>No applications waiting.</div>';
- apps.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class=mono>'+esc(d.email)+'</span><div class=sub>'+esc(d.phone||'')+' \u00b7 '+esc(d.vehicle||'')+' \u00b7 '+esc(d.areas||'')+'</div><div class=mono>applied '+esc(d.applied||'')+'</div><button class="btn acc" onclick=act(\''+esc(d.email)+'\',\'approve\')>Approve</button><button class="btn deny" onclick=act(\''+esc(d.email)+'\',\'deny\')>Deny</button></div>';});
+ apps.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class=mono>'+esc(d.email)+'</span><div class=sub>'+esc(d.phone||'')+' \u00b7 '+esc(d.vehicle||'')+' \u00b7 '+esc(d.areas||'')+'</div><div class=mono>applied '+esc(d.applied||'')+'</div><button class=btn style="width:auto;padding:8px 12px" onclick=drvPhoto(\''+esc(d.email)+'\',\'lic\')>View license</button><button class=btn style="width:auto;padding:8px 12px;margin-left:6px" onclick=drvPhoto(\''+esc(d.email)+'\',\'prof\')>View photo</button><button class="btn acc" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'approve\')>Approve</button><button class="btn deny" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'deny\')>Deny</button></div>';});
  h+='</div>';
  var dr=DATA.drivers||[];
  h+='<div class=card><h2>Drivers ('+dr.length+')</h2>';
