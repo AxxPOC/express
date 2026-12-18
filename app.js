@@ -317,7 +317,7 @@ function renderCart(st,open){
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
   if(window.AXA&&AXA.tok)h+='<label id="balrow" style="display:none;gap:8px;align-items:center;font-size:13px;color:#9aa39a;margin:2px 0 8px"><input type="checkbox" id="f-usebal" style="width:auto"> <span id="baltext">Use my account balance</span></label>';
- h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. '+((window.AXA&&AXA.me&&AXA.me.plus)?'An 8% service fee applies':'A 10% service fee applies')+', and a $5.00 small-order fee is added to orders under $15.'</div>';
+ h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. '+((window.AXA&&AXA.me&&AXA.me.plus)?'An 8% service fee applies':'A 10% service fee applies')+', and a $5.00 small-order fee is added to orders under $15.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
