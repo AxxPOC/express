@@ -59,6 +59,7 @@ var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
 var FORMSPREE_ENDPOINT='';
 var ORDER_PHONE='+1 719-425-5297';
 var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
+(function(){var t=document.createElement('script');t.src='/accounts.js?v=1';t.defer=true;document.head.appendChild(t);})();
 
 var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
@@ -300,11 +301,17 @@ function renderCart(st,open){
   h+='</div>';
   h+='<div class="form" id="ckform">';
   h+='<h3 class="sect">Delivery details</h3>';
+  var ME=(window.AXA&&AXA.me)||null;var ADS=ME?((ME.addresses)||[]):[];
+  if(ADS.length){h+='<div class="frow"><label>Saved addresses</label><select id="f-saved" style="width:100%;background:#1d211b;border:1px solid #333b2b;color:#e7eae3;border-radius:10px;padding:10px 12px;font-size:15px"><option value="">Choose a saved address…</option>';
+   for(var ai=0;ai<ADS.length;ai++){var A0=ADS[ai];h+='<option value="'+ai+'">'+(A0.label?A0.label+' · ':'')+A0.street+', '+A0.city+' '+A0.zip+'</option>';}
+   h+='</select></div>';}
   h+='<div class="frow"><label>Name</label><input id="f-name" autocomplete="name" placeholder="Your name"></div>';
   h+='<div class="frow"><label>Phone</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="(719) 555-0123"></div>';
   h+='<div class="frow"><label>Street address</label><input id="f-addr" autocomplete="street-address" placeholder="123 Example St"></div>';
   h+='<div class="frow2"><div><label>Apt / unit</label><input id="f-apt" placeholder="Optional"></div><div><label>City</label><input id="f-city" value="Colorado Springs"></div><div><label>ZIP</label><input id="f-zip" inputmode="numeric" placeholder="80900"></div></div>';
   h+='<div class="frow"><label>Food requests / delivery instructions</label><textarea id="f-notes" rows="2" placeholder="Orders are left at the provided address\u2019s front porch unless specified."></textarea></div>';
+  if(ME)h+='<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#9aa39a;margin:2px 0 8px"><input type="checkbox" id="f-saveaddr" style="width:auto"> Save this address to my account</label>';
+  else h+='<div style="font-size:13px;color:#9aa39a;margin:2px 0 8px"><a href="#" id="f-signin" style="color:#a3e635">Sign in</a> to save addresses and reorder in one tap.</div>';
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
   h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. A 10% service fee applies, and a $5.00 small-order fee is added to orders under $15.</div>';
@@ -343,6 +350,13 @@ function bindCart(st,open){
   clearTimeout(tm);var v=addr.value;geo=null;
   tm=setTimeout(function(){if(v.trim().length>=8){geocode(v);}},700);
  });
+ var sv=document.getElementById('f-saved');
+ if(sv)sv.onchange=function(){var A=ADS[+sv.value];if(!A)return;
+  var n=document.getElementById('f-name'),p2=document.getElementById('f-phone'),a2=document.getElementById('f-addr'),ap2=document.getElementById('f-apt'),c2=document.getElementById('f-city'),z2=document.getElementById('f-zip'),nt=document.getElementById('f-notes');
+  if(n&&!n.value&&ME&&ME.name)n.value=ME.name;if(p2&&!p2.value&&ME&&ME.phone)p2.value=ME.phone;
+  if(a2){a2.value=A.street;geocode(A.street);}if(ap2)ap2.value=A.apt||'';if(c2)c2.value=A.city||'Colorado Springs';if(z2)z2.value=A.zip||'';if(nt&&!nt.value)nt.value=A.notes||'';
+ };
+ var sl=document.getElementById('f-signin');if(sl)sl.onclick=function(e){e.preventDefault();if(window.AXA&&AXA.openModal)AXA.openModal();};
  $('#c-place').onclick=function(){placeOrder();};
 }
 function placeOrder(){
@@ -372,7 +386,7 @@ function placeOrder(){
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT'
  };
  var subj='Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')';
- function ofinish(){VIEW='done';window.scrollTo(0,0);render();}
+ function ofinish(){try{var cb=document.getElementById('f-saveaddr');if(cb&&cb.checked&&window.AXA&&AXA.tok){AXA.api('/api/addr',{a:{label:'',street:addr,apt:apt,city:city,zip:zip,notes:notes}}).then(function(r2){if(r2.ok&&r2.j&&r2.j.ok){AXA.me.addresses=r2.j.addresses;AXA.save();}});}}catch(e){}VIEW='done';window.scrollTo(0,0);render();}
  function ofail(msg){btn.disabled=false;btn.textContent=msg;}
  function opost(url,body){
   var req=fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
@@ -391,7 +405,8 @@ function placeOrder(){
    brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,
    base:d.base,miles:d.cust,leg1:0,
    customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},
-   items:items
+   items:items,
+   acct:(window.AXA&&AXA.tok)?AXA.tok:undefined
   }).then(function(res){
    if(res.ok&&res.j&&res.j.url){btn.textContent='Opening secure checkout\u2026';location.href=res.j.url;return new Promise(function(){});}
    throw new Error('pay');
@@ -413,6 +428,28 @@ function renderDone(){
  return h;
 }
 
+function applyReorder(ord){
+ if(!ord||!MENU||!MENU.cats)return;
+ var added=0;
+ for(var i=0;i<(ord.items||[]).length;i++){
+  var it=ord.items[i],mi=null;
+  for(var c=0;c<MENU.cats.length&&!mi;c++){var arr=MENU.cats[c].items||[];for(var x=0;x<arr.length;x++)if(arr[x].n===it.n){mi=arr[x];break;}}
+  if(!mi)continue;
+  var mods=[];
+  for(var g=0;g<(it.mods||[]).length;g++){
+   var names=it.mods[g].sel||[];if(!names.length)continue;
+   var sel=[];
+   for(var y=0;y<names.length;y++){
+    var on=names[y],found=null;
+    for(var m2=0;m2<(mi.mods||[]).length&&!found;m2++){var opts=mi.mods[m2].opts||[];for(var o2=0;o2<opts.length;o2++)if(opts[o2].n===on){found={n:opts[o2].n,p:opts[o2].p};break;}}
+    if(found)sel.push(found);
+   }
+   if(sel.length)mods.push({sel:sel});
+  }
+  try{addToCart(mi,mods,it.qty||1);added++;}catch(e){}
+ }
+ if(added){VIEW='cart';}
+}
 function boot(locs){
  var path=window.location.pathname.replace(/\/+$/,'');
  if(/[?&]canceled=1/.test(location.search)){
@@ -435,6 +472,13 @@ function boot(locs){
  fetch('/menu-'+(LOC.menu||brand)+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){if(mj.brand==='taco-bell'){BF={s:7*60+30,eWd:11*60,eWe:11*60};}
 if(mj.brand==='wendys'){BF={s:9*60,eWd:10*60+30,eWe:10*60+30};}
   MENU=mj;VIEW='menu';
+  try{
+    var ro=null;
+    try{ro=JSON.parse(sessionStorage.getItem('axxreorder')||'null');}catch(e){}
+    if(ro){sessionStorage.removeItem('axxreorder');}
+    document.addEventListener('axx:reorder',function(ev){if(ev&&ev.detail)applyReorder(ev.detail);});
+    if(ro)applyReorder(ro);
+  }catch(e){}
   var bf0=bfastWindow(new Date());
   for(var ti=0;ti<MENU.cats.length;ti++){if(catAvail(MENU.cats[ti],bf0)){tab=ti;break;}}
   render();

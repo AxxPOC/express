@@ -275,5 +275,6 @@ var CHANGELOG=[{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx
 <script>
 fetch('verses.json?v=1').then(function(r){return r.json()}).then(function(v){var keys=Object.keys(v);if(!keys.length)return;var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/864e5);var ref=keys[doy%keys.length];document.getElementById('vtext').textContent=v[ref];document.getElementById('vref').textContent=ref+' (NLT)';document.getElementById('verse').hidden=false;}).catch(function(){});
 </script>
+<script src="/accounts.js?v=1" defer></script>
 </body>
 </html>
