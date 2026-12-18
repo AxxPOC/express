@@ -2622,7 +2622,7 @@
   "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
   "slug": "garden-of-the-gods-rusina",
   "cat": "food",
-  "tier": "standard",
+  "tier": "premium",
   "lat": 38.896276,
   "lng": -104.8315489
  },
@@ -2637,7 +2637,7 @@
   "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
   "slug": "constitution-new-center-point",
   "cat": "food",
-  "tier": "standard",
+  "tier": "premium",
   "lat": 38.8722919,
   "lng": -104.716503
  },
@@ -2652,7 +2652,7 @@
   "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
   "slug": "interquest-voyager",
   "cat": "food",
-  "tier": "standard",
+  "tier": "premium",
   "lat": 38.9901286,
   "lng": -104.7973929
  },
