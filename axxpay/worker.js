@@ -351,6 +351,48 @@ async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await e
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
 function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
+async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{return !!(await env.ACCOUNTS.get(frKey(x,y)));}catch(e){return false;}}
+async function friendViews(env,u){
+  const an=u.an||'';
+  const out={friends:(u.friends||[]).slice(),fin:(u.fin||[]).slice(),fout:(u.fout||[]).slice(),sin:(u.sin||[]).slice()};
+  if(!an||!env.ACCOUNTS)return out;
+  const have={},hq={},ho={},hs={};
+  out.friends.forEach(function(f){have[f.an]=1;});
+  out.fin.forEach(function(f){hq[f.an]=1;});
+  out.fout.forEach(function(f){ho[f.an]=1;});
+  out.sin.forEach(function(f){hs[f.an]=1;});
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'fr:'+an+'_'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',3);if(i<0)continue;
+      const me=nm.slice(3,i),other=nm.slice(i+1);
+      if(me!==an||have[other])continue;
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      out.friends.push({an:other,n:v.n||'friend'});have[other]=1;
+    }
+  }catch(e){}
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'frq:'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',4);if(i<0)continue;
+      const to=nm.slice(4,i),from=nm.slice(i+1);
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      if(to===an&&!hq[from]){out.fin.push({an:from,n:v.n||'friend',at:v.at});hq[from]=1;}
+      if(from===an&&!ho[to]){out.fout.push({an:to,n:v.n||'friend',at:v.at});ho[to]=1;}
+    }
+  }catch(e){}
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'srq:'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',4);if(i<0)continue;
+      const to=nm.slice(4,i),from=nm.slice(i+1);
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      if(to===an&&!hs[from]){out.sin.push({an:from,n:v.n||'friend',from:v.from||'',amt:v.amt,note:v.note||'',at:v.at});hs[from]=1;}
+    }
+  }catch(e){}
+  return out;
+}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
   const tok=String(b.token||'');
@@ -405,7 +447,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);return json({ok:true,...pubUser(u)});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);const v=await friendViews(env,u);const p=pubUser(u);p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
@@ -457,51 +499,66 @@ async function accountsApi(request,env,url){
   }
   if(path==='/api/friends'){
     if(!u.an)await ensureAn(env,u);
-    return json({ok:true,an:u.an,friends:(u.friends||[]),fin:(u.fin||[]),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),bal:Number(u.bal)||0});
+    const v=await friendViews(env,u);
+    return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:v.fout.map(function(f){return {an:f.an,n:f.n};}),bal:Number(u.bal)||0});
   }
   if(path==='/api/friend-req'){
     if(!u.an)await ensureAn(env,u);
     const want=String(a.body.an||'').trim();
     if(!/^\d{6}$/.test(want))return json({error:'Enter a 6-digit account number'},400);
     if(want===u.an)return json({error:'That is your own account number'},400);
-    if((u.friends||[]).some(function(f){return f.an===want;}))return json({error:'You are already friends'},400);
+    if((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want))return json({error:'You are already friends'},400);
     const em=await env.ACCOUNTS.get('an:'+want);
     const t=em?await getUser(env,em):null;
     if(!t)return json({error:'No account with that number'},404);
-    if((t.fin||[]).some(function(f){return f.an===u.an;}))return json({error:'Request already pending'},400);
+    if(await env.ACCOUNTS.get('frq:'+want+'_'+u.an)||(t.fin||[]).some(function(f){return f.an===u.an;}))return json({error:'Request already pending'},400);
+    try{await env.ACCOUNTS.put('frq:'+want+'_'+u.an,JSON.stringify({n:u.n||'friend',at:stamp()}));}catch(e){}
     u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});u.fout.push({an:want,n:t.n||'friend',at:stamp()});
     if(u.fout.length>20)u.fout=u.fout.slice(-20);
     await putUser(env,u);
-    t.fin=(t.fin||[]).filter(function(f){return f.an!==u.an;});t.fin.push({an:u.an,n:u.n||'friend',from:u.e,at:stamp()});
-    if(t.fin.length>20)t.fin=t.fin.slice(-20);
-    await putUser(env,t);
+    if(t.an===want){t.fin=(t.fin||[]).filter(function(f){return f.an!==u.an;});t.fin.push({an:u.an,n:u.n||'friend',from:u.e,at:stamp()});
+      if(t.fin.length>20)t.fin=t.fin.slice(-20);
+      await putUser(env,t);}
     return json({ok:true});
   }
   if(path==='/api/friend-resp'){
     const want=String(a.body.an||'').trim();
+    const fk=u.an?('frq:'+u.an+'_'+want):null;
+    const frqRaw=fk?await env.ACCOUNTS.get(fk):null;
     const rq=(u.fin||[]).find(function(f){return f.an===want&&f.amt===undefined;});
-    if(!rq)return json({error:'No friend request from that account'},404);
-    u.fin=(u.fin||[]).filter(function(f){return !(f.an===want&&f.amt===undefined);});
+    if(!frqRaw&&!rq)return json({error:'No friend request from that account'},404);
+    let rinfo={};try{rinfo=JSON.parse(frqRaw||'{}');}catch(e){}
+    const fromEmail=(rq&&rq.from)?rq.from:(await env.ACCOUNTS.get('an:'+want));
     if(a.body.accept){
-      const t=await getUser(env,rq.from);
-      if(t){
-        u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});u.friends.push({an:want,n:rq.n});
-        t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.friends.push({an:u.an,n:u.n||'friend'});
-        t.fout=(t.fout||[]).filter(function(f){return f.an!==want;});
-        await putUser(env,t);
+      if(u.an){
+        const lo=u.an<want?u.an:want, hi=u.an<want?want:u.an;
+        const now=stamp();
+        try{await env.ACCOUNTS.put('fr:'+lo+'_'+hi,JSON.stringify({n:(lo===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
+        try{await env.ACCOUNTS.put('fr:'+hi+'_'+lo,JSON.stringify({n:(hi===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
+        u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});u.friends.push({an:want,n:rinfo.n||(rq&&rq.n)||'friend'});
       }
+      if(fromEmail){let t=await getUser(env,fromEmail);
+        if(t&&(!t.an||t.an!==want))t=await getUser(env,fromEmail);
+        if(t&&t.an===want){t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.friends.push({an:u.an,n:u.n||'friend'});t.fout=(t.fout||[]).filter(function(f){return f.an!==want;});await putUser(env,t);}}
     }
+    if(fk)try{await env.ACCOUNTS.delete(fk);}catch(e){}
+    u.fin=(u.fin||[]).filter(function(f){return !(f.an===want&&f.amt===undefined);});
     await putUser(env,u);
     return json({ok:true});
   }
   if(path==='/api/friend-del'){
     const want=String(a.body.an||'').trim();
+    if(u.an){
+      try{await env.ACCOUNTS.delete(frKey(u.an,want));}catch(e){}
+      try{await env.ACCOUNTS.delete('frq:'+want+'_'+u.an);}catch(e){}
+      try{await env.ACCOUNTS.delete('frq:'+u.an+'_'+want);}catch(e){}
+    }
     u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});
     u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});
     await putUser(env,u);
     const em=await env.ACCOUNTS.get('an:'+want);
     const t=em?await getUser(env,em):null;
-    if(t){t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.fout=(t.fout||[]).filter(function(f){return f.an!==u.an;});await putUser(env,t);}
+    if(t&&t.an===want){t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.fout=(t.fout||[]).filter(function(f){return f.an!==u.an;});await putUser(env,t);}
     return json({ok:true});
   }
   if(path==='/api/send-bal'){
@@ -510,11 +567,12 @@ async function accountsApi(request,env,url){
     const note=String(a.body.note||'').trim().slice(0,120);
     if(!/^\d{6}$/.test(want))return json({error:'Pick a friend to send to'},400);
     if(!(amt>=1&&amt<=500))return json({error:'Send between $1 and $500'},400);
-    if(!((u.friends||[]).some(function(f){return f.an===want;})))return json({error:'You can only send to friends'},400);
+    if(!((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want)))return json({error:'You can only send to friends'},400);
     if(amt>(Number(u.bal)||0)+1e-9)return json({error:'Not enough balance'},402);
     const em=await env.ACCOUNTS.get('an:'+want);
-    const t=em?await getUser(env,em):null;
+    let t=em?await getUser(env,em):null;
     if(!t)return json({error:'Friend account not found'},404);
+    if(!t.an||t.an!==want){const t2=await getUser(env,em);if(t2&&t2.an===want)t=t2;}
     u.bal=Math.round(((Number(u.bal)||0)-amt)*100)/100;led(u,-amt,'Sent to '+(t.n||'friend')+' #'+want+(note?' — '+note:''));
     await putUser(env,u);
     t.bal=Math.round(((Number(t.bal)||0)+amt)*100)/100;led(t,amt,'From '+(u.n||'friend')+' #'+(u.an||'')+(note?' — '+note:''));
@@ -527,31 +585,38 @@ async function accountsApi(request,env,url){
     const note=String(a.body.note||'').trim().slice(0,120);
     if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
     if(!(amt>=1&&amt<=500))return json({error:'Request between $1 and $500'},400);
-    if(!((u.friends||[]).some(function(f){return f.an===want;})))return json({error:'Split the bill works with friends only'},400);
+    if(!((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want)))return json({error:'Split the bill works with friends only'},400);
     if(!u.an)await ensureAn(env,u);
     const em=await env.ACCOUNTS.get('an:'+want);
     const t=em?await getUser(env,em):null;
     if(!t)return json({error:'Friend account not found'},404);
-    t.sin=(t.sin||[]).filter(function(f){return f.an!==u.an;});t.sin.push({an:u.an,n:u.n||'friend',from:u.e,amt:amt,note:note,at:stamp()});
-    if(t.sin.length>20)t.sin=t.sin.slice(-20);
-    await putUser(env,t);
+    try{await env.ACCOUNTS.put('srq:'+want+'_'+u.an,JSON.stringify({amt:amt,note:note,n:u.n||'friend',from:u.e,at:stamp()}));}catch(e){}
+    if(t.an===want){t.sin=(t.sin||[]).filter(function(f){return f.an!==u.an;});t.sin.push({an:u.an,n:u.n||'friend',from:u.e,amt:amt,note:note,at:stamp()});
+      if(t.sin.length>20)t.sin=t.sin.slice(-20);
+      await putUser(env,t);}
     return json({ok:true});
   }
   if(path==='/api/split-resp'){
     const want=String(a.body.an||'').trim();
+    const sk=u.an?('srq:'+u.an+'_'+want):null;
+    const skRaw=sk?await env.ACCOUNTS.get(sk):null;
     const rq=(u.sin||[]).find(function(f){return f.an===want&&f.amt>0;});
-    if(!rq)return json({error:'No split request from that account'},404);
-    u.sin=(u.sin||[]).filter(function(f){return !(f.an===want&&f.amt>0);});
+    if(!skRaw&&!rq)return json({error:'No split request from that account'},404);
+    let rinfo={};try{rinfo=JSON.parse(skRaw||'{}');}catch(e){}
+    const amt=Math.round(Number(skRaw?rinfo.amt:(rq&&rq.amt))*100)/100;
+    const note=(skRaw?rinfo.note:(rq&&rq.note))||'';
+    const fname=(skRaw?rinfo.n:(rq&&rq.n))||'friend';
+    const fromEmail=skRaw?rinfo.from:(rq&&rq.from);
     if(a.body.accept){
-      const amt=Math.round(Number(rq.amt)*100)/100;
-      if(!(amt>=1&&amt<=(Number(u.bal)||0)+1e-9)){await putUser(env,u);return json({error:'Not enough balance to cover the split',bal:Number(u.bal)||0},402);}
-      const t=await getUser(env,rq.from);
-      if(t){
-        u.bal=Math.round(((Number(u.bal)||0)-amt)*100)/100;led(u,-amt,'Split — '+(t.n||'friend')+' #'+want+(rq.note?' — '+rq.note:''));
-        t.bal=Math.round(((Number(t.bal)||0)+amt)*100)/100;led(t,amt,'Split from '+(u.n||'friend')+' #'+(u.an||'')+(rq.note?' — '+rq.note:''));
-        await putUser(env,t);
+      if(!(amt>=1&&amt<=(Number(u.bal)||0)+1e-9))return json({error:'Not enough balance to cover the split',bal:Number(u.bal)||0},402);
+      if(fromEmail){let t=await getUser(env,fromEmail);
+        if(t&&(!t.an||t.an!==want))t=await getUser(env,fromEmail);
+        u.bal=Math.round(((Number(u.bal)||0)-amt)*100)/100;led(u,-amt,'Split — '+fname+' #'+want+(note?' — '+note:''));
+        if(t){t.bal=Math.round(((Number(t.bal)||0)+amt)*100)/100;led(t,amt,'Split from '+(u.n||'friend')+' #'+(u.an||'')+(note?' — '+note:''));await putUser(env,t);}
       }
     }
+    if(sk)try{await env.ACCOUNTS.delete(sk);}catch(e){}
+    u.sin=(u.sin||[]).filter(function(f){return !(f.an===want&&f.amt>0);});
     await putUser(env,u);
     return json({ok:true,bal:Number(u.bal)||0});
   }
