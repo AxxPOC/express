@@ -1,0 +1,4249 @@
+{
+ "brand": "jersey-mikes",
+ "name": "Jersey Mike's",
+ "cats": [
+  {
+   "name": "Deals",
+   "items": [
+    {
+     "n": "Mike's Hot Italian (Deal)",
+     "p": 10.74,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Chipotle Mayo",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cold Subs",
+   "items": [
+    {
+     "n": "#2 Jersey Shore's Favorite",
+     "p": 8.34,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -2.16
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#3 Ham and Provolone",
+     "p": 8.34,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -2.16
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#14 The Veggie",
+     "p": 8.34,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -2.16
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Green Bell Pepper",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#5 The Super Sub",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#7 Turkey and Provolone",
+     "p": 8.94,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.12
+        },
+        {
+         "n": "Giant",
+         "p": 9.96
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#10 Tuna Fish",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#6 Roast Beef and Provolone",
+     "p": 9.54,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.6
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#13 The Original Italian",
+     "p": 9.3,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.6
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#8 Club Sub",
+     "p": 9.3,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.6
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Bacon",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#9 Club Supreme",
+     "p": 9.54,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.6
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Swiss",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Bacon",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#1 BLT",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Bacon",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#4 The Number Four",
+     "p": 8.7,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.48
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#11 Stickball Special",
+     "p": 8.34,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -2.16
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#12 Cancro Special",
+     "p": 9.54,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Mini",
+         "p": -3.6
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Pepperoni",
+         "p": 1.98
+        },
+        {
+         "n": "Extra Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.38
+        },
+        {
+         "n": "Extra Meat",
+         "p": 2.1
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Onions",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Red Wine Vinegar",
+         "p": 0
+        },
+        {
+         "n": "Olive Oil Blend",
+         "p": 0
+        },
+        {
+         "n": "Oregano",
+         "p": 0
+        },
+        {
+         "n": "Salt",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Dill Pickles",
+         "p": 0
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0
+        },
+        {
+         "n": "Spicy Brown Mustard",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hot Subs",
+   "items": [
+    {
+     "n": "Mike's Hot Italian",
+     "p": 10.74,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.6
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "Provolone",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Hot Chopped Pepper Relish",
+         "p": 0
+        },
+        {
+         "n": "Chipotle Mayo",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#16 Mike's Chicken Philly",
+     "p": 11.94,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.2
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#42 Chipotle Chicken Cheese Steak",
+     "p": 12.18,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.08
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Chipotle Mayo",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#55 Big Kahuna Chicken Cheese Steak",
+     "p": 12.54,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.8
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0
+        },
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#26 Bacon Ranch Chicken Cheese Steak",
+     "p": 12.3,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.2
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Bacon",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#31 California Chicken Cheese Steak",
+     "p": 11.94,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.2
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#44 Buffalo Chicken Cheese Steak",
+     "p": 12.3,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.2
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomatoes",
+         "p": 0
+        },
+        {
+         "n": "Blue Cheese",
+         "p": 0
+        },
+        {
+         "n": "Buffalo Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#17 Mike's Famous Philly",
+     "p": 12.3,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.96
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#43 Chipotle Cheese Steak",
+     "p": 12.54,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.84
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Chipotle Mayo",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#56 Big Kahuna Cheese Steak",
+     "p": 12.9,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 10.56
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "White American Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mike's Way",
+       "opts": [
+        {
+         "n": "Add Mike's Way",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Toppings",
+       "opts": [
+        {
+         "n": "Jalape\u00f1o Peppers",
+         "p": 0
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0
+        },
+        {
+         "n": "Red/Green Pepper Strips",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "#19 BBQ Beef",
+     "p": 12.9,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 9.84
+        },
+        {
+         "n": "Wrap",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bread",
+       "opts": [
+        {
+         "n": "White Bread",
+         "p": 0
+        },
+        {
+         "n": "Wheat Bread",
+         "p": 0
+        },
+        {
+         "n": "Rosemary Parmesan Bread",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bread",
+         "p": 2.58
+        }
+       ]
+      },
+      {
+       "name": "Add-Ons",
+       "opts": [
+        {
+         "n": "Extra Bacon",
+         "p": 2.58
+        },
+        {
+         "n": "Extra Cheese",
+         "p": 1.86
+        },
+        {
+         "n": "Extra Meat",
+         "p": 3.54
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sides, Drinks & Desserts",
+   "items": [
+    {
+     "n": "20oz Bottled Soda & Chips",
+     "p": 5.51,
+     "mods": []
+    },
+    {
+     "n": "20oz Bottled Water & Chips",
+     "p": 5.27,
+     "mods": []
+    },
+    {
+     "n": "Pureleaf Tea & Chips",
+     "p": 5.27,
+     "mods": []
+    },
+    {
+     "n": "Regular Drink & Chips",
+     "p": 5.15,
+     "mods": []
+    },
+    {
+     "n": "Giant Drink & Chips",
+     "p": 5.39,
+     "mods": []
+    },
+    {
+     "n": "Chips",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Miss Vickie's Sea Salt & Vinegar",
+         "p": 0
+        },
+        {
+         "n": "SunChips Original",
+         "p": 0
+        },
+        {
+         "n": "SunChips Harvest Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Doritos Cool Ranch",
+         "p": 0
+        },
+        {
+         "n": "Doritos Nacho",
+         "p": 0
+        },
+        {
+         "n": "Lays Classic",
+         "p": 0
+        },
+        {
+         "n": "Miss Vickie's Jalape\u00f1o",
+         "p": 0
+        },
+        {
+         "n": "Miss Vickie's Sea Salt",
+         "p": 0
+        },
+        {
+         "n": "Miss Vickie's BBQ",
+         "p": 0
+        },
+        {
+         "n": "Lays BBQ",
+         "p": 0
+        },
+        {
+         "n": "Lays Sour Cream and Onion",
+         "p": 0
+        },
+        {
+         "n": "Cheetos",
+         "p": 0
+        },
+        {
+         "n": "Miss Vickie's Spicy Dill Pickle",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fountain Drink",
+     "p": 3.59,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Giant",
+         "p": 0.24
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Dr. Pepper",
+         "p": 0
+        },
+        {
+         "n": "Diet Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Mt. Dew",
+         "p": 0
+        },
+        {
+         "n": "Pink Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Wild Cherry Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Diet Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Tropicana Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "Sobe Yumberry Pomegranate",
+         "p": 0
+        },
+        {
+         "n": "Classic Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Agave Vanilla Cream",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0
+        },
+        {
+         "n": "UnSweet Tea",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.06,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Aquafina Water",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Soda Bottle",
+     "p": 3.71,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Dole Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Diet Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Wild Cherry Pepsi",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Celsius",
+     "p": 4.07,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Peach Vibe",
+         "p": 0
+        },
+        {
+         "n": "Tropical Vibe",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Gatorade",
+     "p": 3.71,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "Orange",
+         "p": 0
+        },
+        {
+         "n": "Cool Blue",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Stubborn Soda",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Classic Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Agave Vanilla Cream",
+         "p": 0
+        },
+        {
+         "n": "Black Cherry with Tarragon",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Life WTR",
+     "p": 3.47,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Life Water",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pure Leaf Tea",
+     "p": 3.71,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Raspberry Tea",
+         "p": 0
+        },
+        {
+         "n": "Sweet Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemon Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Black Tea",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cookie",
+     "p": 2.7,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Three Pack",
+         "p": 3.6
+        },
+        {
+         "n": "Mini Pack",
+         "p": 3.72
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Chocolate Chunk Cookie",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "GF Snickerdoodle",
+     "p": 2.34,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Udis GF Snickerdoodle",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Brownie",
+     "p": 2.94,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Brownie",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kid's Meal",
+   "items": [
+    {
+     "n": "Kids Meal with Water",
+     "p": 7.14,
+     "mods": [
+      {
+       "name": "Choice",
+       "opts": [
+        {
+         "n": "Kid's Sub Ham",
+         "p": 0
+        },
+        {
+         "n": "Kid's Sub Turkey",
+         "p": 0
+        },
+        {
+         "n": "Kid's Sub Salami",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Catering",
+   "items": [
+    {
+     "n": "Subs by the Box",
+     "p": 95.94,
+     "mods": [
+      {
+       "name": "Giant Sub 1",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Giant Sub 2",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Giant Sub 3",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Giant Sub 4",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Regular Lunchbox with a Drink",
+     "p": 17.22,
+     "mods": [
+      {
+       "name": "Sub Choice",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Regular Lunchbox",
+     "p": 14.82,
+     "mods": [
+      {
+       "name": "Sub Choice",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Small Lunchbox with a Drink",
+     "p": 14.82,
+     "mods": [
+      {
+       "name": "Sub Choice",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Small Lunchbox",
+     "p": 12.42,
+     "mods": [
+      {
+       "name": "Sub Choice",
+       "opts": [
+        {
+         "n": "Jersey Shore's Favorite",
+         "p": 0
+        },
+        {
+         "n": "Ham and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Veggie",
+         "p": 0
+        },
+        {
+         "n": "The Super Sub",
+         "p": 0
+        },
+        {
+         "n": "Turkey and Provolone",
+         "p": 0
+        },
+        {
+         "n": "Tuna Fish",
+         "p": 0
+        },
+        {
+         "n": "Roast Beef and Provolone",
+         "p": 0
+        },
+        {
+         "n": "The Original Italian",
+         "p": 0
+        },
+        {
+         "n": "Club Sub",
+         "p": 0
+        },
+        {
+         "n": "Club Supreme",
+         "p": 0
+        },
+        {
+         "n": "BLT",
+         "p": 0
+        },
+        {
+         "n": "The Number Four",
+         "p": 0
+        },
+        {
+         "n": "Stickball Special",
+         "p": 0
+        },
+        {
+         "n": "Cancro Special",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cookie Platter",
+     "p": 21.54,
+     "mods": []
+    },
+    {
+     "n": "Brownie Platter",
+     "p": 19.14,
+     "mods": []
+    }
+   ]
+  }
+ ]
+}
