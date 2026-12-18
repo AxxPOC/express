@@ -277,12 +277,19 @@ document.getElementById('q').addEventListener('input',render);
 render();
 if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){userPos={lat:p.coords.latitude,lng:p.coords.longitude};render();},function(){},{timeout:8000,maximumAge:300000});}
 var APPMODE=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-var CHANGELOG=[{v:'1.1',d:'Dec 18, 2026',items:['New refresh button in the app header that reloads the restaurant list.','The install popup now shows step-by-step screenshots for iPhone, matching your iOS version.','Smarter install flow: the native install prompt opens when available, with the step guide as backup.'] },{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx Express directory, filters, sort, and delivery checkout in one tap.'] }];
+var APP_VER='1.2';
+var CHANGELOG=[{v:'1.2',d:'Dec 18, 2026',items:['The app now checks for a newer version each time it opens and reloads itself once if there is one, so fixes show up without a manual refresh.'] },{v:'1.1',d:'Dec 18, 2026',items:['New refresh button in the app header that reloads the restaurant list.','The install popup now shows step-by-step screenshots for iPhone, matching your iOS version.','Smarter install flow: the native install prompt opens when available, with the step guide as backup.'] },{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx Express directory, filters, sort, and delivery checkout in one tap.'] }];
 (function(){
  var ab=document.getElementById('appbtn'), ao=document.getElementById('appovbtn');
  if(APPMODE){ if(ab)ab.style.display='none'; ao.style.display='inline';
   var rb=document.getElementById('refbtn');
-  if(rb){rb.style.display='inline'; rb.onclick=function(){location.reload();};} } else { ao.style.display='none'; }
+  if(rb){rb.style.display='inline'; rb.onclick=function(){location.reload();};}
+  try{var seen=sessionStorage.getItem('axxvchk');
+   fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){
+    var v=j&&j.v?String(j.v):'';
+    if(v&&v!==APP_VER&&seen!==v){sessionStorage.setItem('axxvchk',v);location.replace('./?nocache='+Date.now());}
+   }).catch(function(){});
+  }catch(e){} } else { ao.style.display='none'; }
  var defInstall=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defInstall=e;});
  var iosGuide=function(major,ipad){
