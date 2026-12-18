@@ -273,7 +273,7 @@ function row(label,arr,sel,attr){
 }
 function drawFilters(){
  var f=document.getElementById('fbody');
- f.innerHTML='<div class="fsec">Type</div>'+row('',CATS,FILTER,'cat')+'<div class="fsec">Establishment</div>'+row('',[['allt','All'],['standard','Standard'],['extended','Extended prep'],['premium','Premium']],FT,'tier')+'<div class="fsec">Cuisine</div>'+row('',CUL,FC,'cui')+'<div class="fsec">Popular items</div>'+row('',ITL,FI,'item');
+ f.innerHTML='<div class="fsec">Type</div>'+row('',CATS,FILTER,'cat')+'<div class="fsec">Establishment</div>'+row('',[['allt','All'],['standard','Standard'],['extended','Plus'],['premium','Premium']],FT,'tier')+'<div class="fsec">Cuisine</div>'+row('',CUL,FC,'cui')+'<div class="fsec">Popular items</div>'+row('',ITL,FI,'item');
  var bs=f.querySelectorAll('.fbtn');
  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){
   var r=this.getAttribute('data-r'),v=this.getAttribute('data-f');
