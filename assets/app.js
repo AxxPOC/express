@@ -295,7 +295,6 @@ function renderCart(st,open){
    +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
    +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
    +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div></div>';
-  h+='<div class="paynote">After you place your order, you\u2019ll get a text with a secure payment link (sent from a no-reply number). Once payment is received, your driver is dispatched to pick up and place the order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
@@ -304,7 +303,7 @@ function renderCart(st,open){
 function feeLineHtml(t){
  var fa=document.getElementById('f-addr'),fz=document.getElementById('f-zip');
  if(fa&&fz&&isOnBase(fa.value+' '+(document.getElementById('f-city')?document.getElementById('f-city').value:''),fz.value))return '<div class="feenote warn">We\u2019re sorry for the inconvenience \u2014 Axx Express can\u2019t get on base at this time.</div>';
- if(t.d.need)return '<div class="feenote">Delivery is '+money(baseFee())+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
+ if(t.d.need)return '';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';

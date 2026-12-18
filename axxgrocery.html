@@ -277,14 +277,13 @@ function renderCart(){
   h+='<div class="frow"><label>Item requests / delivery instructions</label><textarea id="f-notes" rows="2" placeholder="Orders are left at the provided address\u2019s front porch unless specified."></textarea></div>';
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
-  h+='<div class="paynote">After you place your order, you\u2019ll get a text with a secure payment link (sent from a no-reply number). Once payment is received, your driver is dispatched to shop and deliver your order. Delivery is within '+MAX_MI+' miles of our Woodmen & Powers hub.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
  return h;
 }
 function feeLineHtml(t){
- if(t.d.need)return '<div class="feenote">Delivery is '+money(BASE_FEE)+' plus '+money(PER_MI)+' per mile from our Woodmen & Powers hub, within '+MAX_MI+' miles. Type your address to see the exact fee.</div>';
+ if(t.d.need)return '';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles from our hub \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
