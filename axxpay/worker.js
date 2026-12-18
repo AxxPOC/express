@@ -249,7 +249,7 @@ function bytesToHex(b){var s='';for(var i=0;i<b.length;i++)s+=('0'+b[i].toString
 function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||''));}
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
-async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
+async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));const ts=u.tokens||{};for(const t in ts)await env.ACCOUNTS.put('t:'+t,u.e);}
 function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',addresses:u.addrs||[],orders:u.orders||[]};}
 async function authUser(env,request){
   let b;try{b=await request.json();}catch(e){b={};}
@@ -301,7 +301,7 @@ async function accountsApi(request,env,url){
   if(a.err)return json({error:a.err},401);
   const u=a.u;
   if(path==='/api/me')return json({ok:true,...pubUser(u)});
-  if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await putUser(env,u);return json({ok:true});}
+  if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
     if(st.length<6||!/^\d{5}$/.test(zip))return json({error:'Enter a street address and ZIP'},400);
