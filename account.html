@@ -187,54 +187,22 @@ function walletDraw(res){
 function refreshMe(cb){api('/api/me',{}).then(function(r){if(r.ok&&r.j&&r.j.ok){AXA.me=r.j;AXA.save();}if(cb)cb();}).catch(function(){if(cb)cb();});}
 function drawFriends(){
  var box=document.getElementById('frbox');if(!box||!window.AXA||!AXA.me)return;
- var m=AXA.me,frs=((m.friends&&m.friends.length)?m.friends.slice():[]);
- var fin=((m.fin&&m.fin.length)?m.fin.slice():[]);
- var sin=((m.sin&&m.sin.length)?m.sin.slice():[]);
- var fout=((m.fout&&m.fout.length)?m.fout.slice():[]);
+ var m=AXA.me,sin=((m.sin&&m.sin.length)?m.sin.slice():[]),fin=((m.fin&&m.fin.length)?m.fin.slice():[]);
  var h='<p class="adsub">Your account number: <b>#'+esc(m.an||'\u2026')+'</b> &middot; friends add you with this number</p>';
- h+='<div class="f" style="display:flex;gap:8px;margin-top:8px"><input id="fr-an" inputmode="numeric" placeholder="Friend\u2019s account number" style="flex:1"><button class="reob" id="fr-add" style="flex:none">Add friend</button></div><div class="err" id="fr-err"></div>';
+ h+='<div style="margin:10px 0 4px"><a class="reob" href="/friends.html" style="display:inline-block;text-decoration:none;margin-top:0">View friends</a>'+(fin.length?' <span class="adsub" style="margin-left:8px">'+fin.length+' friend request'+(fin.length>1?'s':'')+' waiting</span>':'')+'</div>';
+ h+='<div class="err" id="fr-err"></div>';
  var i;
  for(i=0;i<sin.length;i++){var r=sin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants you to pay '+money(r.amt)+' of an order'+(r.note?' &middot; '+esc(r.note):'')+'</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Pay</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">No</button></div>';}
- for(i=0;i<fin.length;i++){var r=fin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants to be your friend</span></div><button class="unfav" data-fr-ok="'+esc(r.an)+'">Accept</button> <button class="unfav" data-fr-no="'+esc(r.an)+'">No</button></div>';}
- if(!frs.length&&!fin.length&&!fout.length&&!sin.length)h+='<p class="muted">No friends yet. Share your account number or add theirs.</p>';
- if(fout.length)h+='<p class="adsub" style="margin-top:6px">Waiting on: '+fout.map(function(f){return esc(f.n||'Friend')+' #'+esc(f.an);}).join(', ')+'</p>';
- for(i=0;i<frs.length;i++){var f=frs[i];
-  h+='<div class="frow"><div class="adtxt"><b>'+esc(f.n||'Friend')+' #'+esc(f.an)+'</b><br><span class="adsub">send money or split an order</span></div><button class="unfav" data-fr-send="'+esc(f.an)+'">Send</button> <button class="unfav" data-fr-split="'+esc(f.an)+'">Split</button> <button class="unfav" data-fr-del="'+esc(f.an)+'">Remove</button></div>';
- }
+ if(!sin.length)h+='<p class="muted">Split requests you owe will show here.</p>';
  box.innerHTML=h;
  var err=function(t){var e=document.getElementById('fr-err');if(e)e.textContent=t;};
  var done=function(){refreshMe(draw);};
- var add=document.getElementById('fr-add');
- if(add)add.onclick=function(){
-  var v=document.getElementById('fr-an').value.trim();err('');
-  if(!/^\d{6}$/.test(v)){err('Account numbers are 6 digits');return;}
-  add.disabled=true;add.textContent='Sending\u2026';
-  api('/api/friend-req',{an:v}).then(function(r){add.disabled=false;add.textContent='Add friend';if(r.ok&&r.j&&r.j.ok){done();}else err((r.j&&r.j.error)||'Could not send the request.');}).catch(function(){add.disabled=false;add.textContent='Add friend';err('Connection problem.');});
- };
- var qs=box.querySelectorAll('[data-fr-ok],[data-fr-no],[data-sp-ok],[data-sp-no],[data-fr-del],[data-fr-send],[data-fr-split]'),z;
+ var qs=box.querySelectorAll('[data-sp-ok],[data-sp-no]'),z;
  for(z=0;z<qs.length;z++)(function(b){
   b.onclick=function(){
-   var an=b.getAttribute('data-fr-ok')||b.getAttribute('data-fr-no')||b.getAttribute('data-sp-ok')||b.getAttribute('data-sp-no')||b.getAttribute('data-fr-del')||'';
-   if(b.hasAttribute('data-fr-ok'))return api('/api/friend-resp',{an:an,accept:true}).then(done);
-   if(b.hasAttribute('data-fr-no'))return api('/api/friend-resp',{an:an,accept:false}).then(done);
+   var an=b.getAttribute('data-sp-ok')||b.getAttribute('data-sp-no')||'';
    if(b.hasAttribute('data-sp-ok'))return api('/api/split-resp',{an:an,accept:true}).then(function(r){if(r.ok&&r.j&&r.j.ok){done();}else{err((r.j&&r.j.error)||'Could not pay the split.');refreshMe(draw);}}).catch(function(){err('Connection problem.');});
    if(b.hasAttribute('data-sp-no'))return api('/api/split-resp',{an:an,accept:false}).then(done);
-   if(b.hasAttribute('data-fr-del'))return api('/api/friend-del',{an:an}).then(done);
-   if(b.hasAttribute('data-fr-send')||b.hasAttribute('data-fr-split')){
-    var split=b.hasAttribute('data-fr-split');
-    var row=b.parentNode;var old=document.getElementById('fr-form');if(old)old.remove();
-    var fm=document.createElement('div');fm.id='fr-form';fm.className='f';fm.style.margin='6px 0 10px';
-    fm.innerHTML='<div style="display:flex;gap:8px"><input id="fr-amt" inputmode="decimal" placeholder="Amount ($)" style="flex:1"><input id="fr-note" placeholder="Note (optional)" style="flex:1"><button class="reob" id="fr-go" style="flex:none">'+(split?'Request':'Send')+'</button></div>';
-    row.appendChild(fm);
-    document.getElementById('fr-go').onclick=function(){
-     var amt=Math.round(Number(document.getElementById('fr-amt').value)*100)/100;
-     var note=document.getElementById('fr-note').value.trim();
-     if(!(amt>=1)){err('Enter an amount');return;}
-     err('');
-     api(split?'/api/split-req':'/api/send-bal',{an:an,amt:amt,note:note}).then(function(r){if(r.ok&&r.j&&r.j.ok){fm.remove();done();}else{err((r.j&&r.j.error)||'Could not complete.');}});
-    };
-    return;
-   }
   };
  })(qs[z]);
 }
