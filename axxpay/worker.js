@@ -352,7 +352,7 @@ async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u))
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
 function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
 function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
-async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{return !!(await env.ACCOUNTS.get(frKey(x,y)));}catch(e){return false;}}
+async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{const k=frKey(x,y);let v=await env.ACCOUNTS.get(k);if(v)return true;await new Promise(function(r){setTimeout(r,400);});v=await env.ACCOUNTS.get(k);return !!v;}catch(e){return false;}}
 async function friendViews(env,u){
   const an=u.an||'';
   const out={friends:(u.friends||[]).slice(),fin:(u.fin||[]).slice(),fout:(u.fout||[]).slice(),sin:(u.sin||[]).slice()};
