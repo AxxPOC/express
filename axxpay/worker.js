@@ -348,7 +348,7 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
   const tok=String(b.token||'');
@@ -524,7 +524,7 @@ async function accountsApi(request,env,url){
     const amt=Math.round(Number(a.body.amt)*100)/100;
     const note=String(a.body.note||'').trim().slice(0,120);
     if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
-    if(!(amt>=1))return json({error:'Enter an amount'},400);
+    if(!(amt>=1&&amt<=500))return json({error:'Request between $1 and $500'},400);
     if(!((u.friends||[]).some(function(f){return f.an===want;})))return json({error:'Split the bill works with friends only'},400);
     if(!u.an)await ensureAn(env,u);
     const em=await env.ACCOUNTS.get('an:'+want);

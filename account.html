@@ -162,16 +162,14 @@ function drawFriends(){
  var box=document.getElementById('frbox');if(!box||!window.AXA||!AXA.me)return;
  var m=AXA.me,frs=((m.friends&&m.friends.length)?m.friends.slice():[]);
  var fin=((m.fin&&m.fin.length)?m.fin.slice():[]);
+ var sin=((m.sin&&m.sin.length)?m.sin.slice():[]);
  var fout=((m.fout&&m.fout.length)?m.fout.slice():[]);
  var h='<p class="adsub">Your account number: <b>#'+esc(m.an||'\u2026')+'</b> &middot; friends add you with this number</p>';
  h+='<div class="f" style="display:flex;gap:8px;margin-top:8px"><input id="fr-an" inputmode="numeric" placeholder="Friend\u2019s account number" style="flex:1"><button class="reob" id="fr-add" style="flex:none">Add friend</button></div><div class="err" id="fr-err"></div>';
  var i;
- for(i=0;i<fin.length;i++){
-  var r=fin[i];
-  if(r.amt>0){h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants you to pay '+money(r.amt)+' of an order'+(r.note?' &middot; '+esc(r.note):'')+'</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Pay</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">No</button></div>';}
-  else{h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants to be your friend</span></div><button class="unfav" data-fr-ok="'+esc(r.an)+'">Accept</button> <button class="unfav" data-fr-no="'+esc(r.an)+'">No</button></div>';}
- }
- if(!frs.length&&!fin.length&&!fout.length)h+='<p class="muted">No friends yet. Share your account number or add theirs.</p>';
+ for(i=0;i<sin.length;i++){var r=sin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants you to pay '+money(r.amt)+' of an order'+(r.note?' &middot; '+esc(r.note):'')+'</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Pay</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">No</button></div>';}
+ for(i=0;i<fin.length;i++){var r=fin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants to be your friend</span></div><button class="unfav" data-fr-ok="'+esc(r.an)+'">Accept</button> <button class="unfav" data-fr-no="'+esc(r.an)+'">No</button></div>';}
+ if(!frs.length&&!fin.length&&!fout.length&&!sin.length)h+='<p class="muted">No friends yet. Share your account number or add theirs.</p>';
  if(fout.length)h+='<p class="adsub" style="margin-top:6px">Waiting on: '+fout.map(function(f){return esc(f.n||'Friend')+' #'+esc(f.an);}).join(', ')+'</p>';
  for(i=0;i<frs.length;i++){var f=frs[i];
   h+='<div class="frow"><div class="adtxt"><b>'+esc(f.n||'Friend')+' #'+esc(f.an)+'</b><br><span class="adsub">send money or split an order</span></div><button class="unfav" data-fr-send="'+esc(f.an)+'">Send</button> <button class="unfav" data-fr-split="'+esc(f.an)+'">Split</button> <button class="unfav" data-fr-del="'+esc(f.an)+'">Remove</button></div>';
