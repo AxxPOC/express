@@ -1,0 +1,817 @@
+{
+  "brand": "popeyes",
+  "name": "Popeyes",
+  "cats": [
+    {
+      "name": "Chicken Sandwiches",
+      "items": [
+        {
+          "n": "Classic Chicken Sandwich",
+          "p": 6.95,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.16
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 8.28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Spicy Chicken Sandwich",
+          "p": 6.95,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.16
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 8.28
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Honey BBQ Chicken Sandwich",
+          "p": 6.95,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.16
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 9.96
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Classic Bacon & Cheese Chicken Sandwich",
+          "p": 8.99,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.16
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 8.28
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Signature Chicken",
+      "items": [
+        {
+          "n": "2Pc Classic Signature Chicken",
+          "p": 8.27,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 3.72
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.72
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "3Pc Classic Signature Chicken",
+          "p": 10.55,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 3.6
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "4Pc Classic Signature Chicken",
+          "p": 11.51,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.76
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 8.76
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "8Pc Classic Signature Chicken Box",
+          "p": 26.39
+        },
+        {
+          "n": "8Pc Classic Signature Family Meal",
+          "p": 38.39
+        },
+        {
+          "n": "12Pc Classic Signature Chicken Box",
+          "p": 35.99
+        },
+        {
+          "n": "12Pc Classic Signature Family Meal",
+          "p": 47.99
+        },
+        {
+          "n": "16Pc Classic Signature Chicken Box",
+          "p": 43.19
+        },
+        {
+          "n": "16Pc Classic Signature Family Meal",
+          "p": 55.19
+        }
+      ]
+    },
+    {
+      "name": "Tenders",
+      "items": [
+        {
+          "n": "3Pc Classic Tenders",
+          "p": 10.55,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 3.6
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "5Pc Classic Tenders",
+          "p": 13.79,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 3.48
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.48
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "12Pc Classic Tenders Box",
+          "p": 35.99
+        },
+        {
+          "n": "12Pc Classic Tenders Family Meal",
+          "p": 52.79
+        },
+        {
+          "n": "16Pc Classic Tenders Box",
+          "p": 43.19
+        },
+        {
+          "n": "16Pc Classic Tenders Family Meal",
+          "p": 59.99
+        }
+      ]
+    },
+    {
+      "name": "Wraps",
+      "items": [
+        {
+          "n": "Spicy Chicken Wrap",
+          "p": 4.79,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 4.8
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Blackened Chicken Wrap",
+          "p": 4.79,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 4.8
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 6.6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seafood",
+      "items": [
+        {
+          "n": "8Pc Butterfly Shrimp Combo",
+          "p": 11.99,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular Combo",
+                  "p": 0.0
+                },
+                {
+                  "n": "Large Combo",
+                  "p": 3.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "4Pc Butterfly Shrimp & 2Pc Tenders Combo (Classic)",
+          "p": 11.99,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular Combo",
+                  "p": 0.0
+                },
+                {
+                  "n": "Large Combo",
+                  "p": 3.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Breakfast",
+      "items": [
+        {
+          "n": "Honey Chicken Biscuit",
+          "p": 6.0,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 4.67
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 7.19
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Honey Chicken Biscuit with Bacon and Cheese",
+          "p": 8.04,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "A La Carte",
+                  "p": 0.0
+                },
+                {
+                  "n": "Combo Regular",
+                  "p": 5.15
+                },
+                {
+                  "n": "Combo Large",
+                  "p": 7.55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sides & Sweets",
+      "items": [
+        {
+          "n": "Cajun Fries",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Cajun Gravy",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Pint",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Buttermilk Biscuit",
+          "p": 1.55,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "1 Pc",
+                  "p": 0.0
+                },
+                {
+                  "n": "6 Pc",
+                  "p": 5.64
+                },
+                {
+                  "n": "12 Pc",
+                  "p": 11.04
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Homestyle Mac & Cheese",
+          "p": 4.55,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.24
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Mashed Potatoes with Cajun Gravy",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Red Beans & Rice",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Coleslaw",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Cajun Rice",
+          "p": 3.83,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Regular",
+                  "p": 0.0
+                },
+                {
+                  "n": "Family",
+                  "p": 3.36
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Jalapeno Pepper",
+          "p": 0.47,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "1 Pc",
+                  "p": 0.0
+                },
+                {
+                  "n": "3 Pc",
+                  "p": 0.96
+                },
+                {
+                  "n": "6 Pc",
+                  "p": 2.23
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Cinnamon Apple Pie",
+          "p": 2.39,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "1 Pc",
+                  "p": 0.0
+                },
+                {
+                  "n": "2 Pc",
+                  "p": 1.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Strawberry Cream Cheese Pie",
+          "p": 2.27,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "1 Pc",
+                  "p": 0.0
+                },
+                {
+                  "n": "2 Pc",
+                  "p": 1.32
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Apple Crisp Cup",
+          "p": 4.79
+        },
+        {
+          "n": "Family Cajun Gravy",
+          "p": 7.19
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "n": "Fountain Drink",
+          "p": 3.11,
+          "mods": [
+            {
+              "name": "Size",
+              "req": true,
+              "min": 1,
+              "max": 1,
+              "opts": [
+                {
+                  "n": "Small",
+                  "p": 0.0
+                },
+                {
+                  "n": "Regular",
+                  "p": 0.24
+                },
+                {
+                  "n": "Large",
+                  "p": 0.84
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "n": "Bottled Water",
+          "p": 3.23
+        },
+        {
+          "n": "Mango Unsweet Tea",
+          "p": 3.35
+        },
+        {
+          "n": "Frozen Strawberry Premium Lemonade",
+          "p": 4.19
+        }
+      ]
+    },
+    {
+      "name": "Sauces",
+      "items": [
+        {
+          "n": "BoldBQ Sauce",
+          "p": 0.3
+        },
+        {
+          "n": "Buttermilk Ranch Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Blackened Ranch Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Sweet Heat Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Mardi Gras Mustard Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Wild Honey Mustard Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Bayou Buffalo Sauce",
+          "p": 0.3
+        },
+        {
+          "n": "Tartar Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Cocktail Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Cajun Gravy (sauce) Sauce",
+          "p": 3.83
+        },
+        {
+          "n": "Honey BBQ Wing Sauce Sauce",
+          "p": 0.0
+        },
+        {
+          "n": "Sweet 'N Spicy Wing Sauce Sauce",
+          "p": 0.0
+        }
+      ]
+    }
+  ]
+}
