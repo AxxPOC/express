@@ -1,0 +1,1920 @@
+{
+ "brand": "fat-shack",
+ "name": "Fat Shack",
+ "cats": [
+  {
+   "name": "Most Ordered",
+   "items": [
+    {
+     "n": "The Classic",
+     "p": 14.39,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/1613a502-6523-4662-a566-5948a80003a0-retina-large.jpg"
+    },
+    {
+     "n": "20 Wings",
+     "p": 37.19,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/e1cd2387-60d7-4db2-8d79-7e373cfd0992-retina-large.jpg"
+    },
+    {
+     "n": "15 Wings",
+     "p": 28.79,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/3ba83547-6167-4092-b268-105be77dc3f3-retina-large.jpg"
+    },
+    {
+     "n": "9 Boneless Fingers",
+     "p": 23.99,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/e077bad2-d31f-4ca2-b7f4-042270e6b07d-retina-large.jpg"
+    },
+    {
+     "n": "10 Wings",
+     "p": 20.39,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/a17aeb96-efd7-471a-940b-16bd56e3c4d0-retina-large.jpg"
+    },
+    {
+     "n": "Fat Shack",
+     "p": 21.59,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/619a49bd-c33b-4b44-9957-f5a65806dcf4-retina-large.png"
+    },
+    {
+     "n": "Fat Jersey",
+     "p": 20.39,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/51ea53e7-4f84-445c-a39d-68697c3215a2-retina-large.png"
+    },
+    {
+     "n": "Munchie Madness Platter",
+     "p": 21.59,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/34b7a1fe-d7ba-4774-91c9-b95f9399de32-retina-large.jpg"
+    },
+    {
+     "n": "Mac N' Cheese Bites",
+     "p": 10.07,
+     "d": "Served with Buffalo Ranch",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/26c22e84-8c55-4d9d-b25d-0e967df67f9f-retina-large.jpg"
+    },
+    {
+     "n": "Fat Doobie",
+     "p": 17.99,
+     "d": "Chicken fingers, french fries, onion rings, mozzarella sticks & honey mustard",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/70556b05-79f6-4cab-9c3e-04e1979e05a7-retina-large.png"
+    },
+    {
+     "n": "5 Deep-Fried Cheesecake Bites",
+     "p": 9.35,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/7d5584a2-d962-4ce2-a68d-d20df95a03b8-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Lunch Specials",
+   "items": [
+    {
+     "n": "Burger Lunch Special",
+     "p": 13.19,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/30d56657-4b23-4d50-a488-fb9beec53c9f-retina-large.jpg"
+    },
+    {
+     "n": "Wing Lunch Special",
+     "p": 14.99,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/0065ee99-6f45-4200-a708-b7f13b4bfb74-8f31f8c5-9f02-4ad0-aa31-856704c15ba9-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Fat Stacks",
+   "items": [
+    {
+     "n": "Jalapeno Chicken Stack",
+     "p": 7.19,
+     "d": "Chicken Fingers + Jalapenos + Ranch served on a brioche bun, stacked with value fries on the side",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/0f3af936-29ac-416e-a331-2f07debdfbd5-retina-large.png"
+    },
+    {
+     "n": "Mozzy Stack",
+     "p": 7.19,
+     "d": "Mozzarella Sticks + Marinara served on a brioche bun, stacked with value fries on the side",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/c214bfa7-9330-4e9c-8f4c-6dbaf8491da1-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Munchies",
+   "items": [
+    {
+     "n": "French Fries",
+     "p": 4.55,
+     "d": "Served with Ketchup",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/8a1abeb6-16e8-499b-bae4-b415499457ca-retina-large.jpg"
+    },
+    {
+     "n": "Cheese Fries",
+     "p": 5.75,
+     "d": "Served with Ranch",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/86d45c85-cd50-458c-b296-32ccff44cd1a-retina-large.jpg"
+    },
+    {
+     "n": "Onion Rings",
+     "p": 7.19,
+     "d": "Served with Ketchup",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/a4a4d651-86b3-4803-9d05-0110eec6a14f-retina-large.jpg"
+    },
+    {
+     "n": "Mozzarella Sticks",
+     "p": 10.43,
+     "d": "Served with Marinara"
+    },
+    {
+     "n": "Jalapeno Poppers",
+     "p": 10.79,
+     "d": "Served with Ranch"
+    },
+    {
+     "n": "Fried Pickles",
+     "p": 11.63,
+     "d": "Served with Ranch"
+    },
+    {
+     "n": "Chicken Fingers",
+     "p": 9.59,
+     "d": "Served with Honey Mustard"
+    },
+    {
+     "n": "Chicken & Fries",
+     "p": 11.99,
+     "d": "Served with Honey Mustard & Ketchup"
+    },
+    {
+     "n": "Mac N' Cheese Bites",
+     "p": 10.07,
+     "d": "Served with Buffalo Ranch",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/26c22e84-8c55-4d9d-b25d-0e967df67f9f-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Fat Sandwiches",
+   "items": [
+    {
+     "n": "Fat Andy",
+     "p": 16.79,
+     "d": "Fried pickles, mozzarella sticks, onion rings, fries & ranch"
+    },
+    {
+     "n": "Fat Bronco",
+     "p": 16.79,
+     "d": "Chicken fingers, mozzarella sticks, fries & marinara"
+    },
+    {
+     "n": "Fat Chance",
+     "p": 20.39,
+     "d": "Jalapeno poppers, cheesesteak, chicken fingers, fries & buffalo ranch"
+    },
+    {
+     "n": "Fat Cow",
+     "p": 17.99,
+     "d": "Mac n' cheese, bacon, fries, mozzarella sticks & buffalo ranch"
+    },
+    {
+     "n": "Fat Doobie",
+     "p": 17.99,
+     "d": "Chicken fingers, french fries, onion rings, mozzarella sticks & honey mustard",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/70556b05-79f6-4cab-9c3e-04e1979e05a7-retina-large.png"
+    },
+    {
+     "n": "Fat Jersey",
+     "p": 20.39,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/51ea53e7-4f84-445c-a39d-68697c3215a2-retina-large.png"
+    },
+    {
+     "n": "Fat Maverick",
+     "p": 17.39,
+     "d": "Mac n' cheese, chicken fingers, fries & bbq sauce"
+    },
+    {
+     "n": "Fat Shack",
+     "p": 21.59,
+     "mods": [
+      {
+       "name": "Modifications",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "No Chicken Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheesesteak",
+         "p": 0.0
+        },
+        {
+         "n": "No Jalapeno Poppers",
+         "p": 0.0
+        },
+        {
+         "n": "No Mozzarella Sticks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/619a49bd-c33b-4b44-9957-f5a65806dcf4-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Half Fat Sandwiches",
+   "items": [
+    {
+     "n": "Fat Andy (Half)",
+     "p": 10.19,
+     "d": "Fried pickles, mozzarella sticks, onion rings, fries & ranch"
+    },
+    {
+     "n": "Fat Bronco (Half)",
+     "p": 10.19,
+     "d": "Chicken fingers, mozzarella sticks, fries & marinara"
+    },
+    {
+     "n": "Fat Chance (Half)",
+     "p": 11.99,
+     "d": "Jalapeno poppers, cheesesteak, chicken fingers, fries & buffalo ranch"
+    },
+    {
+     "n": "Fat Cow (Half)",
+     "p": 10.79,
+     "d": "Mac n' cheese, bacon, fries, mozzarella sticks & buffalo ranch"
+    },
+    {
+     "n": "Fat Doobie (Half)",
+     "p": 10.79,
+     "d": "Chicken fingers, french fries, onion rings, mozzarella sticks & honey mustard"
+    },
+    {
+     "n": "Fat Jersey (Half)",
+     "p": 11.99
+    },
+    {
+     "n": "Fat Maverick (Half)",
+     "p": 10.43,
+     "d": "Mac n' cheese, chicken fingers, fries & bbq sauce"
+    },
+    {
+     "n": "Fat Shack (Half)",
+     "p": 13.19,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/619a49bd-c33b-4b44-9957-f5a65806dcf4-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Burgers",
+   "items": [
+    {
+     "n": "The Single",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Classic",
+     "p": 14.39,
+     "mods": [
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/1613a502-6523-4662-a566-5948a80003a0-retina-large.jpg"
+    },
+    {
+     "n": "The Supreme",
+     "p": 17.99,
+     "d": "Triple Cheese Burger served with American Cheese, Burger Sauce, Lettuce, Tomato, Onion and Pickles",
+     "mods": [
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phillys",
+   "items": [
+    {
+     "n": "Philly Cheesesteak",
+     "p": 16.79,
+     "d": "Traditional Philly style cheesesteak with grilled onions and American cheese",
+     "mods": [
+      {
+       "name": "Toppings",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "No Onions",
+         "p": 0.0
+        },
+        {
+         "n": "No American Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Add Ketchup",
+         "p": 0.0
+        },
+        {
+         "n": "Add Mayo",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wings & Fingers",
+   "items": [
+    {
+     "n": "6 Wings",
+     "p": 12.59,
+     "d": "6 traditional bone-in wings tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 6 Wings",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 6 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 6 Wings",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/a17aeb96-efd7-471a-940b-16bd56e3c4d0-retina-large.jpg"
+    },
+    {
+     "n": "10 Wings",
+     "p": 20.39,
+     "d": "10 traditional bone-in wings tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 10 Wings",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 10 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 10 Wings",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/a17aeb96-efd7-471a-940b-16bd56e3c4d0-retina-large.jpg"
+    },
+    {
+     "n": "15 Wings",
+     "p": 28.79,
+     "d": "15 traditional bone-in wings tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 15 Wings",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 15 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 15 Wings",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/3ba83547-6167-4092-b268-105be77dc3f3-retina-large.jpg"
+    },
+    {
+     "n": "20 Wings",
+     "p": 37.19,
+     "d": "20 traditional bone-in wings tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 20 Wings",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 20 Wings",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 20 Wings",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/e1cd2387-60d7-4db2-8d79-7e373cfd0992-retina-large.jpg"
+    },
+    {
+     "n": "3 Boneless Fingers",
+     "p": 10.79,
+     "d": "3 boneless fingers tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 3 Fingers",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 3 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 3 Fingers",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "6 Boneless Fingers",
+     "p": 17.99,
+     "d": "6 boneless fingers tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 6 Fingers",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 6 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 6 Fingers",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "9 Boneless Fingers",
+     "p": 23.99,
+     "d": "9 boneless fingers tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 9 Fingers",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 9 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 9 Fingers",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ],
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/e077bad2-d31f-4ca2-b7f4-042270e6b07d-retina-large.jpg"
+    },
+    {
+     "n": "12 Boneless Fingers",
+     "p": 29.99,
+     "d": "12 boneless fingers tossed in your choice of wing sauce",
+     "mods": [
+      {
+       "name": "Sauce Choice - 12 Fingers",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "BBQ - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Buffalo - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Garlic Parmesan - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Golden BBQ - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Lemon Pepper Dry Rub - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Mango Habanero - 12 Fingers",
+         "p": 0.0
+        },
+        {
+         "n": "Plain - 12 Fingers",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Sauces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "2 Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "3 Ranch",
+         "p": 1.2
+        },
+        {
+         "n": "1 Bleu Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "2 Bleu Cheese",
+         "p": 0.6
+        },
+        {
+         "n": "3 Bleu Cheese",
+         "p": 1.2
+        },
+        {
+         "n": "No Dressing",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Side Option",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Side Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Side Cheese Fries",
+         "p": 5.75
+        },
+        {
+         "n": "Side Onion Rings",
+         "p": 7.19
+        },
+        {
+         "n": "No Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Recommended Sides And Apps",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "French Fries",
+         "p": 4.55
+        },
+        {
+         "n": "Mozzarella Sticks",
+         "p": 10.43
+        },
+        {
+         "n": "Mac N' Cheese Bites",
+         "p": 10.07
+        },
+        {
+         "n": "Jalapeno Poppers",
+         "p": 10.79
+        },
+        {
+         "n": "Cheese Fries",
+         "p": 5.75
+        }
+       ]
+      },
+      {
+       "name": "Recommended Desserts",
+       "req": false,
+       "min": 0,
+       "max": 5,
+       "opts": [
+        {
+         "n": "5 Deep-Fried OREO",
+         "p": 7.79
+        },
+        {
+         "n": "5 Deep-Fried Cheesecake Bites",
+         "p": 9.35
+        },
+        {
+         "n": "3 Deep-Fried OREO",
+         "p": 5.99
+        },
+        {
+         "n": "3 Deep-Fried Cheesecake Bites",
+         "p": 6.59
+        },
+        {
+         "n": "Funnel Cake Bites",
+         "p": 4.79
+        }
+       ]
+      },
+      {
+       "name": "Recommended Beverages",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Bottled Soda",
+         "p": 4.55
+        },
+        {
+         "n": "Bottled Water",
+         "p": 3.35
+        },
+        {
+         "n": "Peace Tea",
+         "p": 3.59
+        },
+        {
+         "n": "Monster Energy",
+         "p": 4.79
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Deep-Fried Desserts",
+   "items": [
+    {
+     "n": "3 Deep-Fried OREO",
+     "p": 5.99
+    },
+    {
+     "n": "5 Deep-Fried OREO",
+     "p": 7.79
+    },
+    {
+     "n": "3 Deep-Fried Cheesecake Bites",
+     "p": 6.59
+    },
+    {
+     "n": "5 Deep-Fried Cheesecake Bites",
+     "p": 9.35,
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=70/media/photosV2/7d5584a2-d962-4ce2-a68d-d20df95a03b8-retina-large.jpg"
+    },
+    {
+     "n": "Funnel Cake Bites",
+     "p": 4.79
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Bottled Soda",
+     "p": 4.55
+    },
+    {
+     "n": "Peace Tea",
+     "p": 3.59,
+     "d": "140-160 Cal"
+    },
+    {
+     "n": "Monster Energy",
+     "p": 4.79
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.35
+    }
+   ]
+  },
+  {
+   "name": "Specials",
+   "items": [
+    {
+     "n": "Burger Bundle",
+     "p": 15.59,
+     "d": "Burger of your choice with side fries and Coca-Cola product of your choice"
+    }
+   ]
+  },
+  {
+   "name": "Extras",
+   "items": [
+    {
+     "n": "Side Sauce",
+     "p": 0.6
+    }
+   ]
+  }
+ ]
+}
