@@ -1,0 +1,8689 @@
+{
+ "brand": "daves",
+ "name": "Dave's Hot Chicken",
+ "cats": [
+  {
+   "name": "New At Dave's",
+   "items": [
+    {
+     "n": "Dave's Kids' Meal",
+     "p": 9.59,
+     "d": "Dave's Kids' Meal - 4 pc Dave's Bites, fries, and a toy.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/6c/6cd196b4636540c6a00aa3ad7ad33dad.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=30e26f03560fab7f20207e265f5d8ad5"
+    },
+    {
+     "n": "Dave's XL Slider",
+     "p": 14.39,
+     "d": "Two monster tenders, slaw, pickles, AND 50g+ of protein. The XL Slider is here.",
+     "mods": [
+      {
+       "name": "XL Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "XL Slider Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 2.14
+        },
+        {
+         "n": "No XL Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/df/df342425c85645cdb7648958f1242174.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=623c17333847ced64e1ddc9f3e754221"
+    },
+    {
+     "n": "Dave's XL Slider w/ Fries",
+     "p": 16.79,
+     "d": "Two monster tenders, slaw, pickles, AND 50g+ of protein. The XL Slider is here. Served with Fries.",
+     "mods": [
+      {
+       "name": "XL Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "XL Slider Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 2.14
+        },
+        {
+         "n": "No XL Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Spicy Buffalo Mac",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/f4/f4ba965f918b4e76a15dbb01143fe847.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=b4add9aa4bef45e5d7da7f78971f392f"
+    },
+    {
+     "n": "Mac Loaded Slider",
+     "p": 11.99,
+     "d": "Your favorite Dave's slider topped with creamy mac and cheese for the ultimate late night bite.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/26/26af69942643422787cd096555b0acf1.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a378b1f23206f406f99da7def20043e7"
+    },
+    {
+     "n": "Mac Loaded Slider w/ Fries",
+     "p": 15.59,
+     "d": "Your favorite Dave's slider topped with creamy mac and cheese for the ultimate late night bite. Served with Fries.",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Spicy Buffalo Mac",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/c4/c4a035af98f846929244e467d84de655.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=300a5a73be94c236f319b784667df16e"
+    },
+    {
+     "n": "Regular Fried Pickles",
+     "p": 10.79,
+     "d": "Your favorite Dave\u2019s pickles, fried to a golden crisp. Served with your choice of Reaper Ranch, classic Ranch, Dave's Sauce or Dave\u2019s Reaper Sauce. Crispy. Spicy. Cool. Craveable.",
+     "mods": [
+      {
+       "name": "Pickle Sauce",
+       "req": true,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Dave\u2019s Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy Buffalo Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy BBQ Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Hot Honey",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Pickle Options",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Well Done Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/03/038b38d49cdd46e186ba070788708fbb.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=485c232c5af68df46b9f2c2dca04e58b"
+    },
+    {
+     "n": "Side of Fried Pickles",
+     "p": 7.19,
+     "d": "Your favorite Dave\u2019s pickles, fried to a golden crisp. Served with your choice of Reaper Ranch, classic Ranch, Dave's Sauce or Dave\u2019s Reaper Sauce. Crispy. Spicy. Cool. Craveable.",
+     "mods": [
+      {
+       "name": "Pickle Sauce",
+       "req": true,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Dave\u2019s Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy Buffalo Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy BBQ Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Hot Honey",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Pickle Options",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Well Done Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/86/8612dfeb74a34d35a01e1d56ef300f37.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a7f0ce563de3eaf9f32c11f2c6e8c24a"
+    },
+    {
+     "n": "Peppermint Oreo Top-Loaded Shake",
+     "p": 7.55,
+     "d": "Top-loaded shake in any flavor topped with peppermint and Oreos",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0.0
+        },
+        {
+         "n": "Regular",
+         "p": 1.2
+        },
+        {
+         "n": "Large",
+         "p": 5.04
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/bf/bffbad658a7c42a19b15bbc118ae3ee5.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=fb3bb3b05e7252bc522e4a734b22dfe1"
+    },
+    {
+     "n": "2 for $22 Bundle",
+     "p": 26.4,
+     "d": "2 sliders, 2 fries, 2 soft small drinks",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Slider Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": false,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Soft Drink",
+         "p": 0.0
+        },
+        {
+         "n": "Soft Drink",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/d6/d676f41c7eaf46e0a81cd5f227ea54c5.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=7a14246ca9dbcdd3e9b863e5d4e286fd"
+    },
+    {
+     "n": "Build Your Own Big Trio",
+     "p": 21.59,
+     "d": "Choose any Three: Tender, Spicy Buffalo Mac & Cheese, Hot Mozz, Dave\u2019s Bites, or Mini Sliders. Served with your choice of three dipping sauces.",
+     "mods": [
+      {
+       "name": "Choose Your Trio",
+       "req": false,
+       "min": 3,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Fried Pickles",
+         "p": 1.2
+        },
+        {
+         "n": "2 Piece Dave's Hot Mozz",
+         "p": 0.0
+        },
+        {
+         "n": "4 Piece Mini Sliders",
+         "p": 0.0
+        },
+        {
+         "n": "4 Piece Cauli Mini Sliders",
+         "p": 0.0
+        },
+        {
+         "n": "6 Piece Dave's Bites",
+         "p": 0.0
+        },
+        {
+         "n": "6 Piece Cauli Bites",
+         "p": 0.0
+        },
+        {
+         "n": "Single Cauliflower Tender",
+         "p": 2.4
+        },
+        {
+         "n": "Single Tender",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy Buffalo Mac and Cheese",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 3,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch Dipper",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 0.0
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/e2/e28cccc4a76d469ab10521e0a9ff1699.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=c71cdb45646846e0ac22ae3bd111c9af"
+    }
+   ]
+  },
+  {
+   "name": "Dave's Meals",
+   "items": [
+    {
+     "n": "NEW Mac Loaded Slider w/ Fries",
+     "p": 15.59,
+     "d": "Your favorite Dave's slider topped with creamy mac and cheese for the ultimate late night bite. Served with Fries.",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Spicy Buffalo Mac",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/44/44ad6c72bb4344c891fa4c5304317833.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=da48aca41c73774ab6f9f4fb3538a040"
+    },
+    {
+     "n": "Dave's #1: 2 Tenders w/ Fries",
+     "p": 15.59,
+     "d": "All tenders are served with sliced bread, pickles and a side of Dave's sauce",
+     "mods": [
+      {
+       "name": "First Tender Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "First Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Tender Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/c1/c101b7584f9b43e78426de2b97f191b9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=90eeaf21e0ff75a7eec59be05da5e471"
+    },
+    {
+     "n": "Dave's #2: 2 Sliders w/ Fries",
+     "p": 17.99,
+     "d": "Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Slider Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/a9/a90870a02d7a4acbb01a821db0b2d6bb.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a2f283ac9be53b5ed479ac2d76d8bec5"
+    },
+    {
+     "n": "Dave's #3: 1 Tender & 1 Slider w/ Fries",
+     "p": 16.79,
+     "d": "Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce & all tenders are served with sliced bread, pickles and a side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "First Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/04/0434fb1bb9e2463cbe0b8f803b48b796.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=05f5ea4e058664af875f116ac8095e49"
+    },
+    {
+     "n": "Dave's #4: 1 Slider with Fries",
+     "p": 11.99,
+     "d": "Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/72/7222be8739894779a97a4e841513c46c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=022d2ff424b1ab001691e96f29a59789"
+    }
+   ]
+  },
+  {
+   "name": "Dave's Hot Mozz",
+   "items": [
+    {
+     "n": "Dave's Hot Mozz 3 Piece Meal",
+     "p": 11.99,
+     "d": "3 golden fried, mozzarella planks. Crispy, cheese-pully, delicious! Comes with fries!",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles Anywhere",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b0/b0f580ae7bb24a6d9d888c5f427e957b.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=63a34a4c7a931297260af217d6283b60"
+    },
+    {
+     "n": "Dave's Hot Mozz 5 Piece Meal",
+     "p": 17.99,
+     "d": "5 golden fried, mozzarella planks. Crispy, cheese-pully, delicious! Comes with fries.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles Anywhere",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/fc/fcadb3e1377c40edaa59198a1c75c9e4.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=93ddc92b7ccee24c7cc364527ae2d8a7"
+    },
+    {
+     "n": "Dave's Hot Mozz 1 Piece",
+     "p": 3.59,
+     "d": "Single golden fried, mozzarella plank. Crispy, cheese-pully, delicious!",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles Anywhere",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/47/47ce03c7c58e47dbbbafb8d2a2dab883.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=2b8a673f9e2b0c7208e10c1121344b41"
+    },
+    {
+     "n": "Dave's Hot Mozz 3 Piece",
+     "p": 9.59,
+     "d": "3 golden fried, mozzarella planks. Crispy, cheese-pully, delicious!",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles Anywhere",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/0e/0ef74e8e97514cbaa646d9ff9deb8af1.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=48ea68cc6b979dae3f78a8eb2b89b28b"
+    },
+    {
+     "n": "Dave's Hot Mozz 5 Piece",
+     "p": 15.59,
+     "d": "5 golden fried, mozzarella planks. Crispy, cheese-pully, delicious!",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles Anywhere",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/e8/e8fa3556ee3845579ad490f75320008e.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=903142520297b7815d6e59b36e3daaad"
+    },
+    {
+     "n": "Dave's Hot Mozz Slider",
+     "p": 8.39,
+     "d": "served on a potato bun with kale slaw, pickles, and drizzled with Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/df/dfaf82b3582a4160bf90fb5bdb2f2ee5.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=6c4c2b2ea989fe5ddf6f178a140854b4"
+    },
+    {
+     "n": "Dave's Hot Mozz Slider w/ Fries",
+     "p": 13.19,
+     "d": "served on a potato bun with kale slaw, pickles, and drizzled with Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/72/7210264f50fa4a67bad5e00c9d7a5ccd.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a3201f2cfcfe55de2df55f3bf0ca1269"
+    },
+    {
+     "n": "Dave's Hot Mozz Hot Box",
+     "p": 54.0,
+     "d": "20 golden fried, mozzarella planks. Crispy, cheese-pully, delicious!",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/5c/5c64fc886da5458b8d95b722c3450cca.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=4637ca2e84a3b46d0dfea661e2f07af7"
+    }
+   ]
+  },
+  {
+   "name": "Dave's Mini Sliders",
+   "items": [
+    {
+     "n": "Dave's Mini Sliders",
+     "p": 8.99,
+     "d": "4 Mini Sliders (sliders are served on a potato bun with kale slaw, pickles, and drizzled with Dave's sauce). Available in any spice level.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/6c/6ce54c324fea4972ad4dec82ed514b88.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=707bab457a54ff11792d5c5f3841c874"
+    },
+    {
+     "n": "Dave's Mini Sliders w/ Fries",
+     "p": 12.59,
+     "d": "4 Mini Sliders served with fries (sliders are served on a potato bun with kale slaw, pickles, and drizzled with Dave's sauce). Available in No Spice, Medium or Hot",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/39/39752b401b1f4578b5afdae205a288e1.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=04d610ffa1ea2cc7206f7cedef7609eb"
+    },
+    {
+     "n": "Hot Box of Minis",
+     "p": 48.0,
+     "d": "20 Mini Sliders. Available in No Spice, Medium or Hot.. Choice of Two Heat Levels (10/Heat Level) Serves 5",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese To All Minis!",
+         "p": 5.34
+        },
+        {
+         "n": "No Buns",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Minis",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Minis or on Side",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/25/25bf1aae68f84f729731ca6cc6a08836.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=cf9ec8eab1dd8a80fe116847420b5506"
+    },
+    {
+     "n": "Dave's NOT Chicken Mini Sliders (Cauli)",
+     "p": 8.99,
+     "d": "4 Mini Cauli Sliders in your choice of heat level.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/4e/4e0b312c0f7f448fa2fc9fb3f05bc244.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=8ab482a6bb54b3283a640e98cbc4d879"
+    },
+    {
+     "n": "Dave's NOT Chicken Mini Sliders (Cauli) with fries",
+     "p": 12.59,
+     "d": "4 Mini Cauli Sliders served with fries, in your choice of heat level.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/79/7993a3b1440f48e6b415d8594eda3aad.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=487f0938ad49a995f12a12a964805a53"
+    },
+    {
+     "n": "NOT CKN Mini Slider HotBox",
+     "p": 48.0,
+     "d": "20 Mini Cauliflower Sliders. Available in your choice of heat levels.. Choose Two Heat Levels (10/Heat Level) Serves 5",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese To All Minis!",
+         "p": 5.34
+        },
+        {
+         "n": "No Buns",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Minis",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Minis or on Side",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/94/943b1eace3bc4c0498e596b3385e87d7.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=92dc7a91f07f4ff9fe49c5940733117c"
+    }
+   ]
+  },
+  {
+   "name": "Dave's NOT Chicken (Cauli)\u2122",
+   "items": [
+    {
+     "n": "(Not Chicken) Kids Meal",
+     "p": 9.59,
+     "d": "Dave's Kids' Meal - 4 pc Cauliflower Bites, fries, and a toy.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/5c/5c9eaa848abe42b6a62c83355c3b40a4.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a0e11d0493ab008294ce4ba8f3b8a0e9"
+    },
+    {
+     "n": "Cauli Daves #1: 2 Cauli Tenders with Fries",
+     "p": 20.39,
+     "d": "Cauliflower Tenders are served with sliced bread, pickles and a side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "First Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/54/547ae1e6446543d1b2702cc02953255a.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=4f36bb7ce10b3ee67716b9fb59c403e1"
+    },
+    {
+     "n": "Cauli Dave's #2: 2 Cauli Sliders w/ Fries",
+     "p": 21.6,
+     "d": "Cauliflower Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/7f/7f6d7c234e1543e68e99131e3b51350c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=1f9baf2b0edc8e4b67c7056527a7d5f4"
+    },
+    {
+     "n": "Cauli Dave's #3: 1 Cauli Tender & 1 Cauli Slider w/ Fries",
+     "p": 21.59,
+     "d": "Cauliflower Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce & all Cauli Tenders are served with sliced bread, pickles and a side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "First Tender Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "First Tender Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/65/65572d824b6446d081726b4ea940e617.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=9e85c5932901eaa690cbb94e5b4ce267"
+    },
+    {
+     "n": "Cauli Daves #4: 1 Cauli Slider with Fries",
+     "p": 14.39,
+     "d": "Cauliflower Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        },
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/2f/2fc4f5222e234975827e398a6ac68033.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a730db4dfcdee0cf11aaab9125edc307"
+    },
+    {
+     "n": "Single Cauli Tender",
+     "p": 8.39,
+     "d": "All Cauliflower Tenders are served with sliced bread, pickles, and a side of Dave's sauce",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/f4/f409cc92039040f8b91ca897643899b1.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=88e1c5ca15739b58ddaf4baf780ee995"
+    },
+    {
+     "n": "Single Cauli Slider",
+     "p": 10.79,
+     "d": "Cauliflower Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "First Slider Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/ba/ba0239f3f14347559c27188eec440a6e.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=6da66332c97ca6f631f89c6cf2edb709"
+    },
+    {
+     "n": "10 pc. Cauli Tender Bites",
+     "p": 8.39,
+     "d": "Cauliflower bites served with a slice of bread and side of Dave's sauce",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bites Options",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/71/71022936d7324acb83ebd41a83299485.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=d7c113a38a188e850d5c32f2339e78ea"
+    },
+    {
+     "n": "10 pc. Cauli Tender Bites w/ Fries",
+     "p": 11.99,
+     "d": "Cauliflower bites served with a slice of bread and side of Dave's sauce",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bites Options",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/ba/baf064f3979f4e8dacddd7e332e163ec.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=08dbed8a76bb36460340d3214c4a17d7"
+    },
+    {
+     "n": "Small Cauliflower Top Loaded Fries",
+     "p": 8.39,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 3 Dave\u2019s Cauli Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/17/172ffc2c92954dad99ad2283f808a5a9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=40fb82a3110ecf051854ec1bcc49a478"
+    },
+    {
+     "n": "Regular Cauliflower Top Loaded Fries",
+     "p": 13.55,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 6 Dave\u2019s Cauli Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/42/42a58161fff446958f2dfe22863c6f96.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=4d61d0f6b8c820ca84fd868f016bc74c"
+    },
+    {
+     "n": "Large Cauliflower Top Loaded Fries",
+     "p": 19.79,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 10 Dave\u2019s Cauli Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/e2/e2dc3d8e77954eddbdd8edc97fab5747.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=cd9bd799a7ba75a753f79c0fe7abff66"
+    },
+    {
+     "n": "Small Top-Loaded Spicy Buffalo Cauli Mac",
+     "p": 8.39,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Cauli Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Cauli Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "No Spicy Buffalo",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/53/53cdb6999a654693ad0f1b2f494d91d7.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=8a2be81887a4d8c02a796a95a01f38df"
+    },
+    {
+     "n": "Regular Top-Loaded Spicy Buffalo Cauli Mac",
+     "p": 13.55,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Cauli Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Cauli Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Spicy Buffalo",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/fb/fb9d743634604a40a6ac2632d1302d08.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=167ae4af2282c3237e430c8e8d396019"
+    },
+    {
+     "n": "Large Top-Loaded Spicy Buffalo Cauli Mac",
+     "p": 19.79,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Cauli Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Cauli Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Buffalo",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/de/dee1d13b9c824950b790575880c35933.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=4e59720eb36ff43db63ee5b67b712712"
+    }
+   ]
+  },
+  {
+   "name": "Feed A Crowd",
+   "items": [
+    {
+     "n": "Hot Box - Sliders",
+     "p": 78.0,
+     "d": "10 Sliders. Choice of Two Heat Levels (5/Heat Level)",
+     "mods": [
+      {
+       "name": "First Half Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Half Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Add Cheese",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add Cheese?",
+         "p": 10.68
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/a3/a3d4caf366cd4ae882b3b922fa32ddb4.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=c2188fc0e624c0c0c72416c22749d2f5"
+    },
+    {
+     "n": "Hot Box - Tenders",
+     "p": 54.0,
+     "d": "10 Tenders. Choice of Two Heat Levels (5/Heat Level)",
+     "mods": [
+      {
+       "name": "First Half Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second Half Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Add Cheese",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add Cheese?",
+         "p": 10.68
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/af/af274fb6b2d24b928246a518c88d830f.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=735dde1e082d24d29b69a3343c58b680"
+    },
+    {
+     "n": "Hot Box - Dave's Bites",
+     "p": 36.0,
+     "d": "40 pcs. of white meat chicken tender bites served with a slice of bread and side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/d1/d1927425bfb9488ea4cc0235f0cd1eb5.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=74fb928c2ed55d9ad8606fef24b3d400"
+    },
+    {
+     "n": "Box of Fries",
+     "p": 12.0,
+     "d": "18 ounces of our awesomely seasoned and perfectly crispy fries!",
+     "img": "https://olo-images-live.imgix.net/dc/dc2f21b680024faca1f149936001ca66.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=ac2bf40b9f0b746e57684d232185ad36"
+    },
+    {
+     "n": "Cauli Slider Hot Box",
+     "p": 102.0,
+     "d": "10 Cauliflower Sliders. Choice of Two Heat Levels (5/Heat Level)",
+     "mods": [
+      {
+       "name": "First 5 Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Second 5 Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Add Cheese",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add Cheese?",
+         "p": 10.68
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/ff/ffb59a99b9224b279fe936a5f0b1f985.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=eb9dc24a802ee9ae8b5b8d6b964c11f8"
+    },
+    {
+     "n": "Cauli Bites Hot Box",
+     "p": 36.0,
+     "d": "40 pcs. of cauliflower bites served with a slice of bread and side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/fa/fa64698436804b8fa98bbefafc0b611e.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=4002056a4aef7da0aae0de6d29564747"
+    },
+    {
+     "n": "Hot Box Roulette- Sliders",
+     "p": 78.0,
+     "d": "10 sliders (4 mild, 5 medium, 1 Reaper\u00ae...are you ready?) **DAVE'S HOT CHICKEN\u00ae REAPER\u00ae WAIVER By ordering and eating the REAPER\u00ae, you acknowledge its extreme heat and potential risks, including injury, property damage, distress, or death. You release and hold Dave's Hot Chicken, its affiliates, and employees harmless from any claims related to consuming the REAPER\u00ae, including HOT BOX ROULETTE\u00ae. By ordering, you confirm you are 18+ and legally capable of accepting this waiver. Eat at your own risk!",
+     "mods": [
+      {
+       "name": "Add Cheese",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add Cheese?",
+         "p": 10.68
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b9/b9c28035f4134c88b715b5f60f61786c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=27828f2cc62571111700f1528ce00e21"
+    },
+    {
+     "n": "Hot Box Roulette- Tenders",
+     "p": 54.0,
+     "d": "10 tenders (4 mild, 5 medium, 1 Reaper\u00ae...are you ready?) **DAVE'S HOT CHICKEN\u00ae REAPER\u00ae WAIVER By ordering and eating the REAPER\u00ae, you acknowledge its extreme heat and potential risks, including injury, property damage, distress, or death. You release and hold Dave's Hot Chicken, its affiliates, and employees harmless from any claims related to consuming the REAPER\u00ae, including HOT BOX ROULETTE\u00ae. By ordering, you confirm you are 18+ and legally capable of accepting this waiver. Eat at your own risk!",
+     "mods": [
+      {
+       "name": "Add Cheese",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add Cheese?",
+         "p": 10.68
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/41/410cef58e6ca46ff8603d4a20788d437.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=c720cba1c25ce188784725d063266daf"
+    }
+   ]
+  },
+  {
+   "name": "Dave's Bites, Top Loaded Fries and Top Loaded Mac",
+   "items": [
+    {
+     "n": "10pc. Dave's Bites",
+     "p": 8.39,
+     "d": "White meat chicken tender bites served with a slice of bread, pickles, and side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b4/b43ce9c55cb949288e2751032a044df4.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=b3761001f9273f36115d6b8f47e4555b"
+    },
+    {
+     "n": "10 pc. Dave's Bites w/ Fries",
+     "p": 11.99,
+     "d": "White meat chicken tender bites served with a side of fries, a slice of bread, pickles, and side of Dave's sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Swap the Fries",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Replace Fries with Cheese Fries",
+         "p": 1.8
+        },
+        {
+         "n": "Replace Fries with Mac & Cheese",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Reaper Ranch",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ Daves Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Replace Fries with Fried Pickles w/ No Sauce",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b5/b50a1c6d5c70447a97830d570857da52.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=7af247706c4234483811f9fc675d33fa"
+    },
+    {
+     "n": "Small Top Loaded Fries",
+     "p": 8.39,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 3 Dave\u2019s Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/54/5466d174639f4508bd55dc66bbf98876.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=d234022539dc27eb9d7336cfa683cd78"
+    },
+    {
+     "n": "Regular Top Loaded Fries",
+     "p": 13.55,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 6 Dave\u2019s Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/7a/7a721efd25174100b7b8b5c8f03f04b9.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=f7a0938b62d17d41d30a14dc1eed050a"
+    },
+    {
+     "n": "Large Top Loaded Fries",
+     "p": 19.79,
+     "d": "Fries piled high with cheese sauce, pickles, kale slaw and topped with 10 Dave\u2019s Bites and drizzle of Dave\u2019s sauce.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 9,
+       "opts": [
+        {
+         "n": "No Kale Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "Kale Slaw on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Pickles on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Dave's Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Dave's Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Cheese Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Cheese Sauce on the Side",
+         "p": 0.0
+        },
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/be/be8bb460e9cb48efa28c0c08e261a6fd.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=f982ffe777a784e8a1daed82ff1a27c4"
+    },
+    {
+     "n": "Small Top-Loaded Spicy Buffalo Mac",
+     "p": 8.39,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "No Spicy Buffalo",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/8d/8dad6333a32f4a028c48e5b027549a83.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=d667521f725951848ae8b94b0d644ee9"
+    },
+    {
+     "n": "Regular Top-Loaded Spicy Buffalo Mac",
+     "p": 13.55,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Spicy Buffalo",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/c8/c8900a2b92ee45dbb834fd3118b65d9e.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=797abf2f8365cb3ad026109ae1928649"
+    },
+    {
+     "n": "Large Top-Loaded Spicy Buffalo Mac",
+     "p": 19.79,
+     "d": "Dave's mac & cheese piled high with fries, ranch, spicy buffalo sauce, and Dave's Bites.",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "No Chicken Bites",
+         "p": 0.0
+        },
+        {
+         "n": "No Buffalo",
+         "p": 0.0
+        },
+        {
+         "n": "No Ranch",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/74/7418d149aa1c479180f232aeaa9c40a9.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3997a096c295188e70810df3bd13e376"
+    }
+   ]
+  },
+  {
+   "name": "Sides and Sauces",
+   "items": [
+    {
+     "n": "Single Tender",
+     "p": 5.99,
+     "d": "All tenders are served with sliced bread, pickles, and a side of Dave's sauce",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "No Bread",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/56/56f170ee32804dcb82eda69e2ab01c04.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=8b7c47cd786a2dbab0dda0e52a146a11"
+    },
+    {
+     "n": "Single Slider",
+     "p": 8.39,
+     "d": "Sliders are served on a potato bun with kale slaw, pickles and drizzled with Dave's sauce",
+     "mods": [
+      {
+       "name": "Spice Level",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "No Spice / Not Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Lite Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Mild",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Extra Hot",
+         "p": 0.0
+        },
+        {
+         "n": "Reaper",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Mods",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "No Bun",
+         "p": 0.0
+        },
+        {
+         "n": "No Slaw",
+         "p": 0.0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider",
+         "p": 0.0
+        },
+        {
+         "n": "No Pickles on Slider or on Side",
+         "p": 0.0
+        },
+        {
+         "n": "Add Cheese",
+         "p": 1.07
+        }
+       ]
+      },
+      {
+       "name": "Extra Dipper Sauces",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Daves Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Ranch Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Reaper Ranch Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Daves Sauce Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Large Daves Sauce Dipper",
+         "p": 3.59
+        },
+        {
+         "n": "Spicy Buffalo Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Spicy BBQ Dipper",
+         "p": 1.79
+        },
+        {
+         "n": "Hot Hot Honey Dipper",
+         "p": 1.79
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/dc/dc4011ee25de4cecadd20558ec75313d.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=1f942458c904f28aca255de400c0a758"
+    },
+    {
+     "n": "Mac & Cheese",
+     "p": 4.67,
+     "d": "",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/e8/e860a77e46d44d9284debcd26e3b1a31.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=21570ba412c2448925f30d6cd343da35"
+    },
+    {
+     "n": "Spicy Buffalo Mac & Cheese",
+     "p": 6.3,
+     "d": "Dave's Mac & Cheese drizzled with ranch and spicy buffalo",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/99/9941a2f6e2b8430a8095c957c86e6fdb.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=012dd313822004c075c0a4facc1f3aa5"
+    },
+    {
+     "n": "Fries",
+     "p": 4.67,
+     "d": "",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/68/68e666ef6efb458dab30909927e8a43c.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=db59ac9c119a4063750d00b4fb7b4431"
+    },
+    {
+     "n": "Cheese Fries",
+     "p": 6.35,
+     "d": "",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/4b/4b46650480b141b099f4e81b2121d322.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=f8447b3e59b8c2de1cc2a6bfe491da13"
+    },
+    {
+     "n": "Kale Slaw",
+     "p": 4.67,
+     "d": "",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Ketchup Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Packets",
+         "p": 0.0
+        },
+        {
+         "n": "Cutlery Kit",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Knife",
+         "p": 0.0
+        },
+        {
+         "n": "Fork",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/d5/d51bcde6b06840789f68b8a06a023df4.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=52c0c11cc49a20bfb2bdf6f81ee41efa"
+    },
+    {
+     "n": "Dave's Sauce Packet",
+     "p": 0.6,
+     "d": "Each combo comes with Dave's sauce, but you can get more!",
+     "img": "https://olo-images-live.imgix.net/dc/dca9ab7f95f843baa1ac1f9fd0a23f20.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=f914e8c83de1517608310d70721af031"
+    },
+    {
+     "n": "Side of Cheese Sauce",
+     "p": 0.6,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/84/84c5c4d8cc4e42f1ae93a85a72b1523e.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=1352005b20ebce8f05920dc6bb1cf0e5"
+    },
+    {
+     "n": "Cup of Pickles",
+     "p": 2.39,
+     "d": "Take yourself home a 1/2 Pint of Pickles!",
+     "img": "https://olo-images-live.imgix.net/58/58a2d2a8455241d8a28f2b61ee9cd430.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a1576505c00b84911868646f6369fb2c"
+    },
+    {
+     "n": "Large Cheese Sauce",
+     "p": 3.59,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/3e/3ed1ea5ac5d4449b8ade194fea4b58a8.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=88edc6b437ac63daeabbe1a62d6b3db1"
+    },
+    {
+     "n": "Sliced Cheese",
+     "p": 1.07,
+     "d": "One extra slice of American Cheese",
+     "img": "https://olo-images-live.imgix.net/73/73767e89e5244847abffba005a883883.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=1d0a6706627b5f542be52fb2c3e2118f"
+    },
+    {
+     "n": "Sliced Bread",
+     "p": 0.59,
+     "d": "One extra slice of white bread",
+     "img": "https://olo-images-live.imgix.net/12/125f2bb43f91402683144b8c63d7a081.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=0d69bfd21f9b7cb3e6aaab825f0bebf4"
+    },
+    {
+     "n": "Potato Roll",
+     "p": 1.19,
+     "d": "One extra potato roll",
+     "img": "https://olo-images-live.imgix.net/7a/7abd0f5d24ca4c27a8e973680aca92ab.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=cd9ac58374c1ef9db878ecfb2e751528"
+    },
+    {
+     "n": "Side of Ranch Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/5c/5c9ce0e066d54cd5b601e7be60730ae2.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=38563e36121104a2622607083f4e75a8"
+    },
+    {
+     "n": "Side of Dave's Sauce Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/54/54726c3d51104b42b899c80b2079b634.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3b0a0c1991d54895f06b57df2f600b57"
+    },
+    {
+     "n": "Large Ranch Dipper",
+     "p": 3.59,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/84/8427d704a42740db99731004287b972c.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=dcebbee8d4d7d1aeb63be206c8d66b6c"
+    },
+    {
+     "n": "Large Dave's Sauce",
+     "p": 3.59,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/f1/f10f8b89462a430a8edc5d847a9672f6.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=d9ff26aefda7b87fa4c0105d218686fa"
+    }
+   ]
+  },
+  {
+   "name": "Dipper Sauces",
+   "items": [
+    {
+     "n": "Side of Mike's Hot Honey Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/2e/2e04c4bc9e924c43b11496f28442893a.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=289221dffb17485c8a788b4c3cc6f292"
+    },
+    {
+     "n": "Side of Spicy BBQ Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/08/081d5c5eb4744978abe9cc90f9f8c075.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=140f34311b10df190ef2dd083093eb35"
+    },
+    {
+     "n": "Side of Spicy Buffalo Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/99/99394964f0fa47a0b71abe1e3f6cd526.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=8842dc60f09454def643ea6abd48a495"
+    },
+    {
+     "n": "Side of Daves Sauce Dipper",
+     "p": 1.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/54/54726c3d51104b42b899c80b2079b634.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3b0a0c1991d54895f06b57df2f600b57"
+    },
+    {
+     "n": "Large Side of Ranch",
+     "p": 3.59,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/84/8427d704a42740db99731004287b972c.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=dcebbee8d4d7d1aeb63be206c8d66b6c"
+    }
+   ]
+  },
+  {
+   "name": "Shakes",
+   "items": [
+    {
+     "n": "Vanilla Shake",
+     "p": 5.15,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large",
+         "p": 5.04
+        },
+        {
+         "n": "Regular",
+         "p": 1.2
+        },
+        {
+         "n": "Small",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/d9/d946cecff2ed4a8d9ca178df370a31a6.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=dce62c8558af5efa61fe240fba1b5ad9"
+    },
+    {
+     "n": "Strawberry Shake",
+     "p": 5.15,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large",
+         "p": 5.04
+        },
+        {
+         "n": "Regular",
+         "p": 1.2
+        },
+        {
+         "n": "Small",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/c1/c1d79714da6e430f96883b97b3d38b4c.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=53cd739447d1b05cddaaa3a49aa4fe5c"
+    },
+    {
+     "n": "Chocolate Shake",
+     "p": 5.15,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large",
+         "p": 5.04
+        },
+        {
+         "n": "Regular",
+         "p": 1.2
+        },
+        {
+         "n": "Small",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/ec/ecdd026c5f114af9a291bd4c6397d1d4.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=f4654602011391ca65c96f88f122dc98"
+    }
+   ]
+  },
+  {
+   "name": "Top-Loaded Shakes",
+   "items": [
+    {
+     "n": "Small Fruity Pebbles Top Loaded Shake",
+     "p": 7.55,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Small Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Small Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Extra Fruity Pebbles",
+         "p": 2.4
+        },
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/65/65add0add58d423881a2223d227ed19f.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=76a529963f0259755e061ed46c820b74"
+    },
+    {
+     "n": "Regular Fruity Pebbles Top Loaded Shake",
+     "p": 8.75,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Extra Fruity Pebbles",
+         "p": 2.4
+        },
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/65/65add0add58d423881a2223d227ed19f.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=76a529963f0259755e061ed46c820b74"
+    },
+    {
+     "n": "Large Fruity Pebbles Top Loaded Shake",
+     "p": 12.59,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Large Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "Large Vanilla",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 7,
+       "opts": [
+        {
+         "n": "Extra Fruity Pebbles",
+         "p": 2.4
+        },
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/65/65add0add58d423881a2223d227ed19f.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=76a529963f0259755e061ed46c820b74"
+    },
+    {
+     "n": "Small Oreo Top Loaded Shake",
+     "p": 7.55,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Small Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Small Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b1/b153fa72fa8b4f4e9e8c4fc923fa2f63.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=b82c8c4010f457e5912f957582d6dacd"
+    },
+    {
+     "n": "Regular Oreo Top Loaded Shake",
+     "p": 8.75,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b1/b153fa72fa8b4f4e9e8c4fc923fa2f63.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=b82c8c4010f457e5912f957582d6dacd"
+    },
+    {
+     "n": "Large Oreo Top Loaded Shake",
+     "p": 12.59,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Large Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "Large Vanilla",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/b1/b153fa72fa8b4f4e9e8c4fc923fa2f63.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=b82c8c4010f457e5912f957582d6dacd"
+    },
+    {
+     "n": "Small M&M Top Loaded Shake",
+     "p": 7.55,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Small Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Small Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/54/54eb2e0d05974b4b9d5347688974b39c.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3cced72513ccf8ccc16ee9c3cc065f64"
+    },
+    {
+     "n": "Regular M&M Top Loaded Shake",
+     "p": 8.75,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Regular Strawberry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/54/54eb2e0d05974b4b9d5347688974b39c.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3cced72513ccf8ccc16ee9c3cc065f64"
+    },
+    {
+     "n": "Large M&M Top Loaded Shake",
+     "p": 12.59,
+     "d": "Choose your shake flavor: Chocolate, Vanilla, or Strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Large Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Large Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "Large Vanilla",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Shake Extras",
+       "req": false,
+       "min": 0,
+       "max": 6,
+       "opts": [
+        {
+         "n": "Extra M&M's",
+         "p": 2.4
+        },
+        {
+         "n": "Extra Oreo",
+         "p": 2.4
+        },
+        {
+         "n": "Spoon",
+         "p": 0.0
+        },
+        {
+         "n": "Straw",
+         "p": 0.0
+        },
+        {
+         "n": "Napkins",
+         "p": 0.0
+        },
+        {
+         "n": "No Thanks",
+         "p": 0.0
+        }
+       ]
+      }
+     ],
+     "img": "https://olo-images-live.imgix.net/54/54eb2e0d05974b4b9d5347688974b39c.png?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3cced72513ccf8ccc16ee9c3cc065f64"
+    }
+   ]
+  },
+  {
+   "name": "Slushers",
+   "items": [
+    {
+     "n": "Frozen Minute Maid Strawberry Lemonade",
+     "p": 4.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/ed/ed37ae574ff742779027b1a4efc05bba.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=bbffc9e2122d8c3e17f28e3089e0f131"
+    },
+    {
+     "n": "Frozen Hi-C Orange LavaBurst",
+     "p": 4.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/66/6678d29a126f4588af9c37d1a221fe38.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=c699a2a37647edbeef3128c5bb303a60"
+    },
+    {
+     "n": "Frozen Hi-C Flashin' Fruit Punch",
+     "p": 4.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/ea/eaa4a63d9ad14e77be920572fa5daeee.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=ce295b9e8e602c0d3596854e55760242"
+    },
+    {
+     "n": "Frozen Powerade Mountain Berry Blast",
+     "p": 4.79,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/d7/d775412aba424518bec76a8f640b66a8.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=a36babc23dfca2df8dd0cb294b597025"
+    },
+    {
+     "n": "Rocket Creme Slusher",
+     "p": 7.19,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/32/32ccbd51de824c3d9c4daaa294da0fc2.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=3a84252ac1a4c667ea688426efbd360a"
+    },
+    {
+     "n": "Orange Creme Slusher",
+     "p": 7.19,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/d7/d7cb5dda1ca64ae38881d920c8e38cd8.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=7bd5c715cafbbec3d6e411e8bf938cf0"
+    },
+    {
+     "n": "Strawberries and Creme Slusher",
+     "p": 7.19,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/11/110f97774e14435ca426ad3fc46ffc98.jpeg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=e8a6cff6912fa51b14ea421751ed3f44"
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Small Soft Drink",
+     "p": 2.87,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/40/40f5dc0225474feeaba3347fc7b7dbdb.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=69cc53909062b8c999498dab00f24d9d"
+    },
+    {
+     "n": "Regular Soft Drink",
+     "p": 3.23,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/40/40f5dc0225474feeaba3347fc7b7dbdb.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=69cc53909062b8c999498dab00f24d9d"
+    },
+    {
+     "n": "Large Soft Drink",
+     "p": 3.59,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/40/40f5dc0225474feeaba3347fc7b7dbdb.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=69cc53909062b8c999498dab00f24d9d"
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.83,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/38/38f2e7f9d1914b7cbab59c8c07623154.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=c6cdca6d5d682e272e109c3662477d1c"
+    },
+    {
+     "n": "20 oz. Coke",
+     "p": 3.95,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/72/724cb94d177044f2b9d2f2e930e29a17.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=e7d8636e0a7b63f6c38f86730aa6d139"
+    },
+    {
+     "n": "20 oz. Diet Coke",
+     "p": 3.95,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/50/5059880787bf427d9f74bcd782b2f0c4.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=6982bb28c19abde5d721196e9922aa15"
+    },
+    {
+     "n": "20 oz. Coke Zero",
+     "p": 3.95,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/46/463b2b0d8d984fc6a634db114bffa8ef.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=44ef584ae5398203384df3541ca56166"
+    },
+    {
+     "n": "20 oz. Sprite",
+     "p": 3.95,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/66/669e59291ea846a89069366e80fe6565.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=13a3b70a9c35662f58d7a27d57487dfd"
+    },
+    {
+     "n": "20 oz. Dr Pepper",
+     "p": 3.95,
+     "d": "",
+     "img": "https://olo-images-live.imgix.net/45/455281a734a44eb39f98e8e67079f94b.jpg?auto=format%2Ccompress&q=60&cs=tinysrgb&w=240&h=160&fit=fill&fm=png32&bg=transparent&s=ef88c0cf693efc0f6ac7f6f16900cbb7"
+    }
+   ]
+  }
+ ]
+}

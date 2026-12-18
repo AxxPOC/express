@@ -1,0 +1,10 @@
+{
+ "store": {"business_id": -15603, "store_id": 31056348, "url": "https://order.online/store/MarcosPizza6021-31056348"},
+ "sizes_specialty_raw": {"S": 19.95, "M": 23.58, "L": 27.21, "XL": 30.84},
+ "sizes_byo_raw": {"S": 13.90, "M": 17.53, "L": 19.95, "XL": 22.37},
+ "sizes_margherita_raw": {"S": 14.69, "M": 18.32, "L": 21.95, "XL": 25.58},
+ "topping_raw": 2.29,
+ "crust_flavors_free": ["Garlic Sauce Crust", "Parm Cheese Crust", "Roma Crust", "Romesan Crust"],
+ "crusts_raw": {"Original": 0, "Lite": 0, "Thick": 0, "Thin": 0, "Cauliflower": 3.63},
+ "extras_cup_raw": 1.20
+}
