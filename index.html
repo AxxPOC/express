@@ -188,7 +188,7 @@ function haversine(lat1,lng1,lat2,lng2){
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 var userPos=null;var SORT='nearest';var SLBL={nearest:'Nearest',az:'Name A to Z',za:'Name Z to A'};
-var FILTER='all';
+var FILTER='all',FT='allt';
 var CATS=[['all','All'],['food','Food & Drink'],['cafe','Café'],['sitdown','Sit Down'],['fastfood','Fast Food'],['convenience','Convenience'],['retail','Retail']];
 var CUL=[['allc','All cuisines'],['american','American'],['mexican','Mexican'],['italian','Italian'],['chicken','Chicken'],['sandwiches','Sandwiches'],['asian','Asian'],['coffee','Coffee'],['dessert','Desserts']];
 var FI='alli';
@@ -208,7 +208,7 @@ function render(){
  if(FILTER==='sitdown')rows=rows.filter(function(r){return r.L.cat==='food'&&r.L.dining==='sit-down';});
  if(FILTER==='cafe')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{c:[]}).c.indexOf('cafe')>=0;});
  if(FC!=='allc')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{c:[]}).c.indexOf(FC)>=0;});
- if(FI!=='alli')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{i:[]}).i.indexOf(FI)>=0;});else if(FILTER==='fastfood')rows=rows.filter(function(r){return r.L.cat==='food'&&!r.L.dining;});else if(FILTER!=='all'&&FILTER!=='sitdown'&&FILTER!=='cafe')rows=rows.filter(function(r){return r.L.cat===FILTER;});
+ if(FI!=='alli')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{i:[]}).i.indexOf(FI)>=0;});if(FT!=='allt')rows=rows.filter(function(r){return (r.L.tier||'standard')===FT;});else if(FILTER==='fastfood')rows=rows.filter(function(r){return r.L.cat==='food'&&!r.L.dining;});else if(FILTER!=='all'&&FILTER!=='sitdown'&&FILTER!=='cafe')rows=rows.filter(function(r){return r.L.cat===FILTER;});
  var pin=rows.filter(function(r){return r.L.noloc;});
  var pinOpen=pin.filter(function(r){return r.st.st!=='closed';});
  var pinShut=pin.filter(function(r){return r.st.st==='closed';});
@@ -273,21 +273,21 @@ function row(label,arr,sel,attr){
 }
 function drawFilters(){
  var f=document.getElementById('fbody');
- f.innerHTML='<div class="fsec">Type</div>'+row('',CATS,FILTER,'cat')+'<div class="fsec">Cuisine</div>'+row('',CUL,FC,'cui')+'<div class="fsec">Popular items</div>'+row('',ITL,FI,'item');
+ f.innerHTML='<div class="fsec">Type</div>'+row('',CATS,FILTER,'cat')+'<div class="fsec">Establishment</div>'+row('',[['allt','All'],['standard','Standard'],['extended','Extended prep'],['premium','Premium']],FT,'tier')+'<div class="fsec">Cuisine</div>'+row('',CUL,FC,'cui')+'<div class="fsec">Popular items</div>'+row('',ITL,FI,'item');
  var bs=f.querySelectorAll('.fbtn');
  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){
   var r=this.getAttribute('data-r'),v=this.getAttribute('data-f');
-  if(r==='cat')FILTER=v;else if(r==='cui')FC=v;else FI=v;
+  if(r==='cat')FILTER=v;else if(r==='cui')FC=v;else if(r==='tier')FT=v;else FI=v;
   drawFilters();render();
  };
- var n=(FILTER!=='all'?1:0)+(FC!=='allc'?1:0)+(FI!=='alli'?1:0);
+ var n=(FILTER!=='all'?1:0)+(FC!=='allc'?1:0)+(FI!=='alli'?1:0)+(FT!=='allt'?1:0);
  var b=document.getElementById('fbadge');
  if(n>0){b.style.display='inline';b.textContent=n;}else b.style.display='none';
 }
 document.getElementById('fopen').onclick=function(){document.getElementById('fov').hidden=false;};
 document.getElementById('fdone').onclick=function(){document.getElementById('fov').hidden=true;};
 document.getElementById('fov').onclick=function(e){if(e.target===this)this.hidden=true;};
-document.getElementById('fclear').onclick=function(){FILTER='all';FC='allc';FI='alli';drawFilters();render();};
+document.getElementById('fclear').onclick=function(){FILTER='all';FC='allc';FI='alli';FT='allt';drawFilters();render();};
 document.getElementById('sopen').onclick=function(){document.getElementById('sov').hidden=false;};
 document.getElementById('sov').onclick=function(e){if(e.target===this)this.hidden=true;};
 document.getElementById('sbody').innerHTML=['nearest','az','za'].map(function(k){return '<button class="fopt" data-s="'+k+'">'+SLBL[k]+'</button>';}).join('');
