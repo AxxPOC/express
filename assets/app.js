@@ -47,6 +47,9 @@ function haversine(lat1,lng1,lat2,lng2){
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
+var BASE_ZIPS=['80913','80914','80840','80950','80902'];
+var BASE_RE=/fort carson|usafa|u\.s\. air force academy|air force academy|schriever|peterson s\.?f\.?b\.?|peterson space force|peterson air force base|peterson afb|space force base|butts army/i;
+function isOnBase(txt,zip){zip=(zip||'').trim();if(BASE_ZIPS.indexOf(zip)>=0)return true;return BASE_RE.test(String(txt||'').toLowerCase());}
 var BASE_FEE=3.99, PER_MI=1.00, PREMIUM_FEE=9.99, SERVICE_PCT=0.10, SMALL_ORDER_FEE=5.00, SMALL_ORDER_MIN=15, MAX_MI=15, ROAD=1.25, TAX=0.082;
 function baseFee(){return (LOC&&LOC.tier==='premium')?PREMIUM_FEE:BASE_FEE;}
 var ORDER_INBOX='dispatch.axxguard@gmail.com';
@@ -299,6 +302,8 @@ function renderCart(st,open){
  return h;
 }
 function feeLineHtml(t){
+ var fa=document.getElementById('f-addr'),fz=document.getElementById('f-zip');
+ if(fa&&fz&&isOnBase(fa.value+' '+(document.getElementById('f-city')?document.getElementById('f-city').value:''),fz.value))return '<div class="feenote warn">We\u2019re sorry for the inconvenience \u2014 Axx Express can\u2019t get on base at this time.</div>';
  if(t.d.need)return '<div class="feenote">Delivery is '+money(baseFee())+' plus '+money(PER_MI)+' per mile, within '+MAX_MI+' miles of the restaurant. Type your address to see the exact fee.</div>';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
@@ -335,6 +340,7 @@ function placeOrder(){
  var bad=null;
  if(!name)bad='name';if(!bad&&!phone)bad='phone';if(!bad&&addr.length<8)bad='address';if(!bad&&!city)bad='city';if(!bad&&!/^\d{5}$/.test(zip))bad='ZIP';
  if(bad){$('#c-place').textContent='Please enter your '+bad;return;}
+ if(isOnBase(addr+' '+apt+' '+city,zip)){var bb=$('#c-place');bb.textContent='Sorry \u2014 we can\u2019t get on base at this time';var fe=document.getElementById('feeline');if(fe)fe.innerHTML='<div class="feenote warn">We\u2019re sorry for the inconvenience \u2014 Axx Express can\u2019t get on base at this time.</div>';return;}
  var d=distanceAndFee(addr);
  if(d.need){$('#c-place').textContent='Enter your delivery address';return;}
  if(d.pending){$('#c-place').textContent='Checking your address\u2026';return;}

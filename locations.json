@@ -1810,20 +1810,6 @@
     "cat": "food"
   },
   {
-    "brand": "panda-express",
-    "name": "Panda Express (Fort Carson)",
-    "street": "6110 Martinez St",
-    "city": "colorado-springs",
-    "state": "co",
-    "zip": "80913",
-    "phone": "+1 719-309-3439",
-    "hours": "Mon-Fri 10:00 AM-8:00 PM, Sat-Sun 11:00 AM-7:00 PM",
-    "slug": "fort-carson",
-    "lat": 38.7508602,
-    "lng": -104.7981793,
-    "cat": "food"
-  },
-  {
     "brand": "wingstop",
     "name": "Wingstop (Stetson Hills & Tutt)",
     "street": "6056 Stetson Hills Blvd",
