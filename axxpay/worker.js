@@ -538,7 +538,10 @@ async function accountsApi(request,env,url){
   if(path==='/api/friends'){
     if(!u.an)await ensureAn(env,u);
     const v=await friendViews(env,u);
-    return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:v.fout.map(function(f){return {an:f.an,n:f.n};}),frp:u.frp||{},bal:Number(u.bal)||0});
+    const fout=[];
+    for(const f of v.fout){if(!(await isFriend(env,u.an,f.an)))fout.push({an:f.an,n:f.n});}
+    if(fout.length!==v.fout.length){u.fout=fout;await putUser(env,u);}
+    return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:fout,frp:u.frp||{},bal:Number(u.bal)||0});
   }
   if(path==='/api/friend-name'){
     const want=String(a.body.an||'').trim();
@@ -597,6 +600,7 @@ async function accountsApi(request,env,url){
         try{await env.ACCOUNTS.put('fr:'+lo+'_'+hi,JSON.stringify({n:(lo===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
         try{await env.ACCOUNTS.put('fr:'+hi+'_'+lo,JSON.stringify({n:(hi===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
         u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});u.friends.push({an:want,n:rinfo.n||(rq&&rq.n)||'friend'});
+      u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});
       }
       if(fromEmail){let t=await getUser(env,fromEmail);
         if(t&&(!t.an||t.an!==want))t=await getUser(env,fromEmail);
