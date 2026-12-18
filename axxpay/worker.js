@@ -302,7 +302,8 @@ function bytesToHex(b){var s='';for(var i=0;i<b.length;i++)s+=('0'+b[i].toString
 function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||''));}
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
-async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));const ts=u.tokens||{};for(const t in ts)await env.ACCOUNTS.put('t:'+t,u.e);}
+async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
+function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
 function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse()};}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
@@ -312,10 +313,12 @@ async function authUser(env,request,b){
   if(!email)return {err:'not signed in'};
   const u=await getUser(env,email);
   if(!u||!u.tokens||!u.tokens[tok])return {err:'not signed in'};
-  u.tokens[tok]=new Date().toISOString();
-  const keys=Object.keys(u.tokens);
-  if(keys.length>10){keys.sort();for(const k of keys.slice(0,keys.length-10))delete u.tokens[k];}
-  await putUser(env,u);
+  if(!u.tokens[tok]){
+    u.tokens[tok]=new Date().toISOString();
+    const keys=Object.keys(u.tokens);
+    if(keys.length>10){keys.sort();for(const k of keys.slice(0,keys.length-10))delete u.tokens[k];}
+    await putUser(env,u);
+  }
   return {u,body:b};
 }
 async function accountsApi(request,env,url){
@@ -334,6 +337,7 @@ async function accountsApi(request,env,url){
     const u={e:email,n:name,ph:phone,hash,salt,created:new Date().toISOString(),addrs:[],orders:[],tokens:{}};
     u.tokens[tok]=new Date().toISOString();
     await putUser(env,u);
+    await putToken(env,email,tok);
     return json({ok:true,token:tok,...pubUser(u)});
   }
   if(path==='/api/login'){
@@ -348,6 +352,7 @@ async function accountsApi(request,env,url){
     const keys=Object.keys(u.tokens);
     if(keys.length>10){keys.sort();for(const k of keys.slice(0,keys.length-10))delete u.tokens[k];}
     await putUser(env,u);
+    await putToken(env,email,tok);
     return json({ok:true,token:tok,...pubUser(u)});
   }
   const a=await authUser(env,request,b);
