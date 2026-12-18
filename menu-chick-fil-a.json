@@ -1,0 +1,4051 @@
+{
+ "brand": "chick-fil-a",
+ "name": "Chick-fil-A",
+ "cats": [
+  {
+   "name": "Breakfast",
+   "items": [
+    {
+     "n": "Chick-fil-A Chicken Biscuit Meal",
+     "p": 9.18,
+     "d": "Chick-fil-A Chicken Biscuit with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Chicken Biscuit Meal",
+     "p": 9.47,
+     "d": "Spicy Chicken Biscuit with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Minis 4 Ct Meal",
+     "p": 10.5,
+     "d": "Four bite-sized Chick-n-Minis with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Minis 10 Ct Meal",
+     "p": 19.55,
+     "d": "Ten bite-sized Chick-n-Minis with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Egg White Grill Meal",
+     "p": 10.79,
+     "d": "Grilled chicken, egg whites and American cheese on an English muffin, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hash Brown Scramble Burrito Meal (w/ Nuggets)",
+     "p": 10.79,
+     "d": "Hash browns, grilled nuggets, scrambled egg and cheese in a flour tortilla, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hash Brown Scramble Bowl Meal (w/ Nuggets)",
+     "p": 10.79,
+     "d": "Hash browns, grilled nuggets, scrambled egg and shredded cheese in a bowl, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken, Egg & Cheese Biscuit Meal",
+     "p": 10.38,
+     "d": "Boneless chicken with folded egg and American cheese on a buttermilk biscuit, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon, Egg & Cheese Biscuit Meal",
+     "p": 9.47,
+     "d": "Smoked applewood bacon with folded egg and American cheese on a buttermilk biscuit, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sausage, Egg & Cheese Biscuit Meal",
+     "p": 9.47,
+     "d": "Savory sausage with folded egg and American cheese on a buttermilk biscuit, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken, Egg & Cheese Muffin Meal",
+     "p": 10.62,
+     "d": "Boneless chicken with folded egg and American cheese on a toasted English muffin, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon, Egg & Cheese Muffin Meal",
+     "p": 9.71,
+     "d": "Smoked applewood bacon with folded egg and American cheese on a toasted English muffin, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sausage, Egg & Cheese Muffin Meal",
+     "p": 9.71,
+     "d": "Savory sausage with folded egg and American cheese on a toasted English muffin, with a side and a drink.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Minis 4 Ct",
+     "p": 6.23,
+     "d": "Four bite-sized Chick-n-Minis.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Minis 10 Ct",
+     "p": 15.54,
+     "d": "Ten bite-sized Chick-n-Minis.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Egg White Grill",
+     "p": 6.59,
+     "d": "Grilled chicken, egg whites and American cheese on a toasted English muffin.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      },
+      {
+       "name": "Bread Choice",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Buttery Biscuit",
+         "p": 2.03
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Biscuit",
+     "p": 4.91,
+     "d": "Boneless chicken on a warm buttermilk biscuit.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Chicken Biscuit",
+     "p": 5.22,
+     "d": "Spicy boneless chicken on a warm buttermilk biscuit.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hash Brown Scramble Burrito (w/ Nuggets)",
+     "p": 6.59,
+     "d": "Hash browns, grilled nuggets, scrambled egg and cheese in a flour tortilla.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hash Brown Scramble Bowl (w/ Nuggets)",
+     "p": 6.59,
+     "d": "Hash browns, grilled nuggets, scrambled egg and shredded cheese in a bowl.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken, Egg & Cheese Biscuit",
+     "p": 6.11,
+     "d": "Boneless chicken with folded egg and American cheese on a buttermilk biscuit.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon, Egg & Cheese Biscuit",
+     "p": 5.22,
+     "d": "Smoked applewood bacon with folded egg and American cheese on a buttermilk biscuit.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sausage, Egg & Cheese Biscuit",
+     "p": 5.22,
+     "d": "Savory sausage with folded egg and American cheese on a buttermilk biscuit.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken, Egg & Cheese Muffin",
+     "p": 6.35,
+     "d": "Boneless chicken with folded egg and American cheese on a toasted English muffin.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon, Egg & Cheese Muffin",
+     "p": 5.46,
+     "d": "Smoked applewood bacon with folded egg and American cheese on a toasted English muffin.",
+     "mods": [
+      {
+       "name": "Add Extras",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "American Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Colby Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Pepper Jack Cheese",
+         "p": 0.36
+        },
+        {
+         "n": "Folded Egg",
+         "p": 0.84
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Entrees",
+   "items": [
+    {
+     "n": "Chick-fil-A Chicken Sandwich",
+     "p": 6.83,
+     "d": "Boneless breast of chicken, hand-breaded, with pickles on a toasted buttered bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Deluxe Sandwich",
+     "p": 7.79,
+     "d": "Boneless breast of chicken, hand-breaded, with green leaf lettuce, tomato, and American cheese on a toasted buttered bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Chicken Sandwich",
+     "p": 7.31,
+     "d": "Boneless breast of chicken seasoned in a spicy marinade, hand-breaded, with pickles on a toasted buttered bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Deluxe Sandwich",
+     "p": 8.27,
+     "d": "Spicy hand-breaded chicken with green leaf lettuce, tomato, and Pepper Jack cheese on a toasted buttered bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Chicken Sandwich",
+     "p": 8.51,
+     "d": "Grilled boneless breast of chicken with lettuce and tomato on a toasted multigrain bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Chicken Club Sandwich",
+     "p": 10.86,
+     "d": "Grilled chicken with Colby Jack cheese, bacon, lettuce and tomato on a toasted multigrain bun.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Bun Choice",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten Free Bun",
+         "p": 2.04
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Nuggets 5 Ct",
+     "p": 4.38,
+     "d": "Bite-sized pieces of boneless chicken breast, seasoned and hand-breaded.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Nuggets 8 Ct",
+     "p": 6.95,
+     "d": "Bite-sized pieces of boneless chicken breast, seasoned and hand-breaded.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Nuggets 12 Ct",
+     "p": 9.35,
+     "d": "Bite-sized pieces of boneless chicken breast, seasoned and hand-breaded.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Nuggets 30 Ct",
+     "p": 23.34,
+     "d": "Bite-sized pieces of boneless chicken breast, seasoned and hand-breaded.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Nuggets 5 Ct",
+     "p": 4.92,
+     "d": "Bite-sized pieces of boneless chicken breast, grilled. Fully cooked, 80 cal per serving.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Nuggets 8 Ct",
+     "p": 7.79,
+     "d": "Bite-sized pieces of boneless chicken breast, grilled. Fully cooked, 80 cal per serving.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Nuggets 12 Ct",
+     "p": 11.15,
+     "d": "Bite-sized pieces of boneless chicken breast, grilled. Fully cooked, 80 cal per serving.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Nuggets 30 Ct",
+     "p": 27.83,
+     "d": "Bite-sized pieces of boneless chicken breast, grilled. Fully cooked, 80 cal per serving.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Strips 2 Ct",
+     "p": 4.91,
+     "d": "Two marinated and hand-breaded chicken tenders.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Strips 3 Ct",
+     "p": 7.07,
+     "d": "Three marinated and hand-breaded chicken tenders.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Strips 4 Ct",
+     "p": 9.11,
+     "d": "Four marinated and hand-breaded chicken tenders.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Chick-n-Strips 10 Ct",
+     "p": 22.79,
+     "d": "Ten marinated and hand-breaded chicken tenders.",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Cool Wrap",
+     "p": 10.55,
+     "d": "Sliced grilled chicken with green leaf lettuce, shredded carrots and red cabbage, tossed with shaved Monterey Jack and Cheddar, wrapped in a flaxseed flour flat bread.",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Grilled Chicken (sliced)",
+         "p": 0
+        },
+        {
+         "n": "Grilled Nuggets",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Cool Wrap",
+     "p": 10.55,
+     "d": "Spicy sliced chicken with green leaf lettuce, shredded carrots and red cabbage, tossed with shaved Monterey Jack and Cheddar, wrapped in a flaxseed flour flat bread.",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Spicy Chicken (sliced)",
+         "p": 0
+        },
+        {
+         "n": "Spicy Nuggets",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Southwest Veggie Wrap",
+     "p": 9.95,
+     "d": "A mix of shredded Monterey Jack and Cheddar, crunchy bell peppers, black beans and corn tossed in a chili lime vinaigrette, wrapped in a flaxseed flour flat bread."
+    },
+    {
+     "n": "Chick-fil-A Filet (a la carte)",
+     "p": 6.53,
+     "d": "One hand-breaded boneless breast of chicken, a la carte."
+    },
+    {
+     "n": "Grilled Filet (a la carte)",
+     "p": 7.25,
+     "d": "One marinated grilled boneless breast of chicken, a la carte."
+    },
+    {
+     "n": "Spicy Filet (a la carte)",
+     "p": 7.01,
+     "d": "One spicy hand-breaded boneless breast of chicken, a la carte."
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Cobb Salad",
+     "p": 11.99,
+     "d": "Chopped grilled nuggets, roasted corn, shredded Monterey Jack and Cheddar, crumbled bacon, sliced hard boiled egg and grape tomatoes on a fresh blend of romaine lettuce and baby greens, served with Avocado Lime Ranch Dressing.",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "w/ Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet (Cold)",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Southwest Salad",
+     "p": 12.23,
+     "d": "Spicy grilled chicken, roasted corn and bell peppers, black beans and pepita seeds on a fresh blend of romaine lettuce and baby greens, served with Creamy Salsa Dressing.",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "w/ Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet (Cold)",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Market Salad",
+     "p": 12.23,
+     "d": "Sliced grilled chicken, strawberries, blueberries, shredded red cabbage and carrots, sliced apples and harvested romaine and mixed baby greens, served with Fresh Fruit Balsamic Dressing.",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "w/ Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Nuggets",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet",
+         "p": 0
+        },
+        {
+         "n": "w/ Grilled Filet (Cold)",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "Chick-fil-A Waffle Potato Fries",
+     "p": 3.35,
+     "d": "Waffle-shaped potatoes, cooked in canola oil until crispy outside and tender inside.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fruit Cup",
+     "p": 5.34,
+     "d": "Diced strawberries, mandarin orange segments, red and green apple chunks and blueberries, served chilled.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Side Salad",
+     "p": 5.39,
+     "d": "A blend of romaine lettuce and baby greens topped with grape tomatoes and shredded Monterey Jack and Cheddar, served with Avocado Lime Ranch Dressing.",
+     "mods": [
+      {
+       "name": "Add Toppings",
+       "req": false,
+       "min": 0,
+       "max": 4,
+       "opts": [
+        {
+         "n": "Grape Tomatoes",
+         "p": 0.96
+        },
+        {
+         "n": "Bacon Crumbles",
+         "p": 0.96
+        },
+        {
+         "n": "Sliced Egg",
+         "p": 0.96
+        },
+        {
+         "n": "Shredded Monterey Jack and Cheddar",
+         "p": 0.36
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Noodle Soup",
+     "p": 5.22,
+     "d": "Chopped chicken, egg noodles, celery and carrots in a savory broth.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Tortilla Soup",
+     "p": 7.14,
+     "d": "Shredded chicken, navy and black beans, corn, tomatoes and mild spices in a tomato-based broth, topped with seasoned tortilla strips.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kale Crunch Side",
+     "p": 5.34,
+     "d": "Chopped kale and cabbage tossed in an apple cider and Dijon mustard vinaigrette, topped with roasted almonds."
+    },
+    {
+     "n": "Berry Parfait",
+     "p": 5.99,
+     "d": "Vanilla Greek yogurt layered with strawberries, blueberries and a side of Harvest Nut Granola.",
+     "mods": [
+      {
+       "name": "Granola",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "With Granola",
+         "p": 0
+        },
+        {
+         "n": "Without Granola",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Original Flavor Waffle Potato Chips",
+     "p": 2.87,
+     "d": "Waffle-shaped potato chips with sea salt.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+     "p": 2.87,
+     "d": "Waffle-shaped potato chips seasoned with Chick-fil-A Sauce flavor.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0.0
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Buddy Fruits Apple Sauce",
+     "p": 3.11,
+     "d": "3.2 oz squeezable apple sauce pouch."
+    }
+   ]
+  },
+  {
+   "name": "Kid's Meals",
+   "items": [
+    {
+     "n": "Chick-fil-A Nuggets Kid's Meal (5 Ct)",
+     "p": 8.22,
+     "d": "5-count Nuggets with a kid's side, a kid's drink and a surprise.",
+     "mods": [
+      {
+       "name": "Kid's Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Chick-fil-A Waffle Potato Fries",
+         "p": 0
+        },
+        {
+         "n": "Small Fruit Cup",
+         "p": 0
+        },
+        {
+         "n": "Buddy Fruits Apple Sauce",
+         "p": 0
+        },
+        {
+         "n": "Original Flavor Waffle Potato Chips",
+         "p": 0
+        },
+        {
+         "n": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Kid's Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1% Milk",
+         "p": 0
+        },
+        {
+         "n": "1% Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Honest Kids Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "DASANI Bottled Water",
+         "p": 0
+        },
+        {
+         "n": "Simply Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola",
+         "p": 0
+        },
+        {
+         "n": "Small Sprite",
+         "p": 0
+        },
+        {
+         "n": "Small Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Diet Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Coke Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola Cherry",
+         "p": 0
+        },
+        {
+         "n": "Small Fanta Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Hi-C Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "Small Barq's Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Sunjoy",
+         "p": 0
+        },
+        {
+         "n": "Small Sweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Small Unsweetened Iced Tea",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-n-Strips Kid's Meal (2 Ct)",
+     "p": 8.22,
+     "d": "2-count Chick-n-Strips with a kid's side, a kid's drink and a surprise.",
+     "mods": [
+      {
+       "name": "Kid's Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Chick-fil-A Waffle Potato Fries",
+         "p": 0
+        },
+        {
+         "n": "Small Fruit Cup",
+         "p": 0
+        },
+        {
+         "n": "Buddy Fruits Apple Sauce",
+         "p": 0
+        },
+        {
+         "n": "Original Flavor Waffle Potato Chips",
+         "p": 0
+        },
+        {
+         "n": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Kid's Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1% Milk",
+         "p": 0
+        },
+        {
+         "n": "1% Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Honest Kids Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "DASANI Bottled Water",
+         "p": 0
+        },
+        {
+         "n": "Simply Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola",
+         "p": 0
+        },
+        {
+         "n": "Small Sprite",
+         "p": 0
+        },
+        {
+         "n": "Small Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Diet Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Coke Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola Cherry",
+         "p": 0
+        },
+        {
+         "n": "Small Fanta Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Hi-C Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "Small Barq's Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Sunjoy",
+         "p": 0
+        },
+        {
+         "n": "Small Sweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Small Unsweetened Iced Tea",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Nuggets Kid's Meal (5 Ct)",
+     "p": 8.22,
+     "d": "5-count Grilled Nuggets with a kid's side, a kid's drink and a surprise.",
+     "mods": [
+      {
+       "name": "Kid's Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small Chick-fil-A Waffle Potato Fries",
+         "p": 0
+        },
+        {
+         "n": "Small Fruit Cup",
+         "p": 0
+        },
+        {
+         "n": "Buddy Fruits Apple Sauce",
+         "p": 0
+        },
+        {
+         "n": "Original Flavor Waffle Potato Chips",
+         "p": 0
+        },
+        {
+         "n": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Kid's Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1% Milk",
+         "p": 0
+        },
+        {
+         "n": "1% Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Honest Kids Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "DASANI Bottled Water",
+         "p": 0
+        },
+        {
+         "n": "Simply Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola",
+         "p": 0
+        },
+        {
+         "n": "Small Sprite",
+         "p": 0
+        },
+        {
+         "n": "Small Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Diet Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Small Coke Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Small Coca-Cola Cherry",
+         "p": 0
+        },
+        {
+         "n": "Small Fanta Orange",
+         "p": 0
+        },
+        {
+         "n": "Small Hi-C Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "Small Barq's Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Chick-fil-A Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Small Sunjoy",
+         "p": 0
+        },
+        {
+         "n": "Small Sweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Small Unsweetened Iced Tea",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": false,
+       "min": 0,
+       "max": 8,
+       "opts": [
+        {
+         "n": "Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Spicy Chick-fil-A Sauce",
+         "p": 0
+        },
+        {
+         "n": "Polynesian Sauce",
+         "p": 0
+        },
+        {
+         "n": "Garden Herb Ranch Sauce",
+         "p": 0
+        },
+        {
+         "n": "Barbeque Sauce",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Treats",
+   "items": [
+    {
+     "n": "Chocolate Chunk Cookie",
+     "p": 2.22,
+     "d": "Baked daily with semi-sweet dark and milk chocolate chunks and oats.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1 Ct",
+         "p": 0.0
+        },
+        {
+         "n": "6 Ct",
+         "p": 10.32
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chocolate Fudge Brownie",
+     "p": 2.82,
+     "d": "Rich chocolate brownie with dark and semi-sweet chocolate chunks."
+    },
+    {
+     "n": "Vanilla Milkshake",
+     "p": 6.11,
+     "d": "Hand-spun Icedream with vanilla flavor.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Cherry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cookies & Cream Milkshake",
+     "p": 6.11,
+     "d": "Hand-spun Icedream with chocolate sandwich cookie pieces.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Cherry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Strawberry Milkshake",
+     "p": 6.11,
+     "d": "Hand-spun Icedream with strawberry flavor.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Cherry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chocolate Milkshake",
+     "p": 6.11,
+     "d": "Hand-spun Icedream with chocolate flavor.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Cherry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Peppermint Chip Milkshake",
+     "p": 6.59,
+     "d": "Hand-spun Icedream with peppermint flavor and chocolate chips. Seasonal.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Cherry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Frosted Lemonade",
+     "p": 5.87,
+     "d": "Icedream hand-spun with Chick-fil-A Lemonade.",
+     "mods": [
+      {
+       "name": "Lemonade",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Diet Lemonade",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Strawberry Syrup",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Frosted Lemonade",
+     "p": 6.35,
+     "d": "Icedream hand-spun with Pineapple Dragonfruit Lemonade. Limited time.",
+     "mods": [
+      {
+       "name": "Lemonade",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Icedream Cone",
+     "p": 2.39,
+     "d": "Vanilla Icedream in a cone.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Chocolate Syrup",
+         "p": 0.48
+        },
+        {
+         "n": "Strawberry Syrup",
+         "p": 0.48
+        },
+        {
+         "n": "Cookie Crumbles",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Icedream Cup",
+     "p": 2.03,
+     "d": "Vanilla Icedream in a cup.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 3,
+       "opts": [
+        {
+         "n": "Chocolate Syrup",
+         "p": 0.48
+        },
+        {
+         "n": "Strawberry Syrup",
+         "p": 0.48
+        },
+        {
+         "n": "Cookie Crumbles",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Frosted Dr Pepper",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Diet Dr Pepper",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Barq's Root Beer",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Coke",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Diet Coke",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Coke Zero Sugar",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Coca-Cola Cherry",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Hi-C Fruit Punch",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Sprite",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Frosted Fanta Orange",
+     "p": 5.39,
+     "d": "Fountain beverage hand-spun with a swirl of Icedream dessert."
+    }
+   ]
+  },
+  {
+   "name": "Floats",
+   "items": [
+    {
+     "n": "Sprite Float",
+     "p": 5.39,
+     "d": "A classic float, with your choice of fountain beverage, made special with a swirl of our signature Icedream dessert."
+    },
+    {
+     "n": "Coke Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Diet Coke Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Barq's Root Beer Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Coke Zero Sugar Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Dr Pepper Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Diet Dr Pepper Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Hi-C Fruit Punch Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Fanta Orange Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    },
+    {
+     "n": "Coca-Cola Cherry Float",
+     "p": 5.39,
+     "d": "Fountain beverage with a swirl of Icedream dessert."
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Sweetened Iced Tea",
+     "p": 3.06,
+     "d": "Freshly-brewed sweetened iced tea.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Unsweetened Iced Tea",
+     "p": 3.06,
+     "d": "Freshly-brewed unsweetened iced tea.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Half & Half Iced Tea",
+     "p": 3.06,
+     "d": "Half sweetened tea, half unsweetened tea.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Lemonade",
+     "p": 3.54,
+     "d": "Freshly squeezed lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chick-fil-A Diet Lemonade",
+     "p": 3.54,
+     "d": "Freshly squeezed diet lemonade, sweetened with Splenda.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Half & Half Lemonade",
+     "p": 3.54,
+     "d": "Half lemonade, half diet lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+     "p": 3.54,
+     "d": "Half sweet tea, half lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+     "p": 3.54,
+     "d": "Half unsweet tea, half lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+     "p": 3.54,
+     "d": "Half sweet tea, half diet lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+     "p": 3.54,
+     "d": "Half unsweet tea, half diet lemonade.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Frosted Iced Tea",
+     "p": 3.9,
+     "d": "Iced tea with pineapple dragonfruit flavor. Limited time.",
+     "mods": [
+      {
+       "name": "Tea",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Sweet Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Tea",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Lemonade",
+     "p": 4.38,
+     "d": "Lemonade with pineapple dragonfruit flavor. Limited time.",
+     "mods": [
+      {
+       "name": "Lemonade",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit & Sprite",
+     "p": 3.9,
+     "d": "Sprite with pineapple dragonfruit flavor. Limited time."
+    },
+    {
+     "n": "Coca-Cola",
+     "p": 3.06,
+     "d": "Coca-Cola served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Coke",
+     "p": 3.06,
+     "d": "Diet Coke served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sprite",
+     "p": 3.06,
+     "d": "Sprite served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Dr Pepper",
+     "p": 3.06,
+     "d": "Dr Pepper served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Dr Pepper",
+     "p": 3.06,
+     "d": "Diet Dr Pepper served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Coke Zero Sugar",
+     "p": 3.06,
+     "d": "Coke Zero Sugar served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Coca-Cola Cherry",
+     "p": 3.06,
+     "d": "Coca-Cola Cherry served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hi-C Fruit Punch",
+     "p": 3.06,
+     "d": "Hi-C Fruit Punch served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Barq's Root Beer",
+     "p": 3.06,
+     "d": "Barq's Root Beer served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fanta Orange",
+     "p": 3.06,
+     "d": "Fanta Orange served ice cold.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": -0.55
+        },
+        {
+         "n": "Medium",
+         "p": 0.0
+        },
+        {
+         "n": "Large",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gallons",
+   "items": [
+    {
+     "n": "Chick-fil-A Lemonade Gallon",
+     "p": 14.7,
+     "d": "One gallon of freshly squeezed lemonade. Serves about 5.",
+     "mods": [
+      {
+       "name": "Lemonade",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Half Lemonade, Half Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Iced Tea Gallon",
+     "p": 7.8,
+     "d": "One gallon of freshly brewed iced tea.",
+     "mods": [
+      {
+       "name": "Tea",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Sweetened",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened",
+         "p": 0
+        },
+        {
+         "n": "Half Sweet, Half Unsweet",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sunjoy Gallon",
+     "p": 12.6,
+     "d": "One gallon of half tea, half lemonade.",
+     "mods": [
+      {
+       "name": "Blend",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1/2 Sweet Tea, 1/2 Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Unsweet Tea, 1/2 Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Unsweet Tea, 1/2 Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Sweet Tea, 1/2 Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Lemonade Gallon",
+     "p": 18.3,
+     "d": "One gallon of lemonade with pineapple dragonfruit flavor. Limited time.",
+     "mods": [
+      {
+       "name": "Lemonade",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Iced Tea Gallon",
+     "p": 11.4,
+     "d": "One gallon of iced tea with pineapple dragonfruit flavor. Limited time.",
+     "mods": [
+      {
+       "name": "Tea",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Sweet Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Tea",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pineapple Dragonfruit Sunjoy Gallon",
+     "p": 16.2,
+     "d": "One gallon of half tea, half lemonade with pineapple dragonfruit flavor. Limited time.",
+     "mods": [
+      {
+       "name": "Blend",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "1/2 Sweet Tea, 1/2 Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Unsweet Tea, 1/2 Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Unsweet Tea, 1/2 Diet Lemonade",
+         "p": 0
+        },
+        {
+         "n": "1/2 Sweet Tea, 1/2 Diet Lemonade",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Milk, Juice & Water",
+   "items": [
+    {
+     "n": "1% Milk",
+     "p": 2.46,
+     "d": "White 1% milk."
+    },
+    {
+     "n": "1% Chocolate Milk",
+     "p": 2.46,
+     "d": "Chocolate 1% milk."
+    },
+    {
+     "n": "Honest Kids Apple Juice",
+     "p": 2.46,
+     "d": "Organic apple juice box with a straw."
+    },
+    {
+     "n": "Simply Orange Juice",
+     "p": 3.95,
+     "d": "100% pure-squeezed, pasteurized orange juice."
+    },
+    {
+     "n": "DASANI Bottled Water",
+     "p": 2.87,
+     "d": "20 oz bottle of water."
+    },
+    {
+     "n": "Bag of Ice",
+     "p": 3.11,
+     "d": "5 lb bag of ice cubes."
+    },
+    {
+     "n": "Cup of Ice",
+     "p": 0.0,
+     "d": "A cup of ice."
+    },
+    {
+     "n": "Cup of Water",
+     "p": 0.0,
+     "d": "A cup of water."
+    }
+   ]
+  },
+  {
+   "name": "Coffee",
+   "items": [
+    {
+     "n": "Iced Coffee",
+     "p": 5.1,
+     "d": "Iced coffee with milk and cane sugar.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Caramel",
+         "p": 0
+        },
+        {
+         "n": "Mocha",
+         "p": 0
+        },
+        {
+         "n": "Original Unsweetened",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Peppermint Iced Coffee",
+     "p": 5.58,
+     "d": "Iced coffee with peppermint flavor and chocolate. Refreshed recipe."
+    },
+    {
+     "n": "Cream Cold Brew",
+     "p": 5.82,
+     "d": "Cold brew blended with cream.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Caramel",
+         "p": 0
+        },
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Mocha",
+         "p": 0
+        },
+        {
+         "n": "Original",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Peppermint Cream Cold Brew",
+     "p": 6.3,
+     "d": "Cold brew blended with cream and peppermint flavor. New."
+    },
+    {
+     "n": "Hot Coffee",
+     "p": 2.82,
+     "d": "Freshly brewed hot coffee."
+    },
+    {
+     "n": "Peppermint Hot Coffee",
+     "p": 3.3,
+     "d": "Hot coffee with peppermint flavor and chocolate."
+    },
+    {
+     "n": "Frosted Coffee",
+     "p": 5.87,
+     "d": "Cold-brewed coffee hand-spun with Icedream.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cookie Crumbles",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Peppermint Chip Frosted Coffee",
+     "p": 6.35,
+     "d": "Frosted coffee with peppermint flavor and chocolate chips. Limited time.",
+     "mods": [
+      {
+       "name": "Extras",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Chocolate Syrup",
+         "p": 0.48
+        },
+        {
+         "n": "Cookie Crumbles",
+         "p": 0.48
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Family Style",
+   "items": [
+    {
+     "n": "Chick-fil-A Nuggets Family Style Meal",
+     "p": 48.76,
+     "d": "30-count Nuggets with your choice of 4 sides, 4 treats and sauces. Serves 4."
+    },
+    {
+     "n": "Chick-n-Strips Family Style Meal",
+     "p": 48.76,
+     "d": "10-count Chick-n-Strips with your choice of 4 sides, 4 treats and sauces. Serves 4."
+    },
+    {
+     "n": "Grilled Nuggets Family Style Meal",
+     "p": 52.36,
+     "d": "30-count Grilled Nuggets with your choice of 4 sides, 4 treats and sauces. Serves 4."
+    }
+   ]
+  },
+  {
+   "name": "Sauces",
+   "items": [
+    {
+     "n": "8oz Chick-fil-A Sauce",
+     "p": 3.6,
+     "d": "An 8-ounce, squeezable bottle of our signature Chick-fil-A Sauce.",
+     "img": "https://www.cfacdn.com/img/order/menu/Mobile/Modifiers/Sauces/8ozBottledSauce/Apr2020_8ozBottle_CFA_mobile.webp"
+    },
+    {
+     "n": "8oz Polynesian Sauce",
+     "p": 3.6,
+     "d": "An 8-ounce, squeezable bottle of this sweet and sour sauce with a strong, tangy flavor.",
+     "img": "https://www.cfacdn.com/img/order/menu/Mobile/Modifiers/Sauces/8ozBottledSauce/Apr2020_8ozBottle_Poly_mobile.webp"
+    },
+    {
+     "n": "8oz Garden Herb Ranch Sauce",
+     "p": 3.6,
+     "d": "An 8-ounce, squeezable bottle of this creamy buttermilk ranch sauce with savory garlic, onion, and herb flavors.",
+     "img": "https://www.cfacdn.com/img/order/menu/Mobile/Modifiers/Sauces/8ozBottledSauce/Apr2020_8ozBottle_Ranch_mobile.webp"
+    },
+    {
+     "n": "8oz Barbeque Sauce",
+     "p": 3.6,
+     "d": "An 8-ounce, squeezable bottle of our classic barbeque sauce, seasoned with spices, onion and garlic for a rich and bold flavor.",
+     "img": "https://www.cfacdn.com/img/order/menu/Mobile/Modifiers/Sauces/8ozBottledSauce/Apr2020_8ozBottle_BBQ_mobile.webp"
+    },
+    {
+     "n": "8oz Honey Mustard Sauce",
+     "p": 3.6,
+     "d": "An 8-ounce, squeezable bottle of this savory sauce with the robust flavor of mustard and spices combined with the sweetness of honey.",
+     "img": "https://www.cfacdn.com/img/order/menu/Mobile/Modifiers/Sauces/8ozBottledSauce/Apr2020_8ozBottle_HoneyMust_mobile.webp"
+    }
+   ]
+  }
+ ]
+}
