@@ -162,7 +162,7 @@ function render(){
  if(FILTER==='sitdown')rows=rows.filter(function(r){return r.L.cat==='food'&&r.L.dining==='sit-down';});
  if(FILTER==='cafe')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{c:[]}).c.indexOf('cafe')>=0;});
  if(FC!=='allc')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{c:[]}).c.indexOf(FC)>=0;});
- if(FI!=='alli')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{i:[]}).i.indexOf(FI)>=0;});else if(FILTER==='fastfood')rows=rows.filter(function(r){return r.L.cat==='food'&&!r.L.dining;});else if(FILTER!=='all')rows=rows.filter(function(r){return r.L.cat===FILTER;});
+ if(FI!=='alli')rows=rows.filter(function(r){return r.L.cat==='food'&&(TAGS[r.L.brand]||{i:[]}).i.indexOf(FI)>=0;});else if(FILTER==='fastfood')rows=rows.filter(function(r){return r.L.cat==='food'&&!r.L.dining;});else if(FILTER!=='all'&&FILTER!=='sitdown'&&FILTER!=='cafe')rows=rows.filter(function(r){return r.L.cat===FILTER;});
  var pin=rows.filter(function(r){return r.L.noloc;});
  var pinOpen=pin.filter(function(r){return r.st.st!=='closed';});
  var pinShut=pin.filter(function(r){return r.st.st==='closed';});
