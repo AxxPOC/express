@@ -1,0 +1,589 @@
+{
+ "brand": "carls-jr",
+ "name": "Carl's Jr.",
+ "cats": [
+  {
+   "name": "Most Ordered",
+   "items": [
+    {
+     "n": "Double Western Bacon Cheeseburger® Combo",
+     "p": 20.19,
+     "d": "Two charbroiled all-beef patties, two strips of Cherrywood bacon, two slices of melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8503290c-9d1e-4d5d-9d59-be7c257466e2-8b2fd8d9-25d0-4c30-8267-219034d3e0b1-retina-large.jpg"
+    },
+    {
+     "n": "Fried Zucchini",
+     "p": 6.29,
+     "d": "Crispy bites of breaded zucchini. Served with House dressing.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/02d36fa7-893a-49b9-bd44-cbec0282edd3-retina-large.jpg"
+    },
+    {
+     "n": "Natural-Cut French Fries",
+     "p": 4.59,
+     "d": "Premium-quality, skin-on, Natural-Cut French fries.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6ef44ff5-04dc-4694-b501-314401f7dbea-retina-large.jpg"
+    },
+    {
+     "n": "Fountain Drink",
+     "p": 5.99,
+     "d": "Choose from a variety of ice-cold Coca-Cola® fountain beverages.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0f81a5f3-f837-4f63-b79e-6a32ea6dbee0-retina-large.jpg"
+    },
+    {
+     "n": "Waffle Fries",
+     "p": 5.99,
+     "d": "Seasoned waffle fries, fried to golden brown",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1c5d02a8-8e0f-4819-bd9a-8fa8b7a5d084-retina-large.jpg"
+    },
+    {
+     "n": "Single Famous Star® Combo",
+     "p": 16.29,
+     "d": "Charbroiled all-beef patty, melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ce37aef7-34ea-465b-bbe1-60996dbade0b-retina-large.jpg"
+    },
+    {
+     "n": "Onion Rings",
+     "p": 5.99,
+     "d": "Crispy, golden brown onion rings.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2ffc38b7-db6f-4e41-99df-e9a30af03740-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Scooped Ice-Cream Shakes™",
+     "p": 4.79,
+     "d": "Creamy, hand-scooped ice cream blended with real milk and topped with Whipped Topping. Available in Oreo, Chocolate, Vanilla and Strawberry.",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/https://doordash-static.s3.amazonaws.com/media/photosV2/b6b8ec38-1a5e-4376-975e-8f014e4b0583-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Charbroiled Burger Combos",
+   "items": [
+    {
+     "n": "Double Western Bacon Cheeseburger® Combo",
+     "p": 20.19,
+     "d": "Two charbroiled all-beef patties, two strips of Cherrywood bacon, two slices of melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8503290c-9d1e-4d5d-9d59-be7c257466e2-8b2fd8d9-25d0-4c30-8267-219034d3e0b1-retina-large.jpg"
+    },
+    {
+     "n": "Double Famous Star® Combo",
+     "p": 19.39,
+     "d": "Two charbroiled all-beef patties, two slices of melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b7802fc4-9e74-4318-bef5-11e92911c9d7-retina-large.jpg"
+    },
+    {
+     "n": "Single Famous Star® Combo",
+     "p": 16.29,
+     "d": "Charbroiled all-beef patty, melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ce37aef7-34ea-465b-bbe1-60996dbade0b-retina-large.jpg"
+    },
+    {
+     "n": "Single Western Bacon Cheeseburger® Combo",
+     "p": 17.09,
+     "d": "Charbroiled all-beef patty, two strips of Cherrywood bacon, melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/cdc6e7fb-b200-487c-bc1d-950236d3c4ec-d26c0b7e-532d-48fd-b47d-b948a68dbf15-retina-large.jpg"
+    },
+    {
+     "n": "Double Big Carl® Combo",
+     "p": 18.79,
+     "d": "Two charbroiled all- beef patties, our Classic Sauce, two slices of American cheese, and lettuce all on a seeded bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/034fd09c-bd49-4196-a904-a4e1bc532ac5-retina-large.jpg"
+    },
+    {
+     "n": "Double El Diablo Combo",
+     "p": 21.89,
+     "d": "Two charbroiled all-beef patties, two strips of Cherrywood bacon, jalapeno poppers, Pepperjack cheese, pickled jalapeno coins and our fiery habanero ranch sauce on a seeded bun.  Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9862f923-4ac8-4644-b240-6c4b8c490b94-retina-large.jpg"
+    },
+    {
+     "n": "Single Guacamole Bacon Burger Combo",
+     "p": 18.79,
+     "d": "Charbroiled all-beef patty, Guacamole, two strips of Cherrywood bacon, melted pepper jack cheese, lettuce, tomato, sliced onions, and Santa Fe sauce served on a seeded bun. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b48c8a44-fe27-44f4-ab28-9c72c52a28cd-retina-large.jpg"
+    },
+    {
+     "n": "Triple Western Bacon Cheeseburger® Combo",
+     "p": 22.59,
+     "d": "Three charbroiled all-beef patty, four strips of Cherrywood bacon, melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun. Served with fries and a beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ccce1d79-e4bb-46ce-bd37-c790f54788a1-5d5d6953-eccf-4e56-b38e-f8a564593d0e-retina-large.jpg"
+    },
+    {
+     "n": "Double Guacamole Bacon Burger Combo",
+     "p": 21.89,
+     "d": "Two charbroiled all-beef patty, Guacamole, two strips of Cherrywood bacon, melted pepper jack cheese, lettuce, tomato, sliced onions, and Santa Fe sauce served on a seeded bun. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/570f5bf3-8bea-492c-9564-f641d6164e23-07e8d9d0-8df3-46c0-90d8-59e4bd7f426a-retina-large.jpg"
+    },
+    {
+     "n": "Single Big Carl® Combo",
+     "p": 15.59,
+     "d": "Charbroiled all-beef patty, our Classic Sauce, melted American cheese, and lettuce all on a seeded bun. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9773c496-4e56-4d82-8632-eb2dfb0ce2bd-retina-large.jpg"
+    },
+    {
+     "n": "Triple Guacamole Bacon Burger Combo",
+     "p": 24.29,
+     "d": "Three charbroiled all-beef patty, guacamole, two strips of Cherrywood bacon, Pepperjack cheese, lettuce, tomato, onion, and Santa Fe sauce served on a seeded bun. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1ed06b85-b55e-4063-955a-e46512421d81-retina-large.jpg"
+    },
+    {
+     "n": "Triple Big Carl® Combo",
+     "p": 21.19,
+     "d": "Three charbroiled all-beef patties, our classic sauce, three slices of melted American cheese, and lettuce all on a toasted seeded bun. Served with small drink and small fry.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/96d197d2-3787-4fe1-a667-2d990a800110-retina-large.jpg"
+    },
+    {
+     "n": "Triple Famous Star® Combo",
+     "p": 21.79,
+     "d": "Three Charbroiled all-beef patties, melted American cheese, lettuce, tomato, onions, pickles, mayonnaise and special sauce, served on a seeded bun. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ca7c0f9f-c113-4ac5-b97c-5e5eb3c13b6c-retina-large.jpg"
+    },
+    {
+     "n": "Big Cheeseburger Combo",
+     "p": 13.09,
+     "d": "Charbroiled all-beef patty,melted American cheese, pickles, onions, mustard and ketchup on a seeded bun. Served with a small drink and small fry.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9ffd435f-f733-4b2a-af93-4f5b8ba39a8c-retina-large.jpg"
+    },
+    {
+     "n": "Single El Diablo Combo",
+     "p": 18.79,
+     "d": "Charbroiled all-beef patty, two strips of Cherrywood bacon, jalapeno poppers, Pepperjack cheese, pickled jalapeno coins and our fiery habanero ranch sauce on a seeded bun.  Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/56e4545e-e0e5-48e0-b387-ea878e268871-f81405a0-0397-4cde-8b8a-d7a88f00c113-retina-large.jpg"
+    },
+    {
+     "n": "Triple El Diablo Combo",
+     "p": 25.19,
+     "d": "Three charbroiled all-beef patties, two strips of Cherrywood bacon, jalapeno poppers, Pepperjack cheese, pickled jalapeno coins and our fiery habanero ranch sauce on a seeded bun.  Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/bb2cfcb0-9450-4a73-9177-c996b814d117-retina-large.jpg"
+    },
+    {
+     "n": "Angus Steakhouse Burger Combo",
+     "p": 17.39,
+     "d": "1/3lb of Angus beef with two juicy, seasoned patties, charbroiled over an open flame, topped with grilled onions, two slices of Swiss cheese, and a flavorful bistro steak sauce on a buttered and toasted Brioche bun. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4b1e6196-ce18-4cd9-88f9-19c907535ee9-retina-large.png"
+    },
+    {
+     "n": "Angus Maximus Combo",
+     "p": 15.79,
+     "d": "Savor 1/3 lb of Angus beef with two juicy, charbroiled patties topped with two slices of melted American cheese, onion, pickle, mayo and Special Sauce all on a Brioche Bun.  Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/773dfaf7-fbf7-4436-bdf8-2f562b089f37-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Charbroiled Burgers",
+   "items": [
+    {
+     "n": "Double El Diablo",
+     "p": 15.59,
+     "d": "The feast starts with two charbroiled all-beef patties cooked fresh to order topped with two strips of Cherrywood bacon, jalapeño poppers, pepper jack cheese, pickled jalapeño coins and our fiery habanero ranch sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/61fb2884-5834-44d4-aa3c-6703fc9effcc-48527b22-2005-4887-ac1e-b89b0e93518e-retina-large.jpg"
+    },
+    {
+     "n": "Double Western Bacon Cheeseburger®",
+     "p": 13.89,
+     "d": "Experience the unmatched flavor of two charbroiled all-beef patties cooked fresh to order topped with two strips of Cherrywood bacon, melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3c6753d7-490f-4fec-8d1d-aff94dcbad1d-retina-large.jpg"
+    },
+    {
+     "n": "Single Famous Star®",
+     "p": 9.99,
+     "d": "Savor an all-beef patty—cooked on the grill right when you order— topped with melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6a2cf510-b2de-4189-83c4-802860caeb44-retina-large.jpg"
+    },
+    {
+     "n": "Double Famous Star®",
+     "p": 13.09,
+     "d": "Savor two all-beef patties—cooked on the grill right when you order— topped with melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4d3c3dd7-e394-485e-991c-04cab9625190-efe5cd91-a221-4508-82b2-de7bc8623e79-retina-large.jpg"
+    },
+    {
+     "n": "Single Guacamole Bacon Burger",
+     "p": 12.49,
+     "d": "Juicy charbroiled all-beef patty freshly cooked when you order, topped with Guacamole, two strips of Cherrywood bacon, melted pepper jack cheese, lettuce, tomato, sliced onions, and Santa Fe sauce served on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/abc1a0e1-d1f6-4635-92e7-9f4a761f72fe-retina-large.jpg"
+    },
+    {
+     "n": "Triple Guacamole Bacon Burger",
+     "p": 17.99,
+     "d": "Three juicy charbroiled all-beef patties freshly cooked when you order, topped with Guacamole, two strips of Cherrywood bacon, melted pepper jack cheese, lettuce, tomato, sliced onions, and Santa Fe sauce served on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7715bfda-59bd-4be1-9450-4aeff5179561-retina-large.jpg"
+    },
+    {
+     "n": "Triple Big Carl®",
+     "p": 14.89,
+     "d": "Your burger doesn’t hit the flame ‘til you order. Three charbroiled all-beef patties topped it with our Classic Sauce, melted American cheese, and lettuce all on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/01e83ee6-f724-4898-97d9-c28d54d62f6c-retina-large.jpg"
+    },
+    {
+     "n": "Single Western Bacon Cheeseburger®",
+     "p": 10.79,
+     "d": "Experience the unmatched flavor of a charbroiled all-beef patty cooked fresh to order topped with two strips of Cherrywood bacon, melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/659fafed-eba2-402f-94d2-2d60d34cb29c-retina-large.jpg"
+    },
+    {
+     "n": "Double Big Carl®",
+     "p": 12.49,
+     "d": "Your burger doesn’t hit the flame ‘til you order. Two charbroiled patties topped with our Classic Sauce, melted American cheese, and lettuce all on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1642d757-73b9-4fe3-b7aa-5009b584f31d-retina-large.jpg"
+    },
+    {
+     "n": "Triple El Diablo",
+     "p": 18.89,
+     "d": "The feast starts with three charbroiled all-beef patties cooked fresh to order topped with two strips of Cherrywood bacon, jalapeño poppers, pepper jack cheese, pickled jalapeño coins and our fiery habanero ranch sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/a1c40ee3-c883-4b9c-b97d-6dc3506677ca-retina-large.jpg"
+    },
+    {
+     "n": "Double Guacamole Bacon Burger",
+     "p": 15.59,
+     "d": "Two juicy charbroiled all-beef patties freshly cooked when you order, topped with Guacamole, two strips of Cherrywood bacon, melted pepper jack cheese, lettuce, tomato, sliced onions, and Santa Fe sauce served on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/570f5bf3-8bea-492c-9564-f641d6164e23-07e8d9d0-8df3-46c0-90d8-59e4bd7f426a-retina-large.jpg"
+    },
+    {
+     "n": "Big Cheeseburger",
+     "p": 6.79,
+     "d": "This charbroiled all-beef patty is cooked fresh right after you order then topped with melted American cheese, pickles, onions, mustard and ketchup on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ca3561b0-e572-46d8-8457-8a0aeca674fd-retina-large.jpg"
+    },
+    {
+     "n": "Single El Diablo",
+     "p": 12.49,
+     "d": "The feast starts with a charbroiled all-beef patty cooked fresh to order topped with two strips of Cherrywood bacon, jalapeño poppers, pepper jack cheese, pickled jalapeño coins and our fiery habanero ranch sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d3d620ae-cf25-4df3-ba59-d114a5801b2a-a5fc5025-4f69-425f-b841-eef074464699-retina-large.jpg"
+    },
+    {
+     "n": "Triple Famous Star®",
+     "p": 15.49,
+     "d": "Savor three all-beef patties—cooked on the grill right when you order— topped with melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ab9e11b9-d3e6-4519-95fa-544f2de73062-retina-large.jpg"
+    },
+    {
+     "n": "Triple Western Bacon Cheeseburger®",
+     "p": 16.29,
+     "d": "Experience the unmatched flavor of three charbroiled all-beef patties cooked fresh to order topped with two strips of Cherrywood bacon, melted American cheese, crispy onion rings and tangy BBQ Sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7ab9b214-5b81-402d-8c83-1f403826c490-retina-large.jpg"
+    },
+    {
+     "n": "Single Big Carl®",
+     "p": 9.29,
+     "d": "Your burger doesn’t hit the flame ‘til you order. Topped with our Classic Sauce, melted American cheese, and lettuce all on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/503f8970-d082-4024-a708-3da290d13644-retina-large.jpg"
+    },
+    {
+     "n": "Angus Steakhouse Burger",
+     "p": 11.09,
+     "d": "1/3lb of Angus beef with two juicy, seasoned patties, charbroiled over an open flame, topped with grilled onions, two slices of Swiss cheese, and a flavorful bistro steak sauce on a buttered and toasted Brioche bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/da4332b9-c1ba-4caa-97c7-1f9119c79975-retina-large.png"
+    },
+    {
+     "n": "Angus Maximus",
+     "p": 9.49,
+     "d": "1/3 lb of 100% Angus beef cooked fresh right when you order for Maximum flavor topped with American cheese, onion, pickle, mayo, and Special Sauce all stacked on a Brioche bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/855b4f1f-0cc3-44e5-9c93-c368187bfd23-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Star Deals",
+   "items": [
+    {
+     "n": "California Classic Double Cheeseburger Combo",
+     "p": 12.59,
+     "d": "Two charbroiled all-beef patties, American cheese, grilled onions, Classic Sauce, lettuce and tomato on a plain bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/79e27325-2a74-472c-948f-f3d5eac93b35-retina-large.jpg"
+    },
+    {
+     "n": "Double Cheeseburger Combo",
+     "p": 11.49,
+     "d": "Two charbroiled all-beef patties, American cheese, onions, ketchup, mustard and dill pickles on a plain bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b3731ca2-be28-444c-a9de-f7ba3d6bc545-retina-large.jpg"
+    },
+    {
+     "n": "Jalapeño Double Cheeseburger",
+     "p": 6.29,
+     "d": "Two charbroiled all-beef patties, Pepper Jack cheese, pickled jalapeno coins, Santa Fe Sauce, lettuce and tomato on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9cfa4f84-6331-4d42-a9e4-cc38804b9c60-16dd5c94-7d00-4c11-9554-fdd5d70e58d8-retina-large.JPG"
+    },
+    {
+     "n": "Double Cheeseburger",
+     "p": 5.19,
+     "d": "Two charbroiled all-beef patties, American cheese, onions, ketchup, mustard and dill pickles on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8c0e7468-c209-4504-bfe9-f95dd45c976f-retina-large.png"
+    },
+    {
+     "n": "Cheeseburger",
+     "p": 3.79,
+     "d": "Charbroiled all-beef patty topped with American cheese, dill pickles, ketchup and mustard on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c5c10991-018d-4657-abc3-7081f34b61c6-retina-large.jpg"
+    },
+    {
+     "n": "Hamburger",
+     "p": 3.49,
+     "d": "Charbroiled all-beef patty topped with dill pickles, ketchup and mustard on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6d335b41-c122-4427-9846-2f7e1d54a33c-retina-large.jpg"
+    },
+    {
+     "n": "Jalapeño Double Cheeseburger Combo",
+     "p": 12.59,
+     "d": "Two charbroiled all-beef patties, Pepper Jack cheese, pickled jalapeno coins, Santa Fe Sauce, lettuce and tomato on a plain bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6e85cc7b-5127-4cbb-b207-d7c759a99ba1-retina-large.jpg"
+    },
+    {
+     "n": "BYOB - Build Your Own Bag",
+     "p": 9.49,
+     "d": "Build your bag with the custom feast you need whenever cravings strike. Choose your entree, choose your side, and always get 4-piece chicken stars.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ac486503-4495-4958-9870-75ff08c77843-retina-large.jpg"
+    },
+    {
+     "n": "California Classic Double Cheeseburger",
+     "p": 6.29,
+     "d": "Two charbroiled all-beef patties, American cheese, grilled onions, Classic Sauce, lettuce and tomato on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/feb43bf2-e63a-4422-8c87-e7a443196084-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Chicken & More Combos",
+   "items": [
+    {
+     "n": "9 Piece - Chicken Stars™ Combo",
+     "p": 14.69,
+     "d": "Crispy star-shaped chicken nuggets with the choice of dipping sauce. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e6e97315-7986-4903-a0c8-66546ecdbc44-retina-large.jpg"
+    },
+    {
+     "n": "3 Piece - Hand-Breaded Chicken Tenders™ Combo",
+     "p": 16.39,
+     "d": "Premium, all-white meat chicken, hand dipped in buttermilk, lightly breaded and fried to a golden brown. Served with a choice of dipping sauce, Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8871f5f8-9e9b-4e91-aad8-efbb7ab5c5b7-retina-large.jpg"
+    },
+    {
+     "n": "5 Piece - Hand-Breaded Chicken Tenders™  Combo",
+     "p": 20.39,
+     "d": "Premium, all-white meat chicken, hand dipped in buttermilk, lightly breaded and fried to a golden brown. Served with a choice of dipping sauce, Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4d5cb995-eba7-4320-a10f-017dd0aa80d4-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled Chicken Club Sandwich Combo",
+     "p": 18.19,
+     "d": "Charbroiled chicken breast, two strips of bacon, melted Swiss cheese, lettuce, tomato and mayonnaise on toasted sourdough. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d36cc45f-2e7f-4770-b010-70c390414674-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled Santa Fe Chicken Sandwich Combo",
+     "p": 17.69,
+     "d": "Charbroiled chicken breast, melted American cheese, mild green chile, lettuce and Santa Fe Sauce on toasted sourdough. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/cff9abf1-24c1-484f-af7c-3be385a87749-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Breaded Chicken Sandwich Combo",
+     "p": 16.29,
+     "d": "Premium, all-white chicken fillet, hand dipped in buttermilk, lightly breaded and fried to a golden brown, garlic pickle and mayonnaise served on toasted sourdough. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4d9f7799-6a5d-4869-b5b0-516aae941812-retina-large.jpg"
+    },
+    {
+     "n": "Fried Zucchini Star Combo",
+     "p": 15.79,
+     "d": "Crispy fried zucchini, melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ce5db4e5-5be9-4c15-87c2-f5e664e9ccab-retina-large.jpg"
+    },
+    {
+     "n": "Spicy Chicken Sandwich Combo",
+     "p": 10.29,
+     "d": "Spicy Chicken, lettuce and mayonnaise on a plain bun. Served with Fries and a Beverage.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b4840498-8eb2-4510-a14f-827066058da0-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Breaded Bacon Swiss Chicken Sandwich Combo",
+     "p": 17.69,
+     "d": "Premium, all-white chicken fillet, hand dipped in buttermilk, lightly breaded and fried to a golden brown, topped with bacon, Swiss cheese, lettuce, tomato, and mayonnaise on toasted sourdough. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8a400d5a-2c56-4ff4-b4e3-cba53dd7191b-retina-large.jpg"
+    },
+    {
+     "n": "6 Piece - Chicken Stars™ Combo",
+     "p": 13.69,
+     "d": "Crispy star-shaped chicken nuggets with the choice of dipping sauce. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/38df9127-88fd-4a43-b8ef-28a5786c7ff8-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled BBQ Chicken Sandwich Combo",
+     "p": 17.39,
+     "d": "Charbroiled chicken breast, lettuce, tomato and tangy BBQ Sauce on toasted sourdough. Served with fries and a soft drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/52ed708d-f79f-4576-a55a-87f643977db8-retina-large.jpg"
+    },
+    {
+     "n": "Spicy Chicken Maxx Combo",
+     "p": 15.79,
+     "d": "Two spicy chicken patties, a slice of Pepper Jack and American cheese, lettuce, tomato, pickles, and mayonnaise on a seeded bun. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1c1bd7d8-cbb3-49cb-8fb6-b421f7230318-retina-large.png"
+    },
+    {
+     "n": "Fiery Chicken Maxx Combo",
+     "p": 16.59,
+     "d": "Two spicy chicken patties, a slice of Pepper Jack and American cheese, lettuce, tomato, jalapenos, and Fiery Sauce on a seeded bun. Served with Fries and a Soft Drink.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f1124df6-bcc5-490e-a6b4-71d154799cc9-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Chicken & More",
+   "items": [
+    {
+     "n": "Fried Zucchini Star",
+     "p": 9.49,
+     "d": "Crispy fried zucchini, melted American cheese, lettuce, tomato, sliced onions, dill pickles, Special Sauce, and mayonnaise on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ac63c252-5d75-4359-bebc-b87991d5f93c-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Breaded Bacon Swiss Chicken Sandwich",
+     "p": 11.39,
+     "d": "Premium, all-white chicken fillet, hand dipped in buttermilk, lightly breaded and fried to a golden brown, topped with bacon, Swiss cheese, lettuce, tomato, and mayonnaise on toasted sourdough.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8c689036-1a31-41e0-a98f-d57af66c2272-retina-large.jpg"
+    },
+    {
+     "n": "3 Piece - Hand-Breaded Chicken Tenders™",
+     "p": 10.09,
+     "d": "Premium, all-white meat chicken, hand dipped in buttermilk, lightly breaded and fried to a golden brown. Served with a choice of dipping sauce.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ac9aae33-210b-433e-b024-28b002ed1500-retina-large.jpg"
+    },
+    {
+     "n": "6 Piece - Chicken Stars™",
+     "p": 7.39,
+     "d": "Crispy star-shaped chicken nuggets with your choice of dipping sauce.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ae6bdf37-797e-42d2-bac8-f44ca8cd46cb-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled Chicken Club Sandwich",
+     "p": 11.89,
+     "d": "Charbroiled chicken breast, two strips of bacon, melted Swiss cheese, lettuce, tomato and mayonnaise on toasted sourdough.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9dcadacf-fab5-4351-9e53-6241e63ce266-retina-large.jpg"
+    },
+    {
+     "n": "9 Piece - Chicken Stars™",
+     "p": 8.39,
+     "d": "Crispy star-shaped chicken nuggets with your choice of dipping sauce.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c56ea371-3caf-4163-8a7b-6dfb12d23ff5-retina-large.jpg"
+    },
+    {
+     "n": "Spicy Chicken Sandwich",
+     "p": 3.99,
+     "d": "Spicy Chicken, lettuce and mayonnaise on a plain bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0194fe74-b579-4765-8e9e-5cf61b833d36-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled Santa Fe Chicken™ Sandwich",
+     "p": 11.39,
+     "d": "Charbroiled chicken breast, melted American cheese, mild green chile, lettuce and Santa Fe Sauce on toasted sourdough.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/18ba33a0-cd5a-46d6-bd5c-169ed2babde3-8a6dd29c-1df6-45a5-8b5f-6550cb6fa53c-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Breaded Chicken Sandwich",
+     "p": 9.99,
+     "d": "Premium, all-white chicken fillet, hand dipped in buttermilk, lightly breaded and fried to a golden brown, garlic pickle and mayonnaise served on toasted sourdough.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c73471e9-0055-47bc-b028-574a354bf07d-retina-large.jpg"
+    },
+    {
+     "n": "10 Piece - Hand-Breaded Chicken Tenders™",
+     "p": 26.79,
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e7df5f06-4243-4688-a8b6-75e9a913b063-retina-large.jpg"
+    },
+    {
+     "n": "Charbroiled BBQ Chicken™ Sandwich",
+     "p": 11.09,
+     "d": "Charbroiled chicken breast, lettuce, tomato and tangy BBQ Sauce on toasted sourdough.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2d14716b-e14e-4364-a1d1-a4e5a04f47f5-retina-large.jpg"
+    },
+    {
+     "n": "5 Piece - Hand-Breaded Chicken Tenders™",
+     "p": 14.09,
+     "d": "Premium, all-white meat chicken, hand dipped in buttermilk, lightly breaded and fried to a golden brown. Served with a choice of dipping sauce.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6dfe83ad-7bde-4a6a-aef0-6498a7bf2b56-retina-large.jpg"
+    },
+    {
+     "n": "15 Piece - Hand-Breaded Chicken Tenders™",
+     "p": 39.39,
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4f35bc15-c6f8-4cba-8356-de26d8d7227c-retina-large.jpg"
+    },
+    {
+     "n": "20 Piece - Hand-Breaded Chicken Tenders™",
+     "p": 51.19,
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/deb15d92-fbfe-47a7-aa11-89b35c78aa2f-retina-large.jpg"
+    },
+    {
+     "n": "Fiery Chicken Maxx",
+     "p": 10.29,
+     "d": "Two spicy chicken patties, a slice of Pepper Jack and American cheese, lettuce, tomato, jalapenos, and Fiery Sauce on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/19e2f014-bd79-4adf-93cf-d602d2d900b0-retina-large.jpg"
+    },
+    {
+     "n": "Spicy Chicken Maxx",
+     "p": 9.49,
+     "d": "Two spicy chicken patties, a slice of Pepper Jack and American cheese, lettuce, tomato, pickles, and mayonnaise on a seeded bun.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7b350536-1fcd-4ebd-b547-75cb7ede81d6-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Sides & Desserts",
+   "items": [
+    {
+     "n": "Jalapeño POPPERS® Bites",
+     "p": 5.39,
+     "d": "Crispy, breaded cheddar cheese & jalapeño bites. Served with a side of Buttermilk Ranch dipping sauce.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d336c4cc-f103-40f6-b02a-662dcb937bf1-retina-large.png"
+    },
+    {
+     "n": "Natural-Cut French Fries",
+     "p": 4.59,
+     "d": "Premium-quality, skin-on, Natural-Cut French fries.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6ef44ff5-04dc-4694-b501-314401f7dbea-retina-large.jpg"
+    },
+    {
+     "n": "Onion Rings",
+     "p": 5.99,
+     "d": "Crispy, golden brown onion rings.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2ffc38b7-db6f-4e41-99df-e9a30af03740-retina-large.jpg"
+    },
+    {
+     "n": "Waffle Fries",
+     "p": 5.99,
+     "d": "Seasoned waffle fries, fried to golden brown",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1c5d02a8-8e0f-4819-bd9a-8fa8b7a5d084-retina-large.jpg"
+    },
+    {
+     "n": "Fried Zucchini",
+     "p": 6.29,
+     "d": "Crispy bites of breaded zucchini. Served with House dressing.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/02d36fa7-893a-49b9-bd44-cbec0282edd3-retina-large.jpg"
+    },
+    {
+     "n": "Chocolate Cake",
+     "p": 5.09,
+     "d": "Rich chocolate cake topped with frosting.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/50e71d54-b607-47bc-a464-1fba2d5e1aca-retina-large.jpg"
+    },
+    {
+     "n": "Chocolatey Chip Cookie",
+     "p": 0.99,
+     "d": "Semi-sweet chocolate chip cookies.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9ebcd4ce-73d2-4c47-96d9-d277184699b5-retina-large.jpg"
+    },
+    {
+     "n": "Hand-Scooped Ice-Cream Shakes™",
+     "p": 4.79,
+     "d": "Creamy, hand-scooped ice cream blended with real milk and topped with Whipped Topping. Available in Oreo, Chocolate, Vanilla and Strawberry.",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/https://doordash-static.s3.amazonaws.com/media/photosV2/b6b8ec38-1a5e-4376-975e-8f014e4b0583-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "StarPals® Kids Meals",
+   "items": [
+    {
+     "n": "Chicken Stars™ Kid's Meal",
+     "p": 7.29,
+     "d": "4-piece crispy star-shaped chicken nuggets with the choice of dipping sauce. Served with kid’s drink, kid’s fry, and chocolatey chip cookie.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2d1e4e01-be57-4276-be6b-1838a23faae1-retina-large.jpg"
+    }
+   ]
+  }
+ ]
+}
