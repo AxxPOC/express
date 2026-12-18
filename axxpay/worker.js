@@ -251,8 +251,8 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));const ts=u.tokens||{};for(const t in ts)await env.ACCOUNTS.put('t:'+t,u.e);}
 function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',addresses:u.addrs||[],orders:u.orders||[]};}
-async function authUser(env,request){
-  let b;try{b=await request.json();}catch(e){b={};}
+async function authUser(env,request,b){
+  if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
   const tok=String(b.token||'');
   if(!tok||!env.ACCOUNTS)return {err:'not signed in'};
   const email=await env.ACCOUNTS.get('t:'+tok);
@@ -297,7 +297,7 @@ async function accountsApi(request,env,url){
     await putUser(env,u);
     return json({ok:true,token:tok,...pubUser(u)});
   }
-  const a=await authUser(env,request);
+  const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
   if(path==='/api/me')return json({ok:true,...pubUser(u)});
