@@ -276,6 +276,8 @@ async function confirmOrder(env, s, out) {
 function isPremium(brand,rest){const l=(String(brand||'')+' '+String(rest||'')).toLowerCase();return l.indexOf('texas roadhouse')>=0||l.indexOf('texas-roadhouse')>=0||l.indexOf('axxgrocery')>=0||l.indexOf('axx grocery')>=0;}
 async function ensureAn(env,u){
   if(u.an||!env.ACCOUNTS)return;
+  const u2=await getUser(env,u.e);
+  if(u2&&u2.an){u.an=u2.an;return;}
   for(let i=0;i<25;i++){
     const num=String(Math.floor(100000+Math.random()*900000));
     const ex=await env.ACCOUNTS.get('an:'+num);
