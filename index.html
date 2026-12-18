@@ -86,7 +86,7 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 </style>
 </head>
 <body>
-<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><span class="bbtns"><button class="appbtn" id="appbtn">Get the app</button><button class="appbtn ghost" id="appovbtn" style="display:none">App</button></span></div>
+<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><span class="bbtns"><button class="appbtn" id="appbtn">Get the app</button><button class="appbtn ghost" id="refbtn" style="display:none" aria-label="Refresh list">&#8635;</button><button class="appbtn ghost" id="appovbtn" style="display:none">App</button></span></div>
 <div class="hero">
 <h1>Order delivery near you</h1>
 <p>All your favorites, one place. Delivered by Axx Express.</p>
@@ -271,7 +271,9 @@ var APPMODE=window.matchMedia('(display-mode: standalone)').matches||navigator.s
 var CHANGELOG=[{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx Express directory, filters, sort, and delivery checkout in one tap.'] }];
 (function(){
  var ab=document.getElementById('appbtn'), ao=document.getElementById('appovbtn');
- if(APPMODE){ if(ab)ab.style.display='none'; ao.style.display='inline'; } else { ao.style.display='none'; }
+ if(APPMODE){ if(ab)ab.style.display='none'; ao.style.display='inline';
+  var rb=document.getElementById('refbtn');
+  if(rb){rb.style.display='inline'; rb.onclick=function(){location.reload();};} } else { ao.style.display='none'; }
  var defInstall=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defInstall=e;});
  var iosGuide=function(major,ipad){
