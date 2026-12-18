@@ -1,0 +1,388 @@
+{
+ "brand": "in-n-out",
+ "name": "In-N-Out Burger",
+ "note": "In-N-Out doesn't publish menu prices — ours come from an in-store menu board photo that's about 8 months old, marked up for delivery. Every price is an estimate until we true it up against a fresh drive-thru board. Combos are the burger with fries and a medium drink. Add-a-patty pricing and secret-menu builds (3x3, 4x4, animal style, grilled cheese) aren't priced on the board, so they aren't offered yet.",
+ "cats": [
+  {
+   "name": "Burgers",
+   "items": [
+    {
+     "n": "Double-Double",
+     "p": 7.38,
+     "d": "Two fresh beef patties, two slices of American cheese, lettuce, tomato, spread, onions (optional), with or without pickles on a freshly baked bun."
+    },
+    {
+     "n": "Cheeseburger",
+     "p": 5.06,
+     "d": "One beef patty with a slice of American cheese, lettuce, tomato, spread, onions (optional), on a freshly baked bun."
+    },
+    {
+     "n": "Hamburger",
+     "p": 4.39,
+     "d": "One beef patty with lettuce, tomato, spread, onions (optional), on a freshly baked bun."
+    }
+   ]
+  },
+  {
+   "name": "Combos",
+   "items": [
+    {
+     "n": "Double-Double Combo",
+     "p": 12.93,
+     "d": "Double-Double with fries and a medium drink."
+    },
+    {
+     "n": "Cheeseburger Combo",
+     "p": 10.61,
+     "d": "Cheeseburger with fries and a medium drink."
+    },
+    {
+     "n": "Hamburger Combo",
+     "p": 9.94,
+     "d": "Hamburger with fries and a medium drink."
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "French Fries",
+     "p": 2.75,
+     "d": "Fresh, hand-cut potatoes fried in 100% sunflower oil."
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Coca-Cola",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cherry Coke",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Coke",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "7UP",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Dr Pepper",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Root Beer",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Iced Tea",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pink Lemonade",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Lite Pink Lemonade",
+     "p": 2.62,
+     "d": "Fountain drink. Small shown; Medium, Large and X-Large are size options.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small",
+         "p": 0
+        },
+        {
+         "n": "Medium",
+         "p": 0.19
+        },
+        {
+         "n": "Large",
+         "p": 0.43
+        },
+        {
+         "n": "X-Large",
+         "p": 0.67
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shakes & Other",
+   "items": [
+    {
+     "n": "Shake",
+     "p": 3.78,
+     "d": "Real ice cream shake, made with 100% pure narrow strip of richness. Choose chocolate, vanilla or strawberry.",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Chocolate",
+         "p": 0
+        },
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Milk",
+     "p": 1.53,
+     "d": "Cold 1% lowfat milk."
+    },
+    {
+     "n": "Hot Cocoa",
+     "p": 2.81,
+     "d": "Steamed milk with rich chocolate."
+    },
+    {
+     "n": "Coffee",
+     "p": 2.45,
+     "d": "Fresh-brewed coffee."
+    }
+   ]
+  }
+ ]
+}

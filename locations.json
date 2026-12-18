@@ -2621,5 +2621,50 @@
   "tier": "standard",
   "lat": 38.9417568,
   "lng": -104.6121107
+ },
+ {
+  "brand": "in-n-out",
+  "name": "In-N-Out (Garden of the Gods & Rusina)",
+  "street": "495 Garden of the Gods Rd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80907",
+  "phone": "+1 800-786-1000",
+  "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
+  "slug": "garden-of-the-gods-rusina",
+  "cat": "food",
+  "tier": "standard",
+  "lat": 38.896276,
+  "lng": -104.8315489
+ },
+ {
+  "brand": "in-n-out",
+  "name": "In-N-Out (Constitution & New Center Point)",
+  "street": "2895 N New Center Point",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80922",
+  "phone": "+1 800-786-1000",
+  "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
+  "slug": "constitution-new-center-point",
+  "cat": "food",
+  "tier": "standard",
+  "lat": 38.8722919,
+  "lng": -104.716503
+ },
+ {
+  "brand": "in-n-out",
+  "name": "In-N-Out (Interquest & Voyager)",
+  "street": "1840 Democracy Point",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80908",
+  "phone": "+1 800-786-1000",
+  "hours": "Sun-Thu 10:30 AM-1:00 AM, Fri-Sat 10:30 AM-1:30 AM",
+  "slug": "interquest-voyager",
+  "cat": "food",
+  "tier": "standard",
+  "lat": 38.9901286,
+  "lng": -104.7973929
  }
 ]
