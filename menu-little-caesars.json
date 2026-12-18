@@ -1,0 +1,305 @@
+{
+ "brand": "little-caesars",
+ "name": "Little Caesars",
+ "cats": [
+  {
+   "name": "Limited Time Offer",
+   "items": [
+    {
+     "n": "Cheesy Garlic Pepperoni",
+     "p": 8.39
+    },
+    {
+     "n": "Cheesy Garlic Cheese",
+     "p": 8.39
+    },
+    {
+     "n": "Cheesy Garlic Bacon & Ham",
+     "p": 10.79
+    },
+    {
+     "n": "Cheesy Garlic Mushroom & Onion",
+     "p": 10.79
+    },
+    {
+     "n": "Christmas Classic Meal Deal",
+     "p": 16.79
+    },
+    {
+     "n": "Christmas Classic Meal Deal - Cheese",
+     "p": 16.79
+    }
+   ]
+  },
+  {
+   "name": "More For $9.99 Menu",
+   "items": [
+    {
+     "n": "Cheesy Garlic Pepperoni + Crazy Bread",
+     "p": 11.99
+    },
+    {
+     "n": "Cheesy Garlic Cheese + Crazy Bread",
+     "p": 11.99
+    },
+    {
+     "n": "Large Classic Pizza + Crazy Puffs",
+     "p": 11.99
+    },
+    {
+     "n": "Pretzel Crust Combo",
+     "p": 11.99
+    },
+    {
+     "n": "Slices-N-Stix + Crazy Bread",
+     "p": 11.99
+    },
+    {
+     "n": "Bacon Slices-N-Stix + 2 Liter",
+     "p": 11.99
+    },
+    {
+     "n": "Jalapeno Slices-N-Stix + 2 Liter",
+     "p": 11.99
+    },
+    {
+     "n": "Slices-N-Stix + 2 Liter",
+     "p": 11.99
+    },
+    {
+     "n": "Wings + Crazy Bread",
+     "p": 11.99
+    }
+   ]
+  },
+  {
+   "name": "Large Round Pizzas",
+   "items": [
+    {
+     "n": "Ultimate Supreme",
+     "p": 17.99,
+     "d": "Large pizza with pepperoni, Italian sausage, mushrooms, green peppers and onions"
+    },
+    {
+     "n": "Thin Crust 3 Meat Treat",
+     "p": 14.99
+    },
+    {
+     "n": "3 Meat Treat",
+     "p": 15.59,
+     "d": "Large pizza with pepperoni, Italian sausage and bacon"
+    },
+    {
+     "n": "Slices-N-Stix Bacon",
+     "p": 11.99
+    },
+    {
+     "n": "Thin Crust Pepperoni",
+     "p": 11.99
+    },
+    {
+     "n": "Pretzel Crust with Cheese Sauce & Pepperoni",
+     "p": 10.79
+    },
+    {
+     "n": "Pretzel Crust with Pizza Sauce & Pepperoni",
+     "p": 10.79
+    },
+    {
+     "n": "Pretzel Crust with Cheese Sauce & Cheese",
+     "p": 10.79
+    },
+    {
+     "n": "Pretzel Crust with Pizza Sauce & Cheese",
+     "p": 10.79
+    },
+    {
+     "n": "Stuffed Pretzel Crust with Cheese Sauce & Pepperoni",
+     "p": 11.99
+    },
+    {
+     "n": "Stuffed Pretzel Crust with Pizza Sauce & Pepperoni",
+     "p": 11.99
+    },
+    {
+     "n": "Stuffed Pretzel Crust with Cheese Sauce & Cheese",
+     "p": 11.99
+    },
+    {
+     "n": "Stuffed Pretzel Crust with Pizza Sauce & Cheese",
+     "p": 11.99
+    },
+    {
+     "n": "Old World Fanceroni Pepperoni",
+     "p": 15.59,
+     "d": "Large pizza with Old World Style thin and crispy pepperoni"
+    },
+    {
+     "n": "Stuffed Crazy Crust Pepperoni",
+     "p": 16.79
+    },
+    {
+     "n": "Stuffed Crazy Crust Cheese",
+     "p": 16.79
+    },
+    {
+     "n": "Thin Crust Cheese",
+     "p": 11.99
+    },
+    {
+     "n": "5 Meat Feast",
+     "p": 17.99,
+     "d": "Large pizza with five meat toppings"
+    },
+    {
+     "n": "Classic Italian Sausage",
+     "p": 10.19
+    },
+    {
+     "n": "ExtraMostBestest Cheese",
+     "p": 10.79
+    },
+    {
+     "n": "ExtraMostBestest Pepperoni",
+     "p": 10.79
+    },
+    {
+     "n": "ExtraMostBestest Italian Sausage",
+     "p": 11.39
+    },
+    {
+     "n": "Hula Hawaiian",
+     "p": 14.39,
+     "d": "Large pizza with ham and pineapple"
+    },
+    {
+     "n": "Stuffed Crust Cheese",
+     "p": 15.59
+    },
+    {
+     "n": "Stuffed Crust Pepperoni",
+     "p": 15.59
+    },
+    {
+     "n": "Slices-N-Stix",
+     "p": 10.79
+    },
+    {
+     "n": "Slices-N-Stix Jalapeno",
+     "p": 11.99
+    },
+    {
+     "n": "Classic Pepperoni",
+     "p": 9.59
+    },
+    {
+     "n": "Classic Cheese",
+     "p": 9.59
+    }
+   ]
+  },
+  {
+   "name": "Detroit-Style Deep Dish Pizzas",
+   "items": [
+    {
+     "n": "Detroit-Style Deep Dish Cheese",
+     "p": 14.39
+    },
+    {
+     "n": "Detroit-Style Deep Dish Hula Hawaiian",
+     "p": 17.99
+    },
+    {
+     "n": "Detroit-Style Deep Dish Pepperoni",
+     "p": 14.39
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "Crazy Bread",
+     "p": 5.99,
+     "d": "8 sticks of dough baked with butter and Parmesan flavors, includes Crazy Sauce"
+    },
+    {
+     "n": "Pepperoni Crazy Puffs",
+     "p": 4.79
+    },
+    {
+     "n": "Pepperoni Crazy Puffs Crave Combo with a 20 oz. Pepsi",
+     "p": 5.99
+    },
+    {
+     "n": "4 Cheese Crazy Puffs",
+     "p": 4.79
+    },
+    {
+     "n": "4 Cheese Crazy Puffs Crave Combo with a 20 oz. Pepsi",
+     "p": 5.99
+    },
+    {
+     "n": "Caesar Wings",
+     "p": 10.79
+    },
+    {
+     "n": "Caesar Dip",
+     "p": 1.19,
+     "d": "Dipping sauce"
+    },
+    {
+     "n": "Cookie Dough Brownie made with M&M's MINIS Chocolate Candies",
+     "p": 5.87
+    },
+    {
+     "n": "Cookie Dough Brownie made with TWIX Cookie Bar Pieces",
+     "p": 5.87
+    },
+    {
+     "n": "Italian Cheese Bread",
+     "p": 7.79
+    },
+    {
+     "n": "Pepperoni Cheese Bread",
+     "p": 7.2
+    },
+    {
+     "n": "Crazy Sauce",
+     "p": 1.5,
+     "d": "Marinara dipping sauce"
+    },
+    {
+     "n": "Crazy Combo (Crazy Bread & Crazy Sauce)",
+     "p": 5.99,
+     "d": "Crazy Bread plus a side of Crazy Sauce"
+    },
+    {
+     "n": "Make It a Meal with Pepperoni Crazy Puffs",
+     "p": 7.19
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Pepsi-Cola Products - 20 oz",
+     "p": 3.59
+    },
+    {
+     "n": "Aquafina 20 oz",
+     "p": 3.59
+    },
+    {
+     "n": "Pepsi-Cola Products - 2 Liter",
+     "p": 4.79
+    },
+    {
+     "n": "Rockstar Energy 16 oz",
+     "p": 3.95
+    }
+   ]
+  }
+ ]
+}
