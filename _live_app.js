@@ -432,7 +432,7 @@ function boot(locs){
  if(!LOC){notFound();return;}
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
- fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){if(mj.brand==='taco-bell'){BF={s:7*60+30,eWd:11*60,eWe:11*60};}
+ fetch('/'+(LOC.menu||('menu-'+brand))+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){if(mj.brand==='taco-bell'){BF={s:7*60+30,eWd:11*60,eWe:11*60};}
 if(mj.brand==='wendys'){BF={s:9*60,eWd:10*60+30,eWe:10*60+30};}
   MENU=mj;VIEW='menu';
   var bf0=bfastWindow(new Date());

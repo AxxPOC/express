@@ -393,7 +393,7 @@ function boot(locs){
  if(!LOC){notFound();return;}
  document.title='Axx Express | '+LOC.name+' \u2014 '+LOC.street;
  loadCart();
- fetch('/menu-'+brand+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
+ fetch('/'+(LOC.menu||('menu-'+brand))+'.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('menu');return r.json();}).then(function(mj){
   MENU=mj;VIEW='menu';
   var bf0=bfastWindow(new Date());
   for(var ti=0;ti<MENU.cats.length;ti++){if(catAvail(MENU.cats[ti],bf0)){tab=ti;break;}}
