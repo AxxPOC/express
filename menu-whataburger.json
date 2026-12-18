@@ -1,0 +1,369 @@
+{
+ "brand": "whataburger",
+ "name": "Whataburger",
+ "cats": [
+  {
+   "name": "Burgers",
+   "items": [
+    {
+     "n": "Whataburger®",
+     "p": 9.89,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Double Meat Whataburger®",
+     "p": 14.09,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Triple Meat Whataburger®",
+     "p": 19.69,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (3), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Jalapeño & Cheese Whataburger®",
+     "p": 13.19,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), American Cheese (1 Slice), Jalapenos (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Bacon & Cheese Whataburger®",
+     "p": 14.79,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), American Cheese (1 Slice), Bacon Slices (3), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Avocado Bacon Burger",
+     "p": 16.39,
+     "d": "Texas Toast, Large Beef Patty (5) (1), American Cheese (1 Slice), Bacon Slices (3), Avocado (1), Tomato (Regular), Diced Onions (Regular), Creamy Pepper (Regular)"
+    },
+    {
+     "n": "Whataburger Jr.®",
+     "p": 6.29,
+     "d": "Small Bun (4\"), Small Beef Patty (4\") (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Double Meat Whataburger Jr.®",
+     "p": 9.19,
+     "d": "Small Bun (4\"), Small Beef Patty (4\") (2), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Whataburger® Patty Melt",
+     "p": 16.39,
+     "d": "Texas Toast, Large Beef Patty (5\") (2), Monterey Jack Cheese (2 Slices), Grilled Onions, Creamy Pepper",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/b0bfb1f5-c5b7-41c6-bf17-9b4cca853f81-64614ba3-e7ae-4154-b70d-6e6574fdf2bd-retina-large.JPG"
+    },
+    {
+     "n": "Sweet & Spicy Bacon Burger",
+     "p": 17.19,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), American Cheese and Monterey Jack Cheese, Bacon Slices (3), Grilled Onions, Sweet & Spicy, Mustard",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/185acfe2-a50f-4d91-bf95-96e2d827fcbc-f218db52-058a-4658-b3e4-a76f3362ad39-retina-large.JPG"
+    },
+    {
+     "n": "Honey BBQ Chicken Strip Sandwich",
+     "p": 14.79,
+     "d": "Texas Toast, Chicken Strips, Monterey Jack Cheese (2 Slices), Honey BBQ (Regular)",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/a373b3e9-8959-497e-a498-05884329f7d4-da4ab39c-3923-4188-b0a8-c6219d2e94c8-retina-large.JPG"
+    },
+    {
+     "n": "Bacon Blaze Jalapeño Double",
+     "p": 18.09,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), Aged Cheddar Cheese, Jalapeño Cream Cheese, Bacon Slices (3), Jalapenos, Blaze Sauce"
+    }
+   ]
+  },
+  {
+   "name": "Chicken",
+   "items": [
+    {
+     "n": "Spicy Chicken Sandwich",
+     "p": 11.49,
+     "d": "Potato Bun, Spicy Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), Pickles (Regular), Mayonnaise (Regular)"
+    },
+    {
+     "n": "Grilled Chicken Sandwich",
+     "p": 11.49,
+     "d": "Potato Bun, Grilled Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), WhataSauce® (Regular)"
+    },
+    {
+     "n": "Whatachick’n® Strips 3 Piece",
+     "p": 9.89,
+     "d": "Whatachick'n® Strips (3), Gravy or Choice of Dipping Sauce"
+    },
+    {
+     "n": "Whatawings® 9 Piece",
+     "p": 13.19,
+     "d": "Wings (9)"
+    },
+    {
+     "n": "Signature Whatachick'n Sandwich",
+     "p": 9.89,
+     "d": "Potato Bun, Chicken Filet (1), Pickles (Regular)"
+    },
+    {
+     "n": "Premium Whatachick'n Sandwich",
+     "p": 11.49,
+     "d": "Potato Bun, Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), Pickles (Regular)"
+    },
+    {
+     "n": "Bacon Blaze Whatachick'n",
+     "p": 16.39,
+     "d": "Potato Bun, Bacon Blaze Whatachick'n Sandwich, Aged Cheddar Cheese (1), Bacon Slices (2), Jalapenos (1), Jalapeño Cream Cheese (1), Blaze Sauce (Regular)",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/192ee848-f510-46fb-8ceb-fa4a7c2cc920-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Whatameals",
+   "items": [
+    {
+     "n": "Whataburger® Whatameal® (#1)",
+     "p": 16.39,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Double Meat Whataburger® Whatameal® (#2)",
+     "p": 20.69,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Triple Meat Whataburger® Whatameal® (#3)",
+     "p": 24.59,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (3), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Jalapeño & Cheese Whataburger® Whatameal® (#4)",
+     "p": 19.69,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), American Cheese (1 Slice), Jalapenos (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Bacon & Cheese Whataburger® Whatameal® (#5)",
+     "p": 21.29,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (1), American Cheese (1 Slice), Bacon Slices (3), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Avocado Bacon Burger Whatameal® (#6)",
+     "p": 22.99,
+     "d": "Texas Toast, Large Beef Patty (5) (1), American Cheese (1 Slice), Bacon Slices (3), Avocado (1), Tomato (Regular), Diced Onions (Regular), Creamy Pepper (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Whataburger Jr.® Whatameal® (#7)",
+     "p": 12.79,
+     "d": "Small Bun (4\"), Small Beef Patty (4\") (1), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular)"
+    },
+    {
+     "n": "Double Meat Whataburger Jr.® Whatameal® (#8)",
+     "p": 15.29,
+     "d": "Small Bun (4\"), Small Beef Patty (4\") (2), Tomato (Regular), Lettuce (Regular), Pickles (Regular), Diced Onions (Regular), Mustard (Regular) Your Whatameal® includes: Comes with Small Fries and a Small Drink"
+    },
+    {
+     "n": "Whataburger® Patty Melt Whatameal®",
+     "p": 22.99,
+     "d": "Texas Toast, Large Beef Patty (5\") (2), Monterey Jack Cheese (2 Slices), Grilled Onions, Creamy Pepper Your Whatameal® Includes: Medium Fries and a Medium Drink",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/7b45524f-24e5-46cf-80b2-9a43212367e8-906b41aa-0932-424d-aad2-3bf12725eb32-retina-large.JPG"
+    },
+    {
+     "n": "Sweet & Spicy Bacon Burger Whatameal®",
+     "p": 22.99,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), American Cheese and Monterey Jack Cheese, Bacon Slices (3), Grilled Onions, Sweet & Spicy, Mustard Your Whatameal® Includes: Medium Fries and a Medium Drink",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/7f1888fb-00b5-4f23-980a-67da8d1b54cd-2d2c72bb-f3b9-472c-9ff8-6f2ce6be1db7-retina-large.JPG"
+    },
+    {
+     "n": "Honey BBQ Chicken Strip Sandwich Whatameal®",
+     "p": 21.69,
+     "d": "Texas Toast, Chicken Strips, Monterey Jack Cheese (2 Slices), Honey BBQ (Regular)Texas Toast, Chicken Strips, Monterey Jack Cheese (2 Slices), Honey Barbeque (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/96aee299-20ad-46a4-b512-47a083b0af78-bd7f152d-4729-4135-8c0d-22f13411307f-retina-large.JPG"
+    },
+    {
+     "n": "Bacon Blaze Whatachick'n Whatameal®",
+     "p": 22.99,
+     "d": "Potato Bun, Bacon Blaze Whatachick'n Meal, Aged Cheddar Cheese (1), Bacon Slices (2), Jalapenos (1), Jalapeño Cream Cheese (1), Blaze Sauce (Regular)Potato Bun, Bacon Blaze Whatachick'n Meal, Aged Cheddar Cheese (1), Bacon Slices (2), Jalapenos (1), Jalapeo Cream Cheese (1), Blaze Sauce (Regular) Your Whatameal® includes: Comes with Medium Fries and a Medium Drink",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/a77e3d90-aaf9-4b9d-b0a6-819e80d25b35-retina-large.png"
+    },
+    {
+     "n": "Bacon Blaze Jalapeño Double Whatameal®",
+     "p": 24.09,
+     "d": "Large Bun (5\"), Large Beef Patty (5\") (2), Aged Cheddar Cheese, Jalapeño Cream Cheese, Bacon Slices (3), Jalapenos, Blaze Sauce Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Spicy Chicken Sandwich Whatameal® (#12)",
+     "p": 17.69,
+     "d": "Potato Bun, Spicy Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), Pickles (Regular), Mayonnaise (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Grilled Chicken Sandwich Whatameal® (#11)",
+     "p": 17.69,
+     "d": "Potato Bun, Grilled Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), WhataSauce® (Regular) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Whatachick’n® Strips 3 Piece Whatameal® (#13)",
+     "p": 17.69,
+     "d": "Whatachick’n® Strips (3), Texas Toast (1), Gravy or Choice of Dipping Sauce Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Whatawings® 9 Piece Whatameal® (#14)",
+     "p": 19.69,
+     "d": "Wings (9) Your Whatameal® Includes: Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Signature Whatachick'n Whatameal",
+     "p": 16.39,
+     "d": "Potato Bun, Chicken Filet (1), Pickles (Regular)Potato Bun, Chicken Filet (1), Pickles (Regular) Your Whatameal® includes: Comes with Medium Fries and a Medium Drink"
+    },
+    {
+     "n": "Premium Whatachick'n Whatameal",
+     "p": 18.09,
+     "d": "Potato Bun, Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), Pickles (Regular)Potato Bun, Chicken Filet (1), Tomato (Regular), Leaf Lettuce (Regular), Pickles (Regular) Your Whatameal® includes: Comes with Medium Fries and a Medium Drink"
+    }
+   ]
+  },
+  {
+   "name": "Kids",
+   "items": [
+    {
+     "n": "Grilled Cheese Kids Whatameal®",
+     "p": 7.79,
+     "d": "Grilled cheese with fries and a drink."
+    },
+    {
+     "n": "Justaburger® Kid's Whatameal®",
+     "p": 7.79,
+     "d": "Kid-sized Whataburger with fries and a drink."
+    },
+    {
+     "n": "Whatachick'n® Strips 2 Piece Kid's Whatameal®",
+     "p": 7.79,
+     "d": "Two crispy chicken strips with fries and a drink."
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "French Fries",
+     "p": 3.29
+    },
+    {
+     "n": "Onion Rings",
+     "p": 6.59
+    },
+    {
+     "n": "Family Fry Box",
+     "p": 22.99,
+     "d": "A big box of fries made to share."
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Garden Salad",
+     "p": 13.19,
+     "d": "Grilled Chicken Filet (Garden Salad), Shredded Cheese (1), Grape Tomatoes (6), Matchstick Carrots (1)"
+    },
+    {
+     "n": "Cobb Salad",
+     "p": 16.39,
+     "d": "Whatachick'n Filet (Cobb Salad), Hard Boiled Egg (1), Shredded Cheese (1), Bacon Slices (3), Grape Tomatoes (6), Grated Carrots, Red Roma Blend"
+    }
+   ]
+  },
+  {
+   "name": "Drinks & Shakes",
+   "items": [
+    {
+     "n": "Medium Drink",
+     "p": 4.99
+    },
+    {
+     "n": "Large Drink",
+     "p": 5.59
+    },
+    {
+     "n": "Family-Size Drink",
+     "p": 12.69,
+     "d": "A family-size drink to share."
+    },
+    {
+     "n": "Craft Lemonade",
+     "p": 3.79
+    },
+    {
+     "n": "Sleigh Berry Whatafresher®",
+     "p": 4.99,
+     "d": "Limited-time berry refresher."
+    },
+    {
+     "n": "Prickly Pear Raspberry Whatafresher®",
+     "p": 4.99,
+     "d": "Limited-time prickly pear raspberry refresher."
+    },
+    {
+     "n": "Iced Coffee",
+     "p": 6.59
+    },
+    {
+     "n": "Shake",
+     "p": 6.59,
+     "d": "Creamy hand-spun shake."
+    },
+    {
+     "n": "Malt",
+     "p": 6.59,
+     "d": "Hand-spun malt with malted milk powder."
+    },
+    {
+     "n": "White Chocolate Raspberry Shake",
+     "p": 6.59,
+     "d": "Limited-time white chocolate raspberry shake."
+    }
+   ]
+  },
+  {
+   "name": "Desserts & Snacks",
+   "items": [
+    {
+     "n": "Cookie",
+     "p": 3.29,
+     "d": "Fresh-baked cookie."
+    },
+    {
+     "n": "Hot Apple Pie",
+     "p": 3.79,
+     "d": "Fried apple pie served hot."
+    },
+    {
+     "n": "Brownie",
+     "p": 5.39,
+     "d": "Fudgy chocolate brownie."
+    },
+    {
+     "n": "Cinnamon Roll",
+     "p": 5.89,
+     "d": "Warm cinnamon roll with icing."
+    }
+   ]
+  },
+  {
+   "name": "Boxes & Party Packs",
+   "items": [
+    {
+     "n": "10 Whataburger® Box",
+     "p": 66.59,
+     "d": "Ten original Whataburgers in one box.",
+     "img": "https://img.cdn4dd.com/p/fit=cover,width=150,height=150,format=auto,quality=90/media/photosV2/90492a4e-10f1-4ad0-99a7-7170121ca879-1b5b43c1-8aea-4e18-a9ac-55b597a55214-retina-large.JPG"
+    },
+    {
+     "n": "10 Double Meat Whataburger® Box",
+     "p": 91.79,
+     "d": "Ten double meat Whataburgers in one box."
+    },
+    {
+     "n": "72 Whatawings® Party Pack",
+     "p": 91.79,
+     "d": "Seventy-two wings with dipping sauces."
+    }
+   ]
+  }
+ ]
+}
