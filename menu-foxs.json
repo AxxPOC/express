@@ -1,0 +1,1255 @@
+{
+ "brand": "foxs",
+ "name": "Fox's Pizza Den",
+ "cats": [
+  {
+   "name": "Build Your Own Pizza",
+   "items": [
+    {
+     "n": "Build Your Own Pizza Small 9in (4 slices)",
+     "p": 10.79,
+     "d": "Your pizza, your way. Choose your toppings below.",
+     "mods": [
+      {
+       "name": "Toppings",
+       "max": 10,
+       "opts": [
+        {
+         "n": "Extra Cheese",
+         "p": 1.19
+        },
+        {
+         "n": "Pepperoni",
+         "p": 1.19
+        },
+        {
+         "n": "Sausage",
+         "p": 1.19
+        },
+        {
+         "n": "Ground Beef",
+         "p": 1.19
+        },
+        {
+         "n": "Ham",
+         "p": 1.19
+        },
+        {
+         "n": "Bacon",
+         "p": 1.19
+        },
+        {
+         "n": "Grilled Chicken",
+         "p": 2.38
+        },
+        {
+         "n": "Seasoned Steak",
+         "p": 2.38
+        },
+        {
+         "n": "Mushrooms",
+         "p": 1.19
+        },
+        {
+         "n": "Onions",
+         "p": 1.19
+        },
+        {
+         "n": "Green Peppers",
+         "p": 1.19
+        },
+        {
+         "n": "Black Olives",
+         "p": 1.19
+        },
+        {
+         "n": "Jalapenos",
+         "p": 1.19
+        },
+        {
+         "n": "Pineapple",
+         "p": 1.19
+        },
+        {
+         "n": "Diced Tomatoes",
+         "p": 1.19
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 1.19
+        }
+       ]
+      },
+      {
+       "name": "Crust Upgrade",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cauliflower Crust",
+         "p": 3.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Build Your Own Pizza Medium 12in (8 slices)",
+     "p": 14.39,
+     "d": "Your pizza, your way. Choose your toppings below.",
+     "mods": [
+      {
+       "name": "Toppings",
+       "max": 10,
+       "opts": [
+        {
+         "n": "Extra Cheese",
+         "p": 2.15
+        },
+        {
+         "n": "Pepperoni",
+         "p": 2.15
+        },
+        {
+         "n": "Sausage",
+         "p": 2.15
+        },
+        {
+         "n": "Ground Beef",
+         "p": 2.15
+        },
+        {
+         "n": "Ham",
+         "p": 2.15
+        },
+        {
+         "n": "Bacon",
+         "p": 2.15
+        },
+        {
+         "n": "Grilled Chicken",
+         "p": 4.3
+        },
+        {
+         "n": "Seasoned Steak",
+         "p": 4.3
+        },
+        {
+         "n": "Mushrooms",
+         "p": 2.15
+        },
+        {
+         "n": "Onions",
+         "p": 2.15
+        },
+        {
+         "n": "Green Peppers",
+         "p": 2.15
+        },
+        {
+         "n": "Black Olives",
+         "p": 2.15
+        },
+        {
+         "n": "Jalapenos",
+         "p": 2.15
+        },
+        {
+         "n": "Pineapple",
+         "p": 2.15
+        },
+        {
+         "n": "Diced Tomatoes",
+         "p": 2.15
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 2.15
+        }
+       ]
+      },
+      {
+       "name": "Crust Upgrade",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cauliflower Crust",
+         "p": 3.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Build Your Own Pizza Large 14in (10 slices)",
+     "p": 16.79,
+     "d": "Your pizza, your way. Choose your toppings below.",
+     "mods": [
+      {
+       "name": "Toppings",
+       "max": 10,
+       "opts": [
+        {
+         "n": "Extra Cheese",
+         "p": 2.39
+        },
+        {
+         "n": "Pepperoni",
+         "p": 2.39
+        },
+        {
+         "n": "Sausage",
+         "p": 2.39
+        },
+        {
+         "n": "Ground Beef",
+         "p": 2.39
+        },
+        {
+         "n": "Ham",
+         "p": 2.39
+        },
+        {
+         "n": "Bacon",
+         "p": 2.39
+        },
+        {
+         "n": "Grilled Chicken",
+         "p": 4.78
+        },
+        {
+         "n": "Seasoned Steak",
+         "p": 4.78
+        },
+        {
+         "n": "Mushrooms",
+         "p": 2.39
+        },
+        {
+         "n": "Onions",
+         "p": 2.39
+        },
+        {
+         "n": "Green Peppers",
+         "p": 2.39
+        },
+        {
+         "n": "Black Olives",
+         "p": 2.39
+        },
+        {
+         "n": "Jalapenos",
+         "p": 2.39
+        },
+        {
+         "n": "Pineapple",
+         "p": 2.39
+        },
+        {
+         "n": "Diced Tomatoes",
+         "p": 2.39
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 2.39
+        }
+       ]
+      },
+      {
+       "name": "Crust Upgrade",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cauliflower Crust",
+         "p": 3.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Build Your Own Pizza Big Daddy 12x24in (21 slices)",
+     "p": 26.39,
+     "d": "Your pizza, your way. Choose your toppings below.",
+     "mods": [
+      {
+       "name": "Toppings",
+       "max": 10,
+       "opts": [
+        {
+         "n": "Extra Cheese",
+         "p": 3.59
+        },
+        {
+         "n": "Pepperoni",
+         "p": 3.59
+        },
+        {
+         "n": "Sausage",
+         "p": 3.59
+        },
+        {
+         "n": "Ground Beef",
+         "p": 3.59
+        },
+        {
+         "n": "Ham",
+         "p": 3.59
+        },
+        {
+         "n": "Bacon",
+         "p": 3.59
+        },
+        {
+         "n": "Grilled Chicken",
+         "p": 7.18
+        },
+        {
+         "n": "Seasoned Steak",
+         "p": 7.18
+        },
+        {
+         "n": "Mushrooms",
+         "p": 3.59
+        },
+        {
+         "n": "Onions",
+         "p": 3.59
+        },
+        {
+         "n": "Green Peppers",
+         "p": 3.59
+        },
+        {
+         "n": "Black Olives",
+         "p": 3.59
+        },
+        {
+         "n": "Jalapenos",
+         "p": 3.59
+        },
+        {
+         "n": "Pineapple",
+         "p": 3.59
+        },
+        {
+         "n": "Diced Tomatoes",
+         "p": 3.59
+        },
+        {
+         "n": "Banana Peppers",
+         "p": 3.59
+        }
+       ]
+      },
+      {
+       "name": "Crust Upgrade",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Cauliflower Crust",
+         "p": 3.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gourmet Pizza",
+   "items": [
+    {
+     "n": "Deluxe Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Meat Supreme Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hawaiian Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon Double Cheeseburger Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Steak Rancher Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pepperoni Plus Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Buffalo Chicken Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "BBQ Chicken Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Rancher Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sweet Chili Garlic Chicken Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Veggie Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pickle Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon Dill Pickle Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Philly Cheese Steak Pizza",
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in (4 slices)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in (8 slices)",
+         "p": 6.0
+        },
+        {
+         "n": "Large 14in (10 slices)",
+         "p": 10.8
+        },
+        {
+         "n": "Big Daddy 12x24in (21 slices)",
+         "p": 24.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stromboli",
+   "items": [
+    {
+     "n": "Stromboli",
+     "p": 14.39,
+     "d": "Folded pizza turnover. Varieties: Deluxe (pepperoni, sausage, mushrooms, green peppers, onions), Steak, Italian (ham, salami, pepperoni and onions), or Custom (any 5 toppings).",
+     "mods": [
+      {
+       "name": "Choose Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small 9in",
+         "p": 0.0
+        },
+        {
+         "n": "Medium 12in",
+         "p": 4.8
+        },
+        {
+         "n": "Large 14in",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Choose Variety",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Deluxe",
+         "p": 0.0
+        },
+        {
+         "n": "Steak",
+         "p": 0.0
+        },
+        {
+         "n": "Italian",
+         "p": 0.0
+        },
+        {
+         "n": "Custom (any 5 toppings)",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Breads & Sides",
+   "items": [
+    {
+     "n": "Breadsticks (16 pc, marinara)",
+     "p": 4.79,
+     "d": "Fresh-baked breadsticks served with marinara."
+    },
+    {
+     "n": "Cheesy Breadsticks (16 pc)",
+     "p": 13.19,
+     "d": "Breadsticks topped with cheese."
+    },
+    {
+     "n": "Pepperoni Sticks",
+     "p": 14.39,
+     "d": "Breadsticks rolled with pepperoni."
+    },
+    {
+     "n": "Pickle Sticks (16 pc, ranch)",
+     "p": 14.39,
+     "d": "Fried pickle sticks served with ranch."
+    }
+   ]
+  },
+  {
+   "name": "Fried Appetizers",
+   "items": [
+    {
+     "n": "Wedge Fries (8 oz)",
+     "p": 11.99,
+     "d": "Golden wedge-cut fries."
+    },
+    {
+     "n": "Extra Sauce Cup",
+     "p": 1.79,
+     "d": "Extra dipping sauce."
+    },
+    {
+     "n": "Mozzarella Sticks (15)",
+     "p": 11.99,
+     "d": "Fried mozzarella sticks, 15 count."
+    },
+    {
+     "n": "Macaroni & Cheese Bites (8)",
+     "p": 11.99,
+     "d": "Fried mac and cheese bites, 8 count."
+    },
+    {
+     "n": "Chicken Tenders (4)",
+     "p": 11.99,
+     "d": "Crispy chicken tenders, 4 count."
+    },
+    {
+     "n": "Chicken Tenders & Fries (4)",
+     "p": 14.39,
+     "d": "Chicken tenders with wedge fries."
+    }
+   ]
+  },
+  {
+   "name": "Wings",
+   "items": [
+    {
+     "n": "Traditional Wings (8)",
+     "p": 16.79,
+     "d": "Classic bone-in wings, 8 count."
+    },
+    {
+     "n": "Boneless Wings (1/2 lb)",
+     "p": 14.39,
+     "d": "Boneless wings, half pound."
+    }
+   ]
+  },
+  {
+   "name": "Gourmet Fries",
+   "items": [
+    {
+     "n": "Bacon Cheddar Fries",
+     "p": 11.99,
+     "d": "Wedge fries topped with bacon and cheddar."
+    },
+    {
+     "n": "Loaded Fries",
+     "p": 13.19,
+     "d": "Wedge fries loaded with toppings."
+    },
+    {
+     "n": "Buffalo Fries",
+     "p": 9.59,
+     "d": "Wedge fries tossed in buffalo sauce."
+    },
+    {
+     "n": "Garlic Parm Fries",
+     "p": 9.59,
+     "d": "Wedge fries with garlic and parmesan."
+    },
+    {
+     "n": "Pizza Fries",
+     "p": 11.99,
+     "d": "Wedge fries with pizza toppings."
+    }
+   ]
+  },
+  {
+   "name": "Sweet Things",
+   "items": [
+    {
+     "n": "Cookie Pizza (8-cut)",
+     "p": 11.99,
+     "d": "Fresh-baked cookie pizza, 8 slices."
+    },
+    {
+     "n": "Candy Cookie Pizza (8-cut)",
+     "p": 11.99,
+     "d": "Cookie pizza topped with candy, 8 slices."
+    },
+    {
+     "n": "Brownie Pizza (8-cut)",
+     "p": 11.99,
+     "d": "Fresh-baked brownie pizza, 8 slices."
+    },
+    {
+     "n": "Confetti Cookie Pizza (8-cut)",
+     "p": 11.99,
+     "d": "Cookie pizza with confetti sprinkles, 8 slices."
+    },
+    {
+     "n": "Cinnamon Sticks (16 pc)",
+     "p": 11.99,
+     "d": "Cinnamon sugar sticks, 16 count."
+    }
+   ]
+  },
+  {
+   "name": "Fresh Salads",
+   "items": [
+    {
+     "n": "Tossed Salad",
+     "p": 11.99,
+     "d": "Fresh garden salad."
+    },
+    {
+     "n": "Chef Salad",
+     "p": 16.79,
+     "d": "Garden salad topped with meats and cheese."
+    },
+    {
+     "n": "Steak Salad",
+     "p": 17.99,
+     "d": "Garden salad topped with steak."
+    },
+    {
+     "n": "Chicken Salad",
+     "p": 16.79,
+     "d": "Garden salad topped with chicken."
+    },
+    {
+     "n": "Extra Dressing",
+     "p": 1.19,
+     "d": "Extra dressing on the side."
+    }
+   ]
+  },
+  {
+   "name": "Oven Baked Sandwiches",
+   "items": [
+    {
+     "n": "Steak Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Buffalo Chicken Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Italian Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Veggie Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Turkey Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Pizza-Roni Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Turkey Bacon & Cheddar Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Ham Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Club Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "BLT Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Chicken Hoagie 9in",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Steak Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Buffalo Chicken Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Italian Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Veggie Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Turkey Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Pizza-Roni Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Turkey Bacon & Cheddar Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Ham Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Club Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "BLT Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "Chicken Wedgie 9in",
+     "p": 15.59,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Pepsi Product 20 oz",
+     "p": 2.99,
+     "d": "20 oz bottle."
+    },
+    {
+     "n": "2 Liter Pepsi Product",
+     "p": 4.43,
+     "d": "2 liter bottle."
+    }
+   ]
+  },
+  {
+   "name": "Oven Baked Hoagies",
+   "items": [
+    {
+     "n": "Steak Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Buffalo Chicken Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Italian Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Veggie Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Turkey Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Pizza-Roni Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Turkey Bacon & Cheddar Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Ham Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Club Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "BLT Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    },
+    {
+     "n": "Chicken Hoagie 9in",
+     "p": 16.79,
+     "d": "Oven-baked hoagie."
+    }
+   ]
+  },
+  {
+   "name": "Oven Baked Wedgies",
+   "items": [
+    {
+     "n": "Steak Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Buffalo Chicken Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Italian Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Veggie Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Turkey Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Pizza-Roni Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Turkey Bacon & Cheddar Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Ham Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Club Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "BLT Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    },
+    {
+     "n": "Chicken Wedgie 9in",
+     "p": 15.59,
+     "d": "Pizza-dough pocket version of the hoagie."
+    }
+   ]
+  }
+ ]
+}
