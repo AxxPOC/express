@@ -39,7 +39,25 @@
     },
     {
      "n": "#9 Italian Night Club",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#10 Hunter's Club",
@@ -47,7 +65,25 @@
     },
     {
      "n": "#11 Country Club",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#12 Beach Club",
@@ -55,23 +91,113 @@
     },
     {
      "n": "#13 Jimmy Cubano",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#14 Bootlegger Club",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#15 Club Tuna",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#16 Club Lulu",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "#17 Ultimate Porker",
-     "p": 12.83
+     "p": 12.83,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 12.0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "J.J.B.L.T.",
@@ -113,27 +239,135 @@
    "items": [
     {
      "n": "Slim 1",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Slim 2",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Slim 3",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Slim 4",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Slim 5",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Slim 6",
-     "p": 9.35
+     "p": 9.35,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 8.88
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -180,11 +414,25 @@
    "items": [
     {
      "n": "J.J. Gargantuan (8\" French)",
-     "p": 16.07
-    },
-    {
-     "n": "J.J. Gargantuan Giant (16\" French)",
-     "p": 31.79
+     "p": 16.07,
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular 8\"",
+         "p": 0.0
+        },
+        {
+         "n": "Giant 16\"",
+         "p": 15.72
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -253,7 +501,7 @@
      "p": 2.75
     },
     {
-     "n": "Jalape\u00f1o Jimmy Chips",
+     "n": "Jalapeño Jimmy Chips",
      "p": 2.75
     },
     {
