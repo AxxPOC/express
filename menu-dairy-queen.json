@@ -1,0 +1,350 @@
+{
+ "brand": "dairy-queen",
+ "name": "Dairy Queen",
+ "cats": [
+  {
+   "name": "Combos",
+   "items": [
+    {
+     "n": "Wild Alaskan Fish Sandwich Combo",
+     "p": 11.9
+    },
+    {
+     "n": "Backyard Bacon Ranch Signature Stackburger™ Combo",
+     "p": 14.72
+    },
+    {
+     "n": "Bacon Cheese Deluxe Signature Stackburger™ Combo",
+     "p": 14.08
+    },
+    {
+     "n": "Cheese Deluxe Signature Stackburger™ Combo",
+     "p": 13.05
+    },
+    {
+     "n": "Flamethrower® Signature Stackburger™ Combo",
+     "p": 14.08
+    },
+    {
+     "n": "Original Cheeseburger Signature Stackburger™ Combo",
+     "p": 9.47
+    },
+    {
+     "n": "Original Chicken Strip Sandwich Combo",
+     "p": 12.8
+    },
+    {
+     "n": "FlameThrower® Chicken Strip Sandwich Combo",
+     "p": 12.8
+    },
+    {
+     "n": "Chili Cheese Dog Combo",
+     "p": 10.62
+    },
+    {
+     "n": "Classic Hot Dog Combo",
+     "p": 8.57
+    }
+   ]
+  },
+  {
+   "name": "Burgers & Sandwiches",
+   "items": [
+    {
+     "n": "Wild Alaskan Fish Sandwich",
+     "p": 8.32
+    },
+    {
+     "n": "Backyard Bacon Ranch Signature Stackburger™",
+     "p": 10.62
+    },
+    {
+     "n": "Bacon Cheese Deluxe Signature Stackburger™",
+     "p": 10.49
+    },
+    {
+     "n": "Cheese Deluxe Signature Stackburger™",
+     "p": 9.21
+    },
+    {
+     "n": "Flamethrower® Signature Stackburger™",
+     "p": 10.49
+    },
+    {
+     "n": "Original Cheeseburger Signature Stackburger™",
+     "p": 5.37
+    },
+    {
+     "n": "Original Chicken Strip Sandwich",
+     "p": 8.96
+    },
+    {
+     "n": "FlameThrower® Chicken Strip Sandwich",
+     "p": 8.96
+    },
+    {
+     "n": "Chili Cheese Dog",
+     "p": 6.39
+    },
+    {
+     "n": "Classic Hot Dog",
+     "p": 4.99
+    }
+   ]
+  },
+  {
+   "name": "Chicken Strip Baskets",
+   "items": [
+    {
+     "n": "Chicken Strip Basket",
+     "p": 12.16
+    },
+    {
+     "n": "FlameThrower® Chicken Strip Basket",
+     "p": 12.16
+    },
+    {
+     "n": "Sauced & Tossed Honey BBQ",
+     "p": 13.05
+    },
+    {
+     "n": "Sauced & Tossed Parmesan Garlic",
+     "p": 13.05
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Crispy Chicken Strips Salad Bowl",
+     "p": 10.88
+    }
+   ]
+  },
+  {
+   "name": "Snacks & Sides",
+   "items": [
+    {
+     "n": "Original Cheeseburger",
+     "p": 5.37
+    },
+    {
+     "n": "Pretzel Sticks with Zesty Queso",
+     "p": 5.37
+    },
+    {
+     "n": "Side of Fries",
+     "p": 4.99
+    },
+    {
+     "n": "Side of Onion Rings",
+     "p": 5.63
+    },
+    {
+     "n": "Basket Of Onion Rings",
+     "p": 12.67
+    }
+   ]
+  },
+  {
+   "name": "Kids' Meals",
+   "items": [
+    {
+     "n": "Chicken Strips",
+     "p": 8.05
+    },
+    {
+     "n": "Hamburger",
+     "p": 8.05
+    },
+    {
+     "n": "Hot Dog",
+     "p": 8.05
+    }
+   ]
+  },
+  {
+   "name": "Dips & Condiments",
+   "items": [
+    {
+     "n": "DQ® Strip Dip",
+     "p": 1.14
+    },
+    {
+     "n": "BBQ Sauce",
+     "p": 1.14
+    },
+    {
+     "n": "Buffalo Sauce",
+     "p": 1.14
+    },
+    {
+     "n": "Honey Mustard",
+     "p": 1.14
+    },
+    {
+     "n": "Housemade Hidden Valley® Ranch",
+     "p": 0.37
+    },
+    {
+     "n": "Country Gravy",
+     "p": 0.37
+    }
+   ]
+  },
+  {
+   "name": "Blizzard® Treats",
+   "items": [
+    {
+     "n": "Peppermint Bark BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Choco Brownie Extreme BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Mocha Brownie Mudslide BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Peanut Butter Blossom made with mini HERSHEY’S KISSES® BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Turtle Pecan Cluster BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "BUTTERFINGER® BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Chocolate Chip Cookie Dough BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "HEATH® BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "M&M’S® Milk Chocolate Candies BLIZZARD® Treat",
+     "p": 6.77
+    },
+    {
+     "n": "Mint OREO® BLIZZARD® Treat",
+     "p": 6.77
+    }
+   ]
+  },
+  {
+   "name": "Classic Treats",
+   "items": [
+    {
+     "n": "Shake",
+     "p": 6.65
+    },
+    {
+     "n": "Cupfection",
+     "p": 7.68
+    },
+    {
+     "n": "DILLY® Bar",
+     "p": 4.08
+    },
+    {
+     "n": "6 Pack DILLY® Bar",
+     "p": 12.8
+    },
+    {
+     "n": "DQ® Sandwich",
+     "p": 3.83
+    },
+    {
+     "n": "6 Pack DQ® Sandwich",
+     "p": 18.56
+    },
+    {
+     "n": "BUSTER BAR®",
+     "p": 4.35
+    },
+    {
+     "n": "6 Pack BUSTER BAR®",
+     "p": 22.02
+    },
+    {
+     "n": "Non-Dairy DILLY® BAR",
+     "p": 4.08
+    }
+   ]
+  },
+  {
+   "name": "Blended Treats",
+   "items": [
+    {
+     "n": "Malt",
+     "p": 5.03
+    },
+    {
+     "n": "MooLatté®",
+     "p": 4.78
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "DQ® Coffee Coolers",
+     "p": 5.37
+    },
+    {
+     "n": "DQ® Lemonade Sparkler",
+     "p": 4.08
+    },
+    {
+     "n": "Soft Drinks",
+     "p": 2.56
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.83
+    },
+    {
+     "n": "Misty® Slush (Small)",
+     "p": 3.14
+    }
+   ]
+  },
+  {
+   "name": "DQ® Cakes",
+   "items": [
+    {
+     "n": "Signature Sprinkle Cupcakes",
+     "p": 6.39
+    },
+    {
+     "n": "DQ® Signature All Occasion Cake",
+     "p": 43.54
+    },
+    {
+     "n": "Chocolate Chip Cookie Dough BLIZZARD® Cake",
+     "p": 47.39
+    },
+    {
+     "n": "Choco Brownie Extreme BLIZZARD® Cake",
+     "p": 47.39
+    },
+    {
+     "n": "OREO® BLIZZARD® Cake",
+     "p": 47.39
+    },
+    {
+     "n": "REESE® PEANUT BUTTER CUPS® BLIZZARD® Cake",
+     "p": 47.39
+    }
+   ]
+  }
+ ]
+}
