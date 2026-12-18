@@ -128,7 +128,7 @@ function walletDraw(res){
  if(bg)bg.onclick=function(){var f=document.getElementById('gcform');f.style.display=(f.style.display==='none'?'block':'none');};
  var rc=document.getElementById('refcopy');
  if(rc)rc.onclick=function(){var t=(window.AXA&&AXA.me&&AXA.me.refc)||'';if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){rc.textContent='Copied';setTimeout(function(){rc.textContent='Copy';},1500);});};
- if(window.AXA&&AXA.me&&!AXA.me.refc)api('/api/myref',{}).then(function(r){if(r.ok&&r.j&&r.j.ok&&r.j.code){AXA.me.refc=r.j.code;AXA.save();}}).catch(function(){});
+ if(window.AXA&&AXA.me&&!AXA.me.refc)api('/api/myref',{}).then(function(r){if(r.ok&&r.j&&r.j.ok&&r.j.code){AXA.me.refc=r.j.code;AXA.save();draw();}}).catch(function(){});
  var gg=document.getElementById('gcgo');
  if(gg)gg.onclick=function(){
   var amt=Math.round(Number(document.getElementById('gc-amt').value)*100)/100;
