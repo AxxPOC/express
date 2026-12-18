@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80">
+<rect width="240" height="80" rx="10" fill="#c8102e"/>
+<circle cx="36" cy="40" r="22" fill="#ffffff" opacity="0.95"/>
+<text x="36" y="49" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#c8102e">JJ</text>
+<text x="68" y="38" font-family="Georgia,serif" font-weight="bold" font-size="24" fill="#ffffff">Jimmy</text>
+<text x="68" y="64" font-family="Georgia,serif" font-weight="bold" font-size="24" fill="#ffffff">John&#39;s</text>
+</svg>
