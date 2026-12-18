@@ -8049,7 +8049,7 @@
     {
      "n": "Coca-Cola Freestyle",
      "p": 3.99,
-     "d": "Pick any mix from the Freestyle machine: Coke, Diet Coke, Sprite, Fanta, Mello Yello, Powerade, Minute Maid and more. Choose your flavor in the delivery instructions at checkout.",
+     "d": "Pick any mix from the Freestyle machine: Coke, Sprite, Fanta, Dr Pepper, Powerade and more, plus flavor shots. Choose your soda and flavors right here on the item.",
      "mods": [
       {
        "name": "Size",
@@ -8068,6 +8068,110 @@
         {
          "n": "Large (32 oz)",
          "p": 0.9
+        }
+       ]
+      },
+      {
+       "name": "Choose your soda",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Coca-Cola",
+         "p": 0
+        },
+        {
+         "n": "Coca-Cola Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0
+        },
+        {
+         "n": "Cherry Coke",
+         "p": 0
+        },
+        {
+         "n": "Vanilla Coke",
+         "p": 0
+        },
+        {
+         "n": "Sprite",
+         "p": 0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Pibb Xtra",
+         "p": 0
+        },
+        {
+         "n": "Mello Yello",
+         "p": 0
+        },
+        {
+         "n": "Barqs Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Powerade Mountain Berry Blast",
+         "p": 0
+        },
+        {
+         "n": "Minute Maid Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Hi-C Flashin Fruit Punch",
+         "p": 0
+        },
+        {
+         "n": "FUZE Raspberry Tea",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add flavor shots",
+       "req": false,
+       "min": 0,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Cherry shot",
+         "p": 0
+        },
+        {
+         "n": "Vanilla shot",
+         "p": 0
+        },
+        {
+         "n": "Raspberry shot",
+         "p": 0
+        },
+        {
+         "n": "Lemon shot",
+         "p": 0
+        },
+        {
+         "n": "Peach shot",
+         "p": 0
+        },
+        {
+         "n": "Strawberry shot",
+         "p": 0
+        },
+        {
+         "n": "Orange shot",
+         "p": 0
         }
        ]
       }
