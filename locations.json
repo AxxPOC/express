@@ -2666,5 +2666,35 @@
   "tier": "standard",
   "lat": 38.9901286,
   "lng": -104.7973929
+ },
+ {
+  "brand": "cold-stone",
+  "name": "Academy & Woodmen",
+  "street": "7230 N Academy Blvd",
+  "city": "Colorado Springs",
+  "state": "co",
+  "zip": "80920",
+  "phone": "+1 719-388-1997",
+  "hours": "Mon-Thu 11:00 AM-10:00 PM, Fri-Sat 11:00 AM-10:30 PM, Sun 11:00 AM-10:00 PM",
+  "slug": "academy-woodmen",
+  "lat": 38.9374897,
+  "lng": -104.7990704,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "cold-stone",
+  "name": "Powers & Carefree",
+  "street": "3235 Cinema Point",
+  "city": "Colorado Springs",
+  "state": "co",
+  "zip": "80922",
+  "phone": "+1 719-591-4441",
+  "hours": "Mon-Thu 12:00 PM-8:45 PM, Fri 12:00 PM-10:00 PM, Sat 11:00 AM-10:00 PM, Sun 11:00 AM-8:45 PM",
+  "slug": "powers-carefree",
+  "lat": 38.8804984,
+  "lng": -104.7166343,
+  "cat": "food",
+  "tier": "standard"
  }
 ]
