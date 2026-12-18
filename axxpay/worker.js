@@ -123,7 +123,7 @@ async function createSession(request, env, url) {
     total: money(total / 100),
     placed_at: stamp(),
   };
-  const remC = Math.round(applied * 100);
+  let remC = Math.round(applied * 100);
   const parts = [
     { name: (md.restaurant + ' — food total').slice(0, 120), desc: priced.lines.join('; ').slice(0, 400), amt: cents(priced.sub) },
     { name: 'Sales tax (est. 8.2%)', amt: cents(tax) },
