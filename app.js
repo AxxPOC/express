@@ -173,7 +173,7 @@ function render(){
   h+='<div class="notice">This location is closed right now'+(st.at?' \u2014 orders open at '+st.at+'.':'')+' You can browse the menu, but ordering opens when the location opens.</div>';
  }
  if(VIEW==='menu'){
-  h+='<div class="tabs" id="tabs"></div><div id="items"></div>';
+  h+='<div class="tabs" id="tabs"></div>'+(MENU&&MENU.note?'<div class="feenote">'+esc(MENU.note)+'</div>':'')+'<div id="items"></div>';
  } else if(VIEW==='cart'){
   h+=renderCart(st,open);
  } else {
