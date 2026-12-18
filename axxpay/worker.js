@@ -838,6 +838,12 @@ async function accountsApi(request,env,url){
     }
     return json({error:'unknown op'},400);
   }
+  if(path==='/api/driver-help'){
+    const msg=String(a.body.text||'').trim().slice(0,2000);
+    if(!msg)return json({error:'Write your message first'},400);
+    try{await fetch('https://formsubmit.co/ajax/'+DISPATCH_INBOX,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({'_subject':'Axx Express driver message - '+(u.n||u.e),'_template':'table','_captcha':'false','Driver':u.n||u.e,'Email':u.e,'Message':msg,'Sent':stamp()})});}catch(e){return json({error:'Could not send, try again'},502);}
+    return json({ok:true});
+  }
   return json({error:'not found'},404);
 }
 async function savePending(env,sid,body,email,total,applied){

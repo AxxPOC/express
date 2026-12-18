@@ -64,7 +64,7 @@ function doLogin(){
 function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');}catch(x){}renderLogin();}
 function render(){
  if(!ME)return;
- var h='';
+ var h='<div style="display:flex;gap:8px;margin:4px 0 2px"><button class="btn small" style="width:auto" onclick=toggleHelp()>How to use</button><button class="btn small" style="width:auto" onclick=toggleMsg()>Message dispatch</button></div><div id=helpbox></div><div id=msgbox></div>';
  if(ME.status==='none'){h=hero()+applyForm();}
  else if(ME.status==='pending'){h=hero()+'<div class=card><h2>Application in review</h2><div class=sub>We got it. Dispatch reviews new drivers as soon as they can. This page turns on the moment you are approved.</div></div>';}
  else if(ME.status==='denied'){h='<div class=card><h2>Application not approved</h2><div class=sub>Thanks for applying. Dispatch decided not to move forward right now.</div></div>';}
@@ -206,6 +206,26 @@ function doCompApply(){
  BUSY=true;api('/api/driver-comp-apply',b).then(function(j){BUSY=false;
   if(j&&j.ok){ME.compStatus='applied';ME.compTier=j.tier;render();}
   else alert((j&&j.error)||'Could not apply');
+ });
+}
+function toggleHelp(){var b=$('helpbox');if(b.innerHTML){b.innerHTML='';return;}b.innerHTML=helpSteps();b.scrollIntoView({behavior:'smooth'});}
+function helpSteps(){
+ return '<div class=card><h2>How to use</h2><ul>'
+ +'<li><b>Apply</b> - fill out the application and dispatch reviews it, usually the same day.</li>'
+ +'<li><b>Go available</b> - once approved, tap "Go available" and keep this page open. It checks for new orders every few seconds.</li>'
+ +'<li><b>Offers</b> - each offer shows the restaurant, total miles, time and what the run pays. Accept to take it, Deny to pass it to the next driver.</li>'
+ +'<li><b>Pickup</b> - after accepting, follow Directions to the restaurant, then tap "I picked it up".</li>'
+ +'<li><b>Delivery</b> - follow Directions to the customer, place the order on the porch, then tap Delivered and snap a photo of it where it landed. That photo is what the customer sees.</li>'
+ +'<li><b>Pay</b> - $20/hr from the moment you accept until you drop off, added to your earnings automatically.</li>'
+ +'<li><b>Comp card</b> - 15-30 active hours a week earns a $50 card, 31+ earns $75. Apply from the comp card box.</li>'
+ +'</ul><div class=sub>Stuck on something? "Message dispatch" sends straight to the AxxPOC dispatch team.</div></div>';
+}
+function toggleMsg(){var b=$('msgbox');if(b.innerHTML){b.innerHTML='';return;}b.innerHTML='<div class=card><h2>Message dispatch</h2><textarea id=hmsg rows=3 placeholder="What do you need help with?" style="width:100%"></textarea><button class="btn small" onclick=sendHelp()>Send to dispatch</button><div class=sub>Goes to the AxxPOC dispatch team by email.</div></div>';try{$('hmsg').focus();}catch(x){}}
+function sendHelp(){
+ var t=$('hmsg').value.trim();if(!t){alert('Write your message first');return;}
+ BUSY=true;api('/api/driver-help',{text:t}).then(function(j){BUSY=false;
+  if(j&&j.ok){$('msgbox').innerHTML='<div class=card><div class=ok>Sent. Dispatch has your message.</div></div>';}
+  else alert((j&&j.error)||'Could not send, try again');
  });
 }
 boot();
