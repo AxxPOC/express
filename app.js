@@ -222,7 +222,7 @@ function bindMenu(){
 }
 function openModal(item){
  modal={item:item,mods:[],qty:1};
- for(var i=0;i<item.mods.length;i++){
+ for(var i=0;i<(item.mods||[]).length;i++){
   var g=item.mods[i];
   var single=g.max===1;
   var sel=[];
@@ -325,7 +325,7 @@ function feeLineHtml(t){
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';}}
 function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
-  +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
+  +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
   +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
   +'<div><span>Service fee (10%)</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
   +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')

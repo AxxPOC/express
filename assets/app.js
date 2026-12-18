@@ -207,7 +207,7 @@ function bindMenu(){
 }
 function openModal(item){
  modal={item:item,mods:[],qty:1};
- for(var i=0;i<item.mods.length;i++){
+ for(var i=0;i<(item.mods||[]).length;i++){
   var g=item.mods[i];
   var single=g.max===1;
   var sel=[];
@@ -292,7 +292,7 @@ function renderCart(st,open){
   h+='<div class="frow"><label>Food requests / delivery instructions</label><textarea id="f-notes" rows="2" placeholder="Orders are left at the provided address\u2019s front porch unless specified."></textarea></div>';
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum"><div><span>Items</span><span>'+money(t.sub)+'</span></div>'
-   +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
+   +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
    +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
    +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div></div>';
   h+='<div class="paynote">After you place your order, you\u2019ll get a text with a secure payment link (sent from a no-reply number). Once payment is received, your driver is dispatched to pick up and place the order. Delivery is within '+MAX_MI+' miles of the restaurant.</div>';
@@ -313,7 +313,7 @@ function feeLineHtml(t){
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';}}
 function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
-  +'<div><span>Sales tax (est.)</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
+  +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
   +'<div><span>Delivery</span><span>'+(t.fee!=null?money(t.fee):'\u2014')+'</span></div>'
   +'<div><span>Service fee (10%)</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
   +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
