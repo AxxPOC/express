@@ -1,0 +1,731 @@
+{
+ "brand": "taco-star",
+ "name": "Taco Star",
+ "cats": [
+  {
+   "name": "Burritos",
+   "items": [
+    {
+     "n": "Carne Asada",
+     "p": 7.49,
+     "d": "Steak, guacamole & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Colorado",
+     "p": 7.49,
+     "d": "Potatoes, steak, cheese & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Supreme",
+     "p": 7.01,
+     "d": "Beans, rice, cheese, sour cream, lettuce, guacamole & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Mixed",
+     "p": 6.95,
+     "d": "Beef, beans, bell peppers, tomatoes & onions.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Carnitas",
+     "p": 7.49,
+     "d": "Pork, guacamole & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Chimichanga",
+     "p": 8.75,
+     "d": "Deep fried, beef or chicken, beans, cheese, lettuce, guacamole, sour cream & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make it With:",
+       "opts": [
+        {
+         "n": "Beef",
+         "p": 0
+        },
+        {
+         "n": "Chicken",
+         "p": 0
+        }
+       ],
+       "req": true,
+       "min": 1,
+       "max": 1
+      },
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Chile Relleno",
+     "p": 6.89,
+     "d": "Rice, beans, lettuce, cheese & enchilada sauce.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Adobada",
+     "p": 7.49,
+     "d": "Pork, guacamole & mexican salsa.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Lengua",
+     "p": 7.49,
+     "d": "Beef tongue, guacamole, onion & cilantro.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Grilled Chicken Breast",
+     "p": 7.49,
+     "d": "Sour cream, cheese, lettuce & tomato.",
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Beef",
+     "p": 7.01,
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Chicken",
+     "p": 6.83,
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Beans",
+     "p": 5.69,
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Fish",
+     "p": 6.83,
+     "mods": [
+      {
+       "name": "Make It:",
+       "opts": [
+        {
+         "n": "Smothered",
+         "p": 0
+        }
+       ],
+       "max": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tortas",
+   "items": [
+    {
+     "n": "Carne Asada",
+     "p": 5.64,
+     "d": "Guacamole, lettuce and tomato."
+    },
+    {
+     "n": "Carnitas",
+     "p": 5.64,
+     "d": "Pork, guacamole, lettuce nad tomato."
+    },
+    {
+     "n": "Adobada",
+     "p": 5.64,
+     "d": "Pork, guacamole, lettuce nad tomato."
+    },
+    {
+     "n": "Machaca",
+     "p": 5.52,
+     "d": "Beef, vegetales, guacamole, lettuce and tomato."
+    },
+    {
+     "n": "Lengua",
+     "p": 5.64,
+     "d": "Beef tongue, guacamole, lettuce and tomato."
+    },
+    {
+     "n": "Beef",
+     "p": 5.64,
+     "d": "Bell pepper, onion, guacamole, lettuce and tomato."
+    },
+    {
+     "n": "Ham",
+     "p": 5.64
+    },
+    {
+     "n": "Chorizo",
+     "p": 5.64
+    },
+    {
+     "n": "Chicken",
+     "p": 5.64
+    }
+   ]
+  },
+  {
+   "name": "Tostadas",
+   "items": [
+    {
+     "n": "Beef",
+     "p": 2.7
+    },
+    {
+     "n": "Chicken",
+     "p": 2.7
+    },
+    {
+     "n": "Beans",
+     "p": 2.52
+    },
+    {
+     "n": "Guacamole",
+     "p": 3.72
+    },
+    {
+     "n": "Flying Saucer",
+     "p": 5.94,
+     "mods": [
+      {
+       "name": "Make it With:",
+       "opts": [
+        {
+         "n": "Beef",
+         "p": 0
+        },
+        {
+         "n": "Chicken",
+         "p": 0
+        }
+       ],
+       "req": true,
+       "min": 1,
+       "max": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sides & Extras",
+   "items": [
+    {
+     "n": "Carne Asada Chips",
+     "p": 8.39
+    },
+    {
+     "n": "Chips & Guacamole",
+     "p": 4.98
+    },
+    {
+     "n": "Chips & Salsa",
+     "p": 4.2
+    },
+    {
+     "n": "Quesadilla",
+     "p": 4.44
+    },
+    {
+     "n": "Ham Quesadilla",
+     "p": 5.94
+    },
+    {
+     "n": "Supreme Quesadilla",
+     "p": 5.7
+    },
+    {
+     "n": "Chicken Quesadilla",
+     "p": 5.94
+    },
+    {
+     "n": "Carne Asada Quesadilla",
+     "p": 7.08
+    },
+    {
+     "n": "Carne Asada Fries",
+     "p": 10.49
+    },
+    {
+     "n": "Super Nachos",
+     "p": 10.49
+    },
+    {
+     "n": "French Fries",
+     "p": 4.2
+    },
+    {
+     "n": "Chili Cheese Fries",
+     "p": 6.67
+    },
+    {
+     "n": "Chili Relleno Plain",
+     "p": 3.6
+    },
+    {
+     "n": "1/2 Pint Rice",
+     "p": 2.1
+    },
+    {
+     "n": "1/2 Pint Beans",
+     "p": 2.1
+    },
+    {
+     "n": "Extra Meat",
+     "p": 3.6,
+     "mods": [
+      {
+       "name": "Choice of Meat:",
+       "opts": [
+        {
+         "n": "Steak",
+         "p": 0
+        },
+        {
+         "n": "Adobada",
+         "p": 0
+        },
+        {
+         "n": "Carnitas",
+         "p": 0
+        },
+        {
+         "n": "Lengua",
+         "p": 0
+        },
+        {
+         "n": "Chicken",
+         "p": 0
+        }
+       ],
+       "req": true,
+       "min": 1,
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Extra Cheese",
+     "p": 1.8
+    },
+    {
+     "n": "Extra Guacamole",
+     "p": 1.8
+    },
+    {
+     "n": "Extra Sour Cream",
+     "p": 1.8
+    },
+    {
+     "n": "Extra Bacon",
+     "p": 2.4
+    },
+    {
+     "n": "Extra Sausage",
+     "p": 2.4
+    },
+    {
+     "n": "Extra Ham",
+     "p": 2.4
+    },
+    {
+     "n": "Churro",
+     "p": 2.1
+    }
+   ]
+  },
+  {
+   "name": "Combination Plates",
+   "items": [
+    {
+     "n": "#1 Tostada & Taco",
+     "p": 9.54
+    },
+    {
+     "n": "#2 Beef Tacos",
+     "p": 9.54
+    },
+    {
+     "n": "#3 2 Enchiladas",
+     "p": 9.54
+    },
+    {
+     "n": "#4 Tostada & Enchilada",
+     "p": 9.54
+    },
+    {
+     "n": "#5 Taco & Enchilada",
+     "p": 9.54
+    },
+    {
+     "n": "#6 Burrito and Enchilada",
+     "p": 9.54
+    },
+    {
+     "n": "#7 Beef Burritos",
+     "p": 10.44
+    },
+    {
+     "n": "#8 2 Carne Asada Tacos",
+     "p": 9.84
+    },
+    {
+     "n": "#9 2 Chicken Tacos",
+     "p": 9.54
+    },
+    {
+     "n": "#10 Carne Asada",
+     "p": 10.44
+    },
+    {
+     "n": "#11 Carnitas",
+     "p": 10.44
+    },
+    {
+     "n": "#12 Fish Tacos",
+     "p": 9.54
+    },
+    {
+     "n": "#13 Chiles Rellenos",
+     "p": 9.54
+    }
+   ]
+  },
+  {
+   "name": "Enchiladas",
+   "items": [
+    {
+     "n": "2 Beef",
+     "p": 4.74
+    },
+    {
+     "n": "2 Cheese",
+     "p": 4.74
+    },
+    {
+     "n": "2 Chicken",
+     "p": 4.74
+    },
+    {
+     "n": "2 Mixed",
+     "p": 4.74
+    }
+   ]
+  },
+  {
+   "name": "Specials",
+   "items": [
+    {
+     "n": "#14 - 5 Rolled Tacos",
+     "p": 6.54,
+     "d": "With guacamole and cheese."
+    },
+    {
+     "n": "#15 - 1 Beans Tostada, 1 Beef Taco, 2 Rolled Tacos",
+     "p": 7.2,
+     "d": "With guacamole."
+    },
+    {
+     "n": "#16 - 3 Rolled Tacos",
+     "p": 7.2,
+     "d": "With rice, beans, cheese & guacamole."
+    },
+    {
+     "n": "#17 - Chimichanga",
+     "p": 9.54,
+     "d": "With rice and beans."
+    },
+    {
+     "n": "#18 - Carne Asada Burrito",
+     "p": 9.54,
+     "d": "With rice & beans."
+    },
+    {
+     "n": "#19 - 12 Rolled Tacos",
+     "p": 9.3,
+     "d": "With guacamole and cheese."
+    }
+   ]
+  },
+  {
+   "name": "Tacos",
+   "items": [
+    {
+     "n": "1 Grilled Chicken Breast",
+     "p": 3.0,
+     "d": "Cheese, lettuce, tomato and sour cream."
+    },
+    {
+     "n": "1 Carne Asada",
+     "p": 3.0,
+     "d": "Guacamole & mexican salsa."
+    },
+    {
+     "n": "1 Carnitas",
+     "p": 3.0,
+     "d": "Pork, guacamole & mexican salsa."
+    },
+    {
+     "n": "1 Lengua",
+     "p": 3.0,
+     "d": "Beef tongue, guacamole, onions & cilantro."
+    },
+    {
+     "n": "1 Adobada",
+     "p": 3.0,
+     "d": "Guacamole & mexican salsa."
+    },
+    {
+     "n": "1 Beef",
+     "p": 3.0
+    },
+    {
+     "n": "1 Chicken",
+     "p": 3.0
+    },
+    {
+     "n": "1 Fish",
+     "p": 3.0
+    }
+   ]
+  },
+  {
+   "name": "Rolled Tacos",
+   "items": [
+    {
+     "n": "3 Cheese",
+     "p": 2.88
+    },
+    {
+     "n": "3 Cheese and Guacamole",
+     "p": 3.12
+    }
+   ]
+  },
+  {
+   "name": "Breakfast Burritos",
+   "items": [
+    {
+     "n": "Bacon, Cheese, Potatoes & Eggs",
+     "p": 7.02
+    },
+    {
+     "n": "Macahaca & Eggs",
+     "p": 7.02
+    },
+    {
+     "n": "Chorizo & Eggs",
+     "p": 7.02
+    },
+    {
+     "n": "Steak, Chorizo, Cheese & Eggs",
+     "p": 7.8
+    },
+    {
+     "n": "Cheese, Ham & Eggs",
+     "p": 7.02
+    },
+    {
+     "n": "Cheese, Potatoes & Eggs",
+     "p": 6.42
+    },
+    {
+     "n": "Sausage, Cheese & Eggs",
+     "p": 7.02
+    },
+    {
+     "n": "Beans, Cheese & Eggs",
+     "p": 6.42
+    }
+   ]
+  },
+  {
+   "name": "Breakfast Plates",
+   "items": [
+    {
+     "n": "Machaca & Eggs",
+     "p": 8.7
+    },
+    {
+     "n": "Huevos Rancheros",
+     "p": 8.1
+    },
+    {
+     "n": "Steak Ranchero",
+     "p": 8.7,
+     "d": "No Eggs"
+    },
+    {
+     "n": "Scrambled Eggs with Ham, Bacon, or Sausage",
+     "p": 8.1,
+     "mods": [
+      {
+       "name": "Make it With:",
+       "opts": [
+        {
+         "n": "Ham",
+         "p": 0
+        },
+        {
+         "n": "Bacon",
+         "p": 0
+        },
+        {
+         "n": "Sausage",
+         "p": 0
+        }
+       ],
+       "req": true,
+       "min": 1,
+       "max": 1
+      }
+     ]
+    },
+    {
+     "n": "Chorizo & Eggs",
+     "p": 8.7
+    }
+   ]
+  }
+ ]
+}
