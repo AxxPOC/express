@@ -1,0 +1,427 @@
+{
+ "brand": "kfc",
+ "name": "KFC",
+ "cats": [
+  {
+   "name": "Combos",
+   "items": [
+    {
+     "n": "KFC Snacker Combo",
+     "p": 11.15
+    },
+    {
+     "n": "$7 Box Feast",
+     "p": 8.4
+    },
+    {
+     "n": "$9 Box Feast",
+     "p": 10.8
+    },
+    {
+     "n": "$11 Box Feast",
+     "p": 13.2
+    },
+    {
+     "n": "Wings & Wedges Combo",
+     "p": 15.59
+    },
+    {
+     "n": "3 pc Mike's Hot Honey Chicken Combo",
+     "p": 14.63
+    },
+    {
+     "n": "4 pc Mike's Hot Honey Tenders Combo",
+     "p": 15.95
+    },
+    {
+     "n": "Mike's Hot Honey Chicken Sandwich Combo",
+     "p": 12.59
+    },
+    {
+     "n": "Meal for Two: 2 Sandwiches + 4 pc Tenders Combo",
+     "p": 20.4
+    },
+    {
+     "n": "Meal for Two: 2 Sandwiches + 10 pc Nuggets Combo",
+     "p": 26.39
+    },
+    {
+     "n": "Meal for Two: 5 pc Chicken Combo",
+     "p": 18.0
+    },
+    {
+     "n": "Chicken Combo (2/3/4 pc, starting)",
+     "p": 11.87
+    },
+    {
+     "n": "3 pc Chicken Big Box Meal",
+     "p": 15.95
+    },
+    {
+     "n": "Tenders Combos (3/4/5 pc, starting)",
+     "p": 14.15
+    },
+    {
+     "n": "5 pc Tenders Big Box Meal",
+     "p": 20.15
+    },
+    {
+     "n": "Classic Chicken Sandwich Combo",
+     "p": 11.75
+    },
+    {
+     "n": "Spicy Chicken Sandwich Combo",
+     "p": 11.75
+    },
+    {
+     "n": "Classic Chicken Sandwich + Nuggets Big Box Meal",
+     "p": 14.15
+    },
+    {
+     "n": "Spicy Chicken Sandwich + Nuggets Big Box Meal",
+     "p": 14.15
+    },
+    {
+     "n": "Famous Bowl Combo",
+     "p": 9.83
+    },
+    {
+     "n": "Mac & Cheese Bowl Combo",
+     "p": 8.39
+    },
+    {
+     "n": "Pot Pie Combo",
+     "p": 9.47
+    }
+   ]
+  },
+  {
+   "name": "Family Meals",
+   "items": [
+    {
+     "n": "10 pc Family Feast",
+     "p": 35.99
+    },
+    {
+     "n": "10 pc Meal Deal",
+     "p": 23.99
+    },
+    {
+     "n": "Chicken & Nuggets Family Meal",
+     "p": 29.99
+    },
+    {
+     "n": "Wings and Wedges Fan Favorites Box",
+     "p": 24.0
+    },
+    {
+     "n": "Fan Favorites Box",
+     "p": 24.0
+    },
+    {
+     "n": "Mike's Hot Honey Fan Favorite's Box",
+     "p": 30.0
+    },
+    {
+     "n": "Chicken & Tenders Feast: 6 pc Chicken + 6 pc Tenders",
+     "p": 36.0
+    },
+    {
+     "n": "6 pc Chicken + 12 pc Nuggets Family Meal",
+     "p": 33.59
+    },
+    {
+     "n": "Chicken Meal (8/12/16 pc, starting)",
+     "p": 36.59
+    },
+    {
+     "n": "Tenders Meals (8/12/16 pc, starting)",
+     "p": 35.99
+    },
+    {
+     "n": "Chicken Only (8/12/16 pc, starting)",
+     "p": 27.59
+    },
+    {
+     "n": "Tenders Only (8/12/16 pc, starting)",
+     "p": 27.59
+    },
+    {
+     "n": "5 pc Nugget Kids Meal",
+     "p": 8.15
+    },
+    {
+     "n": "2 pc Tenders Kids Meal",
+     "p": 8.15
+    }
+   ]
+  },
+  {
+   "name": "Fried Chicken & Wings",
+   "items": [
+    {
+     "n": "Double Crispy Hot Wings Go Bucket",
+     "p": 4.19
+    },
+    {
+     "n": "6 pc Double Crispy Hot Wings",
+     "p": 10.79
+    },
+    {
+     "n": "12 pc Double Crispy Hot Wings",
+     "p": 19.79
+    },
+    {
+     "n": "20 pc Double Crispy Hot Wings",
+     "p": 29.99
+    },
+    {
+     "n": "Chicken Breast (a la carte)",
+     "p": 4.79
+    },
+    {
+     "n": "Chicken Drum (a la carte)",
+     "p": 3.11
+    },
+    {
+     "n": "Chicken Thigh (a la carte)",
+     "p": 3.59
+    },
+    {
+     "n": "Chicken Wing (a la carte)",
+     "p": 2.39
+    }
+   ]
+  },
+  {
+   "name": "Tenders",
+   "items": [
+    {
+     "n": "Tender Go Bucket",
+     "p": 4.19
+    },
+    {
+     "n": "Tenders Combo (3/4/5 pc, starting)",
+     "p": 14.15
+    },
+    {
+     "n": "Tenders Meal (8/12/16 pc, starting)",
+     "p": 35.99
+    },
+    {
+     "n": "Chicken Tender (a la carte)",
+     "p": 4.67
+    }
+   ]
+  },
+  {
+   "name": "Nuggets",
+   "items": [
+    {
+     "n": "Nuggets Go Bucket",
+     "p": 4.19
+    },
+    {
+     "n": "Nuggets Combo (8/12 pc, starting)",
+     "p": 11.99
+    },
+    {
+     "n": "Nuggets Only (5,8,10,12,24,36,50 pc, starting)",
+     "p": 6.95
+    }
+   ]
+  },
+  {
+   "name": "Sandwiches",
+   "items": [
+    {
+     "n": "Chicken Sandwich",
+     "p": 6.59
+    },
+    {
+     "n": "Spicy Chicken Sandwich",
+     "p": 6.59
+    },
+    {
+     "n": "KFC Snacker",
+     "p": 3.59
+    },
+    {
+     "n": "KFC Snacker with Coleslaw",
+     "p": 3.59
+    },
+    {
+     "n": "Spicy KFC Snacker",
+     "p": 3.59
+    },
+    {
+     "n": "Spicy KFC Snacker with Coleslaw",
+     "p": 3.59
+    }
+   ]
+  },
+  {
+   "name": "Pot Pies & Bowls",
+   "items": [
+    {
+     "n": "Mac & Cheese Bowl",
+     "p": 7.2
+    },
+    {
+     "n": "Famous Bowl",
+     "p": 7.55
+    },
+    {
+     "n": "Pot Pie",
+     "p": 8.03
+    }
+   ]
+  },
+  {
+   "name": "Sides, Sweets & Sauces",
+   "items": [
+    {
+     "n": "Chocolate Chunk Cookie",
+     "p": 1.19
+    },
+    {
+     "n": "Biscuit",
+     "p": 2.03
+    },
+    {
+     "n": "Potato Wedges",
+     "p": 4.19
+    },
+    {
+     "n": "Secret Recipe Fries",
+     "p": 4.19
+    },
+    {
+     "n": "Mashed Potatoes and Gravy",
+     "p": 4.19
+    },
+    {
+     "n": "Mac & Cheese",
+     "p": 4.19
+    },
+    {
+     "n": "Cole Slaw",
+     "p": 4.19
+    },
+    {
+     "n": "Signature Brown Gravy",
+     "p": 3.35
+    },
+    {
+     "n": "Sweet Corn",
+     "p": 4.19
+    },
+    {
+     "n": "Mashed Potatoes",
+     "p": 4.19
+    },
+    {
+     "n": "Chocolate Chip Cake",
+     "p": 7.19
+    },
+    {
+     "n": "Comeback Sauce",
+     "p": 0.35
+    },
+    {
+     "n": "Sticky Chicky Sweet 'n Sour Sauce",
+     "p": 0.35
+    },
+    {
+     "n": "KFC Sauce",
+     "p": 0.35
+    },
+    {
+     "n": "Classic Ranch",
+     "p": 0.35
+    },
+    {
+     "n": "Buffalo Ranch",
+     "p": 0.35
+    },
+    {
+     "n": "Honey BBQ",
+     "p": 0.35
+    },
+    {
+     "n": "Honey Mustard",
+     "p": 0.35
+    },
+    {
+     "n": "Honey Sauce",
+     "p": 0.0
+    },
+    {
+     "n": "Hot Sauce",
+     "p": 0.0
+    },
+    {
+     "n": "Ketchup",
+     "p": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Pepsi Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "KFC Signature Lemonade",
+     "p": 3.59
+    },
+    {
+     "n": "Lemonade Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "Mountain Dew Sweet Lightning",
+     "p": 3.59
+    },
+    {
+     "n": "Mountain Dew Sweet Lightning Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "Pepsi Zero Sugar",
+     "p": 3.59
+    },
+    {
+     "n": "Pepsi Zero Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "Pepsi",
+     "p": 3.59
+    },
+    {
+     "n": "Starry",
+     "p": 3.59
+    },
+    {
+     "n": "Starry Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "Mountain Dew",
+     "p": 3.59
+    },
+    {
+     "n": "Mountain Dew Dirty Soda",
+     "p": 4.79
+    },
+    {
+     "n": "Aquafina Bottled Water",
+     "p": 3.35
+    }
+   ]
+  }
+ ]
+}
