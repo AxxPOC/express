@@ -296,7 +296,7 @@ var CHANGELOG=[{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx
  +'<p class="bugp">Using Chrome on iPhone instead? Tap the three-dot menu, then <b>Add to Home Screen</b>.</p>';
 };
 ab.onclick=function(){
- if(defInstall){defInstall.prompt();defInstall=null;return;}
+ if(defInstall){try{defInstall.prompt();defInstall=null;return;}catch(e){defInstall=null;}}
  var ua=navigator.userAgent;
  var how=document.getElementById('howtext');
  if(/iphone|ipad|ipod/i.test(ua)){
