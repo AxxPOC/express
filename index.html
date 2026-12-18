@@ -75,6 +75,9 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 .asec .chg ul{margin:4px 0 0 18px;padding:0}
 #bugtext,#bugemail{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:inherit;padding:10px 12px;font-size:14px;margin-bottom:10px;box-sizing:border-box;font-family:inherit}
 .bugp{margin:0 0 10px;color:var(--muted);font-size:13px}
+.howstep{margin:12px 0}
+.howstep img{width:100%;max-width:250px;border-radius:16px;display:block;margin:0 auto 6px;border:1px solid var(--line);background:#101410}
+.howstep p{margin:2px 0}
 .bugmsg{margin:10px 0 0;color:var(--accent);font-size:13px}
 </style>
 </head>
@@ -87,7 +90,7 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 </div>
 <div class="verse" id="verse" hidden><div class="vlabel">Verse of the Day</div><div class="vtext" id="vtext"></div><div class="vref" id="vref"></div></div>
 <div class="meta"><span id="count"></span></div>
-<div class="fbar"><button class="fbtn" id="fopen">Filters<span class="fbadge" id="fbadge"></span></button> <button class="fbtn" id="sopen">Sort &middot; <span id="slabel">Nearest</span></button></div><div class="ov" id="fov" hidden><div class="sheet"><div class="fhead"><strong>Filters</strong><span><button class="fbtn" id="fclear">Clear all</button> <button class="fbtn done" id="fdone">Done</button></span></div><div id="fbody"></div></div></div><div class="ov" id="sov" hidden><div class="sheet"><div class="fhead"><strong>Sort</strong><span></span></div><div id="sbody"></div></div></div><div class="ov" id="howov" hidden><div class="sheet"><div class="fhead"><strong>Install the app</strong><span><button class="fbtn" id="howclose">Close</button></span></div><p class="bugp" id="howtext"></p></div></div><div class="ov" id="appov" hidden><div class="sheet"><div class="fhead"><strong>App</strong><span><button class="fbtn" id="appdone">Done</button></span></div><div class="asec"><strong>What’s new</strong><div id="chglist"></div></div><div class="asec"><button class="fbtn" id="bugopen">Report a bug</button></div></div></div><div class="ov" id="bugov" hidden><div class="sheet"><div class="fhead"><strong>Report a bug</strong><span><button class="fbtn" id="bugclose">Close</button></span></div><div class="asec"><p class="bugp">Something broken or off? Tell us and we’ll fix it.</p><textarea id="bugtext" rows="4" placeholder="What happened?"></textarea><input id="bugemail" type="email" placeholder="Your email (optional)"><button class="fbtn done" id="bugsend">Send report</button><p id="bugmsg" class="bugmsg" hidden></p></div></div></div><div id="list"></div>
+<div class="fbar"><button class="fbtn" id="fopen">Filters<span class="fbadge" id="fbadge"></span></button> <button class="fbtn" id="sopen">Sort &middot; <span id="slabel">Nearest</span></button></div><div class="ov" id="fov" hidden><div class="sheet"><div class="fhead"><strong>Filters</strong><span><button class="fbtn" id="fclear">Clear all</button> <button class="fbtn done" id="fdone">Done</button></span></div><div id="fbody"></div></div></div><div class="ov" id="sov" hidden><div class="sheet"><div class="fhead"><strong>Sort</strong><span></span></div><div id="sbody"></div></div></div><div class="ov" id="howov" hidden><div class="sheet"><div class="fhead"><strong>Install the app</strong><span><button class="fbtn" id="howclose">Close</button></span></div><div class="bugp" id="howtext"></div></div></div><div class="ov" id="appov" hidden><div class="sheet"><div class="fhead"><strong>App</strong><span><button class="fbtn" id="appdone">Done</button></span></div><div class="asec"><strong>What’s new</strong><div id="chglist"></div></div><div class="asec"><button class="fbtn" id="bugopen">Report a bug</button></div></div></div><div class="ov" id="bugov" hidden><div class="sheet"><div class="fhead"><strong>Report a bug</strong><span><button class="fbtn" id="bugclose">Close</button></span></div><div class="asec"><p class="bugp">Something broken or off? Tell us and we’ll fix it.</p><textarea id="bugtext" rows="4" placeholder="What happened?"></textarea><input id="bugemail" type="email" placeholder="Your email (optional)"><button class="fbtn done" id="bugsend">Send report</button><p id="bugmsg" class="bugmsg" hidden></p></div></div></div><div id="list"></div>
 <div id="none" class="nf" hidden><h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p></div>
 <footer>Delivered by Axx Express, an Axx Public Operations Center partner &middot; <a href="https://www.axxpoc.com">axxpoc.com</a></footer>
 <script>
@@ -252,13 +255,32 @@ var CHANGELOG=[{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx
  if(APPMODE){ if(ab)ab.style.display='none'; ao.style.display='inline'; } else { ao.style.display='none'; }
  var defInstall=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defInstall=e;});
- ab.onclick=function(){
-  if(defInstall){defInstall.prompt();defInstall=null;return;}
-  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  document.getElementById('howtext').innerHTML=ios?'You\u2019re on iPhone. In Safari, tap the Share icon (the square with an arrow up), then tap <strong>Add to Home Screen</strong>.':'Open your browser menu (the three dots), then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.';
-  document.getElementById('howov').hidden=false;
+ var iosGuide=function(major,ipad){
+ var where=ipad?'top right, next to the address bar':'bottom center of the screen';
+ var dev=ipad?'iPad':'iPhone';
+ var pushNote=(major>=16)?' On iOS 16.4 and newer it can also send you order and deal notices once you allow them.':'';
+ return '<p class="bugp">You\u2019re on '+dev+(major?' (iOS '+major+')':'')+', and these steps match your version. Add Axx Express to your home screen and it opens full screen like a real app.'+pushNote+'</p>'
+ +'<div class="howstep"><p class="bugp"><b>1.</b> Open this page in Safari. If you\u2019re in Chrome or another browser, copy the address and open it in Safari first.</p></div>'
+ +'<div class="howstep"><img src="/images/ios-step1.png" alt="Share button highlighted in the Safari toolbar"><p class="bugp"><b>2.</b> Tap the Share button (the square with an arrow pointing up), '+where+'.</p></div>'
+ +'<div class="howstep"><img src="/images/ios-step2.png" alt="Share menu with Add to Home Screen highlighted"><p class="bugp"><b>3.</b> Tap <b>Add to Home Screen</b> in the menu that slides up. Don\u2019t see it right away? Swipe down inside the menu; on newer iOS it sits further down the list.</p></div>'
+ +'<div class="howstep"><img src="/images/ios-step3.png" alt="Axx Express icon on the home screen"><p class="bugp"><b>4.</b> Tap <b>Add</b> in the top right. The Axx Express icon lands on your home screen.</p></div>'
+ +'<p class="bugp">Using Chrome on iPhone instead? Tap the three-dot menu, then <b>Add to Home Screen</b>.</p>';
+};
+ab.onclick=function(){
+ if(defInstall){defInstall.prompt();defInstall=null;return;}
+ var ua=navigator.userAgent;
+ var how=document.getElementById('howtext');
+ if(/iphone|ipad|ipod/i.test(ua)){
+  var m=ua.match(/OS (\d+)_/), major=m?parseInt(m[1],10):0;
+  var ipad=/iPad/.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua));
+  how.innerHTML=iosGuide(major,ipad);
+ } else {
+  how.innerHTML='<p class="bugp">Open your browser menu (the three dots), then tap <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+ }
+ document.getElementById('howov').hidden=false;
  };
- document.getElementById('howclose').onclick=function(){document.getElementById('howov').hidden=true;};
+
+document.getElementById('howclose').onclick=function(){document.getElementById('howov').hidden=true;};
  document.getElementById('howov').onclick=function(e){if(e.target===this)this.hidden=true;};
  document.getElementById('chglist').innerHTML=CHANGELOG.map(function(c){return '<div class="chg"><b>'+c.v+' \u00b7 '+c.d+'</b><ul>'+c.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>';}).join('');
  ao.onclick=function(){document.getElementById('appov').hidden=false;};
