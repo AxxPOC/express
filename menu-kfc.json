@@ -7,31 +7,853 @@
    "items": [
     {
      "n": "KFC Snacker Combo",
-     "p": 11.15
+     "p": 11.15,
+     "mods": [
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "$7 Box Feast",
-     "p": 8.4
+     "p": 8.4,
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "$9 Box Feast",
-     "p": 10.8
+     "p": 10.8,
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "$11 Box Feast",
-     "p": 13.2
+     "p": 13.2,
+     "mods": [
+      {
+       "name": "Sandwich",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic",
+         "p": 0
+        },
+        {
+         "n": "Spicy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Size",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Wings & Wedges Combo",
-     "p": 15.59
+     "p": 15.59,
+     "mods": [
+      {
+       "name": "Wing Flavor",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Double Crispy Hot",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "3 pc Mike's Hot Honey Chicken Combo",
-     "p": 14.63
+     "p": 14.63,
+     "mods": [
+      {
+       "name": "Type of Combo",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Thighs & 1 Drum",
+         "p": 0
+        },
+        {
+         "n": "2 Breast & 1 Wing",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Style",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Original Recipe",
+         "p": 0
+        },
+        {
+         "n": "Extra Crispy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "4 pc Mike's Hot Honey Tenders Combo",
-     "p": 15.95
+     "p": 15.95,
+     "mods": [
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Mike's Hot Honey Chicken Sandwich Combo",
@@ -51,39 +873,1081 @@
     },
     {
      "n": "Chicken Combo (2/3/4 pc, starting)",
-     "p": 11.87
+     "p": 11.87,
+     "mods": [
+      {
+       "name": "Pieces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 pc",
+         "p": 0
+        },
+        {
+         "n": "3 pc",
+         "p": 2.76
+        },
+        {
+         "n": "4 pc",
+         "p": 4.68
+        }
+       ]
+      },
+      {
+       "name": "Style",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Original Recipe",
+         "p": 0
+        },
+        {
+         "n": "Extra Crispy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Type",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Drum & Thigh",
+         "p": 0
+        },
+        {
+         "n": "Breast & Wing",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "3 pc Chicken Big Box Meal",
-     "p": 15.95
+     "p": 15.95,
+     "mods": [
+      {
+       "name": "Type",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Breast, Thigh & Wing",
+         "p": 0
+        },
+        {
+         "n": "Drum & Thigh",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Style",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Original Recipe",
+         "p": 0
+        },
+        {
+         "n": "Extra Crispy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Tenders Combos (3/4/5 pc, starting)",
-     "p": 14.15
+     "p": 14.15,
+     "mods": [
+      {
+       "name": "Pieces",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "3 pc",
+         "p": 0
+        },
+        {
+         "n": "4 pc",
+         "p": 2.16
+        },
+        {
+         "n": "5 pc",
+         "p": 3.36
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "5 pc Tenders Big Box Meal",
-     "p": 20.15
+     "p": 20.15,
+     "mods": [
+      {
+       "name": "Side",
+       "req": true,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 2,
+       "max": 2,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Classic Chicken Sandwich Combo",
-     "p": 11.75
+     "p": 11.75,
+     "mods": [
+      {
+       "name": "Sandwich",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic",
+         "p": 0
+        },
+        {
+         "n": "Spicy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Make it a Big Box",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add 5 pc Nuggets",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Spicy Chicken Sandwich Combo",
-     "p": 11.75
+     "p": 11.75,
+     "mods": [
+      {
+       "name": "Sandwich",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Spicy",
+         "p": 0
+        },
+        {
+         "n": "Classic",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Cole Slaw",
+         "p": 0
+        },
+        {
+         "n": "Mac & Cheese",
+         "p": 0
+        },
+        {
+         "n": "Whole Kernel Corn",
+         "p": 0
+        },
+        {
+         "n": "Green Beans",
+         "p": 0
+        },
+        {
+         "n": "Potato Salad",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Make it a Big Box",
+       "req": false,
+       "min": 0,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Add 5 pc Nuggets",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Classic Chicken Sandwich + Nuggets Big Box Meal",
-     "p": 14.15
+     "p": 14.15,
+     "mods": [
+      {
+       "name": "Sandwich",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Classic",
+         "p": 0
+        },
+        {
+         "n": "Spicy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Spicy Chicken Sandwich + Nuggets Big Box Meal",
-     "p": 14.15
+     "p": 14.15,
+     "mods": [
+      {
+       "name": "Sandwich",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Spicy",
+         "p": 0
+        },
+        {
+         "n": "Classic",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "KFC Sauce",
+         "p": 0
+        },
+        {
+         "n": "Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey BBQ",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Nashville Hot",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Side",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Secret Recipe Fries",
+         "p": 0
+        },
+        {
+         "n": "Secret Recipe Wedges",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Famous Bowl Combo",
-     "p": 9.83
+     "p": 9.83,
+     "mods": [
+      {
+       "name": "Drink",
+       "req": true,
+       "min": 1,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Pepsi",
+         "p": 0
+        },
+        {
+         "n": "Pepsi Zero Sugar",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew",
+         "p": 0
+        },
+        {
+         "n": "Mountain Dew Sweet Lightning",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Starry",
+         "p": 0
+        },
+        {
+         "n": "Sweet Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Unsweetened Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Capri Sun Fruit Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
     },
     {
      "n": "Mac & Cheese Bowl Combo",
