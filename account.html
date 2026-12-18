@@ -62,7 +62,7 @@ function draw(){
  var h='<div class="phead"><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p>'+esc(me.email)+'</p></div>';
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
- h+='<section class="psec"><h2>Wallet</h2><div id="wallet"><p class="muted">Loading&#8230;</p></div></section>';
+ h+='<section class="psec"><h2>Wallet</h2><div id="wallet">'+(window._LASTW||'<p class="muted">Loading&#8230;</p>')+'</div></section>';
  h+='<section class="psec"><h2>Saved addresses</h2><div id="adlist">';
  if(!ads.length)h+='<p class="muted">No saved addresses yet. Add one below or save one at checkout.</p>';
  ads.forEach(function(a){h+='<div class="frow"><div class="adtxt">'+(a.label?'<b>'+esc(a.label)+'</b><br>':'')+esc(a.street)+(a.apt?', '+esc(a.apt):'')+'<br><span class="adsub">'+esc(a.city)+', CO '+esc(a.zip)+(a.notes?' &#183; '+esc(a.notes):'')+'</span></div><button class="unfav" data-del="'+esc(a.id)+'">Delete</button></div>';});
@@ -92,7 +92,7 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
 function walletDraw(res){
  var box=document.getElementById('wallet');if(!box)return;
  var j=(res&&res.j)||{};
- if(!res||!res.ok||!j.ok){box.innerHTML='<p class="muted">Sign in to see your balance.</p>';return;}
+ if(!res||!res.ok||!j.ok){if(window.AXA&&AXA.tok){box.innerHTML='<p class="muted">Couldn\u2019t load your balance. <button class="unfav" id="balretry">Retry</button></p>';var br=document.getElementById('balretry');if(br)br.onclick=function(){box.innerHTML='<p class="muted">Loading&#8230;</p>';AXA.api('/api/balance').then(walletDraw).catch(function(){walletDraw(null);});};}else{box.innerHTML='<p class="muted">Sign in to see your balance.</p>';}return;}
  var bal=Number(j.bal)||0;
  var h='<div class="balcard"><span class="balbig">'+money(bal)+'</span><br><span class="adsub">available balance</span></div>';
  h+='<div class="wbtns"><button class="wbtn" data-tu="10">+$10</button><button class="wbtn" data-tu="20">+$20</button><button class="wbtn" data-tu="50">+$50</button></div>';
@@ -109,7 +109,7 @@ function walletDraw(res){
  if(led.length){h+='<div class="orcard" style="margin-top:12px"><b>Recent activity</b>';
   for(var i=0;i<led.length&&i<8;i++){var e=led[i];h+='<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:7px 0;border-top:1px solid #2a2f27;margin-top:7px"><span style="font-size:13px;line-height:1.4">'+esc(e.n||'')+'<br><span class="adsub">'+esc(e.t||'')+'</span></span><b style="color:'+(Number(e.d)>=0?'#a3e635':'#ff8a80')+';white-space:nowrap">'+(Number(e.d)>=0?'+':'-')+money(Math.abs(Number(e.d)||0))+'</b></div>';}
   h+='</div>';}
- box.innerHTML=h;
+ box.innerHTML=h;window._LASTW=h;
  var tbs=box.querySelectorAll('[data-tu]'),z;
  for(z=0;z<tbs.length;z++)(function(btn){btn.onclick=function(){
   var amt=Number(btn.getAttribute('data-tu'));
@@ -144,7 +144,7 @@ function walletDraw(res){
   ga.disabled=true;ga.textContent='Applying&#8230;';
   api('/api/gc-redeem',{code:code}).then(function(r){
    ga.disabled=false;ga.textContent='Apply';
-   if(r.ok&&r.j&&r.j.ok){document.getElementById('gccode').value='';AXA.api('/api/balance').then(walletDraw);return;}
+   if(r.ok&&r.j&&r.j.ok){document.getElementById('gccode').value='';AXA.api('/api/balance').then(walletDraw).catch(function(){walletDraw(null);});return;}
    er2.textContent=(r.j&&r.j.error)||'That code could not be applied.';
   });
  };

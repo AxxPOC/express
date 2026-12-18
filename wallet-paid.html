@@ -39,8 +39,8 @@ function money(n){return '$'+(Math.round(Number(n)*100)/100).toFixed(2);}
 function show(h){c.innerHTML=h;}
 function notpaid(){show('<div class="ic">&#8987;</div><h1>Payment not completed yet</h1><p>If you just finished paying, give it a few seconds and refresh this page. Nothing has been added yet.</p><a class="primary" href="/account.html">Back to your account</a><p class="sub">Questions? Call or text '+PHONE+'</p>');}
 if(!m){show('<div class="ic">&#9940;</div><h1>Nothing to check</h1><p>This page confirms a payment from checkout.</p><a class="primary" href="/account.html">Back to your account</a>');return;}
-fetch(API+'/confirm?session_id='+encodeURIComponent(m[1])).then(function(r){return r.json();}).then(function(d){
- if(!d.paid){notpaid();return;}
+(function poll(tries){fetch(API+'/confirm?session_id='+encodeURIComponent(m[1])).then(function(r){return r.json();}).then(function(d){
+ if(!d.paid){if(tries>0){setTimeout(function(){poll(tries-1);},3000);}else{notpaid();}return;}
  if(d.kind==='topup'){
   show('<div class="ic">&#9989;</div><h1>Top-up added!</h1>'
    +(d.credited?'<div class="tot">Added <b>'+money(d.credited)+'</b> to your balance'+(d.bal!=null?' &middot; new balance '+money(d.bal):'')+'</div>':'<p>Your balance has been topped up.</p>')
@@ -55,7 +55,7 @@ fetch(API+'/confirm?session_id='+encodeURIComponent(m[1])).then(function(r){retu
   return;
  }
  show('<div class="ic">&#9989;</div><h1>Payment received!</h1><p>We&rsquo;re on it. A driver is dispatched to pick up and place your order'+(d.restaurant?' from <b style="color:#fff">'+esc(d.restaurant)+'</b>':'')+'.</p>'+(d.total?'<div class="tot">Paid <b>'+money(d.total)+'</b></div>':'')+'<p class="sub">Questions? Call or text '+PHONE+'</p><a class="primary" href="/">Order from somewhere else</a>');
-}).catch(function(){show('<div class="ic">&#9888;</div><h1>Could not check your payment</h1><p>Give it a moment and refresh this page.</p><a class="primary" href="/account.html">Back to your account</a>');});
+}).catch(function(){if(tries>0){setTimeout(function(){poll(tries-1);},3000);}else{show('<div class="ic">&#9888;</div><h1>Could not check your payment</h1><p>Give it a moment and refresh this page.</p><a class="primary" href="/account.html">Back to your account</a>');}});})(8);
 })();
 </script>
 </body>
