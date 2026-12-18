@@ -41,6 +41,7 @@ html,body{margin:0;padding:0;overflow-x:hidden}
 .card h2{font-size:15.5px;display:inline;margin-right:8px}
 .chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:2px}
 .chiprow{margin:5px 0 2px}
+.chip.prem{background:#33270f;color:#f2c14e;border:1px solid #63511f}
 .open{background:rgba(154,219,10,.15);color:var(--accent)}
 .soon{background:rgba(255,183,3,.15);color:#ffb703}
 .shut{background:rgba(154,164,176,.15);color:var(--muted)}
@@ -214,11 +215,12 @@ function render(){
  shown.forEach(function(r){
   var L=r.L,st=r.st;
   var fid=L.noloc?('/'+L.slug):('/co/'+L.city+'/'+L.brand+'/'+L.slug);
+  var prem=L.tier==='premium'?'<span class="chip prem" title="Premium location: 2% cash back on every order. Delivery costs more here since wait times are longer.">Premium</span>':'';
   var heart='<button class="favbtn'+(window.AXA&&AXA.isFav&&AXA.isFav(fid)?' on':'')+'" data-fav="'+esc(fid)+'" data-fn="'+esc(L.name)+'" aria-label="Save to favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>';
   if(L.noloc){
    out+='<a class="card" href="/'+esc(L.slug)+'">'
     +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
-    +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>')+'</div>'
+    +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+(st.st==='open'?'<span class="chip open">Open</span>':st.st==='closing'?'<span class="chip soon">Closing Soon</span>':st.st==='soon'?'<span class="chip shut">Opens for orders '+st.at+'</span>':'<span class="chip shut">Closed'+(st.at?' \u00b7 opens '+st.at:'')+'</span>')+prem+'</div>'
     +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'')
     +'<div class="sub">'+(L.cat==='convenience'?'Convenience store':'Grocery store')+' \u00b7 Hours: '+esc(L.hours)+'</div>'
     +heart+'<span class="order">Order now \u2192</span></div></a>';
@@ -228,7 +230,7 @@ function render(){
   var mi=userPos?'<span class="mi">'+haversine(userPos.lat,userPos.lng,L.lat,L.lng).toFixed(1)+' mi</span>':'';
   out+='<a class="card" href="/co/'+esc(L.city)+'/'+esc(L.brand)+'/'+esc(L.slug)+'">'
    +'<div class="logo"><img src="/'+esc(L.brand)+'.svg" alt=""></div>'
-   +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+chip+mi+'</div>'
+   +'<div class="b"><h2>'+esc(L.name)+'</h2><div class="chiprow">'+chip+prem+mi+'</div>'
    +'<div class="addr">'+esc(L.street)+', '+esc(L.city.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}))+', CO '+esc(L.zip)+'</div>'
    +(L.phone?'<div class="sub">'+esc(L.phone)+' \u00b7 Delivered by Axx Express</div>':'<div class="sub">Delivered by Axx Express</div>')
    +'<div class="sub">Hours: '+esc(L.hours)+'</div>'
