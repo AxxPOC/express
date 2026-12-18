@@ -458,6 +458,14 @@ async function offerView(o,d,hourly){
   const payC=Math.round(mins/60*hourly*100);
   return {oid:o.oid,r:o.r||'',raddr:o.raddr||'',caddr:o.caddr||'',cname:o.cname||'',cphone:o.cphone||'',cnotes:o.cnotes||'',items:String(o.items||'').slice(0,400),totalC:o.totalC||0,miles:Math.round((leg1!=null?leg1+miles:miles)*10)/10,mins:mins,payC:payC,at:o.at||''};
 }
+async function trimTokens(env,u){
+  const keys=Object.keys(u.tokens);
+  if(keys.length>10){
+    keys.sort(function(x,y){return String(u.tokens[x])<String(u.tokens[y])?-1:String(u.tokens[x])>String(u.tokens[y])?1:0;});
+    for(const k of keys.slice(0,keys.length-10)){delete u.tokens[k];try{await env.ACCOUNTS.delete('t:'+k);}catch(e){}}
+  }
+  try{await putUser(env,u);}catch(e){}
+}
 function isAdmin(u){return ['jacobuslucasbrandt@gmail.com'].indexOf(String(u&&u.e||'').toLowerCase())>=0;}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
@@ -466,12 +474,11 @@ async function authUser(env,request,b){
   const email=await env.ACCOUNTS.get('t:'+tok);
   if(!email)return {err:'not signed in'};
   const u=await getUser(env,email);
-  if(!u||!u.tokens||!u.tokens[tok])return {err:'not signed in'};
+  if(!u)return {err:'not signed in'};
+  if(!u.tokens)u.tokens={};
   if(!u.tokens[tok]){
     u.tokens[tok]=new Date().toISOString();
-    const keys=Object.keys(u.tokens);
-    if(keys.length>10){keys.sort();for(const k of keys.slice(0,keys.length-10))delete u.tokens[k];}
-    await putUser(env,u);
+    await trimTokens(env,u);
   }
   return {u,body:b};
 }
@@ -504,9 +511,7 @@ async function accountsApi(request,env,url){
     if(hash!==u.hash)return json({error:'Wrong password. Try again.'},401);
     const tok=newToken();
     u.tokens=u.tokens||{};u.tokens[tok]=new Date().toISOString();
-    const keys=Object.keys(u.tokens);
-    if(keys.length>10){keys.sort();for(const k of keys.slice(0,keys.length-10))delete u.tokens[k];}
-    await putUser(env,u);
+    await trimTokens(env,u);
     await putToken(env,email,tok);
     return json({ok:true,token:tok,...pubUser(u)});
   }

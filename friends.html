@@ -79,7 +79,7 @@ function load(){
 function draw(failmsg){
  var app=document.getElementById('app');
  if(!FRS){drawOut();return;}
- var mp=FRS.pfp||'';var myn=((AXA.me&&AXA.me.n)||'Y');var myi=esc((myn.charAt(0)||'Y').toUpperCase());
+ var mp=FRS.pfp||'';var myn=((AXA.me&&AXA.me.n)||'Y');var myi=esc((myn.charAt(0)||'Y').toUpperCase());var h='';
  h+='<div class="phead" style="display:flex;align-items:center;gap:12px"><div class="av" data-mav="1" title="Set your profile picture"'+(mp?' style="background-image:url(\''+mp+'\')"':'')+'>'+(mp?'':myi)+'</div><div><h1>Your friends</h1><p class="adsub">Your account number: <b style="color:#e7eae3">#'+esc(FRS.an||'&#8230;')+'</b> &middot; friends add you with this number. Tap the circle to set your profile picture, your friends see it</p></div></div>';
  h+='<div class="psec"><h2>Add a friend</h2><div class="f" style="display:flex;gap:8px"><input id="fr-an" inputmode="numeric" placeholder="Friend&#8217;s 6-digit account number" style="flex:1"><button class="reob" id="fr-add" style="flex:none">Add</button></div><div class="err" id="fr-err">'+(failmsg||'')+'</div>';
  var fin=FRS.fin||[],fout=FRS.fout||[],frs=FRS.friends||[];

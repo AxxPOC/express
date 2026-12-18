@@ -359,7 +359,7 @@ ab.onclick=function(){
 
 document.getElementById('howclose').onclick=function(){document.getElementById('howov').hidden=true;};
  document.getElementById('howov').onclick=function(e){if(e.target===this)this.hidden=true;};
- document.getElementById('chglist').innerHTML=CHANGELOG.map(function(c){return '<div class="chg"><b>'+c.v+' \u00b7 '+c.d+'</b><ul>'+c.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>';}).join('');
+ document.getElementById('chglist').innerHTML=CHANGELOG.slice(0,5).map(function(c){return '<div class="chg"><b>'+c.v+' \u00b7 '+c.d+'</b><ul>'+c.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul></div>';}).join('')+'<div style="text-align:center;margin-top:10px"><a class="fbtn" href="/changelog.html" style="display:inline-block;text-decoration:none;padding:8px 16px">View all</a></div>';
  ao.onclick=function(){document.getElementById('appov').hidden=false;};
  document.getElementById('appdone').onclick=function(){document.getElementById('appov').hidden=true;};
  document.getElementById('appov').onclick=function(e){if(e.target===this)this.hidden=true;};
