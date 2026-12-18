@@ -42,7 +42,8 @@ main{max-width:640px;margin:0 auto;padding:18px 18px 60px}
 .wbtns{display:flex;gap:8px;margin:2px 0 6px}
 .wbtn{flex:1;background:#1d211b;border:1px solid #333b2b;color:#a3e635;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
 .wbtn:disabled,.go:disabled,.reob:disabled{opacity:.6}
-.plusbadge{display:inline-block;background:#ffd60a;color:#111;font-weight:700;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:8px}</style>
+.plusbadge{display:inline-block;background:#ffd60a;color:#111;font-weight:700;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:8px}
+.av{width:56px;height:56px;border-radius:50%;background:#333b2b;color:#a3e635;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;background-size:cover;background-position:center;cursor:pointer;border:1px solid #333b2b}</style>
 </head>
 <body>
 <div class="top"><a href="/">&#8592; Directory</a><b>AXX EXPRESS</b></div>
@@ -55,6 +56,11 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function money(n){n=Number(n)||0;return '$'+n.toFixed(2);}
 var view='signin';
 function api(p,b){return window.AXA?AXA.api(p,b):Promise.resolve({ok:false,j:{}});}
+var avf=document.createElement('input');avf.type='file';avf.accept='image/*';avf.style.display='none';document.body.appendChild(avf);avf.onchange=function(){
+ var fl=this.files&&this.files[0];if(!fl)return;var img=new Image();var ur=URL.createObjectURL(fl);
+ img.onload=function(){var c=document.createElement('canvas');var side=Math.min(img.width,img.height);c.width=128;c.height=128;var cx=c.getContext('2d');cx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);URL.revokeObjectURL(ur);
+  api('/api/pfp',{p:c.toDataURL('image/jpeg',0.82)}).then(function(r){if(r.ok&&r.j&&r.j.ok){AXA.refresh().then(draw);} });};
+ img.src=ur;this.value='';};
 function favHtml(fvs){var h='';if(!fvs.length)return '<p class="muted">Tap the heart on any restaurant or store in the directory and it saves here.</p>';fvs.forEach(function(f){h+='<div class="frow"><a class="flink" href="'+esc(f.id)+'">'+esc(f.name||f.id)+'</a><button class="unfav" data-unfav="'+esc(f.id)+'">Remove</button></div>';});return h;}
 function plusHtml(me){
  var b='';
@@ -72,7 +78,8 @@ function plusHtml(me){
 function draw(){
  if(!(window.AXA&&AXA.me)){drawOut();return;}
  var me=AXA.me,app=document.getElementById('app');
- var h='<div class="phead"><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p>'+esc(me.email)+'</p></div>';
+ var mpf=me.pfp||'';var myai=esc(((me.name||'Y').charAt(0)||'Y').toUpperCase());
+ var h='<div class="phead" style="display:flex;align-items:center;gap:12px"><div class="av" data-mav="1" title="Set your profile picture"'+(mpf?' style="background-image:url(\''+mpf+'\')"':'')+'>'+(mpf?'':myai)+'</div><div><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p style="margin:0">'+esc(me.email)+'</p></div></div>';
  if(String(me.email||'').toLowerCase()==='jacobuslucasbrandt@gmail.com')h+='<p><a href="/admin.html">Admin dashboard</a></p>';
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
@@ -91,6 +98,8 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
  h+='</div></section>';
  h+='<button class="outb" id="outb">Sign out</button>';
  app.innerHTML=h;
+ var avEl=app.querySelector('[data-mav]');if(avEl)avEl.onclick=function(){avf.click();};
+
  var wl=document.getElementById('wallet');if(wl&&window.AXA&&AXA.tok)AXA.api('/api/balance').then(walletDraw).catch(function(){walletDraw(null);});
  var ab=document.getElementById('adda');if(ab)ab.onclick=addrForm;
  var pj=document.getElementById('plusjoin');if(pj)pj.onclick=function(){pj.disabled=true;api('/api/plus-subscribe',{}).then(function(r){pj.disabled=false;if(r.ok&&r.j&&r.j.url){window.location.href=r.j.url;}else if(r.j&&r.j.error){alert(r.j.error);}else{alert('Could not start checkout');}}).catch(function(){pj.disabled=false;});};

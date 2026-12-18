@@ -434,6 +434,7 @@ async function friendViews(env,u){
       if(to===an&&!hs[from]){out.sin.push({an:from,n:v.n||'friend',from:v.from||'',amt:v.amt,note:v.note||'',at:v.at});hs[from]=1;}
     }
   }catch(e){}
+  try{ if(env.ACCOUNTS&&out.friends.length){ const pfs=await Promise.all(out.friends.map(function(f){return env.ACCOUNTS.get('pfp:'+f.an).catch(function(){return null;});})); out.friends.forEach(function(f,i){f.pf=pfs[i]||'';}); } }catch(e){}
   return out;
 }
 /* ===== Drivers v1: 1099 applications, availability, order offers, delivery, comp cards ===== */
@@ -512,7 +513,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
@@ -621,7 +622,7 @@ async function accountsApi(request,env,url){
     const fout=[];
     for(const f of v.fout){if(!(await isFriend(env,u.an,f.an)))fout.push({an:f.an,n:f.n});}
     if(fout.length!==v.fout.length){u.fout=fout;await putUser(env,u);}
-    return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:fout,frp:u.frp||{},bal:Number(u.bal)||0});
+    let pfp='';try{pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:fout,pfp:pfp,frp:u.frp||{},bal:Number(u.bal)||0});
   }
   if(path==='/api/friend-name'){
     const want=String(a.body.an||'').trim();
@@ -632,19 +633,16 @@ async function accountsApi(request,env,url){
     await putUser(env,u);
     return json({ok:true,n:f.n});
   }
-  if(path==='/api/friend-photo'){
-    const want=String(a.body.an||'').trim();
+  if(path==='/api/pfp'||path==='/api/friend-photo'){
+    if(!u.an)await ensureAn(env,u);
     const p=String(a.body.p||'');
-    if(!(u.friends||[]).some(function(x){return x.an===want;})&&!((u.frp||{})[want]))return json({error:'Not in your friends list'},404);
-    u.frp=u.frp||{};
     if(p){
       if(p.indexOf('data:image/')!==0||p.length>30000)return json({error:'Photo too large, try a smaller picture'},413);
-      u.frp[want]=p;
-    } else { delete u.frp[want]; }
-    const ks=Object.keys(u.frp);
-    while(ks.length>40){delete u.frp[ks.shift()];}
-    await putUser(env,u);
-    return json({ok:true});
+      try{await env.ACCOUNTS.put('pfp:'+u.an,p);}catch(e){}
+    } else {
+      try{await env.ACCOUNTS.delete('pfp:'+u.an);}catch(e){}
+    }
+    return json({ok:true,pfp:p||''});
   }
   if(path==='/api/friend-req'){
     if(!u.an)await ensureAn(env,u);

@@ -79,7 +79,8 @@ function load(){
 function draw(failmsg){
  var app=document.getElementById('app');
  if(!FRS){drawOut();return;}
- var h='<div class="phead"><h1>Your friends</h1><p class="adsub">Your account number: <b style="color:#e7eae3">#'+esc(FRS.an||'&#8230;')+'</b> &middot; friends add you with this number</p></div>';
+ var mp=FRS.pfp||'';var myn=((AXA.me&&AXA.me.n)||'Y');var myi=esc((myn.charAt(0)||'Y').toUpperCase());
+ h+='<div class="phead" style="display:flex;align-items:center;gap:12px"><div class="av" data-mav="1" title="Set your profile picture"'+(mp?' style="background-image:url(\''+mp+'\')"':'')+'>'+(mp?'':myi)+'</div><div><h1>Your friends</h1><p class="adsub">Your account number: <b style="color:#e7eae3">#'+esc(FRS.an||'&#8230;')+'</b> &middot; friends add you with this number. Tap the circle to set your profile picture, your friends see it</p></div></div>';
  h+='<div class="psec"><h2>Add a friend</h2><div class="f" style="display:flex;gap:8px"><input id="fr-an" inputmode="numeric" placeholder="Friend&#8217;s 6-digit account number" style="flex:1"><button class="reob" id="fr-add" style="flex:none">Add</button></div><div class="err" id="fr-err">'+(failmsg||'')+'</div>';
  var fin=FRS.fin||[],fout=FRS.fout||[],frs=FRS.friends||[];
  for(var i=0;i<fin.length;i++){var r=fin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants to be your friend</span></div><button class="reob" data-frok="'+esc(r.an)+'">Accept</button> <button class="unfav" data-frno="'+esc(r.an)+'">No</button></div>';}
@@ -87,8 +88,8 @@ function draw(failmsg){
  h+='</div><div class="psec"><h2>Friends</h2>';
  if(!frs.length)h+='<p class="muted">No friends yet. Share your account number or add theirs.</p>';
  for(i=0;i<frs.length;i++){
-  var f=frs[i];var ph=(FRS.frp&&FRS.frp[f.an])||'';var init=esc(((f.n||'F').charAt(0)||'F').toUpperCase());
-  h+='<div class="fc"><div class="av" data-av="'+esc(f.an)+'" title="Set profile picture"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'>'+(ph?'':init)+'</div><div style="flex:1;min-width:0">';
+  var f=frs[i];var ph=f.pf||'';var init=esc(((f.n||'F').charAt(0)||'F').toUpperCase());
+  h+='<div class="fc"><div class="av"'+(ph?' style="cursor:default;background-image:url(\''+ph+'\')"':' style="cursor:default"')+'>'+(ph?'':init)+'</div><div style="flex:1;min-width:0">';
   h+='<div class="fn" data-nm="'+esc(f.an)+'">'+esc(f.n||'Friend')+'</div><div class="adsub">Account #'+esc(f.an)+'</div>';
   h+='<div class="fbtns"><button class="smb" data-send="'+esc(f.an)+'">Send money</button> <button class="smb" data-split="'+esc(f.an)+'">Split pay</button> <button class="unfav" data-del="'+esc(f.an)+'">Remove</button></div><div class="afm"></div></div></div>';
  }
@@ -101,15 +102,15 @@ function draw(failmsg){
   add.disabled=true;add.textContent='Sending&#8230;';
   api('/api/friend-req',{an:v}).then(function(r){add.disabled=false;add.textContent='Add';if(r.ok&&r.j&&r.j.ok){load();}else err((r.j&&r.j.error)||'Could not send the request.');}).catch(function(){add.disabled=false;add.textContent='Add';err('Connection problem.');});
  };
- var qs=app.querySelectorAll('[data-frok],[data-frno],[data-del],[data-send],[data-split],[data-nm],[data-av]'),z;
+ var qs=app.querySelectorAll('[data-frok],[data-frno],[data-del],[data-send],[data-split],[data-nm],[data-mav]'),z;
  for(z=0;z<qs.length;z++)(function(b){
   b.onclick=function(){
-   var an=b.getAttribute('data-frok')||b.getAttribute('data-frno')||b.getAttribute('data-del')||b.getAttribute('data-send')||b.getAttribute('data-split')||b.getAttribute('data-nm')||b.getAttribute('data-av')||'';
+   var an=b.getAttribute('data-frok')||b.getAttribute('data-frno')||b.getAttribute('data-del')||b.getAttribute('data-send')||b.getAttribute('data-split')||b.getAttribute('data-nm')||b.getAttribute('data-mav')||'';
    if(b.hasAttribute('data-frok'))return api('/api/friend-resp',{an:an,accept:true}).then(load);
    if(b.hasAttribute('data-frno'))return api('/api/friend-resp',{an:an,accept:false}).then(load);
    if(b.hasAttribute('data-del')){if(confirm('Remove this friend?'))return api('/api/friend-del',{an:an}).then(load);}
    if(b.hasAttribute('data-nm')){var nn=prompt('Name for this friend',b.textContent);if(nn&&nn.trim())return api('/api/friend-name',{an:an,n:nn.trim()}).then(load);}
-   if(b.hasAttribute('data-av')){AVAN=an;document.getElementById('avfile').click();return;}
+   if(b.hasAttribute('data-mav')){document.getElementById('avfile').click();return;}
    if(b.hasAttribute('data-send')||b.hasAttribute('data-split')){
     var split=b.hasAttribute('data-split');
     var card=b.parentNode.parentNode;var fm=card.querySelector('.afm');
@@ -131,14 +132,14 @@ function draw(failmsg){
 }
 var AVAN='';
 document.getElementById('avfile').onchange=function(){
- var fl=this.files&&this.files[0];if(!fl||!AVAN)return;
+ var fl=this.files&&this.files[0];if(!fl)return;
  var img=new Image();var ur=URL.createObjectURL(fl);
  img.onload=function(){
   var c=document.createElement('canvas');var side=Math.min(img.width,img.height);c.width=128;c.height=128;
   var cx=c.getContext('2d');cx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);
   URL.revokeObjectURL(ur);
   var p=c.toDataURL('image/jpeg',0.82);
-  api('/api/friend-photo',{an:AVAN,p:p}).then(function(r){if(r.ok&&r.j&&r.j.ok){load();}else err((r.j&&r.j.error)||'Could not save the photo.');});
+  api('/api/pfp',{p:p}).then(function(r){if(r.ok&&r.j&&r.j.ok){load();}else err((r.j&&r.j.error)||'Could not save the photo.');});
  };
  img.src=ur;
  this.value='';
