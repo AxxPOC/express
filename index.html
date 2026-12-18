@@ -275,15 +275,26 @@ var CHANGELOG=[{v:'1.0',d:'Dec 18, 2026',items:['First app release: the full Axx
  var defInstall=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defInstall=e;});
  var iosGuide=function(major,ipad){
- var where=ipad?'top right, next to the address bar':'bottom center of the screen';
  var dev=ipad?'iPad':'iPhone';
  var pushNote=(major>=16)?' On iOS 16.4 and newer it can also send you order and deal notices once you allow them.':'';
- return '<p class="bugp">You\u2019re on '+dev+(major?' (iOS '+major+')':'')+', and these steps match your version. Add Axx Express to your home screen and it opens full screen like a real app.'+pushNote+'</p>'
- +'<div class="howstep"><p class="bugp"><b>1.</b> Open this page in Safari. If you\u2019re in Chrome or another browser, copy the address and open it in Safari first.</p></div>'
- +'<div class="howstep"><img src="/images/ios-step1.png" alt="Share button highlighted in the Safari toolbar"><p class="bugp"><b>2.</b> Tap the Share button (the square with an arrow pointing up), '+where+'.</p></div>'
- +'<div class="howstep"><img src="/images/ios-step2.png" alt="Share menu with Add to Home Screen highlighted"><p class="bugp"><b>3.</b> Tap <b>Add to Home Screen</b> in the menu that slides up. Don\u2019t see it right away? Swipe down inside the menu; on newer iOS it sits further down the list.</p></div>'
- +'<div class="howstep"><img src="/images/ios-step3.png" alt="Axx Express icon on the home screen"><p class="bugp"><b>4.</b> Tap <b>Add</b> in the top right. The Axx Express icon lands on your home screen.</p></div>'
+ var modern=!(major&&major<18);
+ var steps;
+ if(modern){
+  steps='<div class="howstep"><p class="bugp"><b>1.</b> Open this page in Safari. If you are in Chrome or another browser, copy the address and open it in Safari first.</p></div>'
+  +'<div class="howstep"><img src="/images/ios-step1.png" alt="Safari toolbar with the menu button highlighted"><p class="bugp"><b>2.</b> Tap the <b>menu button</b> (the three lines) on the left of the address bar at the bottom of the screen.</p></div>'
+  +'<div class="howstep"><img src="/images/ios-step2.png" alt="Safari menu with Share highlighted"><p class="bugp"><b>3.</b> Tap <b>Share</b> in the menu that opens.</p></div>'
+  +'<div class="howstep"><img src="/images/ios-step3.png" alt="Share sheet with Add to Home Screen highlighted"><p class="bugp"><b>4.</b> Tap <b>Add to Home Screen</b> in the share sheet.</p></div>'
+  +'<div class="howstep"><p class="bugp"><b>5.</b> Tap <b>Add</b> in the top right. The Axx Express icon lands on your home screen and opens full screen like a real app.</p></div>';
+ } else {
+  steps='<div class="howstep"><p class="bugp"><b>1.</b> Open this page in Safari. If you are in Chrome or another browser, copy the address and open it in Safari first.</p></div>'
+  +'<div class="howstep"><p class="bugp"><b>2.</b> Tap the <b>Share</b> icon (the square with an arrow pointing up) at the bottom of the Safari toolbar.</p></div>'
+  +'<div class="howstep"><p class="bugp"><b>3.</b> Scroll down and tap <b>Add to Home Screen</b> in the share sheet.</p></div>'
+  +'<div class="howstep"><p class="bugp"><b>4.</b> Tap <b>Add</b> in the top right. The Axx Express icon lands on your home screen.</p></div>';
+ }
+ return '<p class="bugp">You are on '+dev+(major?' (iOS '+major+')':'')+', and these steps match your version.'+pushNote+'</p>'
+ +steps
  +'<p class="bugp">Using Chrome on iPhone instead? Tap the three-dot menu, then <b>Add to Home Screen</b>.</p>';
+};
 };
 ab.onclick=function(){
  if(defInstall){defInstall.prompt();defInstall=null;return;}
