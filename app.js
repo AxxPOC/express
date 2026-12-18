@@ -387,7 +387,7 @@ function placeOrder(){
   'Delivery notes':notes||'(none)',
   'Delivery distance':'~'+d.cust.toFixed(1)+' miles'+(LOC&&LOC.noloc?' (from our Woodmen & Powers hub)':' (from the restaurant)'),
   'Items':orderLines().join('\n'),
-  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),((t.PLUS)?'Delivery fee (Express+ half off)':'Delivery fee'):money(t.fee),((t.PLUS)?'Service fee (8%)':'Service fee (10%)'):money(t.svc),'Small order fee':t.small?money(t.small):'(none)','TOTAL':money(t.total),
+  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),[t.PLUS?'Delivery fee (Express+ half off)':'Delivery fee']:money(t.fee),[t.PLUS?'Service fee (8%)':'Service fee (10%)']:money(t.svc),'Small order fee':t.small?money(t.small):'(none)','TOTAL':money(t.total),
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT'
  };
  var subj='Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')';
