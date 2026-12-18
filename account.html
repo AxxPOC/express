@@ -77,7 +77,7 @@ function draw(){
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
  h+='<section class="psec"><h2>Wallet</h2><div id="wallet">'+(window._LASTW||'<p class="muted">Loading&#8230;</p>')+'</div></section>';
- h+='<section class="psec"><h2>Express+</h2><div id="plusbox">'+plusHtml(me)+'</div></section>';
+ h+='<section class="psec"><h2>Express+</h2><img src="/express-plus.png?v=1" alt="Express+ membership benefits" style="width:100%;max-width:640px;border-radius:12px;display:block;margin:0 0 10px"><div id="plusbox">'+plusHtml(me)+'</div></section>';
  h+='<section class="psec"><h2>Saved addresses</h2><div id="adlist">';
  if(!ads.length)h+='<p class="muted">No saved addresses yet. Add one below or save one at checkout.</p>';
  ads.forEach(function(a){h+='<div class="frow"><div class="adtxt">'+(a.label?'<b>'+esc(a.label)+'</b><br>':'')+esc(a.street)+(a.apt?', '+esc(a.apt):'')+'<br><span class="adsub">'+esc(a.city)+', CO '+esc(a.zip)+(a.notes?' &#183; '+esc(a.notes):'')+'</span></div><button class="unfav" data-del="'+esc(a.id)+'">Delete</button></div>';});
@@ -141,7 +141,7 @@ function walletDraw(res){
  var h='<div class="balcard"><span class="balbig">'+money(bal)+'</span><br><span class="adsub">available balance</span></div>';
  h+='<div class="wbtns"><button class="wbtn" data-tu="10">+$10</button><button class="wbtn" data-tu="20">+$20</button><button class="wbtn" data-tu="50">+$50</button></div>';
  h+='<p class="adsub">Top-ups earn a 5% bonus credit: +$20 loads $21.00.</p>';
- h+='<p class="adsub">'+((me&&me.plus)?'Every order earns 1% extra cash back as an Express+ member (2% standard, 3% at premium locations)':'Every order earns 1% cash back (2% at premium locations)')+', added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
+ h+='<p class="adsub">'+((window.AXA&&AXA.me&&AXA.me.plus)?'Every order earns 1% extra cash back as an Express+ member (2% standard, 3% at premium locations)':'Every order earns 1% cash back (2% at premium locations)')+', added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
  var rc=(window.AXA&&AXA.me&&AXA.me.refc)||'';
  h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get 10% off their first order, you earn 5% back when they order.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">'+(rc?esc(rc):'<span class="adsub">making your code\u2026</span>')+'</span>'+(rc?' <button class="unfav" id="refcopy">Copy</button>':'')+'</div>';
  h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
