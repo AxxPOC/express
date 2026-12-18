@@ -1,0 +1,88 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Axx Express Admin</title>
+<style>
+:root{--bg:#0b0d0c;--card:#151815;--line:#242824;--txt:#e8eae7;--sub:#9aa39b;--acc:#8fbf6f;--warn:#f2c14e;--bad:#e06c5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 46px}
+h1{font-size:22px;margin:6px 0 2px}h2{font-size:16px;margin:16px 0 6px}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card.hot{border-color:#7a3026;background:#1a1210}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#1d211d;color:var(--txt);font-size:14px;font-weight:600;margin:4px 6px 0 0;cursor:pointer}
+.btn.acc{background:var(--acc);color:#0c120a;border-color:var(--acc)}
+.btn.deny{background:transparent;color:var(--bad)}
+.btn:disabled{opacity:.5}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#101310;color:var(--txt);font-size:15px;margin:4px 0 10px}
+label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:#1d211d;border:1px solid var(--line);color:var(--sub);margin:0 6px 6px 0}
+.pill.on{background:#182a12;border-color:#3c5a2a;color:var(--acc)}
+.pill.warn{background:#2a2412;border-color:#5a4a2a;color:var(--warn)}
+.pill.bad{background:#2a1412;border-color:#5a2a24;color:var(--bad)}
+.mono{font-size:12px;color:var(--sub);word-break:break-all}
+</style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
+<script>
+var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
+var TOK=localStorage.getItem('axxadm_tok')||'';
+var DATA=null,T=null;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
+function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:TOK},b||{}))}).then(function(r){return r.json();}).catch(function(){return {error:'Network hiccup, retrying'};});}
+function boot(){
+ if(!TOK){login();return;}
+ api('/api/admin-overview').then(function(j){
+  if(j&&j.ok){DATA=j;render();if(!T)T=setInterval(load,25000);}
+  else if(j&&j.error==='not found'){nope();}
+  else{login();}
+ });
+}
+function load(){api('/api/admin-overview').then(function(j){if(j&&j.ok){DATA=j;render();}});}
+function login(){
+ $('app').innerHTML='<h1>Axx Express Admin</h1><div class=card><label>Email</label><input id=le type=email><label>Password</label><input id=lp type=password><button class="btn acc" onclick=doLogin()>Sign in</button><div class=sub style="margin-top:8px">Locked to the owner account.</div></div>';
+}
+function doLogin(){
+ fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('le').value.trim(),password:$('lp').value})}).then(function(r){return r.json();}).then(function(j){
+  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxadm_tok',TOK);}catch(x){}boot();}
+  else alert((j&&j.error)||'Sign-in failed');
+ });
+}
+function nope(){if(T){clearInterval(T);T=null;}$('app').innerHTML='<h1>Axx Express Admin</h1><div class="card hot"><b>Not authorized</b><div class=sub>This dashboard is locked to the owner account. Sign in with jacobuslucasbrandt@gmail.com on the account page first.</div></div><div class=sub><a href="#" onclick="localStorage.removeItem(\'axxadm_tok\');TOK=\'\';login();return false">Switch account</a></div>';}
+function logout(){TOK='';DATA=null;if(T){clearInterval(T);T=null;}try{localStorage.removeItem('axxadm_tok');}catch(x){}login();}
+function act(email,op){
+ if(op==='deny'&&!confirm('Deny '+email+'?'))return;
+ api('/api/admin-act',{op:op,email:email}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Failed');});
+}
+function render(){
+ if(!DATA)return;
+ var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
+ h+='<div class=sub>Auto-refreshes every 25 seconds</div>';
+ var open=DATA.open||[];
+ if(open.length){
+  h+='<div class="card '+(open.some(function(o){return (o.ageMin||0)>=5;})?'hot':'')+'"><h2>Orders waiting for a driver ('+open.length+')</h2>';
+  open.forEach(function(o){h+='<div style="margin:6px 0"><b>'+esc(o.r)+'</b> <span class="pill '+(o.ageMin>=5?'bad':'')+'">'+(o.ageMin!=null?o.ageMin+' min waiting':'')+'</span><div class=sub>'+esc(o.raddr||'')+' \u2192 '+esc(o.caddr||'')+'</div><div class=mono>'+esc(o.oid)+' \u00b7 '+money(o.totalC/100)+'</div></div>';});
+  h+='</div>';
+ }
+ var apps=DATA.apps||[];
+ h+='<div class=card><h2>Driver applications ('+apps.length+')</h2>';
+ if(!apps.length)h+='<div class=sub>No applications waiting.</div>';
+ apps.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class=mono>'+esc(d.email)+'</span><div class=sub>'+esc(d.phone||'')+' \u00b7 '+esc(d.vehicle||'')+' \u00b7 '+esc(d.areas||'')+'</div><div class=mono>applied '+esc(d.applied||'')+'</div><button class="btn acc" onclick=act(\''+esc(d.email)+'\',\'approve\')>Approve</button><button class="btn deny" onclick=act(\''+esc(d.email)+'\',\'deny\')>Deny</button></div>';});
+ h+='</div>';
+ var dr=DATA.drivers||[];
+ h+='<div class=card><h2>Drivers ('+dr.length+')</h2>';
+ if(!dr.length)h+='<div class=sub>No approved drivers yet.</div>';
+ dr.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class="pill '+(d.av?'on':'')+'">'+(d.av?'available':'off duty')+'</span>'+(d.status==='denied'?'<span class="pill bad">denied</span>':'')+'<div class=sub>'+esc(d.email)+' \u00b7 '+esc(d.vehicle||'')+'</div><div class=sub>earned '+money(d.earned)+' \u00b7 '+(d.weekHrs||0)+' active hrs this week \u00b7 last seen '+esc(d.lastSeen||'\u2014')+'</div>'+(d.compStatus==='applied'?'<div class="pill warn">comp card $'+d.compTier+' requested ('+esc(d.compMethod)+')</div><button class="btn" onclick=act(\''+esc(d.email)+'\',\'comp\')>Issue comp card</button>':'')+(d.compStatus==='approved'?'<span class="pill on">comp card issued</span>':'')+'</div>';});
+ h+='</div>';
+ var ac=DATA.active||[];
+ h+='<div class=card><h2>On delivery now ('+ac.length+')</h2>';
+ if(!ac.length)h+='<div class=sub>Nothing in transit.</div>';
+ ac.forEach(function(o){h+='<div style="margin:6px 0"><b>'+esc(o.r)+'</b> <span class=pill>'+o.mins+' min since claim</span><div class=sub>driver '+esc(o.byName||o.by||'')+'</div><div class=sub>'+esc(o.raddr||'')+' \u2192 '+esc(o.caddr||'')+'</div></div>';});
+ h+='</div>';
+ var dn=DATA.done||[];
+ h+='<div class=card><h2>Recent deliveries</h2>';
+ if(!dn.length)h+='<div class=sub>No completed deliveries yet.</div>';
+ dn.forEach(function(o){h+='<div style="margin:6px 0"><b>'+esc(o.r)+'</b> <span class=pill>'+money((o.payC||0)/100)+(o.mins?' \u00b7 '+o.mins+' min':'')+'</span><div class=sub>'+esc(o.byName||o.by||'')+' \u00b7 '+esc(o.at||'')+'</div></div>';});
+ h+='</div>';
+ $('app').innerHTML=h;
+}
+boot();
+</script></body></html>

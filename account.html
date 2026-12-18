@@ -60,6 +60,7 @@ function draw(){
  if(!(window.AXA&&AXA.me)){drawOut();return;}
  var me=AXA.me,app=document.getElementById('app');
  var h='<div class="phead"><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p>'+esc(me.email)+'</p></div>';
+ if(String(me.email||'').toLowerCase()==='jacobuslucasbrandt@gmail.com')h+='<p><a href="/admin.html">Admin dashboard</a></p>';
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
  h+='<section class="psec"><h2>Wallet</h2><div id="wallet">'+(window._LASTW||'<p class="muted">Loading&#8230;</p>')+'</div></section>';
@@ -246,6 +247,7 @@ function drawOut(){
  if(view==='signup'){h+='<div class="f"><label>Name (optional)</label><input id="axx-nm" autocomplete="name"></div><div class="f"><label>Phone (optional)</label><input id="axx-ph" type="tel" autocomplete="tel"></div><div class="f"><label>Friend\u2019s referral code (optional)</label><input id="axx-ref" placeholder="AXX-XXXX-XXXX"></div>';}
  h+='<div class="err" id="axx-err"></div><button class="go" id="axx-go">'+(view==='signup'?'Create account':'Sign in')+'</button>';
  h+='<ul class="ben"><li>Save favorite restaurants and stores</li><li>Keep delivery addresses ready</li><li>Reorder past orders in one tap</li></ul>';
+ h+='<p class="muted">Want to drive for Axx Express? <a href="/driver.html">Apply here</a>.</p>';
  app.innerHTML=h;
  app.querySelector('[data-v="signin"]').onclick=function(){view='signin';drawOut();};
  app.querySelector('[data-v="signup"]').onclick=function(){view='signup';drawOut();};
