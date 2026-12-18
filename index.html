@@ -184,7 +184,7 @@ function render(){
  var any=q?rows.length:shown.length;
  document.getElementById('none').hidden=any>0;
  if(q){document.getElementById('none').innerHTML='<h1>No matches</h1><p>No locations match that search. Try a street name or restaurant.</p>';}
-  document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(SORT==='az'?' \\u00b7 sorted A to Z':SORT==='za'?' \\u00b7 sorted Z to A':(userPos?' \\u00b7 sorted by distance':''));
+  document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(SORT==='az'?' \u00b7 sorted A to Z':SORT==='za'?' \u00b7 sorted Z to A':(userPos?' \u00b7 sorted by distance':''));
 }
 function row(label,arr,sel,attr){
  var h='<div class="frow"><span class="flabel">'+label+'</span>';
