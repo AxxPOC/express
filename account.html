@@ -61,13 +61,13 @@ function draw(){
  var me=AXA.me,app=document.getElementById('app');
  var h='<div class="phead"><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p>'+esc(me.email)+'</p></div>';
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
- h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
- var ads=me.addresses||[];
+  var ads=me.addresses||[];
  h+='<section class="psec"><h2>Wallet</h2><div id="wallet"><p class="muted">Loading&#8230;</p></div></section>';
  h+='<section class="psec"><h2>Saved addresses</h2><div id="adlist">';
  if(!ads.length)h+='<p class="muted">No saved addresses yet. Add one below or save one at checkout.</p>';
  ads.forEach(function(a){h+='<div class="frow"><div class="adtxt">'+(a.label?'<b>'+esc(a.label)+'</b><br>':'')+esc(a.street)+(a.apt?', '+esc(a.apt):'')+'<br><span class="adsub">'+esc(a.city)+', CO '+esc(a.zip)+(a.notes?' &#183; '+esc(a.notes):'')+'</span></div><button class="unfav" data-del="'+esc(a.id)+'">Delete</button></div>';});
  h+='</div><button class="ghost" id="adda">Add an address</button></section>';
+h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
  var ors=(me.orders||[]).slice().reverse();
  h+='<section class="psec"><h2>Order history</h2><div id="orlist">';
  if(!ors.length)h+='<p class="muted">Orders you place while signed in show up here with one-tap reorder.</p>';
