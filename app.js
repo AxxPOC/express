@@ -158,7 +158,7 @@ function render(){
  var fromOpen=!(LOC.from&&new Date(LOC.from+'T05:00:00-07:00')>new Date());
  if(LOC.from&&!fromOpen)st={st:'soon',at:'Mon, Dec 21'};
  var logo='/'+LOC.brand+'.svg';
- var open=st.st==='open';
+ var open=st.st==='open'||st.st==='closing';
  var h='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">All locations</a></div>';
  h+='<div class="wrap">';
  h+='<div class="rhead"><div class="lgo"><img src="'+logo+'" alt="" onerror="this.style.display=\'none\'"></div>'
@@ -173,7 +173,7 @@ function render(){
   h+='<div class="notice">This location is closed right now'+(st.at?' \u2014 orders open at '+st.at+'.':'')+' You can browse the menu, but ordering opens when the location opens.</div>';
  }
  if(VIEW==='menu'){
-  h+='<div class="tabs" id="tabs"></div>'+(MENU&&MENU.note?'<div class="feenote">'+esc(MENU.note)+'</div>':'')+'<div id="items"></div>';
+  h+='<div class="tabs" id="tabs"></div>'+'<div id="items"></div>';
  } else if(VIEW==='cart'){
   h+=renderCart(st,open);
  } else {

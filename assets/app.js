@@ -149,7 +149,7 @@ function render(){
  if(!LOC){root.innerHTML='';return;}
  var st=statusFor(LOC.hours,new Date());
  var logo='/'+LOC.brand+'.svg';
- var open=st.st==='open';
+ var open=st.st==='open'||st.st==='closing';
  var h='<div class="bar"><div class="brand"><a href="/">AXX<span>EXPRESS</span></a></div><a class="back" href="/">All locations</a></div>';
  h+='<div class="wrap">';
  h+='<div class="rhead"><div class="lgo"><img src="'+logo+'" alt="" onerror="this.style.display=\'none\'"></div>'
