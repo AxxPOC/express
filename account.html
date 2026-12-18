@@ -37,6 +37,11 @@ main{max-width:640px;margin:0 auto;padding:18px 18px 60px}
 .go{width:100%;background:#a3e635;color:#141712;border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 0 8px}
 .err{color:#ff8a80;font-size:13px;min-height:18px;margin:0 0 6px}
 .ben{margin:14px 0 0;padding:0 0 0 18px;color:#9aa39a;font-size:13.5px;line-height:1.7}
+.balcard{background:#1d211b;border:1px solid #333b2b;border-radius:12px;padding:14px;margin:0 0 10px;text-align:center}
+.balbig{font-size:28px;font-weight:800;color:#a3e635}
+.wbtns{display:flex;gap:8px;margin:2px 0 6px}
+.wbtn{flex:1;background:#1d211b;border:1px solid #333b2b;color:#a3e635;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
+.wbtn:disabled,.go:disabled,.reob:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -55,8 +60,10 @@ function draw(){
  if(!(window.AXA&&AXA.me)){drawOut();return;}
  var me=AXA.me,app=document.getElementById('app');
  var h='<div class="phead"><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p>'+esc(me.email)+'</p></div>';
+ if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
  h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
  var ads=me.addresses||[];
+ h+='<section class="psec"><h2>Wallet</h2><div id="wallet"><p class="muted">Loading&#8230;</p></div></section>';
  h+='<section class="psec"><h2>Saved addresses</h2><div id="adlist">';
  if(!ads.length)h+='<p class="muted">No saved addresses yet. Add one below or save one at checkout.</p>';
  ads.forEach(function(a){h+='<div class="frow"><div class="adtxt">'+(a.label?'<b>'+esc(a.label)+'</b><br>':'')+esc(a.street)+(a.apt?', '+esc(a.apt):'')+'<br><span class="adsub">'+esc(a.city)+', CO '+esc(a.zip)+(a.notes?' &#183; '+esc(a.notes):'')+'</span></div><button class="unfav" data-del="'+esc(a.id)+'">Delete</button></div>';});
@@ -68,6 +75,7 @@ function draw(){
  h+='</div></section>';
  h+='<button class="outb" id="outb">Sign out</button>';
  app.innerHTML=h;
+ var wl=document.getElementById('wallet');if(wl&&window.AXA&&AXA.tok)AXA.api('/api/balance').then(walletDraw).catch(function(){walletDraw(null);});
  var ab=document.getElementById('adda');if(ab)ab.onclick=addrForm;
  var ob=document.getElementById('outb');if(ob)ob.onclick=function(){api('/api/signout').then(function(){}).catch(function(){}).finally(function(){AXA.tok=null;AXA.me=null;AXA.save();draw();});};
  var i,els;
@@ -80,6 +88,66 @@ function draw(){
   try{sessionStorage.setItem('axxreorder',JSON.stringify(found));}catch(e){}
   location.href=found.url||('/co/'+(found.city||'colorado-springs')+'/'+found.brand+'/'+found.slug);
  };})(els[i]);
+}
+function walletDraw(res){
+ var box=document.getElementById('wallet');if(!box)return;
+ var j=(res&&res.j)||{};
+ if(!res||!res.ok||!j.ok){box.innerHTML='<p class="muted">Sign in to see your balance.</p>';return;}
+ var bal=Number(j.bal)||0;
+ var h='<div class="balcard"><span class="balbig">'+money(bal)+'</span><br><span class="adsub">available balance</span></div>';
+ h+='<div class="wbtns"><button class="wbtn" data-tu="10">+$10</button><button class="wbtn" data-tu="20">+$20</button><button class="wbtn" data-tu="50">+$50</button></div>';
+ h+='<p class="adsub">Top-ups earn a 5% bonus credit: +$20 loads $21.00.</p>';
+ h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
+ h+='<div id="gcform" style="display:none">'
+  +'<div class="f"><label>Amount ($5 to $500)</label><input id="gc-amt" inputmode="decimal" placeholder="25"></div>'
+  +'<div class="f"><label>Recipient name</label><input id="gc-nm" placeholder="Their name"></div>'
+  +'<div class="f"><label>Recipient email</label><input id="gc-em" type="email" placeholder="friend@example.com"></div>'
+  +'<div class="f"><label>Message (optional)</label><input id="gc-msg" maxlength="300" placeholder="Happy birthday!"></div>'
+  +'<div class="err" id="gcerr"></div><button class="go" id="gcgo">Continue to payment</button></div>';
+ h+='<div class="f" style="display:flex;gap:8px;margin-top:12px"><input id="gccode" style="flex:1" placeholder="Have a gift code?"><button class="reob" id="gcapply" style="flex:none">Apply</button></div><div class="err" id="gcerr2"></div>';
+ var led=(j.ledger||[]);
+ if(led.length){h+='<div class="orcard" style="margin-top:12px"><b>Recent activity</b>';
+  for(var i=0;i<led.length&&i<8;i++){var e=led[i];h+='<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:7px 0;border-top:1px solid #2a2f27;margin-top:7px"><span style="font-size:13px;line-height:1.4">'+esc(e.n||'')+'<br><span class="adsub">'+esc(e.t||'')+'</span></span><b style="color:'+(Number(e.d)>=0?'#a3e635':'#ff8a80')+';white-space:nowrap">'+(Number(e.d)>=0?'+':'-')+money(Math.abs(Number(e.d)||0))+'</b></div>';}
+  h+='</div>';}
+ box.innerHTML=h;
+ var tbs=box.querySelectorAll('[data-tu]'),z;
+ for(z=0;z<tbs.length;z++)(function(btn){btn.onclick=function(){
+  var amt=Number(btn.getAttribute('data-tu'));
+  btn.disabled=true;btn.textContent='One moment&#8230;';
+  api('/api/topup',{amount:amt}).then(function(r){
+   if(r.ok&&r.j&&r.j.url){location.href=r.j.url;return;}
+   btn.disabled=false;btn.textContent='+$'+amt;
+   var er2=document.getElementById('gcerr2');if(er2)er2.textContent=(r.j&&r.j.error)||'Could not start the top-up. Try again.';
+  });
+ };})(tbs[z]);
+ var bg=document.getElementById('buygc');
+ if(bg)bg.onclick=function(){var f=document.getElementById('gcform');f.style.display=(f.style.display==='none'?'block':'none');};
+ var gg=document.getElementById('gcgo');
+ if(gg)gg.onclick=function(){
+  var amt=Math.round(Number(document.getElementById('gc-amt').value)*100)/100;
+  var nm=document.getElementById('gc-nm').value.trim(),em=document.getElementById('gc-em').value.trim(),msg=document.getElementById('gc-msg').value.trim();
+  var er=document.getElementById('gcerr');er.textContent='';
+  if(!(amt>=5&&amt<=500)){er.textContent='Amount must be between $5 and $500';return;}
+  if(!nm){er.textContent='Enter the recipient\u2019s name';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='Enter the recipient\u2019s email';return;}
+  gg.disabled=true;gg.textContent='One moment&#8230;';
+  api('/api/giftcard',{amount:amt,to_email:em,to_name:nm,from_name:((window.AXA&&AXA.me&&AXA.me.name)||''),message:msg}).then(function(r){
+   if(r.ok&&r.j&&r.j.url){location.href=r.j.url;return;}
+   gg.disabled=false;gg.textContent='Continue to payment';
+   er.textContent=(r.j&&r.j.error)||'Could not start the gift card. Try again.';
+  });
+ };
+ var ga=document.getElementById('gcapply');
+ if(ga)ga.onclick=function(){
+  var code=document.getElementById('gccode').value.trim(),er2=document.getElementById('gcerr2');er2.textContent='';
+  if(!code){er2.textContent='Enter a gift code';return;}
+  ga.disabled=true;ga.textContent='Applying&#8230;';
+  api('/api/gc-redeem',{code:code}).then(function(r){
+   ga.disabled=false;ga.textContent='Apply';
+   if(r.ok&&r.j&&r.j.ok){document.getElementById('gccode').value='';AXA.api('/api/balance').then(walletDraw);return;}
+   er2.textContent=(r.j&&r.j.error)||'That code could not be applied.';
+  });
+ };
 }
 function drawOut(){
  var app=document.getElementById('app');

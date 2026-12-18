@@ -314,7 +314,8 @@ function renderCart(st,open){
   else h+='<div style="font-size:13px;color:#9aa39a;margin:2px 0 8px"><a href="#" id="f-signin" style="color:#a3e635">Sign in</a> to save addresses and reorder in one tap.</div>';
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
-  h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. A 10% service fee applies, and a $5.00 small-order fee is added to orders under $15.</div>';
+  if(window.AXA&&AXA.tok)h+='<label id="balrow" style="display:none;gap:8px;align-items:center;font-size:13px;color:#9aa39a;margin:2px 0 8px"><input type="checkbox" id="f-usebal" style="width:auto"> <span id="baltext">Use my account balance</span></label>';
+ h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. A 10% service fee applies, and a $5.00 small-order fee is added to orders under $15.</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
@@ -358,6 +359,7 @@ function bindCart(st,open){
  };
  var sl=document.getElementById('f-signin');if(sl)sl.onclick=function(e){e.preventDefault();if(window.AXA&&AXA.openModal)AXA.openModal();};
  $('#c-place').onclick=function(){placeOrder();};
+ if(window.AXA&&AXA.tok){AXA.api('/api/balance').then(function(r){var row=document.getElementById('balrow'),el=document.getElementById('f-usebal');if(!row||!el)return;if(r.ok&&r.j&&r.j.ok){var b=Number(r.j.bal)||0;if(b>0){row.style.display='flex';el.setAttribute('data-bal',b);var tx=document.getElementById('baltext');if(tx)tx.textContent='Use my account balance ('+money(b)+' available)';}}}).catch(function(){});}
 }
 function placeOrder(){
  var name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim(),
@@ -373,6 +375,7 @@ function placeOrder(){
  if(d.err){$('#c-place').textContent='Check your address and try again';return;}
  if(d.out){$('#c-place').textContent='Outside the '+MAX_MI+'-mile zone';return;}
  var t=totals();
+ var balChk=document.getElementById('f-usebal'),wantBal=balChk&&balChk.checked?Number(balChk.getAttribute('data-bal')||0):0;
  var btn=$('#c-place');btn.textContent='Placing order\u2026';btn.disabled=true;
  try{LS().setItem('axxaddr:'+LOC.slug,addr);}catch(e){}
  var fields={
@@ -399,6 +402,15 @@ function placeOrder(){
   if(cc.sel){for(var gi=0;gi<cc.sel.length;gi++)if(cc.sel[gi]&&cc.sel[gi].length)mods.push({sel:cc.sel[gi]});}
   else if(cc.mods)stale=true;
   items.push({n:cc.n,qty:cc.qty,mods:mods});}
+ if(wantBal>0&&wantBal>=t.total){
+  btn.textContent='Placing with your balance\u2026';
+  opost(PAY_API+'/api/place-free',{orderKey:'ck'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,leg1:0,customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},items:items}).then(function(res){
+   if(res.ok&&res.j&&res.j.ok){try{sessionStorage.setItem('axxpaidwith','balance');}catch(e){}ofinish();return;}
+   btn.disabled=false;
+   btn.textContent=(res.j&&res.j.error)?String(res.j.error).slice(0,60):'Could not pay with your balance. Try again.';
+  });
+  return;
+ }
  var tries=[];
  if(!stale)tries.push(function(){
   return opost(PAY_API+'/create-session'+(forcePay?'?mode=test':''),{
@@ -406,7 +418,8 @@ function placeOrder(){
    base:d.base,miles:d.cust,leg1:0,
    customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},
    items:items,
-   acct:(window.AXA&&AXA.tok)?AXA.tok:undefined
+   acct:(window.AXA&&AXA.tok)?AXA.tok:undefined,
+   useBal:(wantBal>0&&wantBal<t.total)?wantBal:undefined
   }).then(function(res){
    if(res.ok&&res.j&&res.j.url){btn.textContent='Opening secure checkout\u2026';location.href=res.j.url;return new Promise(function(){});}
    throw new Error('pay');
@@ -418,9 +431,10 @@ function placeOrder(){
  var run=function(i){if(i>=tries.length){ofail('Something went wrong \u2014 call or text '+ORDER_PHONE);return;}tries[i]().then(ofinish,function(){run(i+1);});};run(0);
 }
 function renderDone(){
+ var paidBal=false;try{paidBal=sessionStorage.getItem('axxpaidwith')==='balance';if(paidBal)sessionStorage.removeItem('axxpaidwith');}catch(e){}
  var h='<div class="done"><div class="done-ic">\u2705</div><h2>Order placed!</h2>'
   +'<p>We\u2019ve got your order for '+esc(LOC.name)+' ('+esc(LOC.street)+').</p>'
-  +'<p>Watch your texts: a secure payment link arrives shortly from a no-reply number. Once payment is received, your driver is dispatched to pick up and place the order.</p>'
+  +'<p>'+(paidBal?'Paid in full with your account balance. Your driver is being dispatched to pick up and place your order.':'Watch your texts: a secure payment link arrives shortly from a no-reply number. Once payment is received, your driver is dispatched to pick up and place the order.')+'</p>'
   +'<p class="sub">Questions? Call or text '+ORDER_PHONE+'.</p>'
   +'<a class="primary ghosted" href="/">Order from somewhere else</a></div>';
  try{LS().removeItem(cartKey());}catch(e){}

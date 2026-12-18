@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axx Express | Wallet</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#0e1116;--panel:#151a21;--line:#232a33;--accent:#9ADB0A;--txt:#fff;--muted:#9aa4b0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}
+.box{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;max-width:420px;width:100%;padding:28px 22px;text-align:center}
+.ic{font-size:44px;margin-bottom:10px}
+h1{font-size:20px;margin-bottom:8px}
+p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-bottom:10px}
+.code{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:1px;margin:10px 0;background:#0e1116;border:1px dashed var(--line);border-radius:10px;padding:12px}
+.tot{font-size:15px;margin:6px 0 14px}.tot b{color:var(--accent)}
+a.primary{display:inline-block;margin-top:6px;background:var(--accent);color:#0e1116;font-weight:700;text-decoration:none;border-radius:9px;padding:11px 18px}
+.sub{font-size:12px;color:#5b6672;margin-top:14px}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="brand">AXX <span>EXPRESS</span></div></div>
+<div class="box"><div class="card" id="c"><div class="spin"></div><h1>Checking your payment&hellip;</h1></div></div>
+<script>
+(function(){
+'use strict';
+var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
+var PHONE='+1 719-425-5297';
+var m=window.location.search.match(/[?&]session_id=(cs_[A-Za-z0-9_-]+)/);
+var c=document.getElementById('c');
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function money(n){return '$'+(Math.round(Number(n)*100)/100).toFixed(2);}
+function show(h){c.innerHTML=h;}
+function notpaid(){show('<div class="ic">&#8987;</div><h1>Payment not completed yet</h1><p>If you just finished paying, give it a few seconds and refresh this page. Nothing has been added yet.</p><a class="primary" href="/account.html">Back to your account</a><p class="sub">Questions? Call or text '+PHONE+'</p>');}
+if(!m){show('<div class="ic">&#9940;</div><h1>Nothing to check</h1><p>This page confirms a payment from checkout.</p><a class="primary" href="/account.html">Back to your account</a>');return;}
+fetch(API+'/confirm?session_id='+encodeURIComponent(m[1])).then(function(r){return r.json();}).then(function(d){
+ if(!d.paid){notpaid();return;}
+ if(d.kind==='topup'){
+  show('<div class="ic">&#9989;</div><h1>Top-up added!</h1>'
+   +(d.credited?'<div class="tot">Added <b>'+money(d.credited)+'</b> to your balance'+(d.bal!=null?' &middot; new balance '+money(d.bal):'')+'</div>':'<p>Your balance has been topped up.</p>')
+   +'<p class="sub">Questions? Call or text '+PHONE+'</p><a class="primary" href="/account.html">Back to your account</a>');
+  return;
+ }
+ if(d.kind==='giftcard'){
+  show('<div class="ic">&#127873;</div><h1>Gift card purchased!</h1>'
+   +(d.code?'<div class="code">'+esc(d.code)+'</div>':'')
+   +'<p>The gift email to your friend is on its way with this code inside. You can copy it here too.</p>'
+   +'<p class="sub">Questions? Call or text '+PHONE+'</p><a class="primary" href="/account.html">Back to your account</a>');
+  return;
+ }
+ show('<div class="ic">&#9989;</div><h1>Payment received!</h1><p>We&rsquo;re on it. A driver is dispatched to pick up and place your order'+(d.restaurant?' from <b style="color:#fff">'+esc(d.restaurant)+'</b>':'')+'.</p>'+(d.total?'<div class="tot">Paid <b>'+money(d.total)+'</b></div>':'')+'<p class="sub">Questions? Call or text '+PHONE+'</p><a class="primary" href="/">Order from somewhere else</a>');
+}).catch(function(){show('<div class="ic">&#9888;</div><h1>Could not check your payment</h1><p>Give it a moment and refresh this page.</p><a class="primary" href="/account.html">Back to your account</a>');});
+})();
+</script>
+</body>
+</html>
