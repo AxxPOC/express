@@ -53,10 +53,20 @@ function act(email,op){
  if(op==='deny'&&!confirm('Deny '+email+'?'))return;
  api('/api/admin-act',{op:op,email:email}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Failed');});
 }
+function widLookup(){
+ var w=$('widq').value.trim().toUpperCase();
+ if(!w){$('widout').textContent='Type a Wallet ID first';return;}
+ $('widout').textContent='Looking up\u2026';
+ api('/api/admin-widlookup',{wid:w}).then(function(j){
+  if(j&&j.found)$('widout').innerHTML='<b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>';
+  else if(j&&j.ok===false)$('widout').textContent=(j.error||'Lookup failed');
+  else $('widout').textContent='No account found with that Wallet ID';
+ });
+}
 function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
- h+='<div class=sub>Auto-refreshes every 25 seconds</div>';
+ h+='<div class=sub>Auto-refreshes every 25 seconds</div>'; h+='<div class="card"><h2>Wallet ID lookup</h2><input id=widq placeholder="WX-XXXX-XXXX"><button class=btn onclick=widLookup()>Look up balance</button><div id=widout class=sub style="margin-top:8px"></div></div>';
  var open=DATA.open||[];
  if(open.length){
   h+='<div class="card '+(open.some(function(o){return (o.ageMin||0)>=5;})?'hot':'')+'"><h2>Orders waiting for a driver ('+open.length+')</h2>';

@@ -153,7 +153,9 @@ function walletDraw(res){
  h+='<p class="adsub">'+((window.AXA&&AXA.me&&AXA.me.plus)?'Every order earns 1% extra cash back as an Express+ member (2% standard, 3% at premium locations)':'Every order earns 1% cash back (2% at premium locations)')+', added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
  var rc=(window.AXA&&AXA.me&&AXA.me.refc)||'';
  h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get 10% off their first order, you earn 5% back when they order.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">'+(rc?esc(rc):'<span class="adsub">making your code\u2026</span>')+'</span>'+(rc?' <button class="unfav" id="refcopy">Copy</button>':'')+'</div>';
- h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
+  var widnow=(window.AXA&&AXA.me&&AXA.me.wid)||'';
+ h+='<div class="orcard" style="margin-top:10px"><b>Wallet ID</b><br><span class="adsub">Give this ID to support if you ever need help with your balance.</span><br><span id="widval" style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022</span> <button class="unfav" id="widshow">Show</button></div>';
+h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
  h+='<div id="gcform" style="display:none">'
   +'<div class="f"><label>Amount ($5 to $500)</label><input id="gc-amt" inputmode="decimal" placeholder="25"></div>'
   +'<div class="f"><label>Recipient name</label><input id="gc-nm" placeholder="Their name"></div>'
@@ -166,6 +168,10 @@ function walletDraw(res){
   for(var i=0;i<led.length&&i<8;i++){var e=led[i];h+='<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:7px 0;border-top:1px solid #2a2f27;margin-top:7px"><span style="font-size:13px;line-height:1.4">'+esc(e.n||'')+'<br><span class="adsub">'+esc(e.t||'')+'</span></span><b style="color:'+(Number(e.d)>=0?'#a3e635':'#ff8a80')+';white-space:nowrap">'+(Number(e.d)>=0?'+':'-')+money(Math.abs(Number(e.d)||0))+'</b></div>';}
   h+='</div>';}
  box.innerHTML=h;window._LASTW=h;
+ var wsb=document.getElementById('widshow');
+ if(wsb)wsb.onclick=function(){var v=document.getElementById('widval');if(!v)return;if(v.getAttribute('data-shown')){v.textContent='\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022';v.removeAttribute('data-shown');wsb.textContent='Show';}else{v.textContent=((window.AXA&&AXA.me&&AXA.me.wid)||'not assigned yet, tap again in a moment');v.setAttribute('data-shown','1');wsb.textContent='Hide';}};
+ if(!widnow&&window.AXA&&AXA.tok)api('/api/me',{}).then(function(r){if(r.ok&&r.j&&r.j.ok&&r.j.wid){AXA.me.wid=r.j.wid;AXA.save();}}).catch(function(){});
+
  var tbs=box.querySelectorAll('[data-tu]'),z;
  for(z=0;z<tbs.length;z++)(function(btn){btn.onclick=function(){
   var amt=Number(btn.getAttribute('data-tu'));

@@ -318,6 +318,21 @@ async function ensureAn(env,u){
     return;
   }
 }
+async function ensureWid(env,u){
+  if(u.wid||!env.ACCOUNTS)return;
+  const u2=await getUser(env,u.e);
+  if(u2&&u2.wid){u.wid=u2.wid;return;}
+  const A='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  for(let i=0;i<25;i++){
+    let c='WX-';
+    for(let k=0;k<8;k++){c+=A[Math.floor(Math.random()*A.length)];if(k===3)c+='-';}
+    if(await env.ACCOUNTS.get('wid:'+c))continue;
+    u.wid=c;
+    try{await env.ACCOUNTS.put('wid:'+c,u.e);}catch(e){u.wid='';continue;}
+    await putUser(env,u);
+    return;
+  }
+}
 async function v4credits(env,s){
   if(!env.ACCOUNTS)return;
   const sid=s.id,md=s.metadata||{};
@@ -381,7 +396,7 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
 async function plusSync(env,u){
   if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
   let su=null;
@@ -518,7 +533,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
@@ -966,6 +981,17 @@ async function accountsApi(request,env,url){
       return json({ok:true,code:code,email:em,amount:tier});
     }
     return json({error:'unknown op'},400);
+  }
+  if(path==='/api/admin-widlookup'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const w=String(a.body.wid||'').trim().toUpperCase();
+    if(!w)return json({error:'missing wid'},400);
+    const em=await env.ACCOUNTS.get('wid:'+w);
+    if(!em)return json({ok:true,found:false});
+    const c=await getUser(env,em);
+    if(!c)return json({ok:true,found:false});
+    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',bal:Number(c.bal)||0,plus:!!c.plus});
   }
   if(path==='/api/admin-dphoto'){
     if(!isAdmin(u))return json({error:'not found'},404);
