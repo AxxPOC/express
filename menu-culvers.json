@@ -1,0 +1,5170 @@
+{
+ "brand": "culvers",
+ "name": "Culver's",
+ "cats": [
+  {
+   "name": "Value Baskets",
+   "items": [
+    {
+     "n": "ButterBurger Cheese Value Basket",
+     "p": 6.23,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "ButterBurger Value Basket",
+     "p": 5.87,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Culver's Deluxe Value Basket",
+     "p": 6.59,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Culver's Bacon Deluxe Value Basket",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mushroom & Swiss Value Basket",
+     "p": 7.07,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sourdough Melt Value Basket",
+     "p": 7.55,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Wisconsin Swiss Melt Value Basket",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "WI Brandy Old Fashioned Pub Burger Value Basket",
+     "p": 8.99,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Original Chicken Tenders Value Basket",
+     "p": 9.11,
+     "mods": [
+      {
+       "name": "Pieces",
+       "opts": [
+        {
+         "n": "4pc",
+         "p": 0
+        },
+        {
+         "n": "2pc",
+         "p": -3.72
+        },
+        {
+         "n": "8pc",
+         "p": 7.08
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Buffalo Chicken Tenders Value Basket",
+     "p": 9.59,
+     "mods": [
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Butterfly Jumbo Shrimp Value Basket",
+     "p": 11.99,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Crispy Chicken Value Basket",
+     "p": 10.19,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Crispy Chicken Value Basket",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Chicken Value Basket",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "North Atlantic Cod Sandwich Value Basket",
+     "p": 11.39,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Beef Pot Roast Value Basket",
+     "p": 11.99,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Reuben Melt Value Basket",
+     "p": 11.39,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pork Loin Value Basket",
+     "p": 12.59,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Harvest Veggie Burger Value Basket",
+     "p": 10.19,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Cheese Value Basket",
+     "p": 8.99,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Corn Dog Value Basket",
+     "p": 8.99,
+     "mods": [
+      {
+       "name": "Value Basket Side",
+       "opts": [
+        {
+         "n": "Crinkle Cut Fries Medium",
+         "p": 0
+        },
+        {
+         "n": "Crinkle Cut Fries Small",
+         "p": -0.36
+        },
+        {
+         "n": "Crinkle Cut Fries Large",
+         "p": 1.44
+        },
+        {
+         "n": "Wisconsin Cheese Curds",
+         "p": 0
+        },
+        {
+         "n": "Onion Rings",
+         "p": 0
+        },
+        {
+         "n": "Applesauce",
+         "p": -0.36
+        },
+        {
+         "n": "Mashed Potatoes & Gravy",
+         "p": 0
+        },
+        {
+         "n": "Coleslaw",
+         "p": 0
+        },
+        {
+         "n": "Steamed Broccoli",
+         "p": 0
+        },
+        {
+         "n": "Garden Side Salad",
+         "p": 0
+        },
+        {
+         "n": "Pretzel Bites",
+         "p": 0
+        },
+        {
+         "n": "George's Chili",
+         "p": 0
+        },
+        {
+         "n": "George's Chili Supreme",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Value Basket Drink",
+       "opts": [
+        {
+         "n": "Fountain Drink Medium",
+         "p": 0
+        },
+        {
+         "n": "Iced Tea",
+         "p": 0
+        },
+        {
+         "n": "Hot Coffee",
+         "p": 0
+        },
+        {
+         "n": "White Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": -0.24
+        },
+        {
+         "n": "Apple Juice",
+         "p": -0.24
+        },
+        {
+         "n": "Bottled Water",
+         "p": -0.24
+        },
+        {
+         "n": "Upgrade: Concrete Mixer Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Shake Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Malt Medium",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Root Beer Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Fanta Orange Float",
+         "p": 0
+        },
+        {
+         "n": "Upgrade: Coca-Cola Float",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ButterBurgers",
+   "items": [
+    {
+     "n": "ButterBurger Cheese",
+     "p": 6.23,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "ButterBurger",
+     "p": 5.87,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Culver's Deluxe",
+     "p": 6.59,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Culver's Bacon Deluxe",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mushroom & Swiss",
+     "p": 7.07,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sourdough Melt",
+     "p": 7.55,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Wisconsin Swiss Melt",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "WI Brandy Old Fashioned Pub Burger",
+     "p": 8.99,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0
+        },
+        {
+         "n": "Double",
+         "p": 2.88
+        },
+        {
+         "n": "Triple",
+         "p": 5.76
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Kaiser Roll",
+         "p": 0
+        },
+        {
+         "n": "Brioche Bun",
+         "p": 0
+        },
+        {
+         "n": "Gluten-Free Bun",
+         "p": 1.68
+        },
+        {
+         "n": "No Bun",
+         "p": -0.36
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "Cheddar",
+         "p": 0
+        },
+        {
+         "n": "Swiss",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Toppings",
+       "opts": [
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Mayo",
+         "p": 0
+        },
+        {
+         "n": "Pickles",
+         "p": 0
+        },
+        {
+         "n": "Lettuce",
+         "p": 0
+        },
+        {
+         "n": "Tomato",
+         "p": 0
+        },
+        {
+         "n": "Raw Onions",
+         "p": 0
+        },
+        {
+         "n": "Grilled Onions",
+         "p": 0
+        },
+        {
+         "n": "Thick Cut Bacon",
+         "p": 1.8
+        },
+        {
+         "n": "Mushrooms",
+         "p": 0.84
+        },
+        {
+         "n": "Jalapenos",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fresh Frozen Custard",
+   "items": [
+    {
+     "n": "Concrete Mixer",
+     "p": 7.07,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Mini",
+         "p": -1.44
+        },
+        {
+         "n": "Small",
+         "p": -0.96
+        },
+        {
+         "n": "Large",
+         "p": 0.72
+        }
+       ]
+      },
+      {
+       "name": "Custard",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mix-ins (2 included)",
+       "opts": [
+        {
+         "n": "Cocoa",
+         "p": 0
+        },
+        {
+         "n": "S'mores",
+         "p": 0
+        },
+        {
+         "n": "Andes Mints",
+         "p": 0
+        },
+        {
+         "n": "Bananas",
+         "p": 0
+        },
+        {
+         "n": "Blueberries",
+         "p": 0
+        },
+        {
+         "n": "Brownie Pieces",
+         "p": 0
+        },
+        {
+         "n": "Butterfinger",
+         "p": 0
+        },
+        {
+         "n": "Candy Sprinkles",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Chip Cookie Dough",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Syrup",
+         "p": 0
+        },
+        {
+         "n": "Dove Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Chocolate Cake",
+         "p": 0
+        },
+        {
+         "n": "Heath",
+         "p": 0
+        },
+        {
+         "n": "Hot Caramel",
+         "p": 0
+        },
+        {
+         "n": "Hot Fudge",
+         "p": 0
+        },
+        {
+         "n": "M&M's Minis",
+         "p": 0
+        },
+        {
+         "n": "Marshmallow Creme",
+         "p": 0
+        },
+        {
+         "n": "Mint",
+         "p": 0
+        },
+        {
+         "n": "OREO Pieces",
+         "p": 0
+        },
+        {
+         "n": "Peaches",
+         "p": 0
+        },
+        {
+         "n": "Peanut Butter",
+         "p": 0
+        },
+        {
+         "n": "Raspberries",
+         "p": 0
+        },
+        {
+         "n": "Reese's Pieces",
+         "p": 0
+        },
+        {
+         "n": "Reese's Peanut Butter Cups",
+         "p": 0
+        },
+        {
+         "n": "Salted Caramel",
+         "p": 0
+        },
+        {
+         "n": "Snickers",
+         "p": 0
+        },
+        {
+         "n": "Strawberries",
+         "p": 0
+        },
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Wild Cherries",
+         "p": 0
+        },
+        {
+         "n": "Extra Mix-in (each)",
+         "p": 0.84
+        },
+        {
+         "n": "Extra Cashews or Pecans (each)",
+         "p": 1.56
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Frozen Cocoa Concrete Mixer",
+     "p": 7.07,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Mini",
+         "p": -1.44
+        },
+        {
+         "n": "Small",
+         "p": -0.96
+        },
+        {
+         "n": "Large",
+         "p": 0.72
+        }
+       ]
+      },
+      {
+       "name": "Custard",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mix-ins (2 included)",
+       "opts": [
+        {
+         "n": "Cocoa",
+         "p": 0
+        },
+        {
+         "n": "S'mores",
+         "p": 0
+        },
+        {
+         "n": "Andes Mints",
+         "p": 0
+        },
+        {
+         "n": "Bananas",
+         "p": 0
+        },
+        {
+         "n": "Blueberries",
+         "p": 0
+        },
+        {
+         "n": "Brownie Pieces",
+         "p": 0
+        },
+        {
+         "n": "Butterfinger",
+         "p": 0
+        },
+        {
+         "n": "Candy Sprinkles",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Chip Cookie Dough",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Syrup",
+         "p": 0
+        },
+        {
+         "n": "Dove Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Chocolate Cake",
+         "p": 0
+        },
+        {
+         "n": "Heath",
+         "p": 0
+        },
+        {
+         "n": "Hot Caramel",
+         "p": 0
+        },
+        {
+         "n": "Hot Fudge",
+         "p": 0
+        },
+        {
+         "n": "M&M's Minis",
+         "p": 0
+        },
+        {
+         "n": "Marshmallow Creme",
+         "p": 0
+        },
+        {
+         "n": "Mint",
+         "p": 0
+        },
+        {
+         "n": "OREO Pieces",
+         "p": 0
+        },
+        {
+         "n": "Peaches",
+         "p": 0
+        },
+        {
+         "n": "Peanut Butter",
+         "p": 0
+        },
+        {
+         "n": "Raspberries",
+         "p": 0
+        },
+        {
+         "n": "Reese's Pieces",
+         "p": 0
+        },
+        {
+         "n": "Reese's Peanut Butter Cups",
+         "p": 0
+        },
+        {
+         "n": "Salted Caramel",
+         "p": 0
+        },
+        {
+         "n": "Snickers",
+         "p": 0
+        },
+        {
+         "n": "Strawberries",
+         "p": 0
+        },
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Wild Cherries",
+         "p": 0
+        },
+        {
+         "n": "Extra Mix-in (each)",
+         "p": 0.84
+        },
+        {
+         "n": "Extra Cashews or Pecans (each)",
+         "p": 1.56
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Shake",
+     "p": 6.23,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.72
+        },
+        {
+         "n": "Large",
+         "p": 1.08
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0
+        },
+        {
+         "n": "OREO Cookie",
+         "p": 0
+        },
+        {
+         "n": "Raspberry",
+         "p": 0
+        },
+        {
+         "n": "Peanut Butter",
+         "p": 0
+        },
+        {
+         "n": "Salted Caramel",
+         "p": 0
+        },
+        {
+         "n": "Mint",
+         "p": 0
+        },
+        {
+         "n": "Hot Fudge",
+         "p": 0
+        },
+        {
+         "n": "Root Beer",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Malt",
+     "p": 6.59,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.72
+        },
+        {
+         "n": "Large",
+         "p": 1.08
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0
+        },
+        {
+         "n": "OREO Cookie",
+         "p": 0
+        },
+        {
+         "n": "Raspberry",
+         "p": 0
+        },
+        {
+         "n": "Peanut Butter",
+         "p": 0
+        },
+        {
+         "n": "Salted Caramel",
+         "p": 0
+        },
+        {
+         "n": "Mint",
+         "p": 0
+        },
+        {
+         "n": "Hot Fudge",
+         "p": 0
+        },
+        {
+         "n": "Root Beer",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Flavor of the Day Dish",
+     "p": 4.79,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 1.44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Create Your Own Dish",
+     "p": 5.51,
+     "mods": [
+      {
+       "name": "Custard",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Mix-ins (2 included)",
+       "opts": [
+        {
+         "n": "Cocoa",
+         "p": 0
+        },
+        {
+         "n": "S'mores",
+         "p": 0
+        },
+        {
+         "n": "Andes Mints",
+         "p": 0
+        },
+        {
+         "n": "Bananas",
+         "p": 0
+        },
+        {
+         "n": "Blueberries",
+         "p": 0
+        },
+        {
+         "n": "Brownie Pieces",
+         "p": 0
+        },
+        {
+         "n": "Butterfinger",
+         "p": 0
+        },
+        {
+         "n": "Candy Sprinkles",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Chip Cookie Dough",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Syrup",
+         "p": 0
+        },
+        {
+         "n": "Dove Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Cheesecake",
+         "p": 0
+        },
+        {
+         "n": "Eli's Chocolate Cake",
+         "p": 0
+        },
+        {
+         "n": "Heath",
+         "p": 0
+        },
+        {
+         "n": "Hot Caramel",
+         "p": 0
+        },
+        {
+         "n": "Hot Fudge",
+         "p": 0
+        },
+        {
+         "n": "M&M's Minis",
+         "p": 0
+        },
+        {
+         "n": "Marshmallow Creme",
+         "p": 0
+        },
+        {
+         "n": "Mint",
+         "p": 0
+        },
+        {
+         "n": "OREO Pieces",
+         "p": 0
+        },
+        {
+         "n": "Peaches",
+         "p": 0
+        },
+        {
+         "n": "Peanut Butter",
+         "p": 0
+        },
+        {
+         "n": "Raspberries",
+         "p": 0
+        },
+        {
+         "n": "Reese's Pieces",
+         "p": 0
+        },
+        {
+         "n": "Reese's Peanut Butter Cups",
+         "p": 0
+        },
+        {
+         "n": "Salted Caramel",
+         "p": 0
+        },
+        {
+         "n": "Snickers",
+         "p": 0
+        },
+        {
+         "n": "Strawberries",
+         "p": 0
+        },
+        {
+         "n": "Whipped Cream",
+         "p": 0
+        },
+        {
+         "n": "Wild Cherries",
+         "p": 0
+        },
+        {
+         "n": "Extra Mix-in (each)",
+         "p": 0.84
+        },
+        {
+         "n": "Extra Cashews or Pecans (each)",
+         "p": 1.56
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Turtle Sundae",
+     "p": 5.99,
+     "mods": [
+      {
+       "name": "Custard",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Caramel Cashew Sundae",
+     "p": 5.99,
+     "mods": [
+      {
+       "name": "Custard",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Culver's Root Beer Float",
+     "p": 5.15,
+     "mods": []
+    },
+    {
+     "n": "Fanta Orange Float",
+     "p": 5.15,
+     "mods": []
+    },
+    {
+     "n": "Coca-Cola Float",
+     "p": 5.15,
+     "mods": []
+    },
+    {
+     "n": "Handpacked Pint",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0
+        },
+        {
+         "n": "Flavor of the Day",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chicken",
+   "items": [
+    {
+     "n": "Original Chicken Tenders",
+     "p": 9.11,
+     "mods": [
+      {
+       "name": "Pieces",
+       "opts": [
+        {
+         "n": "4pc",
+         "p": 0
+        },
+        {
+         "n": "2pc",
+         "p": -3.72
+        },
+        {
+         "n": "1pc",
+         "p": -5.76
+        },
+        {
+         "n": "8pc",
+         "p": 7.08
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Buffalo Chicken Tenders",
+     "p": 9.59,
+     "mods": [
+      {
+       "name": "Pieces",
+       "opts": [
+        {
+         "n": "4pc",
+         "p": 0
+        },
+        {
+         "n": "2pc",
+         "p": -3.72
+        },
+        {
+         "n": "1pc",
+         "p": -5.76
+        },
+        {
+         "n": "8pc",
+         "p": 7.08
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0
+        },
+        {
+         "n": "Buffalo",
+         "p": 0
+        },
+        {
+         "n": "No Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Crispy Chicken Sandwich",
+     "p": 7.55,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spicy Crispy Chicken Sandwich",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Grilled Chicken Sandwich",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Seafood",
+   "items": [
+    {
+     "n": "North Atlantic Cod Sandwich",
+     "p": 7.79,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "North Atlantic Cod Dinner",
+     "p": 14.99,
+     "mods": []
+    },
+    {
+     "n": "Butterfly Jumbo Shrimp Dinner",
+     "p": 16.19,
+     "mods": []
+    },
+    {
+     "n": "Butterfly Jumbo Shrimp",
+     "p": 8.99,
+     "mods": [
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Cocktail Sauce",
+         "p": 0
+        },
+        {
+         "n": "Tartar Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "Crinkle Cut Fries",
+     "p": 3.83,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.36
+        },
+        {
+         "n": "Large",
+         "p": 1.44
+        },
+        {
+         "n": "Family",
+         "p": 3.48
+        }
+       ]
+      },
+      {
+       "name": "Preparation",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0
+        },
+        {
+         "n": "No Salt",
+         "p": 0
+        },
+        {
+         "n": "Extra Crispy",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Wisconsin Cheese Curds",
+     "p": 5.63,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Large",
+         "p": 2.52
+        },
+        {
+         "n": "Family",
+         "p": 4.92
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Onion Rings",
+     "p": 4.79,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.6
+        },
+        {
+         "n": "Large",
+         "p": 1.2
+        },
+        {
+         "n": "Family",
+         "p": 3.6
+        }
+       ]
+      },
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.42
+        },
+        {
+         "n": "Sweet Baby Ray's BBQ",
+         "p": 0.42
+        },
+        {
+         "n": "Buffalo",
+         "p": 0.42
+        },
+        {
+         "n": "Marinara",
+         "p": 0.42
+        },
+        {
+         "n": "Honey Chili",
+         "p": 0.42
+        },
+        {
+         "n": "Avocado Jalapeno Ranch",
+         "p": 0.42
+        },
+        {
+         "n": "Boom Boom",
+         "p": 0.42
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0.42
+        },
+        {
+         "n": "Ketchup",
+         "p": 0
+        },
+        {
+         "n": "Mustard",
+         "p": 0
+        },
+        {
+         "n": "Hot Sauce",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pretzel Bites",
+     "p": 5.39,
+     "mods": [
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Cheddar Cheese Sauce",
+         "p": 1.07
+        },
+        {
+         "n": "Culver's Signature Sauce",
+         "p": 0.42
+        },
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0.42
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "George's Chili",
+     "p": 5.39,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "George's Chili Supreme",
+     "p": 7.19,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Boston Clam Chowder Soup",
+     "p": 5.15,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Noodle Soup",
+     "p": 4.67,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Applesauce",
+     "p": 2.39,
+     "mods": []
+    },
+    {
+     "n": "Coleslaw",
+     "p": 2.99,
+     "mods": []
+    },
+    {
+     "n": "Mashed Potatoes & Gravy",
+     "p": 2.99,
+     "mods": []
+    },
+    {
+     "n": "Steamed Broccoli",
+     "p": 2.99,
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Kids' Meals",
+   "items": [
+    {
+     "n": "Kids Chicken Tenders Meal",
+     "p": 7.19,
+     "mods": [
+      {
+       "name": "Drink",
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "Fountain Drink Small",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids ButterBurger Meal",
+     "p": 7.19,
+     "mods": [
+      {
+       "name": "Cheese",
+       "opts": [
+        {
+         "n": "American",
+         "p": 0
+        },
+        {
+         "n": "No Cheese",
+         "p": 0
+        }
+       ]
+      },
+      {
+       "name": "Drink",
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "Fountain Drink Small",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids Grilled Cheese Meal",
+     "p": 6.71,
+     "mods": [
+      {
+       "name": "Drink",
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "Fountain Drink Small",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids Corn Dog Meal",
+     "p": 6.71,
+     "mods": [
+      {
+       "name": "Drink",
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "Fountain Drink Small",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids Cod Sandwich Meal",
+     "p": 7.91,
+     "mods": [
+      {
+       "name": "Drink",
+       "opts": [
+        {
+         "n": "Milk",
+         "p": 0
+        },
+        {
+         "n": "Chocolate Milk",
+         "p": 0
+        },
+        {
+         "n": "Apple Juice",
+         "p": 0
+        },
+        {
+         "n": "Fountain Drink Small",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Fountain Drink",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.24
+        },
+        {
+         "n": "Large",
+         "p": 0.24
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Coca-Cola",
+         "p": 0
+        },
+        {
+         "n": "Diet Coke",
+         "p": 0
+        },
+        {
+         "n": "Sprite",
+         "p": 0
+        },
+        {
+         "n": "Dr Pepper",
+         "p": 0
+        },
+        {
+         "n": "Culver's Root Beer",
+         "p": 0
+        },
+        {
+         "n": "Fanta Orange",
+         "p": 0
+        },
+        {
+         "n": "Lemonade",
+         "p": 0
+        },
+        {
+         "n": "Hi-C Punch",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fresh Brewed Iced Tea",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Medium",
+         "p": 0
+        },
+        {
+         "n": "Small",
+         "p": -0.24
+        },
+        {
+         "n": "Large",
+         "p": 0.24
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hot Coffee",
+     "p": 2.99,
+     "mods": []
+    },
+    {
+     "n": "White Milk",
+     "p": 2.75,
+     "mods": []
+    },
+    {
+     "n": "Chocolate Milk",
+     "p": 2.75,
+     "mods": []
+    },
+    {
+     "n": "Apple Juice",
+     "p": 2.75,
+     "mods": []
+    },
+    {
+     "n": "Bottled Water",
+     "p": 2.75,
+     "mods": []
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Garden Fresh Salad",
+     "p": 10.19,
+     "mods": [
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Cashew Salad",
+     "p": 12.59,
+     "mods": [
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Harvest Berry Salad",
+     "p": 13.19,
+     "mods": [
+      {
+       "name": "Add Sauces",
+       "opts": [
+        {
+         "n": "Buttermilk Ranch",
+         "p": 0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0
+        },
+        {
+         "n": "Bleu Cheese",
+         "p": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sandwiches",
+   "items": [
+    {
+     "n": "Grilled Cheese",
+     "p": 6.59,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Beef Pot Roast Sandwich",
+     "p": 8.39,
+     "mods": [
+      {
+       "name": "Make it a Combo",
+       "opts": [
+        {
+         "n": "Sandwich only",
+         "p": 0
+        },
+        {
+         "n": "Combo with fries and drink",
+         "p": 4.92
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sauces & Dressings",
+   "items": [
+    {
+     "n": "Culver's Signature Sauce",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Buttermilk Ranch",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Honey Mustard",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Sweet Baby Ray's BBQ",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Buffalo",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Marinara",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Honey Chili",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Avocado Jalapeno Ranch",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Boom Boom",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Bleu Cheese",
+     "p": 0.72,
+     "mods": []
+    },
+    {
+     "n": "Cheddar Cheese Sauce",
+     "p": 1.07,
+     "mods": []
+    },
+    {
+     "n": "Ketchup",
+     "p": 0.36,
+     "mods": []
+    },
+    {
+     "n": "Mustard",
+     "p": 0.36,
+     "mods": []
+    },
+    {
+     "n": "Hot Sauce",
+     "p": 0.36,
+     "mods": []
+    }
+   ]
+  }
+ ]
+}
