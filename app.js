@@ -136,11 +136,13 @@ function totals(){
  var sub=cartSub();
  var d=distanceAndFee(($('#f-addr')&&$('#f-addr').value)||'');
  var fee=d.fee!=null?d.fee:null;
+ var PLUS=(window.AXA&&AXA.me&&AXA.me.plus)?1:0;
+ if(fee!=null&&PLUS&&d.base!=null)fee=Math.round((Math.floor(d.base*50)/100+PER_MI*(d.cust||0))*100)/100;
  var tax=sub>0?Math.round(sub*TAX*100)/100:0;
- var svc=sub>0?Math.round(sub*SERVICE_PCT*100)/100:0;
+ var svc=sub>0?Math.round(sub*(PLUS?0.08:SERVICE_PCT)*100)/100:0;
  var small=(sub>0&&sub<SMALL_ORDER_MIN)?SMALL_ORDER_FEE:0;
  var total=sub+tax+(fee!=null?fee:0)+svc+small;
- return{sub:sub,fee:fee,tax:tax,svc:svc,small:small,total:Math.round(total*100)/100,d:d};
+ return{sub:sub,fee:fee,tax:tax,svc:svc,small:small,total:Math.round(total*100)/100,d:d,PLUS:PLUS};
 }
 
 function chip(st){
@@ -315,7 +317,7 @@ function renderCart(st,open){
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
   if(window.AXA&&AXA.tok)h+='<label id="balrow" style="display:none;gap:8px;align-items:center;font-size:13px;color:#9aa39a;margin:2px 0 8px"><input type="checkbox" id="f-usebal" style="width:auto"> <span id="baltext">Use my account balance</span></label>';
- h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. A 10% service fee applies, and a $5.00 small-order fee is added to orders under $15.</div>';
+ h+='<div class="paynote">Payments are processed through Stripe. Once payment is received, your driver is dispatched to pick up and place your order. Delivery is within '+MAX_MI+' miles'+(LOC&&LOC.noloc?' of our hub':' of the restaurant')+'. '+'+((window.AXA&&AXA.me&&AXA.me.plus)?'An 8% service fee applies':'A 10% service fee applies')+', and a $5.00 small-order fee is added to orders under $15.'</div>';
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
@@ -335,7 +337,7 @@ function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
   +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
-  +'<div><span>Service fee (10%)</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
+  +'<div><span>'+(t.PLUS?'Service fee (8%)':'Service fee (10%)')+'</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
   +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
 }
@@ -385,7 +387,7 @@ function placeOrder(){
   'Delivery notes':notes||'(none)',
   'Delivery distance':'~'+d.cust.toFixed(1)+' miles'+(LOC&&LOC.noloc?' (from our Woodmen & Powers hub)':' (from the restaurant)'),
   'Items':orderLines().join('\n'),
-  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),'Delivery fee':money(t.fee),'Service fee (10%)':money(t.svc),'Small order fee':t.small?money(t.small):'(none)','TOTAL':money(t.total),
+  'Subtotal':money(t.sub),'Sales tax (est. 8.2%)':money(t.tax),((t.PLUS)?'Delivery fee (Express+ half off)':'Delivery fee'):money(t.fee),((t.PLUS)?'Service fee (8%)':'Service fee (10%)'):money(t.svc),'Small order fee':t.small?money(t.small):'(none)','TOTAL':money(t.total),
   'Placed at':new Date().toLocaleString('en-US',{timeZone:'America/Denver'})+' MT'
  };
  var subj='Axx Express order \u2014 '+LOC.name+', '+LOC.street+' ('+LOC.city+')';

@@ -67,17 +67,18 @@ function priceItems(body, p) {
   return { sub, lines };
 }
 
-function orderTotals(body, p) {
+function orderTotals(body, p, member) {
   const priced = priceItems(body, p);
   const base = Math.min(Math.max(Number(body.base) || 3.99, 0), 60);
   const leg1 = Math.min(Math.max(Number(body.leg1) || 0, 0), 30);
   const miles = Math.min(Math.max(Number(body.miles) || 0, 0), 15);
-  const fee = Math.round((base + 1.00 * miles) * 100) / 100;
+  const baseFee = member ? Math.floor(base * 50) / 100 : base;
+  const fee = Math.round((baseFee + 1.00 * miles) * 100) / 100;
   const tax = priced.sub > 0 ? Math.round(priced.sub * 0.082 * 100) / 100 : 0;
-  const svc = priced.sub > 0 ? Math.round(priced.sub * 0.10 * 100) / 100 : 0;
+  const svc = priced.sub > 0 ? Math.round(priced.sub * (member ? 0.08 : 0.10) * 100) / 100 : 0;
   const small = priced.sub > 0 && priced.sub < 15 ? 5.00 : 0;
   const total = Math.round((priced.sub + tax + fee + svc + small) * 100);
-  return { priced, base, leg1, miles, fee, tax, svc, small, total };
+  return { priced, base, leg1, miles, fee, tax, svc, small, total, member: !!member };
 }
 
 async function createSession(request, env, url) {
@@ -87,17 +88,17 @@ async function createSession(request, env, url) {
   try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
   const p = {};
   await menuFor(body.brand, p);
-  const T = orderTotals(body, p);
-  const priced = T.priced, base = T.base, leg1 = T.leg1, miles = T.miles, fee = T.fee, tax = T.tax, svc = T.svc, small = T.small;
-  const total = T.total;
-  if (miles >= 15) return json({ error: 'outside the 15-mile zone' }, 400);
-  if (total < 100) return json({ error: 'order total too low' }, 400);
   const cu = body.customer || {};
   let acctEmail = null, acctUser = null;
   if (body.acct && env.ACCOUNTS) {
     const em = await env.ACCOUNTS.get('t:' + String(body.acct));
     if (em) { acctEmail = em; acctUser = await getUser(env, em); }
   }
+  const T = orderTotals(body, p, acctUser && acctUser.plus);
+  const priced = T.priced, base = T.base, leg1 = T.leg1, miles = T.miles, fee = T.fee, tax = T.tax, svc = T.svc, small = T.small;
+  const total = T.total;
+  if (miles >= 15) return json({ error: 'outside the 15-mile zone' }, 400);
+  if (total < 100) return json({ error: 'order total too low' }, 400);
   if (!cu.name || !cu.phone || !cu.address || !cu.city || !cu.zip)
     return json({ error: 'missing customer details' }, 400);
   let refdisc = 0;
@@ -127,6 +128,7 @@ async function createSession(request, env, url) {
     total: money(total / 100),
     placed_at: stamp(),
   };
+  if (acctUser && acctUser.plus) md.plus = 'Express+ member: half-off delivery fee, 8% service fee';
   if (refdisc > 0) { md.refby = acctUser.refby; md.refdisc = money(refdisc); }
   let remC = Math.round((applied + refdisc) * 100);
   const parts = [
@@ -201,6 +203,7 @@ async function sendOrder(env, s, payStatus) {
     'Delivery distance': md.miles || '(unknown)',
     'Items': ((md.items || '') + (md.items2 || '')).replace(/; /g, '\n'),
     'TOTAL': md.total || '',
+    'Membership': md.plus || '(none)',
     'Placed at': md.placed_at || stamp(),
   };
   const fs = Object.assign({ '_subject': 'Axx Express order — ' + (md.restaurant || ''), '_template': 'table', '_captcha': 'false' }, fields);
@@ -221,6 +224,7 @@ async function confirm(url, env) {
   if (!paid) return json(out);
   if (md.kind === 'topup') return await confirmTopup(env, s, out);
   if (md.kind === 'giftcard') return await confirmGift(env, s, out);
+  if (md.kind === 'plus') return await confirmPlus(env, s, out);
   return await confirmOrder(env, s, out);
 }
 
@@ -264,6 +268,22 @@ async function confirmGift(env, s, out) {
   return json({ ...out, code: md.code, emailed: emailed ? 'yes' : 'pending' });
 }
 
+async function confirmPlus(env, s, out) {
+  if (!env.ACCOUNTS || !env.STRIPE_SECRET_KEY) return json({ ...out, error: 'storage not ready' }, 503);
+  const md = s.metadata || {};
+  if (!s.subscription) return json({ ...out, error: 'no subscription on session' }, 400);
+  const u = await getUser(env, md.email || '');
+  if (!u) return json({ ...out, error: 'account not found' }, 400);
+  if (!u.plusSince) u.plusSince = stamp();
+  u.plus = 1; u.plusSub = s.subscription; u.plusCancel = 0;
+  let until = '';
+  try {
+    const su = await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(s.subscription), { headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY } }).then(r => r.json());
+    if (su && su.current_period_end) { u.plusUntil = su.current_period_end; until = new Date(su.current_period_end * 1000).toISOString(); }
+  } catch (e) {}
+  await putUser(env, u);
+  return json({ ...out, plus: 1, since: u.plusSince, until: until });
+}
 async function confirmOrder(env, s, out) {
   const pi = s.payment_intent;
   if (pi) {
@@ -304,11 +324,12 @@ async function v4credits(env,s){
   const raw=await env.ACCOUNTS.get('p:'+sid);
   let p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}
   if(p&&!(await env.ACCOUNTS.get('loy:'+sid))){
-    const rate=isPremium(p.brand,p.restaurant)?0.02:0.01;
+    const bu=await getUser(env,p.email);
+    const mp=!!(bu&&bu.plus);
+    const rate=isPremium(p.brand,p.restaurant)?(mp?0.03:0.02):(mp?0.02:0.01);
     const cr=Math.round(Number(p.total||0)*rate*100)/100;
-    if(cr>0){
-      const bu=await getUser(env,p.email);
-      if(bu){bu.bal=Math.round(((Number(bu.bal)||0)+cr)*100)/100;led(bu,cr,'Cash back — '+(p.restaurant||'')+' ('+Math.round(rate*100)+'%)');await putUser(env,bu);}
+    if(cr>0&&bu){
+      bu.bal=Math.round(((Number(bu.bal)||0)+cr)*100)/100;led(bu,cr,'Cash back — '+(p.restaurant||'')+' ('+Math.round(rate*100)+'%)');await putUser(env,bu);
     }
     await env.ACCOUNTS.put('loy:'+sid,String(cr||0),{expirationTtl:604800});
   }
@@ -360,7 +381,19 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};})};}
+async function plusSync(env,u){
+  if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
+  let su=null;
+  try{su=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(u.plusSub),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());}catch(e){return;}
+  if(!su||!su.id)return;
+  const nowS=Math.floor(Date.now()/1000);
+  const active=su.status==='active'&&(!su.cancel_at_period_end||nowS<(su.current_period_end||0));
+  let changed=false;
+  if(active){if(!u.plus){u.plus=1;changed=true;}if(su.current_period_end&&u.plusUntil!==su.current_period_end){u.plusUntil=su.current_period_end;changed=true;}}
+  else if(u.plus){u.plus=0;changed=true;}
+  if(changed)await putUser(env,u);
+}
 function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
 async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{const k=frKey(x,y);let v=await env.ACCOUNTS.get(k);if(v)return true;await new Promise(function(r){setTimeout(r,400);});v=await env.ACCOUNTS.get(k);return !!v;}catch(e){return false;}}
 async function friendViews(env,u){
@@ -479,7 +512,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);const v=await friendViews(env,u);const p=pubUser(u);p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
@@ -520,7 +553,54 @@ async function accountsApi(request,env,url){
     if(act==='drvcomp'){const em=String(a.body.email||'').toLowerCase().trim();const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);if(d.compStatus==='approved'&&d.compCode)return json({ok:true,code:d.compCode,email:em});const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:Number(d.compTier)||50,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));d.compStatus='approved';d.compCode=code;await putDrv(env,d);return json({ok:true,code:code,email:em,amount:Number(d.compTier)||50});}
     if(act==='setmailkey'){const k=String(a.body.k||'').trim();if(!k)return json({error:'no key'},400);await env.ACCOUNTS.put('cfg:mailkey',k);return json({ok:true});}
     if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[]};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:[]}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
+    if(act==='setplusprice'){const c=Math.round(Number(a.body.cents)||999);if(!(c>=99&&c<=9999))return json({error:'cents 99-9999'},400);await env.ACCOUNTS.put('cfg:plusprice',String(c));return json({ok:true,cents:c});}
     return json({error:'unknown act'},400);
+  }
+  if(path==='/api/plus-subscribe'){
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    let pc=999;try{const c=await env.ACCOUNTS.get('cfg:plusprice');if(c)pc=Number(c)||999;}catch(e){}
+    const form=new URLSearchParams();
+    form.set('mode','subscription');
+    form.set('customer_email',u.e);
+    form.set('line_items[0][quantity]','1');
+    form.set('line_items[0][price_data][currency]','usd');
+    form.set('line_items[0][price_data][unit_amount]',String(pc));
+    form.set('line_items[0][price_data][recurring][interval]','month');
+    form.set('line_items[0][price_data][product_data][name]','Axx Express+ membership');
+    form.set('line_items[0][price_data][product_data][description]','1% extra cash back, 8% service fee instead of 10%, half-off delivery fee. Auto-renews monthly, cancel anytime.');
+    form.set('metadata[kind]','plus');
+    form.set('metadata[email]',u.e);
+    form.set('success_url',SITE+'/account.html?plus=1&session_id={CHECKOUT_SESSION_ID}');
+    form.set('cancel_url',SITE+'/account.html');
+    const sr=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:form.toString()});
+    const sj=await sr.json();
+    if(!sr.ok)return json({error:sj.error&&sj.error.message?sj.error.message:'stripe error'},502);
+    return json({ok:true,url:sj.url});
+  }
+  if(path==='/api/plus-cancel'){
+    if(!u.plusSub)return json({error:'no membership on file'},400);
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    const sr=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(u.plusSub),{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'cancel_at_period_end=true'}).then(r=>r.json());
+    if(sr.error)return json({error:sr.error.message},502);
+    let until='';if(sr.current_period_end){u.plusUntil=sr.current_period_end;until=new Date(sr.current_period_end*1000).toISOString();}
+    u.plusCancel=1;await putUser(env,u);
+    return json({ok:true,until:until});
+  }
+  if(path==='/api/plus-confirm'){
+    const sid=String(a.body.session_id||'');
+    if(!/^cs_(test|live)_/.test(sid))return json({error:'bad session id'},400);
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    const s=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(sid),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());
+    if(s.error)return json({error:s.error.message},502);
+    if(s.payment_status!=='paid')return json({ok:true,paid:false});
+    const md=s.metadata||{};
+    if(md.kind!=='plus'||(md.email&&md.email!==u.e))return json({error:'not a membership session'},400);
+    if(!s.subscription)return json({error:'no subscription'},400);
+    if(!u.plusSince)u.plusSince=stamp();
+    u.plus=1;u.plusSub=s.subscription;u.plusCancel=0;
+    let until='';try{const su=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(s.subscription),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());if(su&&su.current_period_end){u.plusUntil=su.current_period_end;until=new Date(su.current_period_end*1000).toISOString();}}catch(e){}
+    await putUser(env,u);
+    return json({ok:true,plus:1,since:u.plusSince,until:until});
   }
   if(path==='/api/balance'){return json({ok:true,bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse()});}
   if(path==='/api/topup'){return await startTopup(env,a.body,u);}
@@ -990,7 +1070,7 @@ async function placeFree(env,b,u){
   const dup=await env.ACCOUNTS.get('of:'+orderKey);
   if(dup)return json({ok:true,dup:true});
   const p={};let T;
-  try{await menuFor(b.brand,p);T=orderTotals(b,p);}catch(e){return json({error:(e&&e.msg)||'could not price the order'},(e&&e.code)||400);}
+  try{await menuFor(b.brand,p);T=orderTotals(b,p,!!(u&&u.plus));}catch(e){return json({error:(e&&e.msg)||'could not price the order'},(e&&e.code)||400);}
   if(T.miles>=15)return json({error:'outside the 15-mile zone'},400);
   const total=T.total/100;
   if(total<1)return json({error:'order total too low'},400);
@@ -1021,7 +1101,7 @@ async function placeFree(env,b,u){
   await putUser(env,u);
   await env.ACCOUNTS.put('of:'+orderKey,JSON.stringify({at:stamp(),email:u.e,total:total}),{expirationTtl:86400});
   const ok=await sendOrder(env,{id:'bal_'+orderKey,metadata:md},'PAID with account balance');
-  const cbRate=isPremium(b.brand,md.restaurant)?0.02:0.01;
+  const cbRate=isPremium(b.brand,md.restaurant)?(u&&u.plus?0.03:0.02):(u&&u.plus?0.02:0.01);
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
   try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}

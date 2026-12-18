@@ -42,7 +42,7 @@ main{max-width:640px;margin:0 auto;padding:18px 18px 60px}
 .wbtns{display:flex;gap:8px;margin:2px 0 6px}
 .wbtn{flex:1;background:#1d211b;border:1px solid #333b2b;color:#a3e635;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
 .wbtn:disabled,.go:disabled,.reob:disabled{opacity:.6}
-</style>
+.plusbadge{display:inline-block;background:#ffd60a;color:#111;font-weight:700;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:8px}</style>
 </head>
 <body>
 <div class="top"><a href="/">&#8592; Directory</a><b>AXX EXPRESS</b></div>
@@ -56,6 +56,19 @@ function money(n){n=Number(n)||0;return '$'+n.toFixed(2);}
 var view='signin';
 function api(p,b){return window.AXA?AXA.api(p,b):Promise.resolve({ok:false,j:{}});}
 function favHtml(fvs){var h='';if(!fvs.length)return '<p class="muted">Tap the heart on any restaurant or store in the directory and it saves here.</p>';fvs.forEach(function(f){h+='<div class="frow"><a class="flink" href="'+esc(f.id)+'">'+esc(f.name||f.id)+'</a><button class="unfav" data-unfav="'+esc(f.id)+'">Remove</button></div>';});return h;}
+function plusHtml(me){
+ var b='';
+ if(me&&me.plus){
+  var until=me.plusUntil?' Your benefits run through '+new Date(me.plusUntil*1000).toLocaleDateString()+' and it will not renew.':'';
+  b+='<div class="plusbadge">Express+ member</div>';
+  b+='<p class="adsub">Member since '+(me.plusSince||'')+'. You earn 1% extra cash back (2% standard, 3% at premium locations), pay an 8% service fee instead of 10%, and get half off the delivery fee ($1.99 instead of $3.99).'+until+'</p>';
+  b+='<button class="ghost" id="pluscancel">Cancel membership</button>';
+ } else {
+  b+='<p class="adsub">$9.99/month: 1% extra cash back on every order (2% standard, 3% at premium locations), 8% service fee instead of 10%, and half off the delivery fee ($1.99 instead of $3.99). Auto-renews monthly, cancel anytime.</p>';
+  b+='<button class="ghost" id="plusjoin">Join Express+</button>';
+ }
+ return b;
+}
 function draw(){
  if(!(window.AXA&&AXA.me)){drawOut();return;}
  var me=AXA.me,app=document.getElementById('app');
@@ -64,6 +77,7 @@ function draw(){
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
  h+='<section class="psec"><h2>Wallet</h2><div id="wallet">'+(window._LASTW||'<p class="muted">Loading&#8230;</p>')+'</div></section>';
+ h+='<section class="psec"><h2>Express+</h2><div id="plusbox">'+plusHtml(me)+'</div></section>';
  h+='<section class="psec"><h2>Saved addresses</h2><div id="adlist">';
  if(!ads.length)h+='<p class="muted">No saved addresses yet. Add one below or save one at checkout.</p>';
  ads.forEach(function(a){h+='<div class="frow"><div class="adtxt">'+(a.label?'<b>'+esc(a.label)+'</b><br>':'')+esc(a.street)+(a.apt?', '+esc(a.apt):'')+'<br><span class="adsub">'+esc(a.city)+', CO '+esc(a.zip)+(a.notes?' &#183; '+esc(a.notes):'')+'</span></div><button class="unfav" data-del="'+esc(a.id)+'">Delete</button></div>';});
@@ -79,6 +93,8 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
  app.innerHTML=h;
  var wl=document.getElementById('wallet');if(wl&&window.AXA&&AXA.tok)AXA.api('/api/balance').then(walletDraw).catch(function(){walletDraw(null);});
  var ab=document.getElementById('adda');if(ab)ab.onclick=addrForm;
+ var pj=document.getElementById('plusjoin');if(pj)pj.onclick=function(){pj.disabled=true;api('/api/plus-subscribe',{}).then(function(r){pj.disabled=false;if(r.ok&&r.j&&r.j.url){window.location.href=r.j.url;}else if(r.j&&r.j.error){alert(r.j.error);}else{alert('Could not start checkout');}}).catch(function(){pj.disabled=false;});};
+ var pc=document.getElementById('pluscancel');if(pc)pc.onclick=function(){if(!confirm('Cancel Express+? You keep your benefits through the end of the paid month and it will not renew.'))return;pc.disabled=true;api('/api/plus-cancel',{}).then(function(r){pc.disabled=false;if(r.ok&&r.j&&r.j.ok){AXA.refresh().then(draw);}else if(r.j&&r.j.error){alert(r.j.error);}}).catch(function(){pc.disabled=false;});};
  var ob=document.getElementById('outb');if(ob)ob.onclick=function(){api('/api/signout').then(function(){}).catch(function(){}).finally(function(){AXA.tok=null;AXA.me=null;AXA.save();draw();});};
  var i,els;
  els=app.querySelectorAll('[data-unfav]');for(i=0;i<els.length;i++)(function(b){b.onclick=function(){AXA.setFav(b.getAttribute('data-unfav'),false).then(function(){draw();});};})(els[i]);
@@ -125,7 +141,7 @@ function walletDraw(res){
  var h='<div class="balcard"><span class="balbig">'+money(bal)+'</span><br><span class="adsub">available balance</span></div>';
  h+='<div class="wbtns"><button class="wbtn" data-tu="10">+$10</button><button class="wbtn" data-tu="20">+$20</button><button class="wbtn" data-tu="50">+$50</button></div>';
  h+='<p class="adsub">Top-ups earn a 5% bonus credit: +$20 loads $21.00.</p>';
- h+='<p class="adsub">Every order earns 1% cash back (2% at premium locations), added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
+ h+='<p class="adsub">'+((me&&me.plus)?'Every order earns 1% extra cash back as an Express+ member (2% standard, 3% at premium locations)':'Every order earns 1% cash back (2% at premium locations)')+', added to your balance automatically. Premium locations give more cash back but also cost more, since wait times are longer there.</p>';
  var rc=(window.AXA&&AXA.me&&AXA.me.refc)||'';
  h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get 10% off their first order, you earn 5% back when they order.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">'+(rc?esc(rc):'<span class="adsub">making your code\u2026</span>')+'</span>'+(rc?' <button class="unfav" id="refcopy">Copy</button>':'')+'</div>';
  h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
@@ -252,7 +268,7 @@ function addrForm(){
   });
  };
 }
-function start(){if(window.AXA){draw();if(AXA.tok)AXA.refresh().then(draw);}else setTimeout(start,80);}
+function start(){if(window.AXA){var q=new URLSearchParams(window.location.search);var sid=q.get('session_id');if(sid&&q.get('plus')==='1'){try{history.replaceState(null,'',location.pathname);}catch(e){}api('/api/plus-confirm',{session_id:sid}).then(function(r){if(r.ok&&r.j&&r.j.plus){AXA.refresh().then(draw);}else{draw();}}).catch(function(){draw();});return;}draw();if(AXA.tok)AXA.refresh().then(draw);}else setTimeout(start,80);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 document.addEventListener('axx:auth',function(){draw();});
 document.addEventListener('axx:favs',function(){var el=document.getElementById('favlist');if(el&&window.AXA&&AXA.me)el.innerHTML=favHtml(AXA.me.favs||[]);});
