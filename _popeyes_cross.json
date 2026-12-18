@@ -1,0 +1,77 @@
+[
+ {
+  "street": "7470 Rangewood Dr",
+  "lat": 38.939567,
+  "lng": -104.7569334,
+  "own": [
+   "rangewood drive"
+  ],
+  "cross": [
+   "Mira Linda Point",
+   "Randall Drive"
+  ],
+  "allroads": [
+   "Hartsel Drive",
+   "Mira Linda Point",
+   "Randall Drive",
+   "Rangewood Drive",
+   "Woodmen Trail"
+  ]
+ },
+ {
+  "street": "3253 Centennial Blvd",
+  "lat": 38.877967,
+  "lng": -104.846146,
+  "own": [
+   "centennial boulevard"
+  ],
+  "cross": [],
+  "allroads": [
+   "Brantley Heights",
+   "Bronson Heights",
+   "Bryson Heights",
+   "Centennial Boulevard"
+  ]
+ },
+ {
+  "street": "2839 E Fountain Blvd",
+  "lat": 38.8159934,
+  "lng": -104.7795984,
+  "own": [
+   "capulin drive",
+   "circle drive",
+   "martin luther king junior expressway",
+   "south circle drive",
+   "verde drive"
+  ],
+  "cross": [],
+  "allroads": [
+   "Capulin Drive",
+   "Circle Drive",
+   "Martin Luther King Junior Expressway",
+   "South Circle Drive",
+   "Verde Drive"
+  ]
+ },
+ {
+  "street": "3815 E Pikes Peak Ave",
+  "lat": 38.8313353,
+  "lng": -104.7567297,
+  "roads": [
+   "Browning Avenue",
+   "East Pikes Peak Avenue",
+   "North Academy Boulevard",
+   "Ruskin Drive",
+   "South Academy Boulevard",
+   "Tennyson Avenue"
+  ]
+ },
+ {
+  "street": "3450 Austin Bluffs Pkwy",
+  "error": "<HTTPError 502: 'Bad Gateway'>"
+ },
+ {
+  "street": "6666 Camden Blvd",
+  "error": "<HTTPError 502: 'Bad Gateway'>"
+ }
+]

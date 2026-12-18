@@ -1,0 +1,17 @@
+{
+  "brand": "chipotle",
+  "source": "www.chipotle.com order build pages, restaurant 394 (3026 New Center Pt, Colorado Springs, CO 80922), read live Dec 18 2026 ~2:50-3:05 AM MST",
+  "store_prices": {
+    "proteins_burrito_bowl_salad_tacos": {"chicken": 9.85, "steak": 12.00, "beef_barbacoa": 12.00, "carnitas": 10.60, "sofritas": 9.85, "veggie": 9.85, "smoked_brisket": 14.05},
+    "proteins_quesadilla": {"chicken": 10.40, "steak": 12.55, "beef_barbacoa": 12.55, "carnitas": 11.15, "sofritas": 10.40, "cheese_only": 10.40, "smoked_brisket": 14.60},
+    "kids_build_your_own": {"chicken": 5.70, "steak": 6.25, "beef_barbacoa": 6.25, "carnitas": 5.90, "sofritas": 5.70, "queso_blanco": 5.70, "guacamole": 5.70, "smoked_brisket": 6.80},
+    "kids_quesadilla": {"smoked_brisket": 6.30, "chicken": 5.20, "steak": 5.75, "beef_barbacoa": 5.75, "carnitas": 5.40, "guacamole": 5.20, "sofritas": 5.20, "cheese_only": 4.60},
+    "family_meals": {"smoked_brisket": 75.00, "chicken": 52.00, "steak": 63.00, "sofritas": 52.00, "2_large_chips_3_large_sides": 18.75},
+    "high_protein_menu": {"double_high_protein_bowl": 14.05, "high_protein_high_fiber_bowl": 9.85, "high_protein_taco": 3.55, "high_protein_cup_chicken": 4.20, "high_protein_cup_steak": 6.35, "high_protein_low_calorie_salad": 12.80, "double_high_protein_burrito": 14.05},
+    "add_ons": {"guacamole": 2.95, "queso_blanco_bowl_builder": 1.70, "queso_blanco_quesadilla_addon": 2.95, "side_of_guacamole": 2.95, "large_side_of_guacamole": 5.90, "side_of_queso_blanco": 2.95, "large_side_of_queso_blanco": 5.90, "tortilla_on_the_side": 0.50, "double_wrap_with_tortilla": 0.50, "large_salsa_any": 2.35},
+    "chips_dips": {"chips": 1.95, "chili_lime_chips": 2.45, "chips_guacamole": 4.90, "chili_lime_chips_guacamole": 5.40, "large_chips": 2.75, "large_chili_lime_chips": 3.45, "large_chips_large_guacamole": 8.65, "large_chili_lime_chips_large_guacamole": 9.35, "chips_fresh_tomato_salsa": 2.30, "chili_lime_chips_fresh_tomato_salsa": 2.80, "chips_tomatillo_red": 2.30, "chili_lime_chips_tomatillo_red": 2.80, "chips_tomatillo_green": 2.30, "chili_lime_chips_tomatillo_green": 2.80, "chips_roasted_chili_corn": 2.30, "chili_lime_chips_roasted_chili_corn": 2.80, "chips_queso_blanco": 4.90, "chili_lime_chips_queso_blanco": 5.40, "large_chips_large_queso_blanco": 8.65, "large_chili_lime_chips_large_queso_blanco": 9.35},
+    "drinks": {"organic_watermelon_limeade": "3.25-3.55", "organic_lemonade": "3.25-3.55", "organic_mandarin_agua_fresca": "3.25-3.55", "organic_berry_agua_fresca": "3.25-3.55", "fountain_drink": "3.25-3.55", "mexican_coca_cola": 3.45, "mexican_sprite": 3.45, "coke_zero": 3.45, "san_pellegrino_sparkling": 3.25, "poppi_strawberry_lemon": 3.20, "poppi_orange": 3.20, "jarritos_mango": 3.45, "jarritos_guava": 3.45, "tractor_organic_lemonade": 3.50, "apple_juice": 3.50, "open_water_still": 3.15},
+    "free_toppings": ["white rice","brown rice","black beans","pinto beans","fresh tomato salsa","roasted chili-corn salsa","tomatillo-green chili salsa","tomatillo-red chili salsa","sour cream","fajita veggies","cheese","romaine lettuce","supergreens lettuce mix"]
+  },
+  "notes": ["smoked brisket limited time", "family meal limit one per bag", "kid's meals include tortillas, 2 toppings, side and drink", "quesadilla includes 3 sides", "drink range is by cup size", "tortilla choice: free (soft flour, crispy corn)"]
+}

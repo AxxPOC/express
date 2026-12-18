@@ -1,0 +1,94 @@
+[
+ {
+  "street": "10 S Tejon St",
+  "lat": 38.8333974,
+  "lng": -104.8238192,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "2710 S Academy Blvd",
+  "lat": 38.7933647,
+  "lng": -104.7590456,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "389 E Fillmore St",
+  "lat": 38.8738451,
+  "lng": -104.8152834,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "4290 N Academy Blvd",
+  "lat": 38.893539,
+  "lng": -104.758285,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "9275 N Union Blvd",
+  "lat": 38.9650074,
+  "lng": -104.7567512,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "5885 Stetson Hills Blvd",
+  "lat": 38.9097974,
+  "lng": -104.7186902,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "817 Cheyenne Meadows Rd",
+  "lat": 38.7770348,
+  "lng": -104.811323,
+  "cross": "Cheyenne Meadows Road",
+  "via": "nearby",
+  "inter": [],
+  "nearby": [
+   "Cheyenne Meadows Road",
+   "Westmeadow Drive",
+   "Donney Brook Court",
+   "London Green Way"
+  ]
+ },
+ {
+  "street": "1035 Garden of the Gods Rd",
+  "lat": 38.8964293,
+  "lng": -104.841587,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "1590 Briargate Blvd",
+  "lat": 38.9458169,
+  "lng": -104.7977594,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "3604 Hartsel Dr",
+  "lat": 38.9394979,
+  "lng": -104.7578957,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "122 Tracker Dr",
+  "lat": 39.0261589,
+  "lng": -104.8240121,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "1353 Interquest Pkwy",
+  "lat": 38.9900324,
+  "lng": -104.8010629,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "7965 Fountain Mesa Rd",
+  "lat": 38.7167164,
+  "lng": -104.700858,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "street": "11605 Meridian Market View",
+  "lat": 38.9391471,
+  "lng": -104.6094144,
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ }
+]

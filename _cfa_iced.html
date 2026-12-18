@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Order all the Chick-fil-A classics online today."
+    />
+    <meta name="version" content="PACKAGE_VERSION" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta
+      http-equiv="cache-control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#dd0031" />
+    <noscript>
+      <link href="/unsupported-browser-assets/noscript.css" rel="stylesheet" />
+    </noscript>
+    <meta name="msapplication-TileColor" content="#dd0031" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Order Food | Chick-fil-A</title>
+    <script type="module" crossorigin src="/assets/index.B91vXe3t.js?dpl=dpl_2C86eRtfpuC4kvLq9xxWL6F1189y"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index.CqWEXVtj.css?dpl=dpl_2C86eRtfpuC4kvLq9xxWL6F1189y">
+  </head>
+  <body>
+    <noscript style="font-family: apercu, arial, sans-serif">
+      <div id="noscript">
+        <div id="logobar">
+          <img
+            src="/CFALogo.png"
+            id="logo"
+            alt="Chick-fil-A Logo"
+          />
+        </div>
+        <img
+          src="/unsupported-browser-assets/exclamation.png"
+          id="warning"
+          alt="Exclamation"
+        />
+        <div id="bigwarning">
+          Oops! JavaScript is required for Chick&#8209;fil&#8209;A<span
+            id="restricted1"
+            >®</span
+          >
+          web ordering.
+        </div>
+        <div id="instructions">
+          Please
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.enable-javascript.com/"
+            id="enablelink"
+            >enable JavaScript</a
+          >
+          and refresh the page.
+        </div>
+        <div id="buttonstack1">
+          <form action="" style="width: 100%">
+            <button id="secondary" type="submit">Retry</button>
+          </form>
+          <a href="https://chick-fil-a.com/" id="primary"
+            >Go to Chick-fil-A.com</a
+          >
+        </div>
+        <div id="download">
+          Download the Chick&#8209;fil&#8209;A<span id="restricted2">®</span>
+          App to redeem rewards for free food and check out faster with your
+          next purchase.
+        </div>
+        <div id="buttonstack2">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://itunes.apple.com/us/app/chick-fil-a/id488818252?mt=8"
+            style="margin: 0 14px"
+            ><img
+              src="/unsupported-browser-assets/app-store.png"
+              alt="Download on the App Store"
+          /></a>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://play.google.com/store/apps/details?id=com.chickfila.cfaflagship"
+            ><img
+              src="/unsupported-browser-assets/google-play.png"
+              alt="Download on Google Play"
+          /></a>
+        </div>
+      </div>
+    </noscript>
+    <div id="popup-root"></div>
+    <div id="root"></div>
+    <div id="unsupported" style="display: none">
+      <div class="header">
+        <img src="/CFALogo.png" alt="Chick-fil-A Logo" />
+      </div>
+      <div class="main">
+        <img
+          src="/unsupported-browser-assets/exclamation.png"
+          class="exclamation"
+          alt="Exclamation"
+        />
+        <div class="out-of-date">
+          Your browser is out of date or unsupported.
+        </div>
+        <div class="instructions">
+          Update your browser for more security, speed and the best experience
+          on this site.
+        </div>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://browser-update.org/update-browser.html"
+          class="action update"
+          >Update browser</a
+        >
+        <a href="https://chick-fil-a.com/" class="action cfa"
+          >Go to Chick-fil-A.com</a
+        >
+        <div class="or-download">
+          Or download the Chick-fil-A® App to order food for delivery or pick
+          up.
+        </div>
+      </div>
+      <div class="download-links">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://itunes.apple.com/us/app/chick-fil-a/id488818252?mt=8"
+          style="margin: 0 14px"
+          ><img
+            src="/unsupported-browser-assets/app-store.png"
+            alt="Download on the App Store"
+        /></a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://play.google.com/store/apps/details?id=com.chickfila.cfaflagship"
+          ><img
+            src="/unsupported-browser-assets/google-play.png"
+            alt="Download on Google Play"
+        /></a>
+      </div>
+    </div>
+    <script type="text/javascript">
+      // Because we don't boot react for unsupported browser this is duplicated in src/isBrowserSupported.js
+      function uaIncludes(find) {
+        return window.navigator.userAgent.indexOf(find) > -1;
+      }
+      var hasFormDataSet =
+        FormData &&
+        FormData.prototype &&
+        typeof FormData.prototype.set === 'function';
+      var hasPrepend =
+        Element &&
+        Element.prototype &&
+        typeof Element.prototype.prepend === 'function';
+      if (!hasFormDataSet || !hasPrepend) {
+        document.getElementById('unsupported').style.display = 'block';
+        document.getElementById('root').style.display = 'none';
+      }
+      var isOldIE = uaIncludes(' MSIE ');
+      var isIE11 = uaIncludes(' Trident/');
+      var isLegacyEdge =
+        uaIncludes(' Edge/18.') ||
+        uaIncludes(' Edge/17.') ||
+        uaIncludes(' Edge/16.') ||
+        uaIncludes(' Edge/15.') ||
+        uaIncludes(' Edge/14.') ||
+        uaIncludes(' Edge/13.') ||
+        uaIncludes(' Edge/12.');
+
+      function showUnsupported() {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/unsupported-browser-assets/styles.css';
+        document.head.appendChild(link);
+        document.getElementById('unsupported').style.display = 'block';
+        document.getElementById('root').style.display = 'none';
+      }
+
+      if (isOldIE || isIE11 || isLegacyEdge) {
+        showUnsupported();
+        // If passed from the android app team (wv), the Safari version must be ignored. It passes an old version and safari is not used.
+      } else if (uaIncludes(' Safari/') && !uaIncludes('wv')) {
+        // Legacy Safari
+        if (
+          uaIncludes(' Version/11.') ||
+          uaIncludes(' Version/10.') ||
+          uaIncludes(' Version/9.') ||
+          uaIncludes(' Version/8.') ||
+          uaIncludes(' Version/7.') ||
+          uaIncludes(' Version/6.') ||
+          uaIncludes(' Version/5.') ||
+          uaIncludes(' Version/4.') ||
+          uaIncludes(' Version/3.')
+        ) {
+          showUnsupported();
+        }
+      }
+    </script>
+  </body>
+</html>

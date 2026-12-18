@@ -1,0 +1,200 @@
+{
+  "popeyes": {
+    "Classic Chicken Sandwich": {
+      "alc": 5.79,
+      "regular": 10.09,
+      "large": 12.69
+    },
+    "Spicy Chicken Sandwich": {
+      "alc": 5.79,
+      "regular": 10.09,
+      "large": 12.69
+    },
+    "Honey BBQ Chicken Sandwich": {
+      "alc": 5.79,
+      "regular": 10.09,
+      "large": 14.09
+    },
+    "Classic Bacon & Cheese Chicken Sandwich": {
+      "alc": 7.49,
+      "regular": 11.79,
+      "large": 14.39
+    },
+    "_note": "store prices store 2604 (2839 E Fountain Blvd); x1.20 -> Axx price; combos = Large Combo picker view",
+    "2Pc Classic Signature Chicken": {
+      "alc": 6.89,
+      "regular": 9.99,
+      "large": 12.49
+    },
+    "3Pc Classic Signature Chicken": {
+      "alc": 8.79,
+      "regular": 11.79,
+      "large": 14.29
+    },
+    "4Pc Classic Signature Chicken": {
+      "alc": 9.59,
+      "regular": 14.39,
+      "large": 16.89
+    },
+    "3Pc Classic Tenders": {
+      "alc": 8.79,
+      "regular": 11.79,
+      "large": 14.29
+    },
+    "5Pc Classic Tenders": {
+      "alc": 11.49,
+      "regular": 14.39,
+      "large": 16.89
+    },
+    "Cajun Fries": {
+      "regular": 3.19,
+      "family": 5.99
+    },
+    "Cajun Gravy": {
+      "regular": 3.19,
+      "pint": 5.99
+    },
+    "Buttermilk Biscuit": {
+      "1pc": 1.29,
+      "6pc": 5.99,
+      "12pc": 10.49
+    },
+    "Homestyle Mac & Cheese": {
+      "regular": 3.79,
+      "family": 6.49
+    },
+    "Mashed Potatoes with Cajun Gravy": {
+      "regular": 3.19,
+      "family": 5.99
+    },
+    "Red Beans & Rice": {
+      "regular": 3.19,
+      "family": 5.99
+    },
+    "Coleslaw": {
+      "regular": 3.19,
+      "family": 5.99
+    },
+    "Cajun Rice": {
+      "regular": 3.19,
+      "family": 5.99
+    },
+    "Jalapeno Pepper": {
+      "1pc": 0.39,
+      "3pc": 1.19,
+      "6pc": 2.25
+    },
+    "_card_prices": {
+      "spicy_wrap_alc": 3.99,
+      "blackened_wrap_alc": 3.99,
+      "chilled_strawberry_lemonade": 3.49,
+      "small_fanta_strawberry": 2.59,
+      "spicy_bacon_cheese_sandwich_alc": 7.49,
+      "mango_unsweet_tea": 2.79,
+      "apple_crisp_cup_1pc": 3.99,
+      "two_regular_sides": 5.0,
+      "frozen_strawberry_premium_lemonade": 3.49
+    },
+    "Cinnamon Apple Pie": {
+      "1pc": 1.99,
+      "2pc": 2.99
+    },
+    "Strawberry Cream Cheese Pie": {
+      "1pc": 1.89,
+      "2pc": 2.99
+    },
+    "Fountain Drink": {
+      "small": 2.59,
+      "regular": 2.79,
+      "large": 3.29
+    },
+    "Sauces": {
+      "BoldBQ": 0.25,
+      "Buttermilk Ranch": 0.0,
+      "_note": "sauces read from standalone item dialogs Dec 17; ranch shows $0.00 at store 2604",
+      "Blackened Ranch": 0.0,
+      "Sweet Heat": 0.0,
+      "Mardi Gras Mustard": 0.0,
+      "Wild Honey Mustard": 0.0,
+      "Bayou Buffalo": 0.25,
+      "Tartar": 0.0,
+      "Cocktail": 0.0,
+      "Cajun Gravy (sauce)": 3.19,
+      "Honey BBQ Wing Sauce": 0.0,
+      "Sweet 'N Spicy Wing Sauce": 0.0
+    },
+    "Bottled Water": {
+      "bottle": 2.69
+    },
+    "Wrap": {
+      "alc": 3.99,
+      "regular_combo": 7.99,
+      "large_combo": 9.49
+    },
+    "_unavailable_at_2604": [
+      "kids combos d3f44427,75a0b491,52c09896",
+      "8Pc/12Pc/16Pc signature 3c501106,1d0d8b9b,61ea89d5",
+      "$20 Family Style Meal Deal (picker 95417b7e-85d1-4a5c-a0df-1e759cf84742) unavailable at store 2604 (not-available error, 7:54 PM Dec 17)",
+      "8Pc Tenders (picker 9b49639c-e8e1-4b58-96cd-98b86e9cbf07) unavailable at store 2604 (not-available error, 7:55 PM Dec 17)",
+      "Cajun Dip Sandwich combo (picker 03fbfc0c-1d3f-42bd-9d85-f4f0d830771f) unavailable at store 2604 (not-available error, 8:11 PM Dec 17)",
+      "Wraps Bundle (picker 3036ed06-469c-4b82-85bb-20d44f06eb98) unavailable at store 2604 (not-available error, 8:12 PM Dec 17)"
+    ],
+    "8Pc Butterfly Shrimp Combo": {
+      "picker": "0625d327-777c-4a2f-a1bf-1f1ed1cd219a",
+      "regular_combo": 9.99,
+      "large_combo": 12.49
+    },
+    "4Pc Butterfly Shrimp & 2Pc Tenders Combo Classic": {
+      "picker": "e6a0ed02-e134-424a-bca5-a103f8835ce3",
+      "regular_combo": 9.99,
+      "large_combo": 12.49
+    },
+    "8Pc Classic Signature Chicken": {
+      "picker": "c53a902b-3529-45b5-944e-9593e2388d64",
+      "box": 21.99,
+      "family_meals": 31.99
+    },
+    "12Pc Classic Signature Chicken": {
+      "picker": "541590c5-0134-4ab2-920a-34a39b6a688d",
+      "box": 29.99,
+      "family_meals": 39.99
+    },
+    "16Pc Classic Signature Chicken": {
+      "picker": "aa3abe45-5a65-4cf8-bf71-1882727f78e4",
+      "box": 35.99,
+      "family_meals": 45.99
+    },
+    "12Pc Classic Tenders": {
+      "picker": "1c3b7ee8-72e6-44d0-b5a4-6e125d03627e",
+      "box": 29.99,
+      "family_meal": 43.99,
+      "note": "picker defaults to Large Bundle view; box = entree only"
+    },
+    "16Pc Classic Tenders": {
+      "picker": "eb060f7a-b90d-422d-90e6-93e6bb8e4932",
+      "box": 35.99,
+      "family_meal": 49.99
+    },
+    "Honey Chicken Biscuit": {
+      "picker": "465530f4-3cef-4789-a16f-1522f716e832",
+      "alacarte": 5.0,
+      "regular_combo": 8.89,
+      "large_combo": 10.99
+    },
+    "Honey Chicken Biscuit with Bacon and Cheese": {
+      "picker": "4c708ef0-a467-44e7-b6ac-44e361602b90",
+      "alacarte": 6.7,
+      "regular_combo": 10.99,
+      "large_combo": 12.99
+    },
+    "Family Cajun Gravy": {
+      "item": "item_112687",
+      "price": 5.99
+    },
+    "_byo_bundle_note": "Build Your Own Bundle (642b26dd-da15-4563-9329-d50367b729e4) is selection-dependent; no single base price; do not publish without Jacobus's rule for it"
+  },
+  "_note": "Store prices store 2604 (2839 E Fountain Blvd) via popeyes.com picker, Dec 17. Axx price = x1.20. Large = Large Combo picker view. 8Pc/12Pc/16Pc Signature pickers report unavailable at store 2604.",
+  "_unavailable_at_2604": [
+    "$20 Family Style Meal Deal (picker 95417b7e-85d1-4a5c-a0df-1e759cf84742) unavailable at store 2604 (not available error, 7:54 PM Dec 17)"
+  ]
+}

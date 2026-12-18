@@ -1,0 +1,288 @@
+{
+ "store": {
+  "id": 9458,
+  "name": "STETSON HILLS",
+  "addr": "5885 Stetson Hills Blvd, Colorado Springs, CO 80923",
+  "phone": "(719) 599-8450",
+  "hours": "10:00 AM - 10:00 PM"
+ },
+ "limited-time-offer": [
+  {
+   "n": "Cheesy Garlic Pepperoni",
+   "p": 6.99
+  },
+  {
+   "n": "Cheesy Garlic Cheese",
+   "p": 6.99
+  },
+  {
+   "n": "Cheesy Garlic Bacon & Ham",
+   "p": 8.99
+  },
+  {
+   "n": "Cheesy Garlic Mushroom & Onion",
+   "p": 8.99
+  },
+  {
+   "n": "Christmas Classic Meal Deal",
+   "p": 13.99
+  },
+  {
+   "n": "Christmas Classic Meal Deal - Cheese",
+   "p": 13.99
+  }
+ ],
+ "more-for-dollar999-menu": [
+  {
+   "n": "Cheesy Garlic Pepperoni + Crazy Bread",
+   "p": 9.99
+  },
+  {
+   "n": "Cheesy Garlic Cheese + Crazy Bread",
+   "p": 9.99
+  },
+  {
+   "n": "Large Classic Pizza + Crazy Puffs",
+   "p": 9.99
+  },
+  {
+   "n": "Pretzel Crust Combo",
+   "p": 9.99
+  },
+  {
+   "n": "Slices-N-Stix + Crazy Bread",
+   "p": 9.99
+  },
+  {
+   "n": "Bacon Slices-N-Stix + 2 Liter",
+   "p": 9.99
+  },
+  {
+   "n": "Jalapeno Slices-N-Stix + 2 Liter",
+   "p": 9.99
+  },
+  {
+   "n": "Slices-N-Stix + 2 Liter",
+   "p": 9.99
+  },
+  {
+   "n": "Wings + Crazy Bread",
+   "p": 9.99
+  }
+ ],
+ "drinks": [
+  {
+   "n": "Pepsi-Cola Products - 20 oz",
+   "p": 2.99
+  },
+  {
+   "n": "Aquafina 20 oz",
+   "p": 2.99
+  },
+  {
+   "n": "Pepsi-Cola Products - 2 Liter",
+   "p": 3.99
+  },
+  {
+   "n": "Rockstar Energy 16 oz",
+   "p": 3.29
+  }
+ ],
+ "create-your-own": [
+  {
+   "n": "Create Your Own Pizza (builder)",
+   "p": null,
+   "note": "price set by size/toppings at LC; needs a base price decision"
+  }
+ ],
+ "large-round-pizzas": [
+  {
+   "n": "Ultimate Supreme",
+   "p": 14.99
+  },
+  {
+   "n": "Thin Crust 3 Meat Treat",
+   "p": 12.49
+  },
+  {
+   "n": "3 Meat Treat",
+   "p": 12.99
+  },
+  {
+   "n": "Slices-N-Stix Bacon",
+   "p": 9.99
+  },
+  {
+   "n": "Thin Crust Pepperoni",
+   "p": 9.99
+  },
+  {
+   "n": "Pretzel Crust with Cheese Sauce & Pepperoni",
+   "p": 8.99
+  },
+  {
+   "n": "Pretzel Crust with Pizza Sauce & Pepperoni",
+   "p": 8.99
+  },
+  {
+   "n": "Pretzel Crust with Cheese Sauce & Cheese",
+   "p": 8.99
+  },
+  {
+   "n": "Pretzel Crust with Pizza Sauce & Cheese",
+   "p": 8.99
+  },
+  {
+   "n": "Stuffed Pretzel Crust with Cheese Sauce & Pepperoni",
+   "p": 9.99
+  },
+  {
+   "n": "Stuffed Pretzel Crust with Pizza Sauce & Pepperoni",
+   "p": 9.99
+  },
+  {
+   "n": "Stuffed Pretzel Crust with Cheese Sauce & Cheese",
+   "p": 9.99
+  },
+  {
+   "n": "Stuffed Pretzel Crust with Pizza Sauce & Cheese",
+   "p": 9.99
+  },
+  {
+   "n": "Old World Fanceroni Pepperoni",
+   "p": 12.99
+  },
+  {
+   "n": "Stuffed Crazy Crust Pepperoni",
+   "p": 13.99
+  },
+  {
+   "n": "Stuffed Crazy Crust Cheese",
+   "p": 13.99
+  },
+  {
+   "n": "Thin Crust Cheese",
+   "p": 9.99
+  },
+  {
+   "n": "5 Meat Feast",
+   "p": 14.99
+  },
+  {
+   "n": "Classic Italian Sausage",
+   "p": 8.49
+  },
+  {
+   "n": "ExtraMostBestest Cheese",
+   "p": 8.99
+  },
+  {
+   "n": "ExtraMostBestest Pepperoni",
+   "p": 8.99
+  },
+  {
+   "n": "ExtraMostBestest Italian Sausage",
+   "p": 9.49
+  },
+  {
+   "n": "Hula Hawaiian",
+   "p": 11.99
+  },
+  {
+   "n": "Stuffed Crust Cheese",
+   "p": 12.99
+  },
+  {
+   "n": "Stuffed Crust Pepperoni",
+   "p": 12.99
+  },
+  {
+   "n": "Slices-N-Stix",
+   "p": 8.99
+  },
+  {
+   "n": "Slices-N-Stix Jalapeno",
+   "p": 9.99
+  },
+  {
+   "n": "Classic Pepperoni",
+   "p": 7.99
+  },
+  {
+   "n": "Classic Cheese",
+   "p": 7.99
+  }
+ ],
+ "detroit-style-deep-dish-pizzas": [
+  {
+   "n": "Detroit-Style Deep Dish Cheese",
+   "p": 11.99
+  },
+  {
+   "n": "Detroit-Style Deep Dish Hula Hawaiian",
+   "p": 14.99
+  },
+  {
+   "n": "Detroit-Style Deep Dish Pepperoni",
+   "p": 11.99
+  }
+ ],
+ "sides": [
+  {
+   "n": "Crazy Bread",
+   "p": 4.99
+  },
+  {
+   "n": "Pepperoni Crazy Puffs",
+   "p": 3.99
+  },
+  {
+   "n": "Pepperoni Crazy Puffs Crave Combo with a 20 oz. Pepsi",
+   "p": 4.99
+  },
+  {
+   "n": "4 Cheese Crazy Puffs",
+   "p": 3.99
+  },
+  {
+   "n": "4 Cheese Crazy Puffs Crave Combo with a 20 oz. Pepsi",
+   "p": 4.99
+  },
+  {
+   "n": "Caesar Wings",
+   "p": 8.99
+  },
+  {
+   "n": "Caesar Dip",
+   "p": 0.99
+  },
+  {
+   "n": "Cookie Dough Brownie made with M&M's MINIS Chocolate Candies",
+   "p": 4.89
+  },
+  {
+   "n": "Cookie Dough Brownie made with TWIX Cookie Bar Pieces",
+   "p": 4.89
+  },
+  {
+   "n": "Italian Cheese Bread",
+   "p": 6.49
+  },
+  {
+   "n": "Pepperoni Cheese Bread",
+   "p": 6.0
+  },
+  {
+   "n": "Crazy Sauce",
+   "p": 1.25
+  },
+  {
+   "n": "Crazy Combo (Crazy Bread & Crazy Sauce)",
+   "p": 4.99
+  },
+  {
+   "n": "Make It a Meal with Pepperoni Crazy Puffs",
+   "p": 5.99
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "brand": "jimmy-johns",
+ "store": {
+  "name": "5885 Stetson Hills Blvd",
+  "storeId": 67636,
+  "orderType": "pickup"
+ },
+ "session": "d3a4d5c0-d42c-49a2-8b1f-fcd81a56a289",
+ "note": "slims 3-6 priced live Dec 17 6:05-6:15 PM MST (all REG 7.79 / GIANT 15.19, same as Slim 1-2); JJ menu pricing COMPLETE",
+ "items": 26,
+ "todo_originals": [
+  "italian-night-club"
+ ],
+ "todo_other_cats": "favorites remaining(Kickin Ranch etc), little-johns(6), slims(6), gargantuan, combos(5), desserts remaining, sides remaining, drinks",
+ "prices": {
+  "12 Beach Club": "10.69",
+  "JJ BLT": "10.69",
+  "Jelly of the Month Club": "11.79",
+  "Roast Beef & Cheddar (Toasted)": "11.79",
+  "Tuscan Italian Wrap": "11.79",
+  "Little John #5": "6.49",
+  "Little John #6": "6.49",
+  "The J.J. Gargantuan\u00ae": "13.39",
+  "#1 The Pepe": "9.29",
+  "#2 Big John": "9.29",
+  "#3 Totally Tuna": "9.29",
+  "#4 Turkey Tom": "9.29",
+  "#5 Vito": "9.29",
+  "#6 The Veggie": "9.29",
+  "#7 Spicy East Coast Italian": "10.69",
+  "#8 Billy Club": "10.69",
+  "#9 Italian Night Club": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#10 Hunter\u2019s Club": "10.69",
+  "#11 Country Club": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#13 Jimmy Cubano": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#14 Bootlegger Club": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#15 Club Tuna": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#16 Club Lulu": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "#17 Ultimate Porker": {
+   "regular": 10.69,
+   "giant": 20.69
+  },
+  "J.J.B.L.T.": "10.69",
+  "#12 Beach Club": "10.69",
+  "Ham & Three Cheese Melt": "11.79",
+  "Chicken Bacon Ranch": "11.79",
+  "Ultimate Italian": "11.79",
+  "Roast Beef & Cheddar": "11.79",
+  "Kickin\u2019 Ranch Chicken Wrap": "11.79",
+  "Chicken Caesar Wrap": "11.79",
+  "Little John #1": "6.49",
+  "Little John #2": "6.49",
+  "Little John #3": "6.49",
+  "Little John #4": "6.49",
+  "Slim 1": "7.79",
+  "Slim 2": "7.79",
+  "Slim 3": "7.79",
+  "Slim 4": "7.79",
+  "Slim 5": "7.79",
+  "Slim 6": "7.79",
+  "Toasted Sandwich Combo": "15.99",
+  "Wrap Combo": "15.99",
+  "Favorite Combo": "14.99",
+  "Original Combo": "13.89",
+  "Little John Combo": "10.89",
+  "J.J. Gargantuan Combo": "17.79",
+  "Slim Combo": "12.39",
+  "Giant Toasted Sandwich Combo": "27.19",
+  "Giant Favorite Combo": "24.19",
+  "Giant Original Combo": "22.69",
+  "Giant J.J. Gargantuan Combo": "30.69",
+  "Giant Slim Combo": "19.09",
+  "Stuffing Flavored Jimmy Chips": "2.29",
+  "BBQ Jimmy Chips": "2.29",
+  "Jalape\u00f1o Jimmy Chips": "2.29",
+  "Regular Jimmy Chips": "2.29",
+  "Salt & Vinegar Jimmy Chips": "2.29",
+  "Homestyle Potato Salad": "3.29",
+  "Pesto Bowtie Pasta Salad": "3.29",
+  "Pickle (Whole)": "2.29",
+  "Pickle (Halved)": "2.29",
+  "Pickle (Quartered)": "2.29",
+  "Cucumbers (Sliced)": "0.80",
+  "French Bread": "2.99",
+  "Avocado Spread (Side Portion)": "2.19",
+  "Kickin' Ranch (Small)": "0.89",
+  "Kickin' Ranch (Large)": "3.19",
+  "Homestyle Ranch (Small)": "0.89",
+  "Homestyle Ranch (Large)": "3.19",
+  "House-Made Classic Lemonade": "2.79",
+  "House-Made Strawberry Lemonade": "2.79",
+  "Bottled Water": "2.49",
+  "Coke": "3.19",
+  "Diet Coke": "3.19",
+  "Dr Pepper": "2.79",
+  "Sprite": "3.19",
+  "Iced Tea - Unsweet": "3.19",
+  "Iced Tea - Sweet": "3.19",
+  "Cherry Coke": "3.19",
+  "Coke Zero": "3.19",
+  "Root Beer": "3.19",
+  "Powerade - Mountain Blast": "3.19",
+  "Griswold Family Chaos Cookie": "2.49",
+  "PB&J Cookie": "2.49",
+  "Chocolate Chip Cookie": "2.49",
+  "Oatmeal Raisin Cookie": "2.49",
+  "Fudge Chocolate Brownie": "2.49"
+ },
+ "bag": {
+  "items": 39,
+  "subtotal": "377.41",
+  "tax": "30.95",
+  "total": "408.36"
+ },
+ "status": "pricing_complete",
+ "bag_totals": {
+  "items": 33,
+  "subtotal": "330.67",
+  "tax": "27.11",
+  "total": "357.78"
+ },
+ "gargantuan_sizes": {
+  "REGULAR 8\" French": "13.39",
+  "GIANT 16\"": "26.49",
+  "Sliced Wheat 1000 cal": "same tier",
+  "Unwich 730 cal": "same tier"
+ },
+ "slim_sizes": {
+  "REGULAR 8\" French": "7.79"
+ },
+ "slims_detail": {
+  "Slim 1": {
+   "desc": "HAM & PROVOLONE",
+   "cal": 530,
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-1-ham-cheese"
+  },
+  "Slim 2": {
+   "desc": "ROAST BEEF",
+   "cal": 440,
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-2-roast-beef"
+  },
+  "Slim 3": {
+   "desc": "TUNA SALAD",
+   "cal": "590",
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-3-tuna-salad",
+   "regular": "7.79",
+   "giant": "15.19",
+   "subtitle": "TUNA SALAD"
+  },
+  "Slim 4": {
+   "desc": "TURKEY",
+   "cal": "410",
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-4-turkey-breast",
+   "regular": "7.79",
+   "giant": "15.19",
+   "subtitle": "TURKEY"
+  },
+  "Slim 5": {
+   "desc": "SALAMI, CAPOCOLLO & PROVOLONE",
+   "cal": "610",
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-5-salami-capocollo-cheese",
+   "regular": "7.79",
+   "giant": "15.19",
+   "subtitle": "SALAMI, CAPOCOLLO & PROVOLONE"
+  },
+  "Slim 6": {
+   "desc": "PROVOLONE",
+   "cal": "580",
+   "veg": true,
+   "url": "https://www.jimmyjohns.com/menu/slims-sandwiches/slim-6-double-provolone",
+   "regular": "7.79",
+   "giant": "15.19",
+   "subtitle": "PROVOLONE"
+  }
+ },
+ "combos": {
+  "Toasted Sandwich Combo": {
+   "price": "15.99",
+   "desc": "Your choice of our all new toasted sandwiches with your choice of a side and a drink.",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/toasted-combo"
+  },
+  "Wrap Combo": {
+   "price": "15.99",
+   "desc": "A Wrap with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/wrap-combo"
+  },
+  "Favorite Combo": {
+   "price": "14.99",
+   "desc": "Any Favorite sandwich with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/favorite-combo"
+  },
+  "Original Combo": {
+   "price": "13.89",
+   "desc": "Any Original sandwich with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/8-original-combo"
+  },
+  "Little John Combo": {
+   "price": "10.89",
+   "desc": "Any Little John sandwich with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/little-john-combo"
+  },
+  "J.J. Gargantuan Combo": {
+   "price": "17.79",
+   "desc": "A J.J. Gargantuan sandwich with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/8-jj-gargantuan-combo"
+  },
+  "Slim Combo": {
+   "price": "12.39",
+   "desc": "Any Slim sandwich with your choice of a side and a drink",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/8-slim-combo"
+  },
+  "Giant Toasted Sandwich Combo": {
+   "price": "27.19",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/giant-toasted-combo"
+  },
+  "Giant Favorite Combo": {
+   "price": "24.19",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/16-favorite-combo"
+  },
+  "Giant Original Combo": {
+   "price": "22.69",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/16-original-combo"
+  },
+  "Giant J.J. Gargantuan Combo": {
+   "price": "30.69",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/16-jj-gargantuan-combo"
+  },
+  "Giant Slim Combo": {
+   "price": "19.09",
+   "url": "https://www.jimmyjohns.com/menu/jjs-combos-sandwiches/16-slim-combo"
+  }
+ },
+ "sides": {
+  "Stuffing Flavored Jimmy Chips": {
+   "price": "2.29",
+   "cal": "290 cal/bag",
+   "cat": "Limited Time"
+  },
+  "BBQ Jimmy Chips": {
+   "price": "2.29",
+   "cal": "290 cal/bag",
+   "cat": "Jimmy Chips"
+  },
+  "Jalape\u00f1o Jimmy Chips": {
+   "price": "2.29",
+   "cal": "290 cal/bag",
+   "cat": "Jimmy Chips"
+  },
+  "Regular Jimmy Chips": {
+   "price": "2.29",
+   "cal": "300 cal/bag",
+   "cat": "Jimmy Chips"
+  },
+  "Salt & Vinegar Jimmy Chips": {
+   "price": "2.29",
+   "cal": "290 cal/bag",
+   "cat": "Jimmy Chips"
+  },
+  "Homestyle Potato Salad": {
+   "price": "3.29",
+   "cal": "220 cal",
+   "cat": "Premium Sides"
+  },
+  "Pesto Bowtie Pasta Salad": {
+   "price": "3.29",
+   "cal": "280 cal",
+   "cat": "Premium Sides"
+  },
+  "Pickle (Whole)": {
+   "price": "2.29",
+   "cal": "20 cal",
+   "cat": "Jumbo Kosher Dill Jimmy Pickles"
+  },
+  "Pickle (Halved)": {
+   "price": "2.29",
+   "cal": "20 cal",
+   "cat": "Jumbo Kosher Dill Jimmy Pickles"
+  },
+  "Pickle (Quartered)": {
+   "price": "2.29",
+   "cal": "20 cal",
+   "cat": "Jumbo Kosher Dill Jimmy Pickles"
+  },
+  "Cucumbers (Sliced)": {
+   "price": "0.80",
+   "cal": "10 cal",
+   "cat": "Sliced Cucumbers"
+  },
+  "French Bread": {
+   "price": "2.99",
+   "cal": "710 cal",
+   "cat": "Fresh Baked Bread"
+  },
+  "Avocado Spread (Side Portion)": {
+   "price": "2.19",
+   "cal": "70 cal ea",
+   "cat": "Side of Avocado Spread"
+  },
+  "Kickin' Ranch (Small)": {
+   "price": "0.89",
+   "cal": "150 cal ea",
+   "cat": "Ranch"
+  },
+  "Kickin' Ranch (Large)": {
+   "price": "3.19",
+   "cal": "200 cal",
+   "cat": "Ranch"
+  },
+  "Homestyle Ranch (Small)": {
+   "price": "0.89",
+   "cal": "150 cal ea",
+   "cat": "Ranch"
+  },
+  "Homestyle Ranch (Large)": {
+   "price": "3.19",
+   "cal": "200 cal ea",
+   "cat": "Ranch"
+  }
+ },
+ "drinks": {
+  "House-Made Classic Lemonade": {
+   "price": "2.79",
+   "cal": "390 cal",
+   "variant": "Regular Classic Lemonade"
+  },
+  "House-Made Strawberry Lemonade": {
+   "price": "2.79",
+   "cal": "420 cal",
+   "variant": "Regular Strawberry Lemonade"
+  },
+  "Bottled Water": {
+   "price": "2.49",
+   "cal": "0 cal"
+  },
+  "Coke": {
+   "price": "3.19",
+   "cal": "240 cal",
+   "variant": "20oz Bottle Coke"
+  },
+  "Diet Coke": {
+   "price": "3.19",
+   "cal": "0 cal",
+   "variant": "20oz Bottle Diet Coke"
+  },
+  "Dr Pepper": {
+   "price": "2.79",
+   "cal": "280 cal",
+   "variant": "Regular Fountain Dr Pepper"
+  },
+  "Sprite": {
+   "price": "3.19",
+   "cal": "240 cal",
+   "variant": "20oz Bottle Sprite"
+  },
+  "Iced Tea - Unsweet": {
+   "price": "3.19",
+   "cal": "0 cal",
+   "variant": "Large Fountain"
+  },
+  "Iced Tea - Sweet": {
+   "price": "3.19",
+   "cal": "370 cal",
+   "variant": "Large Fountain"
+  },
+  "Cherry Coke": {
+   "price": "3.19",
+   "cal": "400 cal",
+   "variant": "Large Fountain"
+  },
+  "Coke Zero": {
+   "price": "3.19",
+   "cal": "0 cal",
+   "variant": "Large Fountain"
+  },
+  "Root Beer": {
+   "price": "3.19",
+   "cal": "420 cal",
+   "variant": "Large Fountain"
+  },
+  "Powerade - Mountain Blast": {
+   "price": "3.19",
+   "cal": "220 cal",
+   "variant": "Large Fountain"
+  }
+ },
+ "desserts": {
+  "Griswold Family Chaos Cookie": {
+   "price": "2.49",
+   "cal": "400 cal",
+   "cat": "Limited Time"
+  },
+  "PB&J Cookie": {
+   "price": "2.49",
+   "cal": "330 cal",
+   "cat": "Limited Time"
+  },
+  "Chocolate Chip Cookie": {
+   "price": "2.49",
+   "cal": "410 cal",
+   "cat": "Cookies"
+  },
+  "Oatmeal Raisin Cookie": {
+   "price": "2.49",
+   "cal": "370 cal",
+   "cat": "Cookies"
+  },
+  "Fudge Chocolate Brownie": {
+   "price": "2.49",
+   "cal": "350 cal",
+   "cat": "Brownies"
+  }
+ }
+}

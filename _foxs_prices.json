@@ -1,0 +1,105 @@
+{
+  "brand": "foxs-pizza-den",
+  "name": "Fox's Pizza Den",
+  "note": "First-hand store menu-board prices, transcribed Dec 17 2026 from a Google review photo (LeAnne, ~1 year old). Markup: standard x1.20 (Jacobus Dec 17 rule). Label prices as estimates (photo ~1 year old).",
+  "markup": 1.20,
+  "cats": [
+    {"cat": "Breads & Sides", "items": [
+      {"name": "Breadsticks (16 pc, marinara)", "price": 3.99},
+      {"name": "Cheesy Breadsticks (16 pc)", "price": 10.99},
+      {"name": "Pepperoni Sticks", "price": 11.99},
+      {"name": "Pickle Sticks (16 pc, ranch)", "price": 11.99}
+    ]},
+    {"cat": "Fried Appetizers", "items": [
+      {"name": "Wedge Fries (8 oz)", "price": 9.99},
+      {"name": "Extra Sauce Cup", "price": 1.49},
+      {"name": "Mozzarella Sticks (15)", "price": 9.99},
+      {"name": "Macaroni & Cheese Bites (8)", "price": 9.99},
+      {"name": "Chicken Tenders (4)", "price": 9.99},
+      {"name": "Chicken Tenders & Fries (4)", "price": 11.99}
+    ]},
+    {"cat": "Wings", "items": [
+      {"name": "Traditional Wings (8)", "price": 13.99},
+      {"name": "Boneless Wings (1/2 lb)", "price": 11.99}
+    ]},
+    {"cat": "Gourmet Fries", "items": [
+      {"name": "Bacon Cheddar Fries", "price": 9.99},
+      {"name": "Loaded Fries", "price": 10.99},
+      {"name": "Buffalo Fries", "price": 7.99},
+      {"name": "Garlic Parm Fries", "price": 7.99},
+      {"name": "Pizza Fries", "price": 9.99}
+    ]},
+    {"cat": "Sweet Things", "items": [
+      {"name": "Cookie Pizza (8-cut)", "price": 9.99},
+      {"name": "Candy Cookie Pizza (8-cut)", "price": 9.99},
+      {"name": "Brownie Pizza (8-cut)", "price": 9.99},
+      {"name": "Confetti Cookie Pizza (8-cut)", "price": 9.99},
+      {"name": "Cinnamon Sticks (16 pc)", "price": 9.99}
+    ]},
+    {"cat": "Fresh Salads", "items": [
+      {"name": "Tossed Salad", "price": 9.99},
+      {"name": "Chef Salad", "price": 13.99},
+      {"name": "Steak Salad", "price": 14.99},
+      {"name": "Chicken Salad", "price": 13.99},
+      {"name": "Extra Dressing", "price": 0.99}
+    ]},
+    {"cat": "Stromboli", "items": [
+      {"name": "Stromboli Small 9in", "price": 11.99},
+      {"name": "Stromboli Medium 12in", "price": 15.99},
+      {"name": "Stromboli Large 14in", "price": 19.99},
+      {"note": "varieties: Deluxe (pepperoni, sausage, mushrooms, green peppers, onions), Steak, Italian (ham, salami, pepperoni & onions), Custom (any 5 toppings)"}
+    ]},
+    {"cat": "Build Your Own Pizza", "items": [
+      {"name": "Build Your Own Small 9in (4 slices)", "price": 8.99, "toppings": 0.99},
+      {"name": "Build Your Own Medium 12in (8 slices)", "price": 11.99, "toppings": 1.79},
+      {"name": "Build Your Own Large 14in (10 slices)", "price": 13.99, "toppings": 1.99},
+      {"name": "Big Daddy 12x24in (21 slices)", "price": 21.99, "toppings": 2.99},
+      {"note": "cauliflower crust +3.00 upcharge; *grilled chicken and *seasoned steak count as double toppings"}
+    ]},
+    {"cat": "Gourmet Pizza", "items": [
+      {"name": "Deluxe Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Meat Supreme Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Hawaiian Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Bacon Double Cheeseburger Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Steak Rancher Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Pepperoni Plus Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Buffalo Chicken Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "BBQ Chicken Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Chicken Rancher Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Sweet Chili Garlic Chicken Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Veggie Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Pickle Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Bacon Dill Pickle Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}},
+      {"name": "Philly Cheese Steak Pizza", "sizes": {"small": 12.99, "medium": 17.99, "large": 21.99, "big daddy": 32.99}}
+    ]},
+    {"cat": "Oven Baked Sandwiches", "items": [
+      {"name": "Steak Hoagie 9in", "price": 13.99},
+      {"name": "Buffalo Chicken Hoagie 9in", "price": 13.99},
+      {"name": "Italian Hoagie 9in", "price": 13.99},
+      {"name": "Veggie Hoagie 9in", "price": 13.99},
+      {"name": "Turkey Hoagie 9in", "price": 13.99},
+      {"name": "Pizza-Roni Hoagie 9in", "price": 13.99},
+      {"name": "Turkey Bacon & Cheddar Hoagie 9in", "price": 13.99},
+      {"name": "Ham Hoagie 9in", "price": 13.99},
+      {"name": "Club Hoagie 9in", "price": 13.99},
+      {"name": "BLT Hoagie 9in", "price": 13.99},
+      {"name": "Chicken Hoagie 9in", "price": 13.99},
+      {"name": "Steak Wedgie 9in", "price": 12.99},
+      {"name": "Buffalo Chicken Wedgie 9in", "price": 12.99},
+      {"name": "Italian Wedgie 9in", "price": 12.99},
+      {"name": "Veggie Wedgie 9in", "price": 12.99},
+      {"name": "Turkey Wedgie 9in", "price": 12.99},
+      {"name": "Pizza-Roni Wedgie 9in", "price": 12.99},
+      {"name": "Turkey Bacon & Cheddar Wedgie 9in", "price": 12.99},
+      {"name": "Ham Wedgie 9in", "price": 12.99},
+      {"name": "Club Wedgie 9in", "price": 12.99},
+      {"name": "BLT Wedgie 9in", "price": 12.99},
+      {"name": "Chicken Wedgie 9in", "price": 12.99},
+      {"note": "Wedgie = pizza-dough pocket version of the hoagie, same fillings"}
+    ]},
+    {"cat": "Drinks", "items": [
+      {"name": "Pepsi Product 20 oz", "price": 2.49},
+      {"name": "2 Liter Pepsi Product", "price": 3.69}
+    ]}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "7470 Rangewood Dr, Colorado Springs, CO": {
+  "rest_geo": [
+   38.939187,
+   -104.7566511
+  ],
+  "cands": {
+   "Rangewood Dr & Randall Dr, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Rangewood Dr & Woodmen Rd, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Rangewood Dr & Mira Linda Point, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Rangewood Dr & Woodmen Trail, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ },
+ "3253 Centennial Blvd, Colorado Springs, CO": {
+  "rest_geo": [
+   38.8887534,
+   -104.8476911
+  ],
+  "cands": {
+   "Centennial Blvd & Fillmore St, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Centennial Blvd & Garden of the Gods Rd, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ },
+ "2839 E Fountain Blvd, Colorado Springs, CO": {
+  "rest_geo": [
+   38.8159831,
+   -104.7796156
+  ],
+  "cands": {
+   "E Fountain Blvd & S Circle Dr, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "E Fountain Blvd & Capulin Dr, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "E Fountain Blvd & Verde Dr, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "E Fountain Blvd & Martin Luther King Jr Bypass, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ },
+ "3815 E Pikes Peak Ave, Colorado Springs, CO": {
+  "rest_geo": [
+   38.8313296,
+   -104.7567228
+  ],
+  "cands": {
+   "E Pikes Peak Ave & Academy Blvd, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "E Pikes Peak Ave & Ruskin Dr, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ },
+ "3450 Austin Bluffs Pkwy, Colorado Springs, CO": {
+  "rest_geo": [
+   38.8911047,
+   -104.763567
+  ],
+  "cands": {
+   "Austin Bluffs Pkwy & N Nevada Ave, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Austin Bluffs Pkwy & Barnes Rd, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   },
+   "Austin Bluffs Pkwy & Templeton Gap Rd, Colorado Springs, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ },
+ "6666 Camden Blvd, Fountain, CO": {
+  "rest_geo": [
+   38.7441694,
+   -104.7388049
+  ],
+  "cands": {
+   "Camden Blvd & Center Valley Dr, Fountain, CO": {
+    "geo": null,
+    "dist_m": null
+   }
+  }
+ }
+}

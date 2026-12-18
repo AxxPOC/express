@@ -1,0 +1,537 @@
+{
+ "brand": "popeyes",
+ "note": "Pricing method (verified Dec 17 6:38 PM MST): open picker URL in browser session c3c62115-03ad-4fc2-8b76-9589db48eb4f (store 2604 = 2839 E Fountain Blvd, pickup). Dialog opens on Regular Combo default. Click 'A La Carte' chip -> base price; 'Regular Combo' default price shown on open; click 'Large Combo' chip -> large price. 3 browser calls per item.",
+ "prices_verified": {
+  "Classic Chicken Sandwich": {
+   "alacarte": 5.79,
+   "regular_combo": 10.09,
+   "large_combo": 12.69,
+   "picker": "a99dfd5a-01ce-478c-a265-0105a0afece2"
+  }
+ },
+ "locations": [
+  {
+   "name": "Popeyes (Rangewood Dr)",
+   "street": "7470 Rangewood Dr",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zip": "80920",
+   "phone": "+1 719-419-6661",
+   "lat": 38.939567,
+   "lng": -104.7569334,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "241081",
+   "slug": "TBD-crossstreets"
+  },
+  {
+   "name": "Popeyes (Centennial Blvd)",
+   "street": "3253 Centennial Blvd",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zip": "80907",
+   "phone": "+1 719-301-5188",
+   "lat": 38.877967,
+   "lng": -104.846146,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "242474",
+   "slug": "TBD-crossstreets"
+  },
+  {
+   "name": "Popeyes (E Fountain Blvd)",
+   "street": "2839 E Fountain Blvd",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zip": "80910",
+   "phone": "+1 719-577-4004",
+   "lat": 38.8159934,
+   "lng": -104.7795984,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "82037",
+   "slug": "TBD-crossstreets"
+  },
+  {
+   "name": "Popeyes (E Pikes Peak Ave)",
+   "street": "3815 E Pikes Peak Ave",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zip": "80909",
+   "phone": "+1 719-591-2114",
+   "lat": 38.8313353,
+   "lng": -104.7567297,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "81891",
+   "slug": "TBD-crossstreets"
+  },
+  {
+   "name": "Popeyes (Austin Bluffs Pkwy)",
+   "street": "3450 Austin Bluffs Pkwy",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "zip": "80918",
+   "phone": "+1 719-598-8774",
+   "lat": 38.8910844,
+   "lng": -104.763539,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "81961",
+   "slug": "TBD-crossstreets"
+  },
+  {
+   "name": "Popeyes (Camden Blvd)",
+   "street": "6666 Camden Blvd",
+   "city": "Fountain",
+   "state": "CO",
+   "zip": "80817",
+   "phone": "+1 719-392-2255",
+   "lat": 38.7448789,
+   "lng": -104.739039,
+   "hours": "9:00 AM-1:00 AM daily",
+   "store": "83330",
+   "slug": "TBD-crossstreets"
+  }
+ ],
+ "sections": {
+  "limited_time": [
+   {
+    "name": "$20 Family Style Meal Deal",
+    "type": "picker",
+    "id": "95417b7e-5937-441d-a66f-8cf8d7699bfc"
+   },
+   {
+    "name": "Cajun Dip Sandwich",
+    "type": "combo",
+    "id": "03fbfc0c-1d3f-42bd-9d85-f4f0d830771f"
+   },
+   {
+    "name": "Family Cajun Gravy",
+    "type": "item",
+    "id": "item_112687"
+   },
+   {
+    "name": "Apple Crisp Cup",
+    "type": "picker",
+    "id": "d31339a7-9f3f-4660-bee0-d05381280e13"
+   },
+   {
+    "name": "Honey Chicken Biscuit",
+    "type": "picker",
+    "id": "465530f4-3cef-4789-a16f-1522f716e832"
+   },
+   {
+    "name": "Chicken Wrap",
+    "type": "picker",
+    "id": "0980c43a-57da-4fc7-a31b-302c23e4bb44"
+   }
+  ],
+  "sandwiches": [
+   {
+    "name": "Honey Chicken Biscuit",
+    "type": "picker",
+    "id": "465530f4-3cef-4789-a16f-1522f716e832"
+   },
+   {
+    "name": "Bacon and Cheese Honey Chicken Biscuit",
+    "type": "picker",
+    "id": "4c708ef0-a467-44e7-b6ac-44e361602b90"
+   },
+   {
+    "name": "Classic Chicken Sandwich",
+    "type": "picker",
+    "id": "a99dfd5a-01ce-478c-a265-0105a0afece2",
+    "done": true
+   },
+   {
+    "name": "Spicy Chicken Sandwich",
+    "type": "picker",
+    "id": "29f9170b-dfab-43b9-8a4e-75cc013cafdd"
+   },
+   {
+    "name": "Honey BBQ Chicken Sandwich",
+    "type": "picker",
+    "id": "b8de8219-d6e5-4ca6-9e1b-64e09d457cb3"
+   },
+   {
+    "name": "Bacon & Cheese Chicken Sandwich",
+    "type": "picker",
+    "id": "07331596-b193-4153-bd92-55c2575d1cf1"
+   }
+  ],
+  "bundle": [
+   {
+    "name": "Build Your Own Bundle",
+    "type": "bundle",
+    "id": "642b26dd-da15-4563-9329-d50367b729e4"
+   }
+  ],
+  "signature_chicken": [
+   {
+    "name": "2Pc Signature Chicken",
+    "type": "picker",
+    "id": "wj2w0FoXE9hSLDHRjfZqaA"
+   },
+   {
+    "name": "3Pc Signature Chicken",
+    "type": "picker",
+    "id": "e8bcd296-007a-4d64-8aab-6057d61f0c4d"
+   },
+   {
+    "name": "4Pc Signature Chicken",
+    "type": "picker",
+    "id": "77a80bfa-3436-42a7-bb35-5865d6d9072d"
+   },
+   {
+    "name": "8Pc Signature Chicken",
+    "type": "picker",
+    "id": "3c501106-bcdf-476e-98af-36603725d273"
+   },
+   {
+    "name": "12Pc Signature Chicken",
+    "type": "picker",
+    "id": "1d0d8b9b-1891-47fb-92af-80f6ef658045"
+   },
+   {
+    "name": "16Pc Signature Chicken",
+    "type": "picker",
+    "id": "61ea89d5-f9ad-4337-9091-ed696dea110a"
+   }
+  ],
+  "tenders": [
+   {
+    "name": "3Pc Tenders",
+    "type": "picker",
+    "id": "xdgrygmaqSf78Pjdh6UrTF"
+   },
+   {
+    "name": "5Pc Tenders",
+    "type": "picker",
+    "id": "UQZcjlaeN0Wz5PmvhbZcvj"
+   },
+   {
+    "name": "8Pc Tenders",
+    "type": "picker",
+    "id": "9b49639c-9777-4ee7-8a62-4bdf504c8cdc"
+   },
+   {
+    "name": "12Pc Tenders",
+    "type": "picker",
+    "id": "1c3b7ee8-72e6-44d0-b5a4-6e125d03627e"
+   },
+   {
+    "name": "16Pc Tenders",
+    "type": "picker",
+    "id": "eb060f7a-b90d-422d-90e6-93e6bb8e4932"
+   }
+  ],
+  "wraps": [
+   {
+    "name": "Chicken Wrap",
+    "type": "picker",
+    "id": "0980c43a-57da-4fc7-a31b-302c23e4bb44"
+   },
+   {
+    "name": "Wraps Bundle",
+    "type": "combo",
+    "id": "3036ed06-469c-4b82-85bb-20d44f06eb98"
+   }
+  ],
+  "seafood": [
+   {
+    "name": "8Pc Butterfly Shrimp Meal",
+    "type": "picker",
+    "id": "0625d327-777c-4a2f-a1bf-1f1ed1cd219a"
+   },
+   {
+    "name": "4Pc Butterfly Shrimp & 2Pc Tenders",
+    "type": "picker",
+    "id": "e6a0ed02-e134-424a-bca5-a103f8835ce3"
+   }
+  ],
+  "family_meals": [
+   {
+    "name": "8Pc Family Meal",
+    "type": "picker",
+    "id": "c53a902b-3529-45b5-944e-9593e2388d64"
+   },
+   {
+    "name": "12Pc Family Meal",
+    "type": "picker",
+    "id": "541590c5-0134-4ab2-920a-34a39b6a688d"
+   },
+   {
+    "name": "16Pc Family Meal",
+    "type": "picker",
+    "id": "aa3abe45-5a65-4cf8-bf71-1882727f78e4"
+   },
+   {
+    "name": "$20 Family Style Meal Deal",
+    "type": "picker",
+    "id": "95417b7e-5937-441d-a66f-8cf8d7699bfc"
+   }
+  ],
+  "sides_sweets": [
+   {
+    "name": "Cajun Gravy",
+    "type": "picker",
+    "id": "0949eddb-2cb0-40c2-8777-c1011f97bb77"
+   },
+   {
+    "name": "Apple Crisp Cup",
+    "type": "picker",
+    "id": "d31339a7-9f3f-4660-bee0-d05381280e13"
+   },
+   {
+    "name": "Buttermilk Biscuit",
+    "type": "picker",
+    "id": "35e412ae-7ef3-43c4-83aa-d9b8c5c0cf41"
+   },
+   {
+    "name": "Cajun Rice",
+    "type": "picker",
+    "id": "8777fcc3-061e-4ed7-8b4a-b477766e7391"
+   },
+   {
+    "name": "Homestyle Mac & Cheese",
+    "type": "picker",
+    "id": "eb9293e0-ca1d-4a04-a7d6-d0a36d6080ca"
+   },
+   {
+    "name": "Cajun Fries",
+    "type": "picker",
+    "id": "aeda19fb-992d-4fa8-96cd-b2c42bd8c9d0"
+   },
+   {
+    "name": "Mashed Potatoes with Cajun Gravy",
+    "type": "picker",
+    "id": "18c6727b-ad92-46b8-a09b-f5c798cb4e8b"
+   },
+   {
+    "name": "Red Beans & Rice",
+    "type": "picker",
+    "id": "e854ee55-19ad-4498-b604-e824a0661d50"
+   },
+   {
+    "name": "Coleslaw",
+    "type": "picker",
+    "id": "feef6535-60e0-4443-8570-1c6e22b2da4c"
+   },
+   {
+    "name": "Jalapeno Pepper",
+    "type": "picker",
+    "id": "c5b900f4-19e3-4b43-8f5f-fea0b32053ae"
+   },
+   {
+    "name": "Cinnamon Apple Pie",
+    "type": "picker",
+    "id": "ffd2d2c3-d1f1-4ac3-acab-680171caed1c"
+   },
+   {
+    "name": "Strawberry Cream Cheese Pie",
+    "type": "picker",
+    "id": "68a57a15-b30d-4f18-8e92-325636625aa8"
+   }
+  ],
+  "faves_5": [
+   {
+    "name": "Honey Chicken Biscuit",
+    "type": "item",
+    "id": "item_103953"
+   },
+   {
+    "name": "3Pc Tenders",
+    "type": "picker",
+    "id": "71024368-792e-4a12-bd4b-48654e78d3c1"
+   },
+   {
+    "name": "2Pc Signature Chicken & Biscuit",
+    "type": "picker",
+    "id": "d4df6d96-100e-4ab8-8ae3-c4ee606b0079"
+   },
+   {
+    "name": "2 Regular Sides",
+    "type": "combo",
+    "id": "44ca1ae5-acb0-4783-80d1-be148537aaaf"
+   }
+  ],
+  "drinks": [
+   {
+    "name": "Cane Sweet Tea",
+    "type": "picker",
+    "id": "wRSrCK1onXPa6RlaoSksrg"
+   },
+   {
+    "name": "Unsweet Tea",
+    "type": "picker",
+    "id": "wRSrCK1onXPa6RlaoSlPra"
+   },
+   {
+    "name": "Cane Sweet Lemonade",
+    "type": "picker",
+    "id": "32a0cbd9-c08c-453b-b3b4-227a350cde93"
+   },
+   {
+    "name": "Mango Cane Sweet Lemonade",
+    "type": "picker",
+    "id": "1e892bae-55e4-4b85-8dab-8cd1dc7593c5"
+   },
+   {
+    "name": "Strawberry Cane Sweet Lemonade",
+    "type": "picker",
+    "id": "91de17ce-76e7-4604-ac37-ae296392276d"
+   },
+   {
+    "name": "Strawberry Cane Sweet Tea",
+    "type": "picker",
+    "id": "cd214df5-9e2a-4b94-b085-7e82de4efa71"
+   },
+   {
+    "name": "Mango Cane Sweet Tea",
+    "type": "picker",
+    "id": "ce742313-0217-48a5-87b8-61c589ab69b3"
+   },
+   {
+    "name": "Small Fountain Drink",
+    "type": "picker",
+    "id": "39b5b915-31aa-4185-8080-8d586607aded"
+   },
+   {
+    "name": "Regular Fountain Drink",
+    "type": "picker",
+    "id": "296fb26f-0fa5-44bf-8023-0b22fce214e0"
+   },
+   {
+    "name": "Large Fountain Drink",
+    "type": "picker",
+    "id": "78925aea-6db9-4bd9-8a87-4c7d67e57b17"
+   },
+   {
+    "name": "Bottled Water",
+    "type": "item",
+    "id": "item_40842"
+   },
+   {
+    "name": "Cane Sweet Iced Tea",
+    "type": "picker",
+    "id": "38b1aef6-484e-4fa4-bc20-8c2eaf955985"
+   },
+   {
+    "name": "Cane Unsweetened Iced Tea",
+    "type": "picker",
+    "id": "a3e276b0-5ad3-4c8b-b096-79a920cb9e32"
+   },
+   {
+    "name": "Hawaiian Punch",
+    "type": "picker",
+    "id": "88b816ac-9a84-4721-aa0a-c736e6e87f7d"
+   },
+   {
+    "name": "Minute Maid Lemonade",
+    "type": "picker",
+    "id": "badffb1e-632b-49b7-8acb-03fc0f3d24ef"
+   }
+  ],
+  "kids_meals": [
+   {
+    "name": "Mac & Cheese Kids Meal",
+    "type": "combo",
+    "id": "d3f44427-0a84-4af5-8f51-2a446d286898"
+   },
+   {
+    "name": "1Pc Leg Kid's Meal",
+    "type": "combo",
+    "id": "75a0b491-47fa-421b-8748-3e62852bcb23"
+   },
+   {
+    "name": "1Pc Tender Kid's Meal",
+    "type": "combo",
+    "id": "52c09896-1894-4fd5-8771-f200d07400e1"
+   }
+  ],
+  "sauces": [
+   {
+    "name": "BoldBQ Sauce",
+    "type": "item",
+    "id": "item_41001"
+   },
+   {
+    "name": "Buttermilk Ranch Sauce",
+    "type": "item",
+    "id": "item_41003"
+   },
+   {
+    "name": "Blackened Ranch Sauce",
+    "type": "item",
+    "id": "item_41000"
+   },
+   {
+    "name": "Sweet Heat Sauce",
+    "type": "item",
+    "id": "item_41015"
+   },
+   {
+    "name": "Mardi Gras Mustard",
+    "type": "item",
+    "id": "item_41011"
+   },
+   {
+    "name": "Wild Honey Mustard",
+    "type": "item",
+    "id": "item_40440"
+   },
+   {
+    "name": "Bayou Buffalo Sauce",
+    "type": "item",
+    "id": "item_40999"
+   },
+   {
+    "name": "Tartar Sauce",
+    "type": "item",
+    "id": "item_41016"
+   },
+   {
+    "name": "Cocktail Sauce",
+    "type": "item",
+    "id": "item_41005"
+   },
+   {
+    "name": "Regular Cajun Gravy",
+    "type": "item",
+    "id": "item_90748"
+   },
+   {
+    "name": "Honey BBQ Wing Sauce",
+    "type": "item",
+    "id": "item_70370"
+   },
+   {
+    "name": "Sweet 'N Spicy Wing Sauce",
+    "type": "item",
+    "id": "item_71510"
+   }
+  ]
+ },
+ "side_options_seen": [
+  "Regular Cajun Fries",
+  "6 Jalapeno Peppers",
+  "Strawberry Cream Cheese Pie",
+  "Regular Red Beans & Rice",
+  "Regular Mashed Potatoes with Cajun Gravy",
+  "Regular Coleslaw",
+  "Regular Homestyle Mac & Cheese",
+  "Regular Cajun Rice"
+ ],
+ "drink_options_seen": [
+  "Coca-Cola",
+  "Sprite",
+  "Sweet Tea",
+  "Dr Pepper",
+  "Fanta Strawberry",
+  "Minute Maid Lemonade",
+  "Diet Coke",
+  "Bottled Water"
+ ],
+ "todo": [
+  "price remaining items (3 browser calls each: open picker -> click A La Carte -> click Large Combo)",
+  "cross-street slugs for 6 locations (Overpass failed; use streetview/geocode verification)",
+  "build menu-popeyes.json at 20% markup (selling = store x 1.20, round cents; modifiers same rule)",
+  "locations.json + popeyes-locations.html + popeyes.svg + index.html + commit/push + verify + text Jacobus"
+ ]
+}

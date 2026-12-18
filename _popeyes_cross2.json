@@ -1,0 +1,86 @@
+[
+ {
+  "street": "7470 Rangewood Dr",
+  "own": [
+   "Rangewood Drive"
+  ],
+  "cross": [
+   "East Woodmen Road",
+   "Mira Linda Point",
+   "Randall Drive",
+   "Woodmen Trail"
+  ],
+  "allroads": [
+   "Brisbane Drive",
+   "East Woodmen Road",
+   "Hartsel Drive",
+   "Mira Linda Point",
+   "Randall Drive",
+   "Rangewood Drive",
+   "Woodmen Trail"
+  ]
+ },
+ {
+  "street": "3253 Centennial Blvd",
+  "own": [
+   "Centennial Boulevard"
+  ],
+  "cross": [
+   "West Fillmore Street"
+  ],
+  "allroads": [
+   "Brantley Heights",
+   "Bronson Heights",
+   "Bryson Heights",
+   "Centennial Boulevard",
+   "West Fillmore Street"
+  ]
+ },
+ {
+  "street": "2839 E Fountain Blvd",
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ {
+  "street": "3815 E Pikes Peak Ave",
+  "own": [
+   "East Pikes Peak Avenue"
+  ],
+  "cross": [
+   "North Academy Boulevard",
+   "Ruskin Drive",
+   "South Academy Boulevard"
+  ],
+  "allroads": [
+   "Browning Avenue",
+   "East Pikes Peak Avenue",
+   "North Academy Boulevard",
+   "Ruskin Drive",
+   "South Academy Boulevard",
+   "Tennyson Avenue"
+  ]
+ },
+ {
+  "street": "3450 Austin Bluffs Pkwy",
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ {
+  "street": "6666 Camden Blvd",
+  "own": [
+   "Camden Boulevard"
+  ],
+  "cross": [
+   "Center Valley Drive"
+  ],
+  "allroads": [
+   "Camden Boulevard",
+   "Center Valley Drive",
+   "Crawford Avenue",
+   "Highway 85",
+   "Lovitt Lane",
+   "Provincial Drive",
+   "Security Boulevard",
+   "Southmoor Drive",
+   "Tewa Drive"
+  ]
+ }
+]

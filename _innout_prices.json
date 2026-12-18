@@ -1,0 +1,90 @@
+{
+  "brand": "in-n-out",
+  "source": "Jacobus-provided IMG_0100.png \u2014 Google Maps review photo by 'Anthony', dated ~8 months before Dec 17 2026 (approx spring 2026), an In-N-Out indoor menu board",
+  "captured_at": "2026-12-17 21:39 MST",
+  "confidence": "photo transcription; prices ~8 months old \u2014 treat as estimates, true-up against Jacobus's own fresh drive-thru board photo when he sends one",
+  "items": [
+    {
+      "name": "Double-Double",
+      "price": 6.05,
+      "note": "two patties, two slices cheese, 610 cal"
+    },
+    {
+      "name": "Cheeseburger",
+      "price": 4.15,
+      "note": "430 cal"
+    },
+    {
+      "name": "Hamburger",
+      "price": 3.6,
+      "note": "360 cal"
+    },
+    {
+      "name": "French Fries",
+      "price": 2.25,
+      "note": "320 cal"
+    }
+  ],
+  "combos_in_store_only": [
+    {
+      "name": "Double-Double Combo (fries + medium drink)",
+      "price": 10.6,
+      "note": "board marks +tax"
+    },
+    {
+      "name": "Cheeseburger Combo (fries + medium drink)",
+      "price": 8.7,
+      "note": "board marks +tax"
+    },
+    {
+      "name": "Hamburger Combo (fries + medium drink)",
+      "price": 8.15,
+      "note": "board marks +tax"
+    }
+  ],
+  "beverages": {
+    "drinks": [
+      "coke",
+      "cherry coke",
+      "diet coke",
+      "seven up",
+      "dr pepper",
+      "root beer",
+      "iced tea",
+      "pink lemonade",
+      "lite pink lemonade"
+    ],
+    "sizes": {
+      "sm": 2.15,
+      "med": 2.3,
+      "lg": 2.5,
+      "x-lg": 2.7
+    }
+  },
+  "other": [
+    {
+      "name": "Shake",
+      "price": 3.1,
+      "note": "chocolate / vanilla / strawberry, 600 cal"
+    },
+    {
+      "name": "Milk",
+      "price": 1.25
+    },
+    {
+      "name": "Hot Cocoa",
+      "price": 2.3
+    },
+    {
+      "name": "Coffee",
+      "price": 1.65
+    }
+  ],
+  "not_on_board": [
+    "add-patty / add-cheese modifier prices (not shown \u2014 do not fabricate)",
+    "secret-menu builds (3x3, 4x4, grilled cheese, animal style) price as mods, unknown",
+    "no breakfast menu exists (In-N-Out serves lunch/dinner only)"
+  ],
+  "markup": "selling = board price x 1.22 (Jacobus Dec 17: standard 20% + extra 2% because the board photo is ~8 months old and In-N-Out has no competing delivery option)",
+  "pricing_rule": "superseded-tier-sheet; Dec 17 structure: selling = store x 1.20 base, In-N-Out exception x 1.22"
+}

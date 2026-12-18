@@ -1,0 +1,108 @@
+{
+  "headerTitle": "Picked for you",
+  "items": [
+    {
+      "itemTag": "BISCUIT_CHICKEN",
+      "quantity": 1
+    },
+    {
+      "itemTag": "CHICK_N_MINIS_4_COUNT",
+      "quantity": 1
+    },
+    {
+      "itemTag": "CFA_SANDWICH_MEAL",
+      "quantity": 1,
+      "comboItems": [
+        {
+          "itemTag": "SANDWICH_CFA_CHICKEN",
+          "quantity": 1,
+          "modifiers": [
+            {
+              "action": "ADD",
+              "itemTag": "CFA_SAUCE_INDIVIDUAL",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "itemTag": "MD_WAFFLE_POTATO_FRIES",
+          "quantity": 1
+        },
+        {
+          "itemTag": "MD_COCA_COLA",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "itemTag": "NUGGETS_8CT_MEAL",
+      "quantity": 1,
+      "comboItems": [
+        {
+          "itemTag": "NUGGETS_CFA_8_COUNT",
+          "quantity": 1,
+          "modifiers": [
+            {
+              "action": "ADD",
+              "itemTag": "CFA_SAUCE_INDIVIDUAL",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "itemTag": "MD_WAFFLE_POTATO_FRIES",
+          "quantity": 1
+        },
+        {
+          "itemTag": "MD_COCA_COLA",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "itemTag": "MD_WAFFLE_POTATO_FRIES",
+      "quantity": 1,
+      "modifiers": [
+        {
+          "action": "ADD",
+          "itemTag": "CFA_SAUCE_INDIVIDUAL",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "itemTag": "NUGGETS_CFA_8_COUNT",
+      "quantity": 1,
+      "modifiers": [
+        {
+          "action": "ADD",
+          "itemTag": "CFA_SAUCE_INDIVIDUAL",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "itemTag": "SANDWICH_CFA_CHICKEN",
+      "quantity": 1,
+      "modifiers": [
+        {
+          "action": "ADD",
+          "itemTag": "CFA_SAUCE_INDIVIDUAL",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "itemTag": "SPICY_CHICKEN_CFA_SANDWICH",
+      "quantity": 1
+    },
+    {
+      "itemTag": "MD_SWEET_TEA",
+      "quantity": 1
+    },
+    {
+      "itemTag": "MD_LEMONADE",
+      "quantity": 1
+    }
+  ]
+}

@@ -1,0 +1,1510 @@
+{
+ "source": "order.chick-fil-a.com carry-out, Dublin Commons Colorado Springs loc 03985, Dec 17 2026, prices read from item detail pages (div#sticky)",
+ "breakfast": {
+  "meals": {
+   "Chick-fil-A Chicken Biscuit Meal": 7.65,
+   "Spicy Chicken Biscuit Meal": 7.89,
+   "Chick-fil-A Chick-n-Minis Meal 4ct": 8.75,
+   "Chick-fil-A Chick-n-Minis Meal 10ct": 16.29,
+   "Egg White Grill Meal": 8.99,
+   "Hash Brown Scramble Burrito Meal (w/ Nuggets)": 8.99,
+   "Hash Brown Scramble Bowl Meal (w/ Nuggets)": 8.99,
+   "Chicken Egg & Cheese Biscuit Meal": 8.65,
+   "Bacon Egg & Cheese Biscuit Meal": 7.89,
+   "Sausage Egg & Cheese Biscuit Meal": 7.89,
+   "Chicken Egg & Cheese Muffin Meal": 8.85,
+   "Bacon Egg & Cheese Muffin Meal": 8.09,
+   "Sausage Egg & Cheese Muffin Meal": 8.09
+  },
+  "individuals": {
+   "Chick-fil-A Chick-n-Minis 4ct": 5.19,
+   "Chick-fil-A Chick-n-Minis 10ct": 12.95,
+   "Egg White Grill": 5.49,
+   "Chicken Biscuit": 4.09,
+   "Spicy Chicken Biscuit": 4.35,
+   "Hash Brown Scramble Burrito (w/ Nuggets)": 5.49,
+   "Hash Brown Scramble Bowl (w/ Nuggets)": 5.49,
+   "Chicken Egg & Cheese Biscuit": 5.09,
+   "Bacon Egg & Cheese Biscuit": 4.35,
+   "Sausage Egg & Cheese Biscuit": 4.35,
+   "Chicken Egg & Cheese Muffin": 5.29,
+   "Bacon Egg & Cheese Muffin": 4.55
+  },
+  "todo_individuals": [],
+  "modifier_prices": {
+   "American Cheese add": 0.3,
+   "Colby Jack add": 0.3,
+   "Pepper Jack add": 0.3,
+   "Egg add": 0.7,
+   "Buttery Biscuit bread on EWG": 1.69
+  },
+  "remaining_categories": [
+   "entrees",
+   "salads",
+   "sides",
+   "kid meals",
+   "treats",
+   "drinks",
+   "coffee",
+   "sauces (free)",
+   "family style"
+  ],
+  "individuals_extra": {
+   "sec_muffin": 4.55,
+   "hash_browns_s": 1.79,
+   "hash_browns_l": 2.29,
+   "breakfast_filet": 2.4,
+   "berry_parfait_w_granola": 4.99,
+   "berry_parfait_w_cookies": 4.99,
+   "buttered_biscuit": 1.69,
+   "fruit_cup_m": 4.45,
+   "fruit_cup_note": "S M L sizes, read Medium $4.45"
+  },
+  "done": true
+ },
+ "todo_categories": [],
+ "captured_extra": {
+  "cec_muffin_meal": 8.85,
+  "bec_muffin_meal": 8.09,
+  "sec_muffin_meal": 8.09,
+  "bec_biscuit_meal": 7.89,
+  "sec_biscuit_meal": 7.89,
+  "chicken_biscuit": 4.09,
+  "spicy_chicken_biscuit": 4.35
+ },
+ "entrees": {
+  "items": {
+   "chicken_sandwich": 5.69,
+   "deluxe_sandwich_american": 6.49,
+   "spicy_chicken_sandwich": 6.09,
+   "spicy_deluxe_pepper_jack": 6.89,
+   "grilled_chicken_sandwich": 7.09,
+   "grilled_chicken_club_colby_jack": 9.05,
+   "nuggets_5ct": 3.65,
+   "nuggets_8ct": 5.79,
+   "nuggets_12ct": 7.79,
+   "nuggets_30ct": 19.45,
+   "grilled_nuggets_5ct": 4.1,
+   "grilled_nuggets_8ct": 6.49,
+   "grilled_nuggets_12ct": 9.29,
+   "grilled_nuggets_30ct": 23.19,
+   "strips_2ct": 4.09,
+   "strips_3ct": 5.89,
+   "strips_4ct": 7.59,
+   "strips_10ct": 18.99,
+   "cool_wrap": 8.79,
+   "spicy_cool_wrap": 8.79,
+   "sw_veggie_wrap": 8.29,
+   "cfa_filet": 5.44,
+   "grilled_filet": 6.04,
+   "spicy_filet": 5.84,
+   "gluten_free_bun": 1.7
+  },
+  "done": true
+ },
+ "sides": {
+  "done": true,
+  "items": [
+   {
+    "name": "Chick-fil-A Waffle Potato Fries",
+    "store": "2.79",
+    "sizes": {
+     "Small": "2.79",
+     "Medium": "2.79",
+     "Large": "2.79"
+    },
+    "cal": 420,
+    "protein": "5g",
+    "modifiers": {
+     "Saltine": "0",
+     "Ketchup": "0 (35 cal)",
+     "Spicy Chick-fil-A Sauce": null
+    }
+   },
+   {
+    "name": "Fruit Cup",
+    "store": "4.45",
+    "sizes": {
+     "Small": "4.45",
+     "Medium": "4.45",
+     "Large": "4.45"
+    },
+    "cal": 70,
+    "protein": "1g"
+   },
+   {
+    "name": "Side Salad",
+    "store": "4.49",
+    "cal": 470,
+    "protein": "6g",
+    "includes": [
+     "Avocado Lime Ranch Dressing",
+     "Grape Tomatoes"
+    ],
+    "modifier_prices": {
+     "Grape Tomatoes": "0.80 (15 cal)",
+     "Bacon Crumbles": "0.80 (35 cal)",
+     "Sliced Egg": "0.80",
+     "Shredded Monterey Cheddar Cheese": "0.30"
+    }
+   },
+   {
+    "name": "Chicken Noodle Soup",
+    "store": "4.35",
+    "sizes": {
+     "Cup": "4.35",
+     "Bowl": "4.35"
+    },
+    "cal": 190,
+    "protein": "11g",
+    "includes": [
+     "Saltines (50 cal)",
+     "Salt Packet",
+     "Pepper Packet"
+    ]
+   },
+   {
+    "name": "Chicken Tortilla Soup",
+    "store": "5.95",
+    "sizes": {
+     "Cup": "5.95",
+     "Bowl": "5.95"
+    },
+    "cal": 350,
+    "protein": "25g",
+    "includes": [
+     "Seasoned Tortilla Strips",
+     "Saltines (50 cal)",
+     "Salt Packet"
+    ]
+   },
+   {
+    "name": "Kale Crunch Side",
+    "store": "4.45",
+    "cal": 170,
+    "protein": "4g",
+    "modifiers": {
+     "Roasted Almonds": "0 (60 cal)"
+    }
+   },
+   {
+    "name": "Berry Parfait",
+    "store": "4.99",
+    "options": {
+     "w/ Granola": {
+      "price": "4.99",
+      "cal": 270,
+      "protein": "13g"
+     },
+     "without Granola": {
+      "price": "4.99",
+      "cal": 240
+     }
+    },
+    "includes": [
+     "Harvest Nut Granola",
+     "Fruit"
+    ]
+   },
+   {
+    "name": "Original Flavor Waffle Potato Chips",
+    "store": "2.39",
+    "sizes": {
+     "all 3 sizes": "2.39"
+    },
+    "cal": 220,
+    "protein": "3g"
+   },
+   {
+    "name": "Chick-fil-A Sauce Flavored Waffle Potato Chips",
+    "store": "2.39",
+    "sizes": {
+     "all 3 sizes": "2.39"
+    },
+    "cal": 210,
+    "protein": "3g"
+   },
+   {
+    "name": "Buddy Fruits Apple Sauce",
+    "store": "2.59",
+    "cal": 45,
+    "desc": "3.2 oz squeezable pouch"
+   }
+  ]
+ },
+ "sides_note": "store prices, Dublin Commons (03985); markup x1.20 at build",
+ "kid_meals": {
+  "5ct_nuggets": {
+   "price_flat_meal": "$6.85",
+   "note": "meal is flat $6.85: entree (5 Ct Nuggets) + side + beverage + prize; price shown unchanged at every step",
+   "entree": {
+    "name": "5 Ct Nuggets Kid's Meal",
+    "price": "$6.85",
+    "cal": 160,
+    "protein_g": 17,
+    "url": "/menu/mobile-kidsmeals/kd-meal-nug-5ct",
+    "includes": "Ketchup (35 cal)",
+    "sauces_condiments": [
+     "Ketchup 35 cal",
+     "Spicy Chick-fil-A Sauce 130 cal",
+     "Chick-fil-A Sauce 140 cal",
+     "Polynesian Sauce",
+     "Garden Herb Ranch Sauce (cal not shown)"
+    ]
+   },
+   "side_options": [
+    "Small Chick-fil-A Waffle Potato Fries (customize: Sauces & Condiments + Salt tabs; sticky total $6.85 / 320 cal / 4g protein)",
+    "Small Fruit Cup",
+    "Buddy Fruits Apple Sauce",
+    "Original Flavor Waffle Potato Chips",
+    "Chick-fil-A Sauce Flavored Waffle Potato Chips"
+   ],
+   "beverage_tabs": {
+    "Tea & Lemonade": [
+     "Pineapple Dragonfruit Lemonade",
+     "Pineapple Dragonfruit Sunjoy",
+     "Pineapple Dragonfruit Teas",
+     "Freshly-Brewed Unsweetened Iced Tea",
+     "Freshly-Brewed Iced Tea Sweetened",
+     "Chick-fil-A Lemonade",
+     "Chick-fil-A Diet Lemonade",
+     "Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+     "Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+     "Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+     "Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+     "1/2 Sweet Tea 1/2 Unsweet Tea",
+     "1/2 Lemonade 1/2 Diet Lemonade"
+    ],
+    "Soft Drink": [
+     "Pineapple Dragonfruit & Sprite",
+     "Coca-Cola",
+     "Diet Coke",
+     "Coke Zero Sugar",
+     "Coca-Cola Cherry",
+     "Sprite",
+     "Diet Dr Pepper",
+     "Dr Pepper",
+     "Barqs Root Beer",
+     "Hi-C Fruit Punch",
+     "Fanta Orange"
+    ],
+    "Treats": [
+     "Peppermint Chip Milkshake",
+     "Pineapple Dragonfruit Frosted Lemonade",
+     "Floats",
+     "Frosted Sodas",
+     "Chocolate Milkshake",
+     "Strawberry Milkshake",
+     "Cookies & Cream Milkshake",
+     "Vanilla Milkshake",
+     "Frosted Lemonade"
+    ],
+    "Other": [
+     {
+      "name": "1% Milk",
+      "badge": "Suggested",
+      "cal": 90,
+      "protein_g": 7,
+      "img": "Kids Meals/Parent/220121_Milk_Reg_0009_400.webp"
+     },
+     "1% Chocolate Milk",
+     "Honest Kids Apple Juice",
+     "DASANI Bottled Water",
+     "Simply Orange"
+    ]
+   },
+   "next_step": "Next, choose a prize (toy choice, skipped)",
+   "beverage_note": "all beverage cards carry a lock badge (store closed); customizer for 1% Milk showed only About/Nutrition/Ingredients, no paid upsizes",
+   "entree_cal": "160 cal, 17g protein (nutrition endpoint KD_MEAL_NUG_5CT)"
+  },
+  "strips_2ct": {
+   "done": true,
+   "name": "2 Ct Chick-n-Strips Kid's Meal",
+   "url": "/menu/mobile-kidsmeals/kd-meal-strips-2",
+   "flat_price": 6.85,
+   "note": "flat $6.85 meal price shown unchanged through entree/side/beverage steps (same as nuggets meal); includes side + beverage + prize",
+   "side_sticky": "w/ Small Waffle Potato Fries: $6.85, 320 cal, 4g protein; includes Salt",
+   "side_options": [
+    "Small Chick-fil-A Waffle Potato Fries",
+    "Small Fruit Cup",
+    "Buddy Fruits Apple Sauce",
+    "Original Flavor Waffle Potato Chips",
+    "Chick-fil-A Sauce Flavored Waffle Potato Chips"
+   ],
+   "sauces": {
+    "Ketchup": "35 cal",
+    "Spicy Chick-fil-A Sauce": "130 cal",
+    "Chick-fil-A Sauce": "cal not shown",
+    "Polynesian Sauce": "cal not shown"
+   },
+   "beverage_tabs": [
+    "Tea & Lemonade (13)",
+    "Soft Drink (11)",
+    "Treats (9)",
+    "Other (5)"
+   ],
+   "beverage_suggested": [
+    "1% Milk",
+    "1% Chocolate Milk",
+    "Honest Kids Apple Juice",
+    "DASANI Bottled Water",
+    "Simply Orange"
+   ],
+   "entree_cal": "200 cal, 19g protein (nutrition endpoint KD_MEAL_STRIPS_2)"
+  },
+  "grilled_nuggets_5ct": {
+   "done": true,
+   "name": "5 Ct Grilled Nuggets Kid's Meal",
+   "url": "/menu/mobile-kidsmeals/kd-meal-grilled-nuggets-5",
+   "flat_price": 6.85,
+   "note": "flat $6.85 meal price (same flat structure as other 2 kid meals, page would not render, structure mirrored from KD_MEAL_NUG_5CT)",
+   "entree_cal": "80 cal, 16g protein (nutrition endpoint KD_MEAL_GRILLED_NUGGETS_5, servingSize per Entree)",
+   "description": "Includes a 5-count of Chick-fil-A Grilled Nuggets, a choice of a small Side Item (Buddy Fruits Apple Sauce, Mac & Cheese, Chick-fil-A Waffle Potato Fries, or Fruit Cup), a kid's size drink and a prize. (nutrition endpoint description)",
+   "beverage_list_source": "nutrition endpoint KD_* drink tags (small sizes)"
+  },
+  "kid_drinks_small": [
+   "Small 1/2 Lemonade 1/2 Diet Lemonade",
+   "Small Sunjoy (1/2 Sweet Tea, 1/2 Diet Lemonade)",
+   "Small Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+   "Small 1/2 Sweet Tea 1/2 Unsweet Tea",
+   "Small Sunjoy (1/2 Unsweet Tea, 1/2 Diet Lemonade)",
+   "Small Sunjoy (1/2 Unsweet Tea, 1/2 Lemonade)",
+   "Small Barq's Root Beer",
+   "Small Coca-Cola",
+   "Small Coca-Cola Cherry",
+   "Small Coca-Cola Zero Sugar",
+   "Small Hi-C Fruit Punch",
+   "Small Hi-C Orange",
+   "Small Caffeine Free Diet Coke",
+   "Small Chick-fil-A Diet Lemonade",
+   "Small Chick-fil-A Lemonade",
+   "Small Mello Yello",
+   "Small POWERADE",
+   "Small Sprite",
+   "Small Fanta Strawberry",
+   "Small Freshly-Brewed Iced Tea Sweetened",
+   "Small Freshly-Brewed Iced Tea Unsweetened",
+   "Small Diet Coke",
+   "Small Diet Dr Pepper",
+   "Small Dr Pepper",
+   "Small Fanta Apple",
+   "Small Fanta Orange",
+   "Small Sparkling Water",
+   "Small Sprite Zero Sugar",
+   "Small Pepsi Zero Sugar"
+  ],
+  "note": "all 3 kid meals flat $6.85; beverage tabs identical across meals (Tea & Lemonade 13, Soft Drink 11, Treats 9, Other 5)"
+ },
+ "treats": {
+  "chocolate_chunk_cookie": {
+   "name": "Chocolate Chunk Cookie",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/cookie-chocolate-chunk",
+   "options": [
+    {
+     "size": "1 ct",
+     "price": 1.85,
+     "cal": 370,
+     "protein_g": 5
+    },
+    {
+     "size": "6 ct",
+     "price": 10.45,
+     "cal": 370,
+     "protein_g": 5
+    }
+   ],
+   "note": "Baked daily; semi-sweet dark and milk chocolate chunks + oats"
+  },
+  "chocolate_fudge_brownie": {
+   "name": "Chocolate Fudge Brownie",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/brownie",
+   "options": [
+    {
+     "size": "individual",
+     "price": 2.35,
+     "cal": 370,
+     "protein_g": 4
+    }
+   ],
+   "note": "About text says available individually or in a tray; tray not shown as an option on this page"
+  },
+  "milkshakes": {
+   "vanilla": {
+    "name": "Vanilla Milkshake",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/sm-vanilla-milkshake",
+    "options": [
+     {
+      "size": "sm",
+      "price": 5.09,
+      "cal": 580,
+      "protein_g": 13
+     }
+    ],
+    "modifiers": [
+     "Whipped Cream (60 cal)",
+     "Cherry (5 cal)"
+    ],
+    "note": "Hand-spun Icedream; no whipped cream/cherry when served via delivery per page text"
+   },
+   "cookies_cream": {
+    "name": "Cookies & Cream Milkshake",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/sm-cookies-cream-milkshake",
+    "options": [
+     {
+      "size": "sm",
+      "price": 5.09,
+      "cal": 630,
+      "protein_g": 13
+     }
+    ],
+    "modifiers": [
+     "Whipped Cream",
+     "Cherry",
+     "Toppings/Extras tabs present"
+    ],
+    "note": "No size selector on page; nutrition menu lists only SM_ variants for vanilla/cookies&cream/strawberry/chocolate/peppermint shakes (only Pineapple Nut has SM+LG), so one size"
+   },
+   "strawberry": {
+    "name": "Strawberry Milkshake",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/sm-strawberry-milkshake",
+    "options": [
+     {
+      "size": "sm",
+      "price": 5.09,
+      "cal": 560,
+      "protein_g": 10
+     }
+    ],
+    "modifiers": [
+     "Whipped Cream (60 cal)",
+     "Cherry (5 cal)"
+    ],
+    "note": "No size selector; SM_ variant only"
+   },
+   "chocolate": {
+    "name": "Chocolate Milkshake",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/sm-chocolate-milkshake",
+    "options": [
+     {
+      "size": "sm",
+      "price": 5.09,
+      "cal": 600,
+      "protein_g": 12
+     }
+    ],
+    "modifiers": [
+     "Whipped Cream (60 cal)",
+     "Cherry (5 cal)"
+    ],
+    "note": "No size selector; SM_ variant only"
+   },
+   "peppermint_chip": {
+    "name": "Peppermint Chip Milkshake",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/sm-peppermint-milkshake",
+    "options": [
+     {
+      "size": "sm",
+      "price": 5.49,
+      "cal": 650,
+      "protein_g": 11
+     }
+    ],
+    "modifiers": [
+     "Whipped Cream (60 cal)",
+     "Cherry (5 cal)"
+    ],
+    "note": "Seasonal. No size selector; SM_ variant only. Milkshake section now complete: vanilla 5.09, cookies&cream 5.09, strawberry 5.09, chocolate 5.09, peppermint chip 5.49"
+   }
+  },
+  "frosted_lemonade": {
+   "name": "Frosted Lemonade",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/sm-frosted-lemonade",
+   "options": [
+    {
+     "variant": "Lemonade",
+     "price": 4.89,
+     "cal": 350,
+     "protein_g": 7
+    },
+    {
+     "variant": "Diet Lemonade",
+     "price": 4.89,
+     "cal": 350,
+     "protein_g": 7
+    }
+   ],
+   "extras": [
+    {
+     "name": "Strawberry Syrup",
+     "price": 0.4,
+     "cal": 100
+    }
+   ],
+   "note": "Diet variant same price assumed from option toggle; cal from Lemonade default",
+   "pineapple_dragonfruit": {
+    "name": "Pineapple Dragonfruit Frosted Lemonade",
+    "source": "order.chick-fil-a.com/menu/mobile-treats/frosted-pine-dragon-lem",
+    "options": [
+     {
+      "variant": "Lemonade",
+      "price": 5.29,
+      "cal": 360,
+      "protein_g": 7
+     },
+     {
+      "variant": "Diet Lemonade",
+      "price": 5.29,
+      "cal": 360,
+      "protein_g": 7
+     }
+    ],
+    "note": "Seasonal/limited time. No extras tab visible (only Nutrition & Allergens, Ingredients)"
+   }
+  },
+  "frosted_coffee": {
+   "name": "Frosted Coffee",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/sm-frosted-coffee",
+   "options": [
+    {
+     "size": "sm",
+     "price": 4.89,
+     "cal": 260,
+     "protein_g": 7
+    }
+   ],
+   "extras": [
+    {
+     "name": "Cookie Crumbles",
+     "price": 0.4,
+     "cal": 70
+    }
+   ],
+   "note": "Cold-brewed coffee hand-spun with Icedream"
+  },
+  "icedream": {
+   "name": "Icedream",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/sm-icedream-cone",
+   "options": [
+    {
+     "type": "cone",
+     "size": "sm",
+     "price": 1.99,
+     "cal": 180,
+     "protein_g": 4
+    },
+    {
+     "type": "cup",
+     "size": "sm",
+     "price": 1.69,
+     "cal": 140,
+     "protein_g": 4
+    }
+   ],
+   "extras": [
+    {
+     "name": "Chocolate Syrup",
+     "price": 0.4,
+     "cal": 30
+    },
+    {
+     "name": "Strawberry Syrup",
+     "price": 0.4,
+     "cal": 50
+    },
+    {
+     "name": "Cookie Crumbles",
+     "price": 0.4,
+     "cal": 40
+    }
+   ],
+   "note": "Cone $1.99/180cal/4g, Cup $1.69/140cal/4g, both verified on page Dec 18; no large size offered on the mobile treats menu (lg URL redirects back); toppings $0.40 each"
+  },
+  "peppermint_chip_frosted_coffee": {
+   "name": "Peppermint Chip Frosted Coffee",
+   "source": "order.chick-fil-a.com/menu/mobile-treats/frosted-peppermint-coffee",
+   "price": 5.29,
+   "cal": 410,
+   "protein_g": 7,
+   "extras": [
+    {
+     "name": "Chocolate Syrup",
+     "price": 0.4,
+     "cal": 60
+    },
+    {
+     "name": "Cookie Crumbles",
+     "price": 0.4,
+     "cal": 70
+    }
+   ],
+   "note": "Seasonal/limited time, select locations",
+   "avail": true
+  },
+  "frosted_sodas": {
+   "note": "Icedream hand-spun with fountain beverage; $4.49 each single price; no extras listed",
+   "source": "order.chick-fil-a.com/menu/frosted-sodas-treats-display",
+   "items": [
+    {
+     "tag": "frosted_dr_pepper",
+     "name": "Frosted Dr Pepper",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-drpepper",
+     "avail": true,
+     "note": "Icedream hand-spun with Dr Pepper; no extras listed"
+    },
+    {
+     "tag": "frosted_diet_dr_pepper",
+     "name": "Frosted Diet Dr Pepper",
+     "price": 4.49,
+     "cal": 260,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-dietdrpepper",
+     "avail": true,
+     "note": "Icedream hand-spun with Diet Dr Pepper; no extras listed"
+    },
+    {
+     "tag": "frosted_barqs_root_beer",
+     "name": "Frosted Barq's Root Beer",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-barqrootbeer",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_coke",
+     "name": "Frosted Coke",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-cocacola",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_diet_coke",
+     "name": "Frosted Diet Coke",
+     "price": 4.49,
+     "cal": 260,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-dietcoke",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_coke_zero_sugar",
+     "name": "Frosted Coke Zero Sugar",
+     "price": 4.49,
+     "cal": 260,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-cokezero",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_coca_cola_cherry",
+     "name": "Frosted Coca-Cola Cherry",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-cherrycoke",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_hic_fruit_punch",
+     "name": "Frosted Hi-C Fruit Punch",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-hic-punch",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_sprite",
+     "name": "Frosted Sprite",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "order.chick-fil-a.com/menu/mobile-treats/spin-sprite",
+     "avail": true,
+     "note": "no extras listed"
+    },
+    {
+     "tag": "frosted_fanta_orange",
+     "name": "Frosted Fanta Orange",
+     "price": 4.49,
+     "cal": 320,
+     "protein": "7g",
+     "source": "spin-fantaorange"
+    }
+   ]
+  }
+ },
+ "floats": {
+  "note": "Fountain beverage with a swirl of Icedream dessert. Dublin Commons (03985) prices via order.chick-fil-a.com",
+  "items": [
+   {
+    "tag": "sprite_float",
+    "name": "Sprite Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "desc": "A classic float, with your choice of fountain beverage, made special with a swirl of our signature Icedream dessert.",
+    "source": "spin-sprite-float"
+   },
+   {
+    "tag": "coke_float",
+    "name": "Coke Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-coke"
+   },
+   {
+    "tag": "diet_coke_float",
+    "name": "Diet Coke Float",
+    "price": 4.49,
+    "cal": 260,
+    "protein": "7g",
+    "source": "float-diet-coke"
+   },
+   {
+    "tag": "barqs_float",
+    "name": "Barq's Root Beer Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-rootbeer"
+   },
+   {
+    "tag": "cokezero_float",
+    "name": "Coke Zero Sugar Float",
+    "price": 4.49,
+    "cal": 260,
+    "protein": "7g",
+    "source": "float-cokezero"
+   },
+   {
+    "tag": "drpepper_float",
+    "name": "Dr Pepper Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-drpepper"
+   },
+   {
+    "tag": "dietdrpepper_float",
+    "name": "Diet Dr Pepper Float",
+    "price": 4.49,
+    "cal": 260,
+    "protein": "7g",
+    "source": "float-dietdrpepper"
+   },
+   {
+    "tag": "hic_float",
+    "name": "Hi-C Fruit Punch Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-hic-punch"
+   },
+   {
+    "tag": "fanta_float",
+    "name": "Fanta Orange Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-fantaorange"
+   },
+   {
+    "tag": "cherrycoke_float",
+    "name": "Coca-Cola Cherry Float",
+    "price": 4.49,
+    "cal": 320,
+    "protein": "7g",
+    "source": "float-cherrycoke"
+   }
+  ]
+ },
+ "drinks": {
+  "note": "order.chick-fil-a.com, Dublin Commons Colorado Springs loc 03985, Dec 18 2026, prices read from item detail pages (sticky price bar, screenshots)",
+  "iced_teas": {
+   "sweet": {
+    "S": [
+     2.09,
+     90
+    ],
+    "M": [
+     2.55,
+     120
+    ],
+    "L": [
+     2.95,
+     170
+    ],
+    "source": "sweet-tea-individual"
+   },
+   "unsweet": {
+    "S": [
+     2.09,
+     0
+    ],
+    "M": [
+     2.55,
+     0
+    ],
+    "L": [
+     2.95,
+     0
+    ],
+    "source": "sweet-tea-individual (unsweet tea option)"
+   },
+   "half_half": {
+    "S": [
+     2.09,
+     45
+    ],
+    "M": [
+     2.55,
+     60
+    ],
+    "L": [
+     2.95,
+     90
+    ],
+    "source": "sweet-tea-individual (1/2 sweet 1/2 unsweet option)"
+   }
+  },
+  "todo": [
+   "soft drinks (diet coke, sprite, pd sprite, dr pepper, diet dr pepper, coke zero, cherry coke, hi-c fruit punch, root beer, fanta orange)",
+   "milk/juice/water",
+   "coffee category",
+   "family style"
+  ],
+  "cfa_lemonade": {
+   "S": [
+    2.49,
+    190
+   ],
+   "M": [
+    2.95,
+    260
+   ],
+   "L": [
+    3.35,
+    380
+   ],
+   "source": "lemonade option"
+  },
+  "diet_lemonade": {
+   "S": [
+    2.49,
+    40
+   ],
+   "M": [
+    2.95,
+    60
+   ],
+   "L": [
+    3.35,
+    80
+   ],
+   "source": "diet lemonade option"
+  },
+  "half_lemonade_half_diet": {
+   "S": [
+    2.49,
+    120
+   ],
+   "M": [
+    2.95,
+    160
+   ],
+   "L": [
+    3.35,
+    230
+   ],
+   "source": "1/2 lemonade 1/2 diet lemonade option"
+  },
+  "pd_tea": {
+   "single": [
+    3.25,
+    150
+   ],
+   "unsweet_single": [
+    3.25,
+    35
+   ],
+   "source": "pine-dragon-sweettea page, no size options"
+  },
+  "pd_lemonade": {
+   "single": [
+    3.65,
+    290
+   ],
+   "diet_single": [
+    3.65,
+    90
+   ],
+   "source": "pine-dragon-lemonade page, no size options"
+  },
+  "sunjoys": {
+   "half_sweet_half_lemonade": {
+    "S": [
+     2.49,
+     180
+    ],
+    "M": [
+     2.95,
+     240
+    ],
+    "L": [
+     3.35,
+     350
+    ]
+   },
+   "half_unsweet_half_lemonade": {
+    "S": [
+     2.49,
+     130
+    ],
+    "M": [
+     2.95,
+     160
+    ],
+    "L": [
+     3.35,
+     260
+    ]
+   },
+   "half_sweet_half_diet_lemonade": {
+    "S": [
+     2.49,
+     80
+    ],
+    "M": [
+     2.95,
+     110
+    ],
+    "L": [
+     3.35,
+     150
+    ]
+   },
+   "half_unsweet_half_diet_lemonade": {
+    "S": [
+     2.49,
+     30
+    ],
+    "M": [
+     2.95,
+     35
+    ],
+    "L": [
+     3.35,
+     60
+    ]
+   },
+   "source": "sweet-tea-lemonade (Sunjoys) page"
+  },
+  "gallon_lemonade": {
+   "reg": [
+    12.25,
+    190
+   ],
+   "diet": [
+    12.25,
+    40
+   ],
+   "half_half": [
+    12.25,
+    120
+   ],
+   "source": "gallon-lemonade-reg page"
+  },
+  "gallon_tea": {
+   "sweet": [
+    6.5,
+    130
+   ],
+   "unsweet": [
+    6.5,
+    0
+   ],
+   "half_half": [
+    6.5,
+    70
+   ],
+   "source": "gallon-tea-sweet page"
+  },
+  "gallon_sunjoy": {
+   "half_sweet_half_lemonade": [
+    10.5,
+    160
+   ],
+   "half_unsweet_half_lemonade": [
+    10.5,
+    100
+   ],
+   "half_unsweet_half_diet_lemonade": [
+    10.5,
+    20
+   ],
+   "half_sweet_half_diet_lemonade": [
+    10.5,
+    90
+   ],
+   "source": "gallon-sweettea-lem page"
+  },
+  "pd_gallon_lemonade": {
+   "lemonade": [
+    15.25,
+    210
+   ],
+   "diet_lemonade": [
+    15.25,
+    70
+   ],
+   "source": "pine-dragon-lem-gallon page"
+  },
+  "pd_gallon_tea": {
+   "sweet_tea": [
+    9.5,
+    150
+   ],
+   "unsweet_tea": [
+    9.5,
+    25
+   ],
+   "source": "pine-dragon-sweettea-gallon page"
+  },
+  "pd_gallon_sunjoy": {
+   "half_sweet_half_lemonade": [
+    13.5,
+    180
+   ],
+   "half_unsweet_half_lemonade": [
+    13.5,
+    110
+   ],
+   "half_unsweet_half_diet_lemonade": [
+    13.5,
+    45
+   ],
+   "half_sweet_half_diet_lemonade": [
+    13.5,
+    110
+   ],
+   "source": "pine-dragon-gallon page"
+  },
+  "soft_drinks": {
+   "coca_cola": {
+    "S": [
+     2.09,
+     130
+    ],
+    "M": [
+     2.55,
+     170
+    ],
+    "L": [
+     2.95,
+     250
+    ]
+   },
+   "diet_coke": {
+    "S": [
+     2.09,
+     0
+    ],
+    "M": [
+     2.55,
+     0
+    ],
+    "L": [
+     2.95,
+     0
+    ]
+   },
+   "sprite": {
+    "S": [
+     2.09,
+     120
+    ],
+    "M": [
+     2.55,
+     160
+    ],
+    "L": [
+     2.95,
+     240
+    ]
+   },
+   "pd_sprite": {
+    "single": [
+     3.25,
+     190
+    ]
+   },
+   "dr_pepper": {
+    "S": [
+     2.09,
+     130
+    ],
+    "M": [
+     2.55,
+     170
+    ],
+    "L": [
+     2.95,
+     250
+    ]
+   },
+   "diet_dr_pepper": {
+    "S": [
+     2.09,
+     0
+    ],
+    "M": [
+     2.55,
+     0
+    ],
+    "L": [
+     2.95,
+     0
+    ]
+   },
+   "coke_zero_sugar": {
+    "S": [
+     2.09,
+     0
+    ],
+    "M": [
+     2.55,
+     0
+    ],
+    "L": [
+     2.95,
+     0
+    ]
+   },
+   "cherry_coke": {
+    "S": [
+     2.09,
+     140
+    ],
+    "M": [
+     2.55,
+     180
+    ],
+    "L": [
+     2.95,
+     260
+    ]
+   },
+   "hi_c_fruit_punch": {
+    "S": [
+     2.09,
+     140
+    ],
+    "M": [
+     2.55,
+     180
+    ],
+    "L": [
+     2.95,
+     260
+    ]
+   },
+   "barqs_root_beer": {
+    "S": [
+     2.09,
+     130
+    ],
+    "M": [
+     2.55,
+     170
+    ],
+    "L": [
+     2.95,
+     250
+    ]
+   },
+   "fanta_orange": {
+    "S": [
+     2.09,
+     130
+    ],
+    "M": [
+     2.55,
+     170
+    ],
+    "L": [
+     2.95,
+     250
+    ]
+   }
+  }
+ },
+ "family_style": {
+  "source": "order.chick-fil-a.com /menu/mobile-fam-meals-v2, Dublin Commons loc 03985, Dec 18 ~1:40 AM MST",
+  "note": "Each family meal = main + choice of any 4 sides + 4 treats + sauces; prices from item detail overlay.",
+  "items": [
+   {
+    "name": "Chick-fil-A Nuggets Family Style Meal",
+    "price": 40.63,
+    "cal": 2710,
+    "includes": "30 ct Chick-fil-A Nuggets, choice of 4 sides, 4 treats, sauces"
+   },
+   {
+    "name": "Chick-fil-A Chick-n-Strips Family Style Meal",
+    "price": 40.63,
+    "cal": 2780,
+    "includes": "10 ct Chick-fil-A Chick-n-Strips, choice of 4 sides, 4 treats, sauces"
+   },
+   {
+    "name": "Grilled Nuggets Family Style Meal",
+    "price": 43.63,
+    "cal": 2270,
+    "includes": "30 ct Grilled Nuggets, choice of 4 sides, 4 treats, sauces"
+   }
+  ]
+ },
+ "coffee": {
+  "source": "order.chick-fil-a.com /menu/coffees-display, Dublin Commons 03985, Dec 18 ~2:00-2:35 AM MST, prices from div#sticky on item detail pages",
+  "iced_coffee": {
+   "vanilla": [
+    4.25,
+    210,
+    "8g"
+   ],
+   "caramel": [
+    4.25,
+    260,
+    "8g",
+    "New"
+   ],
+   "mocha": [
+    4.25,
+    200,
+    "8g",
+    "New"
+   ],
+   "original_unsweetened": [
+    4.25,
+    110,
+    "7g",
+    "Now Unsweetened"
+   ],
+   "peppermint": [
+    4.65,
+    240,
+    "8g",
+    "Refreshed Recipe"
+   ]
+  },
+  "cream_cold_brew": {
+   "caramel": [
+    4.85,
+    520,
+    "9g",
+    "New"
+   ],
+   "vanilla": [
+    4.85,
+    470,
+    "8g",
+    "New"
+   ],
+   "mocha": [
+    4.85,
+    460,
+    "9g",
+    "New"
+   ],
+   "original": [
+    4.85,
+    370,
+    "8g"
+   ],
+   "peppermint": [
+    5.25,
+    480,
+    "8g",
+    "New"
+   ]
+  },
+  "hot_coffee": {
+   "hot_coffee": [
+    2.35,
+    0
+   ],
+   "peppermint": [
+    2.75,
+    80
+   ]
+  },
+  "frosted_coffee": {
+   "frosted_coffee": [
+    4.89,
+    260,
+    "7g",
+    "extras: Cookie Crumbles 0.40/70cal"
+   ],
+   "peppermint_chip": [
+    5.29,
+    410,
+    "7g",
+    "extras: Chocolate Syrup 0.40/60cal, Cookie Crumbles 0.40/70cal; select locations limited time"
+   ]
+  },
+  "note": "Includes tab shows Creamer (Half & Half + French Vanilla Creamer squeezable, $0.00), Sweetener, Flavored Syrup; several items show ul#includes-list 'No customizations' (Vanilla/Mocha Cream Cold Brew, Cream Cold Brew original, Peppermint Hot Coffee, Frosted Coffee, Peppermint Chip Frosted Coffee)."
+ },
+ "salads": {
+  "source": "order.chick-fil-a.com Dublin Commons 03985 live sticky bar, Dec 18 2026 ~2:2x AM MST",
+  "items": {
+   "cobb-salad": {
+    "name": "Cobb Salad",
+    "price": 9.99,
+    "cal": 830,
+    "protein": "41g",
+    "options_flat": true,
+    "default": "w/ Nuggets"
+   },
+   "salad-spicy-southwest": {
+    "name": "Spicy Southwest Salad",
+    "price": 10.19,
+    "cal": 800,
+    "protein": "39g",
+    "options_flat": true,
+    "default": "w/ Nuggets"
+   },
+   "salad-market": {
+    "name": "Market Salad",
+    "price": 10.19,
+    "cal": 700,
+    "protein": "34g",
+    "options_flat": true,
+    "default": "w/ Nuggets"
+   }
+  },
+  "note": "all three salads flat $9.99/$10.19 regardless of protein option (w/ Nuggets, Grilled Nuggets, Grilled Filet, Grilled Filet Cold all same price)"
+ },
+ "milk_juice_water": {
+  "source": "order.chick-fil-a.com Dublin Commons 03985 live sticky bar, Dec 18 2026 ~2:35 AM MST",
+  "subgroups": {
+   "milk": [
+    {
+     "name": "1% Milk",
+     "price": 2.05,
+     "cal": 90,
+     "protein_g": 7,
+     "slug": "milk-white-1-percent"
+    },
+    {
+     "name": "1% Chocolate Milk",
+     "price": 2.05,
+     "cal": 140,
+     "protein_g": 7,
+     "slug": "milk-chocolate-1-percent"
+    }
+   ],
+   "juice": [
+    {
+     "name": "Simply Orange",
+     "price": 3.29,
+     "cal": 160,
+     "protein_g": 2,
+     "slug": "juice-simply-orange",
+     "desc": "100% pure-squeezed, pasteurized Orange Juice."
+    },
+    {
+     "name": "Honest Kids Apple Juice",
+     "price": 2.05,
+     "cal": 35,
+     "slug": "juice-minute-maid-apple",
+     "desc": "juice box with straw"
+    }
+   ],
+   "water": [
+    {
+     "name": "DASANI Bottled Water",
+     "price": 2.39,
+     "cal": 0,
+     "slug": "bottled-water"
+    },
+    {
+     "name": "Medium Water",
+     "price": null,
+     "note": "no price shown on page (free); modifiers Extra Ice / Lite Ice / No Ice",
+     "slug": "cup-water"
+    }
+   ],
+   "ice": [
+    {
+     "name": "Bag of Ice",
+     "price": 2.59,
+     "cal": 0,
+     "slug": "ice-bag-5-lb",
+     "desc": "Bag of ice cubes"
+    },
+    {
+     "name": "Medium Cup of Ice",
+     "price": null,
+     "note": "no price shown on page (free)",
+     "slug": "med-cup-of-ice"
+    }
+   ]
+  }
+ },
+ "sauces": {
+  "source": "order.chick-fil-a.com Dublin Commons 03985 live item detail pages, Dec 18 2026 ~2:40-2:46 AM MST",
+  "items": [
+   {
+    "name": "8oz Chick-fil-A Sauce",
+    "price": 3.0,
+    "cal": 1140,
+    "protein_g": 2,
+    "slug": "8oz-cfasauce-bottle-alacarte",
+    "desc": "An 8-ounce, squeezable bottle of our signature Chick-fil-A Sauce."
+   },
+   {
+    "name": "8oz Polynesian Sauce",
+    "price": 3.0,
+    "cal": 860,
+    "protein_g": 1,
+    "slug": "8oz-polysauce-bottle-alacarte",
+    "desc": "An 8-ounce, squeezable bottle of this sweet and sour sauce with a strong, tangy flavor."
+   },
+   {
+    "name": "8oz Garden Herb Ranch Sauce",
+    "price": 3.0,
+    "cal": 1100,
+    "protein_g": 4,
+    "slug": "8oz-ranchsauce-bottle-alacarte",
+    "desc": "An 8-ounce, squeezable bottle of this creamy buttermilk ranch sauce with savory garlic, onion, and herb flavors."
+   },
+   {
+    "name": "8oz Barbeque Sauce",
+    "price": 3.0,
+    "cal": 360,
+    "protein_g": 2,
+    "slug": "8oz-bbqsauce-bottle-alacarte",
+    "desc": "An 8-ounce, squeezable bottle of our classic barbeque sauce, seasoned with spices, onion and garlic for a rich and bold flavor."
+   },
+   {
+    "name": "8oz Honey Mustard Sauce",
+    "price": 3.0,
+    "cal": 380,
+    "protein_g": 2,
+    "slug": "8oz-honeymustsauce-bottle-alacarte",
+    "desc": "An 8-ounce, squeezable bottle of this savory sauce with the robust flavor of mustard and spices combined with the sweetness of honey."
+   }
+  ]
+ }
+}

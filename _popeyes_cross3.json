@@ -1,0 +1,40 @@
+{
+ "7470 Rangewood Dr": {
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ },
+ "3253 Centennial Blvd": {
+  "own": [
+   "Centennial Boulevard"
+  ],
+  "cross": [],
+  "best_cross": null,
+  "dists": []
+ },
+ "2839 E Fountain Blvd": {
+  "own": [
+   "East Fountain Boulevard"
+  ],
+  "cross": [],
+  "best_cross": null,
+  "dists": []
+ },
+ "3815 E Pikes Peak Ave": {
+  "own": [
+   "East Pikes Peak Avenue"
+  ],
+  "cross": [],
+  "best_cross": null,
+  "dists": []
+ },
+ "3450 Austin Bluffs Pkwy": {
+  "own": [
+   "Austin Bluffs Parkway"
+  ],
+  "cross": [],
+  "best_cross": null,
+  "dists": []
+ },
+ "6666 Camden Blvd": {
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ }
+}
