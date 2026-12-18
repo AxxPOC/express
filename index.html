@@ -36,7 +36,7 @@ html,body{margin:0;padding:0;overflow-x:hidden}
 .fbar{display:flex;gap:8px;padding:10px 16px 2px}
 .fbar .fbtn{display:inline-flex;align-items:center;gap:6px}
 .fbadge{background:var(--accent);color:#10160a;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;display:none}
-.ov{position:fixed;inset:0;background:rgba(8,10,14,.72);z-index:30;display:flex;align-items:flex-end;justify-content:center}.ov[hidden]{display:none}
+.ov{position:fixed;inset:0;background:rgba(8,10,14,.72);z-index:30;display:flex;align-items:flex-end;justify-content:center}.ov[hidden]{display:none}.fopt{display:block;width:100%;text-align:left;padding:13px 16px;background:none;border:0;border-top:1px solid var(--line);color:var(--txt);font-size:15px;cursor:pointer}.fopt.on{color:var(--acc);font-weight:700}
 .sheet{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;width:100%;max-height:78vh;overflow:auto;padding:14px 16px 20px}
 .fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .fhead strong{font-size:16px}
@@ -63,7 +63,7 @@ label.show{font-size:12.5px;color:var(--muted);cursor:pointer}
 </div>
 <div class="verse" id="verse" hidden><div class="vlabel">Verse of the Day</div><div class="vtext" id="vtext"></div><div class="vref" id="vref"></div></div>
 <div class="meta"><span id="count"></span></div>
-<div class="fbar"><button class="fbtn" id="fopen">Filters<span class="fbadge" id="fbadge"></span></button></div><div class="ov" id="fov" hidden><div class="sheet"><div class="fhead"><strong>Filters</strong><span><button class="fbtn" id="fclear">Clear all</button> <button class="fbtn done" id="fdone">Done</button></span></div><div id="fbody"></div></div></div><div id="list"></div>
+<div class="fbar"><button class="fbtn" id="fopen">Filters<span class="fbadge" id="fbadge"></span></button> <button class="fbtn" id="sopen">Sort &middot; <span id="slabel">Nearest</span></button></div><div class="ov" id="fov" hidden><div class="sheet"><div class="fhead"><strong>Filters</strong><span><button class="fbtn" id="fclear">Clear all</button> <button class="fbtn done" id="fdone">Done</button></span></div><div id="fbody"></div></div></div><div class="ov" id="sov" hidden><div class="sheet"><div class="fhead"><strong>Sort</strong><span></span></div><div id="sbody"></div></div></div><div id="list"></div>
 <div id="none" class="nf" hidden><h1>Nothing open right now</h1><p>No restaurants are taking orders this minute. Check back soon.</p></div>
 <footer>Delivered by Axx Express, an Axx Public Operations Center partner &middot; <a href="https://www.axxpoc.com">axxpoc.com</a></footer>
 <script>
@@ -113,7 +113,7 @@ function haversine(lat1,lng1,lat2,lng2){
  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
-var userPos=null;
+var userPos=null;var SORT='nearest';var SLBL={nearest:'Nearest',az:'Name A to Z',za:'Name Z to A'};
 var FILTER='all';
 var CATS=[['all','All'],['food','Food & Drink'],['sitdown','Sit Down'],['fastfood','Fast Food'],['convenience','Convenience'],['retail','Retail']];
 var CUL=[['allc','All cuisines'],['american','American'],['mexican','Mexican'],['italian','Italian'],['chicken','Chicken'],['sandwiches','Sandwiches'],['asian','Asian'],['coffee','Coffee'],['dessert','Desserts']];
@@ -138,7 +138,9 @@ function render(){
  var pinOpen=pin.filter(function(r){return r.st.st!=='closed';});
  var pinShut=pin.filter(function(r){return r.st.st==='closed';});
  var rest=rows.filter(function(r){return !r.L.noloc;});
- if(userPos)rest.sort(function(a,b){
+ if(SORT==='az')rest.sort(function(a,b){return a.L.name.localeCompare(b.L.name);});
+ else if(SORT==='za')rest.sort(function(a,b){return b.L.name.localeCompare(a.L.name);});
+ else if(userPos)rest.sort(function(a,b){
   var da=haversine(userPos.lat,userPos.lng,a.L.lat,a.L.lng),db=haversine(userPos.lat,userPos.lng,b.L.lat,b.L.lng);return da-db;
  });
  var openRows=rest.filter(function(r){return r.st.st==='open'||r.st.st==='closing';});
@@ -171,7 +173,7 @@ function render(){
  var any=q?rows.length:shown.length;
  document.getElementById('none').hidden=any>0;
  if(q){document.getElementById('none').innerHTML='<h1>No matches</h1><p>No locations match that search. Try a street name or restaurant.</p>';}
- document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(userPos?' \u00b7 sorted by distance':'');
+  document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(SORT==='az'?' \\u00b7 sorted A to Z':SORT==='za'?' \\u00b7 sorted Z to A':(userPos?' \\u00b7 sorted by distance':''));
 }
 function row(label,arr,sel,attr){
  var h='<div class="frow"><span class="flabel">'+label+'</span>';
@@ -195,6 +197,12 @@ document.getElementById('fopen').onclick=function(){document.getElementById('fov
 document.getElementById('fdone').onclick=function(){document.getElementById('fov').hidden=true;};
 document.getElementById('fov').onclick=function(e){if(e.target===this)this.hidden=true;};
 document.getElementById('fclear').onclick=function(){FILTER='all';FC='allc';FI='alli';drawFilters();render();};
+document.getElementById('sopen').onclick=function(){document.getElementById('sov').hidden=false;};
+document.getElementById('sov').onclick=function(e){if(e.target===this)this.hidden=true;};
+document.getElementById('sbody').innerHTML=['nearest','az','za'].map(function(k){return '<button class="fopt" data-s="'+k+'">'+SLBL[k]+'</button>';}).join('');
+document.getElementById('sbody').onclick=function(e){var b=e.target.closest('.fopt');if(!b)return;SORT=b.dataset.s;drawSort();render();document.getElementById('sov').hidden=true;};
+function drawSort(){document.getElementById('slabel').textContent=SLBL[SORT];document.querySelectorAll('#sbody .fopt').forEach(function(b){b.classList.toggle('on',b.dataset.s===SORT);});}
+drawSort();
 drawFilters();
 document.getElementById('q').addEventListener('input',render);
 render();
