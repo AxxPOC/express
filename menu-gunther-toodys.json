@@ -1,0 +1,1715 @@
+{
+ "brand": "gunther-toodys",
+ "name": "Gunther Toody's",
+ "cats": [
+  {
+   "name": "All Day Breakfast",
+   "items": [
+    {
+     "n": "Big Bopper Breakfast",
+     "p": 13.07,
+     "mods": [
+      {
+       "name": "Meat",
+       "opts": [
+        {
+         "n": "Bacon",
+         "p": 0.0
+        },
+        {
+         "n": "Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Ham",
+         "p": 0.0
+        },
+        {
+         "n": "Polish Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Turkey Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Chorizo",
+         "p": 0.0
+        },
+        {
+         "n": "Veggies",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Toast",
+       "opts": [
+        {
+         "n": "White",
+         "p": 0.0
+        },
+        {
+         "n": "Wheat",
+         "p": 0.0
+        },
+        {
+         "n": "Sourdough",
+         "p": 0.0
+        },
+        {
+         "n": "Rye",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Swap Toast for Pancakes",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Big Rascal",
+     "p": 15.95
+    },
+    {
+     "n": "Wrangler's Steak n' Eggs",
+     "p": 20.99
+    },
+    {
+     "n": "James Dean Breakfast Sandwich",
+     "p": 15.35,
+     "mods": [
+      {
+       "name": "Breakfast Meat",
+       "opts": [
+        {
+         "n": "Bacon",
+         "p": 0.0
+        },
+        {
+         "n": "Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Ham",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Country Fried Steak Breakfast",
+     "p": 18.95
+    },
+    {
+     "n": "Chicken Fried Chicken Breakfast",
+     "p": 17.15
+    },
+    {
+     "n": "Pork Chops & Eggs",
+     "p": 17.87
+    },
+    {
+     "n": "Corned Beef Hash",
+     "p": 14.75
+    },
+    {
+     "n": "Denver Omelete",
+     "p": 14.99
+    },
+    {
+     "n": "Colorado Omelet",
+     "p": 14.99
+    },
+    {
+     "n": "Hey Mambo Omelet",
+     "p": 16.19
+    },
+    {
+     "n": "Veggie Omelet",
+     "p": 13.79,
+     "mods": [
+      {
+       "name": "Add Pesto",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "French Toast Sticks",
+     "p": 9.9
+    },
+    {
+     "n": "Fresh-Baked Cinnamon Roll",
+     "p": 7.5
+    },
+    {
+     "n": "Biscuits & Gravy",
+     "p": 9.95
+    },
+    {
+     "n": "Hotcakes",
+     "p": 14.94,
+     "mods": [
+      {
+       "name": "Eggs",
+       "opts": [
+        {
+         "n": "No Eggs",
+         "p": 0.0
+        },
+        {
+         "n": "2 Eggs",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Meat",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Bacon",
+         "p": 0.0
+        },
+        {
+         "n": "Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Ham",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "French Toast",
+     "p": 14.99,
+     "mods": [
+      {
+       "name": "Add Fresh Seasonal Fruit",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Belgian Waffle",
+     "p": 14.99,
+     "mods": [
+      {
+       "name": "Add Fresh Seasonal Fruit",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cinnamon Roll Hotcakes",
+     "p": 12.9
+    },
+    {
+     "n": "Etta's Strawberry & Cream Waffle",
+     "p": 13.07
+    },
+    {
+     "n": "Elvis French Toast",
+     "p": 16.19,
+     "mods": [
+      {
+       "name": "Add 2 Eggs",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Breakfast Burritos",
+   "items": [
+    {
+     "n": "Big Bopper Breakfast Burrito",
+     "p": 14.34,
+     "mods": [
+      {
+       "name": "Meat",
+       "opts": [
+        {
+         "n": "Ham",
+         "p": 0.0
+        },
+        {
+         "n": "Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Bacon",
+         "p": 0.0
+        },
+        {
+         "n": "Polish Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Turkey Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Chorizo",
+         "p": 0.0
+        },
+        {
+         "n": "Veggies",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Smothered",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Red Sauce",
+         "p": 2.4
+        },
+        {
+         "n": "Green Chili",
+         "p": 2.4
+        },
+        {
+         "n": "Christmas Style",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Add Avocado",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chile Relleno Breakfast Burrito",
+     "p": 17.15,
+     "mods": [
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Green Chili",
+         "p": 0.0
+        },
+        {
+         "n": "Red Sauce",
+         "p": 0.0
+        },
+        {
+         "n": "Christmas Style",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Wolfman's Country Breakfast Burrito",
+     "p": 15.54
+    },
+    {
+     "n": "Biff's Meat Trio Breakfast Burrito",
+     "p": 15.54
+    }
+   ]
+  },
+  {
+   "name": "Breakfast Sides",
+   "items": [
+    {
+     "n": "1 Egg",
+     "p": 1.2
+    },
+    {
+     "n": "Hash Browns or Home Fries",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Style",
+       "opts": [
+        {
+         "n": "Hash Browns",
+         "p": 0.0
+        },
+        {
+         "n": "Home Fries",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Biscuit, English Muffin or Toast",
+     "p": 2.99,
+     "mods": [
+      {
+       "name": "Choice",
+       "opts": [
+        {
+         "n": "Biscuit",
+         "p": 0.0
+        },
+        {
+         "n": "English Muffin",
+         "p": 0.0
+        },
+        {
+         "n": "Toast",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fresh Fruit",
+     "p": 3.47
+    },
+    {
+     "n": "Oatmeal",
+     "p": 7.07
+    },
+    {
+     "n": "Bacon (4 Pieces)",
+     "p": 5.39
+    },
+    {
+     "n": "Ham, Sausage Links, Polish Sausage, or Chorizo",
+     "p": 4.8,
+     "mods": [
+      {
+       "name": "Meat",
+       "opts": [
+        {
+         "n": "Ham",
+         "p": 0.0
+        },
+        {
+         "n": "Sausage Links",
+         "p": 0.0
+        },
+        {
+         "n": "Polish Sausage",
+         "p": 0.0
+        },
+        {
+         "n": "Chorizo",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Corned Beef Hash Side",
+     "p": 4.8
+    },
+    {
+     "n": "Chile Relleno Side",
+     "p": 6.59
+    },
+    {
+     "n": "Refried Beans",
+     "p": 2.75
+    }
+   ]
+  },
+  {
+   "name": "Burgers",
+   "items": [
+    {
+     "n": "Original Cheeseburger",
+     "p": 16.19,
+     "mods": [
+      {
+       "name": "Patty",
+       "opts": [
+        {
+         "n": "6oz Beef",
+         "p": 0.0
+        },
+        {
+         "n": "Veggie Burger",
+         "p": 0.0
+        },
+        {
+         "n": "Turkey Patty",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled Chicken",
+         "p": 0.0
+        },
+        {
+         "n": "Fried Chicken",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bun",
+       "opts": [
+        {
+         "n": "Brioche",
+         "p": 0.0
+        },
+        {
+         "n": "Wheat",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Add 2 Strips of Bacon",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Make it a Diner Double",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Toody's Bacon Double Smash",
+     "p": 18.95
+    },
+    {
+     "n": "Ernest Hemingway Burger",
+     "p": 19.79
+    },
+    {
+     "n": "Patty Melt",
+     "p": 15.78
+    },
+    {
+     "n": "Gunther Premium Burger",
+     "p": 16.38
+    },
+    {
+     "n": "Cisco Kid Chili Burger",
+     "p": 17.15
+    },
+    {
+     "n": "John Wayne Burger",
+     "p": 20.99
+    },
+    {
+     "n": "Hardtail Turkey Avocado Burger",
+     "p": 17.87
+    }
+   ]
+  },
+  {
+   "name": "Sandwiches",
+   "items": [
+    {
+     "n": "Monte Cristo",
+     "p": 18.59
+    },
+    {
+     "n": "Johnny Cash Fried Chicken Sandwich",
+     "p": 17.58
+    },
+    {
+     "n": "Miles Davis B.L.T",
+     "p": 14.99
+    },
+    {
+     "n": "Four Cheese Grill",
+     "p": 12.35,
+     "mods": [
+      {
+       "name": "Add",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Ham",
+         "p": 2.4
+        },
+        {
+         "n": "Turkey",
+         "p": 2.4
+        },
+        {
+         "n": "Bacon",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Double Decker Club",
+     "p": 16.67,
+     "mods": [
+      {
+       "name": "Add Avocado",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Thunderbird Deluxe Chicken Sandwich",
+     "p": 17.58,
+     "mods": [
+      {
+       "name": "Chicken",
+       "opts": [
+        {
+         "n": "Grilled",
+         "p": 0.0
+        },
+        {
+         "n": "Hand-Breaded",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Add Bacon",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sophia Loren Turkey Pesto Melt",
+     "p": 16.55,
+     "mods": [
+      {
+       "name": "Add Avocado",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Blue Plate Specials",
+   "items": [
+    {
+     "n": "Country Fried Steak",
+     "p": 18.59
+    },
+    {
+     "n": "Lil Abner's Country Pork Chops",
+     "p": 16.98
+    },
+    {
+     "n": "Meatloaf",
+     "p": 16.98
+    },
+    {
+     "n": "Chicken Fried Chicken",
+     "p": 16.98
+    },
+    {
+     "n": "Chicken 'N Waffles",
+     "p": 17.34,
+     "mods": [
+      {
+       "name": "Chicken",
+       "opts": [
+        {
+         "n": "Classic",
+         "p": 0.0
+        },
+        {
+         "n": "Spicy Breaded",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fish & Chips",
+     "p": 16.98
+    },
+    {
+     "n": "Chicken Tenders",
+     "p": 16.98,
+     "mods": [
+      {
+       "name": "Dipping Sauce",
+       "opts": [
+        {
+         "n": "Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Chipotle Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "BBQ",
+         "p": 0.0
+        },
+        {
+         "n": "Marinara",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shareables",
+   "items": [
+    {
+     "n": "Appetizer Sampler",
+     "p": 16.19
+    },
+    {
+     "n": "Big Ol' Mozz Sticks",
+     "p": 11.39
+    },
+    {
+     "n": "House-Made Potato Chips & Dip",
+     "p": 8.27,
+     "mods": [
+      {
+       "name": "Dip",
+       "opts": [
+        {
+         "n": "Onion Dip",
+         "p": 0.0
+        },
+        {
+         "n": "Homemade Cheese Dip",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Tenders (Shareable)",
+     "p": 9.95,
+     "mods": [
+      {
+       "name": "Dipping Sauce",
+       "opts": [
+        {
+         "n": "Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Chipotle Ranch",
+         "p": 0.0
+        },
+        {
+         "n": "Honey Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "BBQ",
+         "p": 0.0
+        },
+        {
+         "n": "Marinara",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fried Pickles",
+     "p": 9.78
+    },
+    {
+     "n": "Beer-Battered Shrooms",
+     "p": 8.75
+    },
+    {
+     "n": "Elvis Fries",
+     "p": 7.8
+    },
+    {
+     "n": "Mick Jagger",
+     "p": 7.8
+    }
+   ]
+  },
+  {
+   "name": "Soups & Salads",
+   "items": [
+    {
+     "n": "Caesar Salad",
+     "p": 12.35,
+     "mods": [
+      {
+       "name": "Add Chicken Breast",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Grilled",
+         "p": 2.4
+        },
+        {
+         "n": "Fried",
+         "p": 2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cobb Salad",
+     "p": 14.75
+    },
+    {
+     "n": "Soup Du Jour",
+     "p": 4.2,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Green Chili",
+     "p": 4.2,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Bowl",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Soup Du Jour & Dinner Salad",
+     "p": 11.87
+    },
+    {
+     "n": "Green Chili & Dinner Salad",
+     "p": 12.24
+    }
+   ]
+  },
+  {
+   "name": "Side Cars",
+   "items": [
+    {
+     "n": "French Fries",
+     "p": 4.19
+    },
+    {
+     "n": "Tater Tots",
+     "p": 4.19
+    },
+    {
+     "n": "Potato Chips",
+     "p": 3.59
+    },
+    {
+     "n": "Cole Slaw",
+     "p": 3.59
+    },
+    {
+     "n": "Cottage Cheese",
+     "p": 2.62
+    },
+    {
+     "n": "Steamed Broccoli",
+     "p": 3.59
+    },
+    {
+     "n": "Fresh Fruit Side",
+     "p": 3.47
+    },
+    {
+     "n": "Applesauce",
+     "p": 2.99
+    },
+    {
+     "n": "Cup of Soup or Chili",
+     "p": 4.2
+    },
+    {
+     "n": "Sweet Potato Fries",
+     "p": 5.24
+    },
+    {
+     "n": "Dinner Salad",
+     "p": 4.19
+    },
+    {
+     "n": "Cheese Curds",
+     "p": 7.19
+    },
+    {
+     "n": "Mac & Cheese",
+     "p": 5.99
+    },
+    {
+     "n": "Onion Rings",
+     "p": 6.29
+    },
+    {
+     "n": "Frings (Fries + Onion Rings)",
+     "p": 7.79
+    },
+    {
+     "n": "Mashed Potatoes n' Gravy",
+     "p": 2.62
+    },
+    {
+     "n": "Bowl of Soup or Chili",
+     "p": 5.4
+    }
+   ]
+  },
+  {
+   "name": "Shakes & Malts",
+   "items": [
+    {
+     "n": "The King",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Half",
+         "p": -2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Peggy Sue",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Half",
+         "p": -2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Happy Camper",
+     "p": 10.79,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Half",
+         "p": -2.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Classic Milkshake",
+     "p": 9.59,
+     "mods": [
+      {
+       "name": "Size",
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 0.0
+        },
+        {
+         "n": "Half",
+         "p": -2.4
+        }
+       ]
+      },
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "Fudge Brownie",
+         "p": 0.0
+        },
+        {
+         "n": "Banana",
+         "p": 0.0
+        },
+        {
+         "n": "Coffee",
+         "p": 0.0
+        },
+        {
+         "n": "Chocolate Cherry",
+         "p": 0.0
+        },
+        {
+         "n": "Orange Dreamsicle",
+         "p": 0.0
+        },
+        {
+         "n": "Cinnamon Swirl",
+         "p": 0.0
+        },
+        {
+         "n": "Butterfinger",
+         "p": 0.0
+        },
+        {
+         "n": "Oreo",
+         "p": 0.0
+        },
+        {
+         "n": "M&M's",
+         "p": 0.0
+        },
+        {
+         "n": "Mini Chocolate Chip",
+         "p": 0.0
+        },
+        {
+         "n": "Reese's PB Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Ginger Snap Cookie",
+         "p": 0.0
+        },
+        {
+         "n": "Graham Cracker",
+         "p": 0.0
+        },
+        {
+         "n": "Caramel",
+         "p": 0.0
+        },
+        {
+         "n": "Cherry",
+         "p": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Make it a Malt",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fountain Desserts",
+   "items": [
+    {
+     "n": "Banana Split",
+     "p": 7.8
+    },
+    {
+     "n": "Classic Ice Cream Sundae",
+     "p": 5.99,
+     "mods": [
+      {
+       "name": "Sauce",
+       "opts": [
+        {
+         "n": "Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Caramel",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Pepsi",
+     "p": 3.84,
+     "mods": [
+      {
+       "name": "Make it a Float",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Add Flavor",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Cherry",
+         "p": 0.36
+        },
+        {
+         "n": "Vanilla",
+         "p": 0.36
+        },
+        {
+         "n": "Chocolate",
+         "p": 0.36
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.36
+        },
+        {
+         "n": "Coconut",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Make it Dirty",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Pepsi",
+     "p": 3.84,
+     "mods": [
+      {
+       "name": "Make it a Float",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 2.4
+        }
+       ]
+      },
+      {
+       "name": "Add Flavor",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Cherry",
+         "p": 0.36
+        },
+        {
+         "n": "Vanilla",
+         "p": 0.36
+        },
+        {
+         "n": "Chocolate",
+         "p": 0.36
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.36
+        },
+        {
+         "n": "Coconut",
+         "p": 0.36
+        }
+       ]
+      },
+      {
+       "name": "Make it Dirty",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Starry",
+     "p": 3.84
+    },
+    {
+     "n": "Mountain Dew",
+     "p": 3.84
+    },
+    {
+     "n": "Dr. Pepper",
+     "p": 3.84
+    },
+    {
+     "n": "Dr. Pepper Diet",
+     "p": 3.84
+    },
+    {
+     "n": "Mug Root Beer",
+     "p": 3.84
+    },
+    {
+     "n": "Lemonade",
+     "p": 3.84,
+     "mods": [
+      {
+       "name": "Add Flavor",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.36
+        },
+        {
+         "n": "Cherry",
+         "p": 0.36
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Drip Coffee & Hot Tea",
+     "p": 3.78
+    },
+    {
+     "n": "Iced Tea",
+     "p": 3.84,
+     "mods": [
+      {
+       "name": "Style",
+       "opts": [
+        {
+         "n": "Sweet",
+         "p": 0.0
+        },
+        {
+         "n": "Unsweet",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Organic Cold Brew",
+     "p": 6.0
+    },
+    {
+     "n": "Lemonade or Limeade",
+     "p": 4.5,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "Cherry",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hot Chocolate",
+     "p": 3.84
+    },
+    {
+     "n": "Root Beer Float",
+     "p": 6.24
+    },
+    {
+     "n": "Whole Milk",
+     "p": 3.84
+    },
+    {
+     "n": "Juice",
+     "p": 5.04,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Orange",
+         "p": 0.0
+        },
+        {
+         "n": "Cranberry",
+         "p": 0.0
+        },
+        {
+         "n": "Apple",
+         "p": 0.0
+        },
+        {
+         "n": "Pineapple",
+         "p": 0.0
+        },
+        {
+         "n": "Tomato",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Kids Menu",
+   "items": [
+    {
+     "n": "Little Bopper",
+     "p": 7.2
+    },
+    {
+     "n": "Kids French Toast Sticks",
+     "p": 6.6
+    },
+    {
+     "n": "Kids Pancakes",
+     "p": 6.0,
+     "mods": [
+      {
+       "name": "Add Mix-In",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "M&M's",
+         "p": 0.6
+        },
+        {
+         "n": "Chocolate Chips",
+         "p": 0.6
+        },
+        {
+         "n": "Banana",
+         "p": 0.6
+        },
+        {
+         "n": "Blueberries",
+         "p": 0.6
+        }
+       ]
+      },
+      {
+       "name": "Add Side",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Bacon",
+         "p": 1.2
+        },
+        {
+         "n": "Sausage",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bullwinkle's Breakfast Sandwich",
+     "p": 6.0,
+     "mods": [
+      {
+       "name": "Add Meat",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Bacon",
+         "p": 1.2
+        },
+        {
+         "n": "Turkey Sausage Patty",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Little Rascal Cheeseburger",
+     "p": 9.6
+    },
+    {
+     "n": "Kids Chicken Fingers",
+     "p": 8.4
+    },
+    {
+     "n": "Kids Mac & Cheese",
+     "p": 6.0
+    },
+    {
+     "n": "Kids Cheese Quesadilla",
+     "p": 6.0,
+     "mods": [
+      {
+       "name": "Add Chicken",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids Grilled Cheese",
+     "p": 7.2,
+     "mods": [
+      {
+       "name": "Add",
+       "opts": [
+        {
+         "n": "None",
+         "p": 0.0
+        },
+        {
+         "n": "Tomato",
+         "p": 0.6
+        },
+        {
+         "n": "Ham",
+         "p": 1.2
+        },
+        {
+         "n": "Turkey",
+         "p": 1.2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids PB&J",
+     "p": 7.2,
+     "mods": [
+      {
+       "name": "Add Banana",
+       "opts": [
+        {
+         "n": "No",
+         "p": 0.0
+        },
+        {
+         "n": "Yes",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Kids Milk",
+     "p": 1.2
+    },
+    {
+     "n": "Kids Soft Drink",
+     "p": 1.2
+    },
+    {
+     "n": "Kids Chocolate Milk",
+     "p": 1.8
+    },
+    {
+     "n": "Kids Milkshake",
+     "p": 7.19,
+     "mods": [
+      {
+       "name": "Flavor",
+       "opts": [
+        {
+         "n": "Chocolate",
+         "p": 0.0
+        },
+        {
+         "n": "Vanilla",
+         "p": 0.0
+        },
+        {
+         "n": "Strawberry",
+         "p": 0.0
+        },
+        {
+         "n": "M&M's",
+         "p": 0.0
+        },
+        {
+         "n": "Oreo",
+         "p": 0.0
+        },
+        {
+         "n": "Fudge Brownie",
+         "p": 0.0
+        },
+        {
+         "n": "Reese's PB Cup",
+         "p": 0.0
+        },
+        {
+         "n": "Banana",
+         "p": 0.0
+        },
+        {
+         "n": "Butterfinger",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Senior Menu (55+)",
+   "items": [
+    {
+     "n": "Senior Cheeseburger",
+     "p": 12.18
+    },
+    {
+     "n": "Senior Meatloaf",
+     "p": 13.38
+    },
+    {
+     "n": "Senior Fish & Chips",
+     "p": 12.78
+    },
+    {
+     "n": "Diner Chef Salad",
+     "p": 12.18
+    }
+   ]
+  }
+ ]
+}

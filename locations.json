@@ -3818,5 +3818,35 @@
   "cat": "food",
   "tier": "standard",
   "store": 355264
+ },
+ {
+  "brand": "gunther-toodys",
+  "name": "Gunther Toody's (Palmer Park Blvd)",
+  "street": "5794 Palmer Park Blvd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80915",
+  "phone": "+1 719-570-1952",
+  "hours": "7:00 AM-9:00 PM, every day",
+  "slug": "palmer-park",
+  "lat": 38.8587003,
+  "lng": -104.7207398,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "gunther-toodys",
+  "name": "Gunther Toody's (E Woodmen Rd)",
+  "street": "5490 E Woodmen Rd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80920",
+  "phone": "+1 719-548-1955",
+  "hours": "7:00 AM-9:00 PM, every day",
+  "slug": "east-woodmen",
+  "lat": 38.9412486,
+  "lng": -104.7266337,
+  "cat": "food",
+  "tier": "standard"
  }
 ]
