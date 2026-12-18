@@ -292,7 +292,7 @@ async function v4credits(env,s){
   const raw=await env.ACCOUNTS.get('p:'+sid);
   let p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}
   if(p&&!(await env.ACCOUNTS.get('loy:'+sid))){
-    const rate=isPremium(p.brand,p.restaurant)?0.03:0.02;
+    const rate=isPremium(p.brand,p.restaurant)?0.02:0.01;
     const cr=Math.round(Number(p.total||0)*rate*100)/100;
     if(cr>0){
       const bu=await getUser(env,p.email);
@@ -694,7 +694,7 @@ async function placeFree(env,b,u){
     try{await env.ACCOUNTS.delete('of:'+orderKey);}catch(e){}
     return json({error:'Could not send the order. Nothing was spent from your balance.'},500);
   }
-  const cbRate=isPremium(b.brand,md.restaurant)?0.03:0.02;
+  const cbRate=isPremium(b.brand,md.restaurant)?0.02:0.01;
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
   return json({ok:true,total:0,cb:cb});

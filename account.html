@@ -98,7 +98,7 @@ function walletDraw(res){
  var h='<div class="balcard"><span class="balbig">'+money(bal)+'</span><br><span class="adsub">available balance</span></div>';
  h+='<div class="wbtns"><button class="wbtn" data-tu="10">+$10</button><button class="wbtn" data-tu="20">+$20</button><button class="wbtn" data-tu="50">+$50</button></div>';
  h+='<p class="adsub">Top-ups earn a 5% bonus credit: +$20 loads $21.00.</p>';
- h+='<p class="adsub">Every order earns 2% cash back (3% at Texas Roadhouse and AxxGrocery), added to your balance automatically.</p>';
+ h+='<p class="adsub">Every order earns 1% cash back (2% at Texas Roadhouse and AxxGrocery), added to your balance automatically.</p>';
  var rc=(window.AXA&&AXA.me&&AXA.me.refc)||'';
  h+='<div class="orcard" style="margin-top:10px"><b>Invite a friend</b><br><span class="adsub">They get 10% off their first order, you earn 5% back when they order.</span><br><span style="display:inline-block;margin-top:8px;background:#0e1116;border:1px dashed #333b2b;border-radius:8px;padding:8px 10px;font-weight:800;letter-spacing:1px">'+(rc?esc(rc):'<span class="adsub">making your code\u2026</span>')+'</span>'+(rc?' <button class="unfav" id="refcopy">Copy</button>':'')+'</div>';
  h+='<button class="ghost" id="buygc" style="margin:10px 0 8px">Buy an e-gift card for someone</button>';
