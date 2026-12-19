@@ -1,0 +1,1614 @@
+{
+ "brand": "blackjack-pizza",
+ "name": "Blackjack Pizza",
+ "cats": [
+  {
+   "name": "Pizza",
+   "items": [
+    {
+     "n": "Cheese Pizza",
+     "p": 5.99,
+     "d": "Mozzarella cheese and pizza sauce.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Individual (10\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Small (12\u2033)",
+         "p": 7.2
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 9.6
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 12.0
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 15.6
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Good Deal",
+     "p": 16.79,
+     "d": "Pepperoni, Italian Sausage, Red Onion, Mushroom and Green Pepper.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Full House",
+     "p": 16.79,
+     "d": "Pepperoni, Canadian Bacon, Italian Sausage, Ground Beef, Green Pepper, Red Onion and Mushroom.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Natural",
+     "p": 16.79,
+     "d": "Black Olives, Red Onions, Green Peppers, Roma Tomatoes and Mushroom.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Jackpot",
+     "p": 19.19,
+     "d": "Double Pepperoni, Double Italian Sausage, Double Ground Beef and Double Cheese.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 7.2
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 15.6
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mediterranean Chicken",
+     "p": 16.79,
+     "d": "Diced Chicken, Black Olives, Red Onions, Roma Tomatoes, Feta Cheese and Mushrooms.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sante Fe Chicken",
+     "p": 16.79,
+     "d": "Diced Chicken, Bacon, Jalape\u00f1o, Red Onions and Cheddar.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Western BBQ Chicken",
+     "p": 16.79,
+     "d": "Diced Chicken, Bacon, BBQ Sauce, Red Onions and Cheddar.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hawaiian",
+     "p": 16.79,
+     "d": "Canadian Bacon and Pineapple.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 4.8
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 8.4
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 12.0
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Bacon Ranch",
+     "p": 16.79,
+     "d": "Diced Chicken, Bacon, Ranch, Red Onions, Roma Tomatoes, Mushroom and Mozzarella.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Garlic Buffalo Chicken",
+     "p": 16.79,
+     "d": "Diced Chicken, Red Onions, Roasted Red Peppers, Garlic and Buffalo Sauce.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Margarita",
+     "p": 16.79,
+     "d": "Fresh Tomatoes, Fresh Basil and Mozzarella.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Honey Sriracha Chicken",
+     "p": 16.79,
+     "d": "Diced Chicken, Honey Sriracha Sauce, Red Onions and Roasted Red Peppers.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mike\u2019s Hot Honey",
+     "p": 16.79,
+     "d": "Mike\u2019s Hot Honey drizzled over pepperoni, sausage, red onion and mozzarella.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 3.6
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 7.2
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 12.0
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "California",
+     "p": 16.79,
+     "d": "Bacon, Tomato, Jalape\u00f1o, Red Onions, Black Olives and Cheddar.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon Cheeseburger",
+     "p": 16.79,
+     "d": "Ground Beef, Bacon, Red Onions, Tomatoes, Pickles and Mozzarella with a Cheddar base.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 6.0
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 10.8
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 14.4
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "JC 20",
+     "p": 23.99,
+     "d": "20\u2033 party pizza with pepperoni. Pan crust only."
+    },
+    {
+     "n": "Pepperoni Passion",
+     "p": 16.79,
+     "d": "Extra pepperoni and extra mozzarella.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Small (12\u2033)",
+         "p": 0.0
+        },
+        {
+         "n": "Medium (14\u2033)",
+         "p": 4.8
+        },
+        {
+         "n": "Large (16\u2033)",
+         "p": 8.4
+        },
+        {
+         "n": "XL (18\u2033)",
+         "p": 12.0
+        }
+       ]
+      },
+      {
+       "name": "Crust",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Hand Toss",
+         "p": 0
+        },
+        {
+         "n": "Thin Crust",
+         "p": 0.0
+        },
+        {
+         "n": "Pan Pizza",
+         "p": 0.0
+        },
+        {
+         "n": "Detroit Stuffed Crust",
+         "p": 3.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wings",
+   "items": [
+    {
+     "n": "8 Wings",
+     "p": 15.59,
+     "d": ""
+    },
+    {
+     "n": "16 Wings",
+     "p": 28.79,
+     "d": ""
+    },
+    {
+     "n": "Half Pound Boneless Bites",
+     "p": 11.99,
+     "d": ""
+    },
+    {
+     "n": "One Pound Boneless Bites",
+     "p": 23.99,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Calzones",
+   "items": [
+    {
+     "n": "Cheese Calzone",
+     "p": 13.19,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "items": [
+    {
+     "n": "Cheese Bread",
+     "p": 10.79,
+     "d": ""
+    },
+    {
+     "n": "Large Cheese Bread",
+     "p": 13.19,
+     "d": ""
+    },
+    {
+     "n": "Garlic Breadsticks",
+     "p": 7.19,
+     "d": ""
+    },
+    {
+     "n": "Large Breadstick",
+     "p": 10.79,
+     "d": ""
+    },
+    {
+     "n": "CinnaBread",
+     "p": 10.79,
+     "d": ""
+    },
+    {
+     "n": "Deep Dish Cheese Bread",
+     "p": 10.79,
+     "d": ""
+    },
+    {
+     "n": "Large Cinnabread",
+     "p": 13.19,
+     "d": ""
+    },
+    {
+     "n": "Large Deep Dish Cheese Bread",
+     "p": 13.19,
+     "d": ""
+    },
+    {
+     "n": "Fireswirl Apple Cinnabread",
+     "p": 13.19,
+     "d": ""
+    },
+    {
+     "n": "Large Fireswirl Cinnabread",
+     "p": 16.79,
+     "d": ""
+    },
+    {
+     "n": "Jalape\u00f1o Cheese Bread",
+     "p": 11.99,
+     "d": ""
+    },
+    {
+     "n": "Pepperoni Cheese Bread",
+     "p": 11.99,
+     "d": ""
+    },
+    {
+     "n": "Bacon Cheese Bread",
+     "p": 11.99,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Garden",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Antipasto",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Caesar",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mediterranean",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Greek Salad",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Michigan Cherry",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Create Your Own Salad",
+     "p": 4.79,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bacon Caesar",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Buffalo Chicken",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cobb Salad",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "CBR (Chicken Bacon Ranch)",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Italian Antipasto",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bleu Buffalo Chicken",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken Enchilada Salad",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Southwest Salad",
+     "p": 7.19,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Regular",
+         "p": 3.6
+        },
+        {
+         "n": "Large",
+         "p": 6.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Desserts",
+   "items": [
+    {
+     "n": "Candy Cookie",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Brownie",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Chocolate Chip Cookie",
+     "p": 9.59,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Ice Cream",
+   "items": [
+    {
+     "n": "Cookies and Cream",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Chocolate Chip Cookie Dough",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Butter Pecan",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Rocky Road",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Mint Chocolate Chip",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Vanilla",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Dutch Chocolate",
+     "p": 9.59,
+     "d": ""
+    },
+    {
+     "n": "Cookie 2 Step",
+     "p": 9.59,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Pop",
+   "items": [
+    {
+     "n": "Orange Crush",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Diet Pepsi",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Mountain Dew",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pepsi",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Starry",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cherry Pepsi",
+     "p": 2.39,
+     "d": "",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "2 Liter",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Extras",
+   "items": [
+    {
+     "n": "Ranch",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Marinara",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Red Pepper Flake Packet",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Grated Parmesan Packet",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Paper Plates",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Greek Dressing",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Napkins",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Caesar Dressing",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Italian Dressing",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Vinaigrette",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Spicy Ranch",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Blue Cheese",
+     "p": 1.5,
+     "d": ""
+    },
+    {
+     "n": "Hot Sauce",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "BBQ Sauce",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Garlic Butter",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Honey Sriracha",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Garlic Buffalo",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Garlic Parmesan",
+     "p": 1.2,
+     "d": ""
+    },
+    {
+     "n": "Icing",
+     "p": 1.2,
+     "d": ""
+    }
+   ]
+  }
+ ]
+}
