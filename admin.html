@@ -61,7 +61,7 @@ function widLookup(){
  if(!w){$('widout').textContent='Type a Wallet ID first';return;}
  $('widout').textContent='Looking up\u2026';
  api('/api/admin-widlookup',{wid:w}).then(function(j){
-  if(j&&j.found){var hh='<div style="display:flex;gap:10px;align-items:flex-start">'+(j.pfp?'<img src="'+j.pfp+'" alt="Profile photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">':'')+'<div><b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>'+(j.ph?'<br><span class=mono>'+esc(j.ph)+'</span>':'')+'</div></div><button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="widOrders(\''+esc(j.email)+'\')">View order history</button><div id=widorders class=sub style="margin-top:8px"></div>';$('widout').innerHTML=hh;}
+  if(j&&j.found){var hh='<div style="display:flex;gap:10px;align-items:flex-start">'+(j.pfp?'<img src="'+j.pfp+'" alt="Profile photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">':'')+'<div><b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>'+(j.ph?'<br><span class=mono>'+esc(j.ph)+'</span>':'')+'</div></div><button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="widOrders(\''+esc(j.email)+'\')">View order history</button> <button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="addFunds()">Add funds</button><div id=widorders class=sub style="margin-top:8px"></div>';$('widout').innerHTML=hh;}
   else if(j&&j.ok===false)$('widout').textContent=(j.error||'Lookup failed');
   else $('widout').textContent='No account found with that Wallet ID';
  });
@@ -81,9 +81,27 @@ function takeOrd(oid){
  api('/api/admin-act',{op:'takeorder',oid:oid}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Could not take the order');});
 }
 function cancelOrd(oid){
- if(!confirm('Cancel this order and refund the customer the full total to their Axx wallet?'))return;
- api('/api/admin-act',{op:'cancelorder',oid:oid}).then(function(j){
-  if(j&&j.ok){alert(j.refunded!=null?('Order cancelled. '+money(j.refunded*100)+' refunded to '+j.email+"'s Axx wallet."):'Order cancelled. No customer account on file for an automatic refund.');load();}else alert((j&&j.error)||'Could not cancel the order');
+ var lst=(DATA&&DATA.open)||[];var o=null;for(var k=0;k<lst.length;k++){if(lst[k].oid===oid)o=lst[k];}
+ if(!o){alert('Order not found on the waiting list.');return;}
+ var total=(Number(o.totalC)||0)/100;var full=money(total);
+ var inp=prompt('Cancel + refund this order. OK with blank for the full '+full+', or type a partial refund amount. Cancel leaves it alone.','');
+ if(inp===null)return;
+ var amt='';
+ inp=String(inp).trim();
+ if(inp!==''){var n=Number(inp.replace(/[$,]/g,''));if(!isFinite(n)||n<=0||n>total+0.005){alert('Refund amount must be more than 0 and at most the order total ('+full+').');return;}amt=n;}
+ api('/api/admin-act',{op:'cancelorder',oid:oid,amount:amt}).then(function(j){
+  if(j&&j.ok){alert(j.refunded!=null?('Order cancelled. '+money(j.refundAmt)+' refunded to '+j.email+"'s Axx wallet."):'Order cancelled. No customer account on file for an automatic refund.');load();}else alert((j&&j.error)||'Could not cancel the order');
+ });
+}
+function addFunds(){
+ var wid=($('widq').value||'').trim().toUpperCase();
+ if(!wid){alert('Type a Wallet ID first.');return;}
+ var inp=prompt('Amount to add to wallet '+wid+':','');
+ if(inp===null)return;
+ var n=Number(String(inp).trim().replace(/[$,]/g,''));
+ if(!isFinite(n)||n<=0){alert('Enter an amount greater than 0.');return;}
+ api('/api/admin-act',{op:'addfunds',wid:wid,amount:n}).then(function(j){
+  if(j&&j.ok){alert('Added '+money(j.added)+' to '+j.email+'. New balance '+money(j.bal)+'.');widLookup();}else alert((j&&j.error)||'Could not add funds');
  });
 }
 function render(){

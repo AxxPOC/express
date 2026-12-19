@@ -1059,11 +1059,14 @@ async function accountsApi(request,env,url){
       const coid=String(a.body.oid||'');const co=await getOff(env,coid);
       if(!co)return json({error:'Order not found'},404);
       if(co.st!=='open')return json({error:'Order is no longer waiting on a driver'},409);
-      co.st='cancelled';co.cancelledAt=stamp();co.cancelledBy=u.e;
+      const fullAmt=Math.round(Number(co.totalC)||0)/100;
+      let ramt=fullAmt;const praw=String(a.body.amount==null?'':a.body.amount).trim();
+      if(praw!==''){const pa=Number(praw.replace(/[$,]/g,''));if(!isFinite(pa)||pa<=0||pa>fullAmt+0.005)return json({error:'Refund amount must be more than 0 and at most the order total ($'+fullAmt.toFixed(2)+')'},400);ramt=Math.round(pa*100)/100;}
+      co.st='cancelled';co.cancelledAt=stamp();co.cancelledBy=u.e;co.refundAmt=ramt;
       let crefund=null;const cem=String(co.cemail||'').toLowerCase().trim();
-      if(cem&&env.ACCOUNTS){const cu=await getUser(env,cem);if(cu){const camt=Math.round(Number(co.totalC)||0)/100;if(camt>0){cu.bal=Math.round(((Number(cu.bal)||0)+camt)*100)/100;led(cu,camt,'Refund - order at '+(co.r||''));await putUser(env,cu);crefund=camt;}}}
+      if(cem&&env.ACCOUNTS){const cu=await getUser(env,cem);if(cu){if(ramt>0){cu.bal=Math.round(((Number(cu.bal)||0)+ramt)*100)/100;led(cu,ramt,'Refund - order at '+(co.r||''));await putUser(env,cu);crefund=ramt;}}}
       await putOff(env,co);
-      return json({ok:true,oid:coid,refunded:crefund,email:cem||null});
+      return json({ok:true,oid:coid,refunded:crefund,refundAmt:ramt,email:cem||null});
     }
     if(op==='takeorder'){
       const toid=String(a.body.oid||'');const to=await getOff(env,toid);
@@ -1072,6 +1075,22 @@ async function accountsApi(request,env,url){
       to.st='claimed';to.by=u.e;to.claimedAtMs=Date.now();to.takenBy='admin';
       await putOff(env,to);
       return json({ok:true,oid:toid,by:u.e});
+    }
+    if(op==='addfunds'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const fw=String(a.body.wid||'').trim().toUpperCase();
+      if(!fw)return json({error:'missing wid'},400);
+      const fem=await env.ACCOUNTS.get('wid:'+fw);
+      if(!fem)return json({error:'No account found with that Wallet ID'},404);
+      const fu=await getUser(env,fem);
+      if(!fu)return json({error:'No account found with that Wallet ID'},404);
+      const famt=Math.round((Number(String(a.body.amount==null?'':a.body.amount).replace(/[$,]/g,''))||0)*100)/100;
+      if(!isFinite(famt)||famt<=0)return json({error:'Enter an amount greater than 0'},400);
+      if(famt>100000)return json({error:'Amount too large'},400);
+      fu.bal=Math.round(((Number(fu.bal)||0)+famt)*100)/100;
+      led(fu,famt,'Admin add funds');
+      await putUser(env,fu);
+      return json({ok:true,wid:fw,email:fu.e,name:fu.n||'',bal:fu.bal,added:famt});
     }
     return json({error:'unknown op'},400);
   }
