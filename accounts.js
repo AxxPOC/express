@@ -24,7 +24,7 @@ function refresh(){
     else{fire();}
   }).catch(function(){});
 }
-AXA.api=api;AXA.refresh=refresh;AXA.save=save;AXA.fire=fire;window.AXA=AXA;
+AXA.api=api;AXA.refresh=refresh;AXA.save=save;AXA.fire=fire;AXA.ver=3;window.AXA=AXA;
 AXA.isFav=function(id){var f=(AXA.me&&AXA.me.favs)||[];for(var i=0;i<f.length;i++){if(f[i]&&f[i].id===id)return true;}return false;};
 AXA.setFav=function(id,on,name){if(!AXA.tok)return Promise.resolve(false);return api('/api/fav',{id:id,on:on!==false,name:name||''}).then(function(res){if(res.ok&&res.j&&res.j.ok){AXA.me=AXA.me||{};AXA.me.favs=res.j.favs;save();fire();return true;}return false;});};
 
