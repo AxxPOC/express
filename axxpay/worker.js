@@ -1052,7 +1052,7 @@ async function refReward(env,u){
     if(!((Number(u.spend)||0)>=15))return;
     u.refPaid=1;
     const r=await getUser(env,u.refby);
-    if(r){r.bal=Math.round(((Number(r.bal)||0)+5)*100)/100;led(r,5,'Referral reward - a friend hit $15');await putUser(env,r);led(u,5,'Referral reward paid to your friend');}
+    if(r){r.bal=Math.round(((Number(r.bal)||0)+5)*100)/100;r.reflist=(r.reflist||[]).map(function(x){return (x&&x.e===u.e)?{e:x.e,at:x.at,paid:1}:x;});led(r,5,'Referral reward - a friend hit $15');await putUser(env,r);led(u,5,'Referral reward paid to your friend');}
   }catch(e){}
 }
 
