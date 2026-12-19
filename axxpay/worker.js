@@ -355,7 +355,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') {
       const _o = request.headers.get('origin') || '';
-      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
       const _h = Object.assign({}, CORS, { 'Access-Control-Allow-Origin': _allow.indexOf(_o) >= 0 ? _o : SITE, 'Vary': 'Origin' });
       return new Response(null, { status: 204, headers: _h });
     }
@@ -363,6 +363,10 @@ export default {
     if (url.pathname === '/create-session' && request.method === 'POST') {
       try { return await createSession(request, env, url); }
       catch (e) { return json({ error: (e && e.msg) || 'could not build the order' }, (e && e.code) || 500); }
+    }
+    if (url.pathname.indexOf('/api/cad/') === 0) {
+      try { return await cadApi(request, env, url); }
+      catch (e) { return json({ error: 'cad error' }, 500); }
     }
     if (url.pathname.indexOf('/api/map/') === 0) {
       try { return await mapApi(request, env, url); }
@@ -380,8 +384,156 @@ export default {
   },
 };
 
+/* ===== AxxPOC CAD API (cad.axxpoc.com / mdt.axxpoc.com) ===== */
+async function cadAcct(env, email) { const raw = await env.ACCOUNTS.get('cad:' + email); return raw ? JSON.parse(raw) : null; }
+async function cadPut(env, a) { await env.ACCOUNTS.put('cad:' + a.e, JSON.stringify(a)); }
+async function cadAuth(env, tok) {
+  if (!tok || !env.ACCOUNTS) return null;
+  const email = await env.ACCOUNTS.get('ct:' + tok);
+  if (!email) return null;
+  return await cadAcct(env, email);
+}
+async function cadState(env) {
+  let st = null;
+  try { st = JSON.parse(await env.ACCOUNTS.get('cad:state') || 'null'); } catch (e) {}
+  if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
+  st.units = Array.isArray(st.units) ? st.units.slice(0, 80) : [];
+  st.calls = Array.isArray(st.calls) ? st.calls.slice(-120) : [];
+  return st;
+}
+async function cadSave(env, st) { st.ts = Date.now(); try { await env.ACCOUNTS.put('cad:state', JSON.stringify(st)); } catch (e) {} }
+const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
+const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'service', 'other'];
+async function cadApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  const ch = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://cad.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+  const cj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, ch) }); };
+  const path = url.pathname;
+  if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+  let b; try { b = await request.json(); } catch (e) { b = {}; }
+  if (path === '/api/cad/login') {
+    const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
+    const a = await cadAcct(env, email);
+    if (!a) return cj({ error: 'No CAD account with that email' }, 404);
+    const hash = await hashPassword(pw, a.salt);
+    if (hash !== a.hash) return cj({ error: 'Wrong password' }, 401);
+    const tok = newToken();
+    a.tokens = a.tokens || {}; a.tokens[tok] = new Date().toISOString();
+    await cadPut(env, a);
+    await env.ACCOUNTS.put('ct:' + tok, email);
+    return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [] });
+  }
+  const acct = await cadAuth(env, String(b.token || ''));
+  if (!acct) return cj({ error: 'not signed in' }, 401);
+  const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
+  if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [] });
+  if (path === '/api/cad/state') {
+    const st = await cadState(env);
+    return cj({ ok: true, state: st, me: { name: acct.n, roles: acct.roles } });
+  }
+  if (path === '/api/cad/pos') {
+    const st = await cadState(env);
+    const unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
+    if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
+    const lat = Number(b.lat), lng = Number(b.lng);
+    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st); }
+    return cj({ ok: true });
+  }
+  if (path === '/api/cad/action') {
+    const kind = String(b.kind || '');
+    const st = await cadState(env);
+    if (kind === 'unitstatus') {
+      const unit = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!unit) return cj({ error: 'unit not found' }, 404);
+      if (!isDispatch && unit.email !== acct.e) return cj({ error: 'only dispatch can change other units' }, 403);
+      const stn = String(b.st || '');
+      if (UNIT_STATUSES.indexOf(stn) < 0) return cj({ error: 'bad status' }, 400);
+      unit.st = stn; unit.seen = Date.now();
+      if (stn !== 'enroute' && stn !== 'onscene') {
+        (unit.calls || []).forEach(function(cid) {
+          const c = st.calls.filter(function(x) { return x.id === cid; })[0];
+          if (c) { c.assigned = (c.assigned || []).filter(function(y) { return y !== unit.id; }); }
+        });
+        unit.calls = [];
+      }
+      await cadSave(env, st);
+      return cj({ ok: true, state: st });
+    }
+    if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+    if (kind === 'newcall') {
+      const type = String(b.type || 'other');
+      if (CALL_TYPES.indexOf(type) < 0) return cj({ error: 'bad type' }, 400);
+      st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
+      const c = { id: 'C-' + st.seq.call, type: type, addr: String(b.addr || '').slice(0, 160), notes: String(b.notes || '').slice(0, 400), prio: ['low', 'med', 'high'].indexOf(b.prio) >= 0 ? b.prio : 'med', status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      st.calls.push(c);
+      await cadSave(env, st);
+      return cj({ ok: true, call: c, state: st });
+    }
+    if (kind === 'closecall') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      c.status = 'closed'; c.closedAt = Date.now(); c.closedBy = acct.n;
+      (c.assigned || []).forEach(function(uid) {
+        const u2 = st.units.filter(function(x) { return x.id === uid; })[0];
+        if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && u2.st === 'onscene') u2.st = 'available'; }
+      });
+      await cadSave(env, st);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'assign') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!c || !u2) return cj({ error: 'call or unit not found' }, 404);
+      if (c.status !== 'open') return cj({ error: 'call is closed' }, 409);
+      c.assigned = c.assigned || [];
+      if (c.assigned.indexOf(u2.id) < 0) c.assigned.push(u2.id);
+      u2.calls = u2.calls || [];
+      if (u2.calls.indexOf(c.id) < 0) u2.calls.push(c.id);
+      if (u2.st === 'available' || u2.st === 'offduty') u2.st = 'enroute';
+      u2.seen = Date.now();
+      await cadSave(env, st);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'unassign') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (c && u2) {
+        c.assigned = (c.assigned || []).filter(function(y) { return y !== u2.id; });
+        u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; });
+        await cadSave(env, st);
+      }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'addunit') {
+      const nm = String(b.name || '').trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
+      const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
+      st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
+      await cadSave(env, st);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'delunit') {
+      st.units = st.units.filter(function(x) { return x.id !== String(b.unitId || ''); });
+      await cadSave(env, st);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'linkunit') {
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); await cadSave(env, st); }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'note') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st); return cj({ ok: true, state: st }); }
+      return cj({ error: 'call not found' }, 404);
+    }
+    return cj({ error: 'unknown action' }, 400);
+  }
+  return cj({ error: 'not found' }, 404);
+}
+
 /* ===== AxxPOC Map API (map.axxpoc.com) ===== */
-const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
 async function mapApi(request, env, url) {
   const mo = request.headers.get('origin') || '';
   const mh = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://map.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
