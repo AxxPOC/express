@@ -8,21 +8,23 @@ function toMin(h,m,ap){var v=(h%12)*60+m;if(/pm/i.test(ap))v+=720;return v;}
 function fmt(min){var h=Math.floor((min%1440)/60),m=min%60,ap=h<12?'AM':'PM';h=h%12;if(h===0)h=12;return h+':'+(m<10?'0':'')+m+' '+ap;}
 function parseHours(str){
  var days={};for(var i=0;i<7;i++)days[i]=null;
- var parts=String(str).split(',');
  var dmap={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+ var bare=null,over={},closeOver={},closedDays={};
+ var parts=String(str).split(',');
  for(var p=0;p<parts.length;p++){
-  var s=parts[p].trim();
-  if(/24\s?h/i.test(s)||/24\s?\/\s?7/i.test(s)){for(var d2=0;d2<7;d2++)if(!days[d2])days[d2]={o:0,c:1440};continue;}
-  var m=s.match(/^(?:(sun|mon|tue|wed|thu|fri|sat)(?:[-\u2013]([a-z]{3}))?)?\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
-  if(m){
-   var list=[];
-   if(m[1]){var a=dmap[m[1].toLowerCase()],b=m[2]?dmap[m[2].toLowerCase()]:a;var d=a;list.push(d);while(d!==b){d=(d+1)%7;list.push(d);}}
-   else{list=[0,1,2,3,4,5,6];}
-   var o=toMin(+m[3],+m[4],m[5]),c=toMin(+m[6],+m[7],m[8]);
-   if(c<=o)c+=1440;
-   for(var k=0;k<list.length;k++)if(!days[list[k]])days[list[k]]={o:o,c:c};
-  }
+  var s=parts[p].trim();if(!s)continue;
+  var dm=s.match(/^(sun|mon|tue|wed|thu|fri|sat)(?:[-\u2013]([a-z]{3}))?\s*/i);
+  var list=null,rest=s;
+  if(dm){var a=dmap[dm[1].toLowerCase()],b=dm[2]?dmap[dm[2].toLowerCase()]:a;list=[a];var d=a;while(d!==b){d=(d+1)%7;list.push(d);}rest=s.slice(dm[0].length);}
+  if(/24\s?h/i.test(rest)){if(list){for(var q=0;q<list.length;q++)over[list[q]]={o:0,c:1440};}else if(!bare)bare={o:0,c:1440};continue;}
+  var m=rest.match(/^\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
+  if(m){var toMin=function(h,mi,ap){h=+h;mi=+mi;if(ap&&/p/i.test(ap)&&h!==12)h+=12;if(ap&&/a/i.test(ap)&&h===12)h=0;return h*60+mi;};var o=toMin(m[1],m[2],m[3]),c=toMin(m[4],m[5],m[6]);if(c<=o)c+=1440;if(list){for(var q2=0;q2<list.length;q2++)over[list[q2]]={o:o,c:c};}else if(!bare)bare={o:o,c:c};continue;}
+  var mc=rest.match(/^\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*$/i);
+  if(mc){var toMin2=function(h,mi,ap){h=+h;mi=+mi;if(/p/i.test(ap)&&h!==12)h+=12;if(/a/i.test(ap)&&h===12)h=0;return h*60+mi;};var c2=toMin2(mc[1],mc[2],mc[3]);if(list){for(var q3=0;q3<list.length;q3++)closeOver[list[q3]]=c2;}else if(bare)bare.c=c2;continue;}
+  if(/^closed/i.test(rest)){if(list){for(var q4=0;q4<list.length;q4++)closedDays[list[q4]]=true;}continue;}
  }
+ for(var i2=0;i2<7;i2++){if(over[i2])days[i2]=over[i2];else if(bare&&!closedDays[i2]&&closeOver[i2]===undefined)days[i2]={o:bare.o,c:bare.c};}
+ for(var i3=0;i3<7;i3++){if(closeOver[i3]!==undefined&&!closedDays[i3]){var src=over[i3]||bare;if(src){var c3=closeOver[i3];if(c3<=src.o)c3+=1440;days[i3]={o:src.o,c:c3};}}if(closedDays[i3])days[i3]=null;}
  return days;
 }
 function statusFor(hours,now){
