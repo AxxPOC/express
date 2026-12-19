@@ -173,7 +173,9 @@ async function mailDispatch(env, fields) {
     try {
       const parts = [];
       for (const k in fields) { if (k.indexOf('_') !== 0 && fields[k]) parts.push(k + ': ' + String(fields[k])); }
-      const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + fk }, body: JSON.stringify({ from: 'Axx Express <onboarding@resend.dev>', to: [DISPATCH_INBOX], subject: subject, text: parts.join('\n') }) });
+      const em = { from: 'Axx Express <onboarding@resend.dev>', to: [DISPATCH_INBOX], subject: subject, text: parts.join('\n') };
+      if (fields._reply_to) em.reply_to = fields._reply_to;
+      const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + fk }, body: JSON.stringify(em) });
       if (rr.ok) return true;
     } catch (e) {}
   }
@@ -536,6 +538,29 @@ async function authUser(env,request,b){
 async function accountsApi(request,env,url){
   const path=url.pathname;
   let b;try{b=await request.json();}catch(e){b={};}
+  if(path==='/api/request'){
+    if(!env.ACCOUNTS)return json({error:'not ready'},503);
+    const kind=String(b.kind||'restaurant');
+    if(kind!=='restaurant'&&kind!=='waitlist')return json({error:'bad kind'},400);
+    const email=String(b.email||'').trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return json({error:'Enter a valid email'},400);
+    const rname=String(b.name||'').trim().slice(0,120);
+    const addr=String(b.address||'').trim().slice(0,200);
+    const rzip=String(b.zip||'').trim().slice(0,12);
+    const note=String(b.note||'').trim().slice(0,400);
+    if(kind==='restaurant'&&rname.length<2)return json({error:'Tell us the restaurant name'},400);
+    if(kind==='waitlist'&&addr.length<8)return json({error:'Enter your delivery address'},400);
+    let rip='x';try{rip=request.headers.get('cf-connecting-ip')||'x';}catch(e){}
+    const rlk='rl:req:'+rip;
+    try{if(await env.ACCOUNTS.get(rlk))return json({error:'rate'},429);}catch(e){}
+    try{await env.ACCOUNTS.put(rlk,'1',{expirationTtl:45});}catch(e){}
+    const rrec={kind:kind,email:email,name:rname,address:addr,zip:rzip,note:note,ip:rip,ts:stamp(),status:'new'};
+    const rid='req:'+Date.now().toString(36)+':'+Math.random().toString(36).slice(2,8);
+    try{await env.ACCOUNTS.put(rid,JSON.stringify(rrec));}catch(e){}
+    const rfields=kind==='restaurant'?{'_subject':'New restaurant request: '+rname,'Restaurant':rname,'From':email,'Notes':note||'(none)','Source':'request button, express.axxpoc.com','_reply_to':email}:{'_subject':'New waitlist signup: '+addr,'Delivery address':addr+(rzip?' ('+rzip+')':''),'From':email,'Notes':note||'(none)','Source':'waitlist button, express.axxpoc.com','_reply_to':email};
+    let mailed=0;try{mailed=await mailDispatch(env,rfields)?1:0;}catch(e){}
+    return json({ok:true,mailed:mailed});
+  }
   if(path==='/api/signup'){
     const email=String(b.email||'').trim().toLowerCase(),pw=String(b.password||''),name=String(b.name||'').trim().slice(0,80),phone=String(b.phone||'').trim().slice(0,30);
     if(!validEmail(email))return json({error:'Enter a valid email address'},400);
@@ -621,6 +646,7 @@ async function accountsApi(request,env,url){
     if(act==='setmailkey'){const k=String(a.body.k||'').trim();if(!k)return json({error:'no key'},400);await env.ACCOUNTS.put('cfg:mailkey',k);return json({ok:true});}
     if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),cart:(a.body.cart||[]).map(function(x){return {q:x.q||1,n:String(x.n||'').slice(0,120),m:(x.m||[]).map(String).slice(0,8)};}).slice(0,30),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[],cemail:String(a.body.to||'').toLowerCase().trim()};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:((a.body.cart&&a.body.cart[0]&&a.body.cart[0].m)||[]).map(String)}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
     if(act==='setplusprice'){const c=Math.round(Number(a.body.cents)||999);if(!(c>=99&&c<=9999))return json({error:'cents 99-9999'},400);await env.ACCOUNTS.put('cfg:plusprice',String(c));return json({ok:true,cents:c});}
+    if(act==='reqlist'){const l=await env.ACCOUNTS.list({prefix:'req:'});const out=[];for(const k of l.keys){let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}if(r&&r.kind)out.push(r);}return json({ok:true,count:out.length,items:out});}
     return json({error:'unknown act'},400);
   }
   if(path==='/api/plus-subscribe'){
@@ -1067,7 +1093,7 @@ async function accountsApi(request,env,url){
   if(path==='/api/admin-overview'){
     if(!isAdmin(u))return json({error:'not found'},404);
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
-    const out={apps:[],drivers:[],open:[],active:[],done:[]};
+    const out={apps:[],drivers:[],open:[],active:[],done:[],requests:{rest:[],wait:[],restTotal:0,waitTotal:0}};
     const dl=await env.ACCOUNTS.list({prefix:'drv:'});
     for(const k of dl.keys){
       const d=await getDrv(env,k.name.slice(4));if(!d)continue;
@@ -1086,7 +1112,26 @@ async function accountsApi(request,env,url){
     }
     out.done.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});out.done=out.done.slice(0,20);
     out.done.forEach(function(x){const dr=out.drivers.filter(function(d){return d.email===x.by;})[0];if(dr)x.byName=dr.name;});
-    return json({ok:true,drivers:out.drivers,apps:out.apps,open:out.open,active:out.active,done:out.done});
+    try{
+      const rl=await env.ACCOUNTS.list({prefix:'req:'});
+      const rest=[],byZip={};
+      for(const k of rl.keys){
+        let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}
+        if(!r||!r.kind)continue;
+        if(r.kind==='restaurant'){rest.push({name:r.name||'',email:r.email||'',note:r.note||'',ts:r.ts||''});}
+        else{
+          let z=(String(r.zip||'').match(/\d{5}/)||[])[0]||'';
+          if(!z)z=(String(r.address||'').match(/\b\d{5}\b/)||[])[0]||'';
+          if(!z)z='other';
+          const g=byZip[z]||(byZip[z]={zip:z,count:0,last:'',emails:[]});
+          g.count++;if(!g.last)g.last=r.ts||'';if(r.email&&g.emails.indexOf(r.email)<0&&g.emails.length<8)g.emails.push(r.email);
+        }
+      }
+      out.requests.wait=Object.keys(byZip).map(function(z){return byZip[z];}).sort(function(a,b){return b.count-a.count;});
+      out.requests.waitTotal=out.requests.wait.reduce(function(s,g){return s+g.count;},0);
+      out.requests.restTotal=rest.length;out.requests.rest=rest.slice(-40).reverse();
+    }catch(e){}
+    return json({ok:true,drivers:out.drivers,apps:out.apps,open:out.open,active:out.active,done:out.done,requests:out.requests});
   }
   if(path==='/api/admin-act'){
     if(!isAdmin(u))return json({error:'not found'},404);

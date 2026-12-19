@@ -22,7 +22,7 @@ label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var ADM_VER='1';
+var ADM_VER='2';
 try{var avSeen=sessionStorage.getItem('axxavchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.admin?String(j.admin):'';if(v&&v!==ADM_VER&&avSeen!==v){sessionStorage.setItem('axxavchk',v);location.replace('admin.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxadm_tok')||'',x=localStorage.getItem('axxtok')||'';if(a){TOK=a;TOKKEY='axxadm_tok';}else if(x){TOK=x;TOKKEY='axxtok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DATA=null,T=null;
@@ -126,6 +126,14 @@ function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
  h+='<div class=sub>Auto-refreshes every 25 seconds</div>'; h+='<div class="card"><h2>Wallet / Account lookup</h2><input id=widq placeholder="Wallet ID or Account #"><button class=btn onclick=widLookup()>Look up</button><div id=widout class=sub style="margin-top:8px"></div></div>';
+ var rq=DATA.requests||{rest:[],wait:[],restTotal:0,waitTotal:0};
+ h+='<div class=card><h2>Requests &amp; waitlist</h2>';
+ if(!rq.restTotal&&!rq.waitTotal)h+='<div class=sub>No restaurant requests or waitlist signups yet.</div>';
+ if(rq.waitTotal){h+='<div class=sub style="margin-bottom:6px"><b>'+rq.waitTotal+'</b> waitlist signup'+(rq.waitTotal===1?'':'s')+', by area:</div>';
+  (rq.wait||[]).forEach(function(g){h+='<div style="margin:4px 0"><span class="pill on">'+esc(g.zip)+'</span> '+g.count+' waiting &middot; <span class=mono>'+esc((g.emails||[]).slice(0,3).join(', '))+((g.emails||[]).length>3?' +'+(g.emails.length-3)+' more':'')+'</span></div>';});}
+ if(rq.restTotal){h+='<div class=sub style="margin:8px 0 4px"><b>'+rq.restTotal+'</b> restaurant request'+(rq.restTotal===1?'':'s')+':</div>';
+  (rq.rest||[]).forEach(function(r){h+='<div style="margin:6px 0;border-top:1px solid var(--line);padding-top:6px"><b>'+esc(r.name)+'</b> <span class=mono>'+esc(r.email)+'</span>'+(r.note?'<div class=sub>'+esc(r.note)+'</div>':'')+'<div class=mono>'+esc(r.ts||'')+'</div></div>';});}
+ h+='</div>';
  var open=DATA.open||[];
  if(open.length){
   h+='<div class="card '+(open.some(function(o){return (o.ageMin||0)>=5;})?'hot':'')+'"><h2>Orders waiting for a driver ('+open.length+')</h2>';

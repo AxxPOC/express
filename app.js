@@ -357,7 +357,7 @@ function feeLineHtml(t){
  if(t.d.need)return '';
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
- if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
+ if(t.d.out){var wla=document.getElementById('f-addr'),wlz=document.getElementById('f-zip');var wladdr=((wla&&wla.value)||'')+((wlz&&wlz.value)?', '+wlz.value:'');return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div><div style="margin:10px 0 2px"><button type="button" class="axx-wlbtn" data-addr="'+esc(wladdr)+'">Join the waitlist for your area</button></div>';}
  return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.fee!=null?t.fee:t.d.fee)+' ('+money(t.PLUS?Math.floor(t.d.base*50)/100:t.d.base)+' + '+money(PER_MI)+'/mile'+(t.PLUS?', half off with Express+':'')+(LOC&&LOC.noloc?' from our Woodmen & Powers hub':'')+').</div>';
 }
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';if(SPLIT.on)computeSplit();}}
