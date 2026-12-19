@@ -853,6 +853,7 @@ async function statAdd(env,field,page){
     if(ex)return json({error:'An account with that email already exists. Sign in instead.'},409);
     const uname=String(b.username||'').trim().toLowerCase();
     if(uname&&!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname==='anonymous'||uname==='guest')return json({error:'That username is not available'},400);
     if(uname){const unEx=await env.ACCOUNTS.get('un:'+uname);if(unEx&&unEx!==email)return json({error:'That username is taken'},409);}
     const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
     const hash=await hashPassword(pw,salt);
@@ -891,6 +892,7 @@ async function statAdd(env,field,page){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const uname=String(b.un||'').trim().toLowerCase();
     if(!validUn(uname))return json({ok:true,available:false,reason:'Username must be 3-20 letters, numbers or underscores'});
+    if(uname==='anonymous'||uname==='guest')return json({ok:true,available:false,reason:'That username is not available'});
     const taken=await env.ACCOUNTS.get('un:'+uname);
     return json({ok:true,available:!taken});
   }
@@ -903,6 +905,7 @@ async function statAdd(env,field,page){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const uname=String(b.un||'').trim().toLowerCase();
     if(!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname==='anonymous'||uname==='guest')return json({error:'That username is not available'},400);
     if(uname!==(u.un||'').toLowerCase()){
       const taken=await env.ACCOUNTS.get('un:'+uname);
       if(taken&&taken!==u.e)return json({error:'That username is taken'},409);
