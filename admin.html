@@ -22,7 +22,7 @@ label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var TOK=localStorage.getItem('axxadm_tok')||'';
+var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxadm_tok')||'',x=localStorage.getItem('axxtok')||'';if(a){TOK=a;TOKKEY='axxadm_tok';}else if(x){TOK=x;TOKKEY='axxtok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DATA=null,T=null;
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -32,7 +32,10 @@ function boot(){
  if(!TOK){login();return;}
  api('/api/admin-overview').then(function(j){
   if(j&&j.ok){DATA=j;render();if(!T)T=setInterval(load,25000);}
-  else if(j&&j.error==='not found'){nope();}
+  else if(j&&j.error==='not found'){
+   var alt='';try{alt=(TOKKEY==='axxadm_tok')?(localStorage.getItem('axxtok')||''):'';}catch(x){}
+   if(alt&&alt!==TOK){TOK=alt;TOKKEY='axxtok';boot();return;}
+   nope();}
   else{login();}
  });
 }

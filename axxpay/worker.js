@@ -543,7 +543,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;return json({ok:true,...p});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);

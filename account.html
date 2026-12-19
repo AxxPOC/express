@@ -81,7 +81,7 @@ function draw(){
  var me=AXA.me,app=document.getElementById('app');
  var mpf=me.pfp||'';var myai=esc(((me.name||'Y').charAt(0)||'Y').toUpperCase());
  var h='<div class="phead" style="display:flex;align-items:center;gap:12px"><div class="av" data-mav="1" title="Set your profile picture"'+(mpf?' style="background-image:url(\''+mpf+'\')"':'')+'>'+(mpf?'':myai)+'</div><div><h1>'+(me.name?esc(me.name):'Your account')+'</h1><p style="margin:0">'+esc(me.email)+'</p></div></div>';
- if(String(me.email||'').toLowerCase()==='jacobuslucasbrandt@gmail.com')h+='<p><a href="/admin.html">Admin dashboard</a></p>';
+ if(me.admin)h+='<p><a href="/admin.html">Admin dashboard</a></p>';
  if(/[?&]canceled=1/.test(location.search))h+='<p class="adsub" style="color:#ff8a80">Payment was canceled. Nothing was charged.</p>';
   var ads=me.addresses||[];
  h+='<section class="psec"><h2>Wallet</h2><div id="wallet">'+(window._LASTW||'<p class="muted">Loading&#8230;</p>')+'</div></section>';
