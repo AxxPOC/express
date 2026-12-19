@@ -92,6 +92,7 @@ function draw(){
  h+='</div><button class="ghost" id="adda">Add an address</button></section>';
 h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
  h+='<section class="psec"><h2>Friends</h2><div id="frbox"><p class="muted">Loading&#8230;</p></div></section>';
+ h+='<section class="psec"><h2>Drive with us</h2><p class="muted">Want to deliver for Axx Express? Applications take about two minutes.</p><a class="reob" href="/driver.html" style="display:inline-block;text-decoration:none;margin-top:0">Apply to drive</a></section>';
  var ors=(me.orders||[]).slice().reverse();
  h+='<section class="psec"><h2>Order history</h2><div id="orlist">';
  if(!ors.length)h+='<p class="muted">Orders you place while signed in show up here with one-tap reorder.</p>';
