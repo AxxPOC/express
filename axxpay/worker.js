@@ -391,8 +391,7 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
     try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    const now = Date.now();
-    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !(x.clr && now - x.clr.at > 259200000); }).slice(0, 150), ts: blob.ts || 0 });
+    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).slice(0, 150), ts: blob.ts || 0 });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   const a = await authUser(env, request, b);
@@ -418,7 +417,11 @@ async function mapApi(request, env, url) {
         if (r.status === 'cleared') { if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; } return; }
         if (r.status !== 'active') return;
         const rec = { id: String(r.id).slice(0, 40), type: String(r.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(r.note || '').slice(0, 160), ts: Number(r.ts) || Date.now(), by: String(u.n || u.e.split('@')[0]).slice(0, 24) };
-        if (ex) { if (ex.clr) { delete ex.clr; } ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; changed = true; }
+        if (ex) {
+          if (ex.clr && ex.clr.at > rec.ts) return;
+          if (ex.clr) delete ex.clr;
+          ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; changed = true;
+        }
         else { blob.blips.push(rec); changed = true; }
       });
     }
@@ -434,8 +437,7 @@ async function mapApi(request, env, url) {
       blob.ts = now;
       try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
     }
-    const now2 = Date.now();
-    return mj({ ok: true, saved: true, blips: (blob.blips || []).filter(function(x) { return !(x.clr && now2 - x.clr.at > 259200000); }) });
+    return mj({ ok: true, saved: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }) });
   }
   if (path === '/api/map/load') {
     let mine = {}; try { mine = JSON.parse(await env.ACCOUNTS.get('mp:' + u.e) || '{}'); } catch (e) {}
