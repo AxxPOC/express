@@ -5746,5 +5746,50 @@
   "lng": -104.6100572,
   "cat": "food",
   "tier": "standard"
+ },
+ {
+  "brand": "smashburger",
+  "name": "Smashburger (Nevada & Ramona)",
+  "street": "1634 S Nevada Ave",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80905",
+  "phone": "+1 719-434-8320",
+  "hours": "10:30 AM-10:00 PM, every day",
+  "slug": "nevada-ramona",
+  "lat": 38.8101741,
+  "lng": -104.8232581,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "smashburger",
+  "name": "Smashburger (Nevada & Austin Bluffs)",
+  "street": "5320 N Nevada Ave Ste 100",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80918",
+  "phone": "+1 719-219-0500",
+  "hours": "10:30 AM-9:30 PM Sun-Thu, 10:30 AM-10:00 PM Fri-Sat",
+  "slug": "austin-bluffs-nevada",
+  "lat": 38.9043324,
+  "lng": -104.8180639,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "smashburger",
+  "name": "Smashburger (Highlands Ridge & Powers)",
+  "street": "9290 Highlands Rdg Hts #100",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80920",
+  "phone": "+1 719-308-5657",
+  "hours": "10:30 AM-9:00 PM, every day",
+  "slug": "highlands-ridge-powers",
+  "lat": 38.9651463,
+  "lng": -104.7890522,
+  "cat": "food",
+  "tier": "standard"
  }
 ]

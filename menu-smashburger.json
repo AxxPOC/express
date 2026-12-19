@@ -1,0 +1,371 @@
+{
+ "brand": "smashburger",
+ "name": "Smashburger",
+ "cats": [
+  {
+   "name": "Smashburgers",
+   "items": [
+    {
+     "n": "Create Your Own",
+     "p": 9.44,
+     "d": "Build it your way: start with your protein, then stack the toppings, sauces, and bun."
+    },
+    {
+     "n": "Classic Smash",
+     "p": 9.44,
+     "d": "Certified Angus Beef burger, American cheese, lettuce, tomatoes, red onions, pickles, Smash Sauce, ketchup, butter-toasted bun."
+    },
+    {
+     "n": "New York Pastrami Smash",
+     "p": 15.74,
+     "d": "Certified Angus Beef, smoked black pastrami, Swiss cheese, grilled onions, dill pickles, mustard, and mayo on a butter-toasted Parker House roll."
+    },
+    {
+     "n": "Bacon Stack Smash",
+     "p": 12.59,
+     "d": "Certified Angus Beef burger, layers of stacked applewood smoked bacon, American cheese, lettuce, tomatoes, mayo, butter-toasted bun."
+    },
+    {
+     "n": "Avocado Bacon Ranch Stack",
+     "p": 12.59,
+     "d": "Certified Angus Beef, American cheese, layers of stacked applewood smoked bacon, lettuce, tomato, fresh-sliced avocado, ranch dressing, butter-toasted bun."
+    },
+    {
+     "n": "Colorado Smash",
+     "p": 12.59,
+     "d": "Certified Angus Beef burger, pepper jack cheese, grilled green chiles, cheddar cheese, lettuce, tomatoes, mayo, butter-toasted spicy chipotle bun."
+    },
+    {
+     "n": "BBQ Bacon Smash",
+     "p": 12.34,
+     "d": "Certified Angus Beef burger, aged cheddar cheese, applewood smoked bacon, crispy fried onions, bbq sauce, butter-toasted bun."
+    },
+    {
+     "n": "Truffle Mushroom Smash",
+     "p": 12.59,
+     "d": "Certified Angus Beef burger, sauteed Crimini mushrooms, aged Swiss cheese, truffle mayo, butter-toasted bun."
+    },
+    {
+     "n": "Black Bean Smash",
+     "p": 11.96,
+     "d": "Southwest seasoned black bean vegetarian burger, lettuce, tomatoes, mayo, butter-toasted bun."
+    },
+    {
+     "n": "Pickle Stack Smash",
+     "p": 6.29,
+     "d": "Certified Angus Beef, American cheese, layers of dill pickles, mustard, and mayo on a butter-toasted bun."
+    },
+    {
+     "n": "All-American Smash",
+     "p": 6.29,
+     "d": "Certified Angus Beef burger, American cheese, red onions, pickles, mustard, ketchup, butter-toasted bun."
+    },
+    {
+     "n": "Deluxe Smash",
+     "p": 6.29,
+     "d": "Certified Angus Beef burger, American cheese, lettuce, tomatoes, mayo, butter-toasted bun."
+    }
+   ]
+  },
+  {
+   "name": "All-Angus Big Dogs",
+   "items": [
+    {
+     "n": "New York Pastrami Big Dog",
+     "p": 13.85,
+     "d": "100% angus beef 1/4 lb hot dog, smoked black pastrami, Swiss cheese, grilled onions, dill pickles, and mustard on a toasted Big Dog roll."
+    },
+    {
+     "n": "Colorado Big Dog",
+     "p": 8.81,
+     "d": "100% Angus Beef 1/4 lb hot dog, cheese sauce, grilled green chiles, chipotle mayo, on a toasted Big Dog roll."
+    },
+    {
+     "n": "Americana Big Dog",
+     "p": 6.29,
+     "d": "100% Angus Beef 1/4 lb hot dog, ketchup, mustard, sweet relish, freshly diced red onions on a toasted Big Dog roll."
+    },
+    {
+     "n": "Bacon Cheese Big Dog",
+     "p": 8.81,
+     "d": "100% Angus Beef 1/4 lb hot dog, applewood smoked bacon, creamy cheese sauce topped with aged shredded cheddar on a toasted Big Dog roll."
+    },
+    {
+     "n": "Chili Cheese Big Dog",
+     "p": 8.81,
+     "d": "100% Angus Beef 1/4 lb hot dog, creamy cheese sauce, all-beef homestyle chili, topped with aged shredded cheddar on a toasted Big Dog roll."
+    }
+   ]
+  },
+  {
+   "name": "Chicken",
+   "items": [
+    {
+     "n": "Deluxe Crispy Chicken Sandwich",
+     "p": 11.33,
+     "d": "Crispy chicken tenders, lettuce, tomatoes, and mayo on a butter-toasted bun."
+    },
+    {
+     "n": "Scorchin' Hot Crispy Chicken Sandwich",
+     "p": 11.96,
+     "d": "Nashville hot crispy chicken tenders, pickles, and mayo on a butter-toasted bun."
+    },
+    {
+     "n": "Grilled Chicken Avocado Club",
+     "p": 14.48,
+     "d": "All-natural, seasoned, marinated chicken filet, American cheese, layers of applewood-smoked bacon, fresh-sliced avocado, lettuce, tomato, and ranch dressing on a butter-toasted bun."
+    },
+    {
+     "n": "Deluxe Grilled Chicken Sandwich",
+     "p": 9.44,
+     "d": "All-natural, seasoned, marinated chicken filet, lettuce, tomato, and mayo on a butter-toasted bun."
+    },
+    {
+     "n": "Hand-Dipped BBQ Chicken Sandwich",
+     "p": 11.33,
+     "d": "Crispy fried chicken tenders hand-dipped in sweet, smoky BBQ sauce with dill pickles and crispy fried onions on a butter-toasted bun."
+    },
+    {
+     "n": "Chicken Tenders",
+     "p": 11.33,
+     "d": "Crispy tenders served with your choice of dipping sauce."
+    },
+    {
+     "n": "Hand-Dipped BBQ Tenders",
+     "p": 11.33,
+     "d": "Crispy fried chicken tenders hand-dipped in sweet, smoky, kettle-cooked BBQ sauce. Served with your choice of ranch or blue cheese dressing."
+    },
+    {
+     "n": "Hand-Dipped Buffalo Tenders",
+     "p": 11.33,
+     "d": "Crispy fried chicken tenders hand-dipped in buttery, mild heat Buffalo sauce. Served with your choice of ranch or blue cheese dressing."
+    },
+    {
+     "n": "Scorchin' Hot Tenders",
+     "p": 11.33,
+     "d": "Nashville hot crispy tenders served with your choice of dipping sauce."
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Crispy Chicken Bacon Ranch Salad",
+     "p": 11.33,
+     "d": "Chopped leaf lettuce topped with crispy chicken tenders, applewood smoked bacon, aged cheddar cheese, red onions, tomatoes and creamy ranch dressing."
+    },
+    {
+     "n": "Grilled Chicken Bacon Ranch Salad",
+     "p": 11.33,
+     "d": "Chopped leaf lettuce topped with all-natural, seasoned, marinated chicken filet, applewood smoked bacon, aged cheddar cheese, red onions, tomatoes, and creamy ranch dressing."
+    }
+   ]
+  },
+  {
+   "name": "Sides",
+   "items": [
+    {
+     "n": "Loaded Sides",
+     "p": 5.41,
+     "d": "Upgrade any regular-size side and make it loaded with your choice of topping combination."
+    },
+    {
+     "n": "SmashFries",
+     "p": 5.41,
+     "d": "Crispy french fries tossed in rosemary, garlic, olive oil."
+    },
+    {
+     "n": "Smash Tots",
+     "p": 5.41,
+     "d": "Crispy golden brown tots tossed in rosemary, garlic, olive oil."
+    },
+    {
+     "n": "French Fries",
+     "p": 5.41,
+     "d": "Crispy french fries."
+    },
+    {
+     "n": "Tots",
+     "p": 5.41,
+     "d": "Crispy golden brown tots."
+    },
+    {
+     "n": "Sweet Potato Waffle Fries",
+     "p": 5.66,
+     "d": "Crispy waffle cut sweet potato fries."
+    },
+    {
+     "n": "Scorchin' Hot Fries",
+     "p": 5.41,
+     "d": "Crispy french fries tossed in Nashville Hot seasoning, served with ranch."
+    },
+    {
+     "n": "Scorchin' Hot Tots",
+     "p": 5.41,
+     "d": "Crispy golden brown tots tossed in Nashville Hot seasoning, served with ranch."
+    },
+    {
+     "n": "Crispy Brussels Sprouts",
+     "p": 6.04,
+     "d": "Lightly fried brussels sprouts, seasoned with steak butter."
+    },
+    {
+     "n": "Cup of Homestyle Chili",
+     "p": 6.29,
+     "d": "Homestyle chili (all-beef, no beans) topped with aged shredded cheddar."
+    },
+    {
+     "n": "Cup of Cheddar Cheese Sauce",
+     "p": 3.14,
+     "d": "8oz cup of real cheddar cheese sauce."
+    }
+   ]
+  },
+  {
+   "name": "Kids Meals",
+   "items": [
+    {
+     "n": "Kids Hamburger",
+     "p": 11.08,
+     "d": "Certified Angus Beef, toasted bun, served with fries, drink."
+    },
+    {
+     "n": "Kids Cheeseburger",
+     "p": 11.08,
+     "d": "Certified Angus Beef, American cheese, toasted bun, served with fries, drink."
+    },
+    {
+     "n": "Kids Chicken Tenders",
+     "p": 11.08,
+     "d": "Two crispy tenders served with fries, drink, and choice of dipping sauce."
+    }
+   ]
+  },
+  {
+   "name": "Hand-Spun Shakes",
+   "items": [
+    {
+     "n": "Eggnog Shake",
+     "p": 9.44,
+     "d": "Hand-spun milkshake with Haagen-Dazs ice cream, nutmeg, and vanilla sweet cream."
+    },
+    {
+     "n": "Apple Pie Shake",
+     "p": 9.44,
+     "d": "Hand-spun milkshake with Haagen-Dazs ice cream, cinnamon-spiced apples, nutmeg, allspice, and vanilla."
+    },
+    {
+     "n": "Pumpkin Spice Shake",
+     "p": 9.44,
+     "d": "Hand-spun milkshake with Haagen-Dazs ice cream, fall-spiced pumpkin, and sweet cream."
+    },
+    {
+     "n": "Oreo Cookies & Cream Shake",
+     "p": 8.81,
+     "d": "Hand-spun cookies & cream milkshake with Haagen-Dazs ice cream and Oreo cookie crumbles."
+    },
+    {
+     "n": "Chocolate Shake",
+     "p": 8.56,
+     "d": "Hand-spun chocolate milkshake with Haagen-Dazs ice cream."
+    },
+    {
+     "n": "Vanilla Shake",
+     "p": 8.56,
+     "d": "Hand-spun vanilla milkshake with Haagen-Dazs ice cream."
+    },
+    {
+     "n": "Strawberry Shake",
+     "p": 8.56,
+     "d": "Hand-spun strawberry milkshake with Haagen-Dazs ice cream."
+    }
+   ]
+  },
+  {
+   "name": "Beverages",
+   "items": [
+    {
+     "n": "Fountain Drink",
+     "p": 4.4,
+     "d": ""
+    },
+    {
+     "n": "Craft Refreshers",
+     "p": 4.4,
+     "d": "Refreshers made with organic ingredients and sweetened with all-natural sugarcane."
+    },
+    {
+     "n": "Bottled Soda",
+     "p": 4.15,
+     "d": ""
+    },
+    {
+     "n": "Kids Honest Organic Apple Juice",
+     "p": 3.64,
+     "d": ""
+    },
+    {
+     "n": "Kids Horizon Organic Milk",
+     "p": 3.64,
+     "d": ""
+    },
+    {
+     "n": "Kids Horizon Organic Chocolate Milk",
+     "p": 3.64,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Dipping Sauces",
+   "items": [
+    {
+     "n": "Side of Ranch",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of BBQ",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of Buffalo",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of Smash Sauce",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of Blue Cheese Dressing",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of Mayo",
+     "p": 0.63,
+     "d": ""
+    },
+    {
+     "n": "Side of Chipotle Mayo",
+     "p": 1.26,
+     "d": ""
+    },
+    {
+     "n": "Side of Truffle Mayo",
+     "p": 1.89,
+     "d": ""
+    },
+    {
+     "n": "Ketchup Packets",
+     "p": 0.0,
+     "d": "All orders come with ketchup packets. Need more? Add extra packets here."
+    }
+   ]
+  }
+ ]
+}
