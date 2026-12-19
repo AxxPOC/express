@@ -1099,7 +1099,8 @@ async function accountsApi(request,env,url){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const w=String(a.body.wid||'').trim().toUpperCase();
     if(!w)return json({error:'missing wid'},400);
-    const em=await env.ACCOUNTS.get('wid:'+w);
+    let em=await env.ACCOUNTS.get('wid:'+w);
+    if(!em&&/^[#0-9 ]+$/.test(String(a.body.wid||'').trim())) em=await env.ACCOUNTS.get('an:'+String(a.body.wid||'').trim().replace(/[^0-9]/g,''));
     if(!em)return json({ok:true,found:false});
     const c=await getUser(env,em);
     if(!c)return json({ok:true,found:false});

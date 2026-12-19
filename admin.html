@@ -58,12 +58,12 @@ function act(email,op){
 }
 function widLookup(){
  var w=$('widq').value.trim().toUpperCase();
- if(!w){$('widout').textContent='Type a Wallet ID first';return;}
+ if(!w){$('widout').textContent='Type a Wallet ID or Account # first';return;}
  $('widout').textContent='Looking up\u2026';
  api('/api/admin-widlookup',{wid:w}).then(function(j){
   if(j&&j.found){var hh='<div style="display:flex;gap:10px;align-items:flex-start">'+(j.pfp?'<img src="'+j.pfp+'" alt="Profile photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">':'')+'<div><b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>'+(j.ph?'<br><span class=mono>'+esc(j.ph)+'</span>':'')+'</div></div><button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="widOrders(\''+esc(j.email)+'\')">View order history</button> <button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="addFunds()">Add funds</button><div id=widorders class=sub style="margin-top:8px"></div>';$('widout').innerHTML=hh;}
   else if(j&&j.ok===false)$('widout').textContent=(j.error||'Lookup failed');
-  else $('widout').textContent='No account found with that Wallet ID';
+  else $('widout').textContent='No account found with that Wallet ID or Account #';
  });
 }
 function widOrders(em){
@@ -95,7 +95,7 @@ function cancelOrd(oid){
 }
 function addFunds(){
  var wid=($('widq').value||'').trim().toUpperCase();
- if(!wid){alert('Type a Wallet ID first.');return;}
+ if(!wid){alert('Type a Wallet ID or Account # first.');return;}
  var inp=prompt('Amount to add to wallet '+wid+':','');
  if(inp===null)return;
  var n=Number(String(inp).trim().replace(/[$,]/g,''));
@@ -107,7 +107,7 @@ function addFunds(){
 function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
- h+='<div class=sub>Auto-refreshes every 25 seconds</div>'; h+='<div class="card"><h2>Wallet ID lookup</h2><input id=widq placeholder="WX-XXXX-XXXX"><button class=btn onclick=widLookup()>Look up balance</button><div id=widout class=sub style="margin-top:8px"></div></div>';
+ h+='<div class=sub>Auto-refreshes every 25 seconds</div>'; h+='<div class="card"><h2>Wallet / Account lookup</h2><input id=widq placeholder="Wallet ID or Account #"><button class=btn onclick=widLookup()>Look up</button><div id=widout class=sub style="margin-top:8px"></div></div>';
  var open=DATA.open||[];
  if(open.length){
   h+='<div class="card '+(open.some(function(o){return (o.ageMin||0)>=5;})?'hot':'')+'"><h2>Orders waiting for a driver ('+open.length+')</h2>';
