@@ -353,11 +353,20 @@ export default {
   async fetch(request, env, ctx) {
     CTX=ctx||null;
     const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (request.method === 'OPTIONS') {
+      const _o = request.headers.get('origin') || '';
+      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+      const _h = Object.assign({}, CORS, { 'Access-Control-Allow-Origin': _allow.indexOf(_o) >= 0 ? _o : SITE, 'Vary': 'Origin' });
+      return new Response(null, { status: 204, headers: _h });
+    }
     if (url.pathname === '/' || url.pathname === '') return new Response('axx express pay api', { headers: CORS });
     if (url.pathname === '/create-session' && request.method === 'POST') {
       try { return await createSession(request, env, url); }
       catch (e) { return json({ error: (e && e.msg) || 'could not build the order' }, (e && e.code) || 500); }
+    }
+    if (url.pathname.indexOf('/api/map/') === 0) {
+      try { return await mapApi(request, env, url); }
+      catch (e) { return json({ error: 'map error' }, 500); }
     }
     if (url.pathname.indexOf('/api/') === 0) {
       try { return await accountsApi(request, env, url); }
@@ -370,6 +379,70 @@ export default {
     return json({ error: 'not found' }, 404);
   },
 };
+
+/* ===== AxxPOC Map API (map.axxpoc.com) ===== */
+const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+async function mapApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  const mh = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://map.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+  const mj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, mh) }); };
+  const path = url.pathname;
+  if (!env.ACCOUNTS) return mj({ error: 'storage not ready' }, 503);
+  if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
+    let blob = { blips: [] };
+    try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
+    const now = Date.now();
+    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !(x.clr && now - x.clr.at > 259200000); }).slice(0, 150), ts: blob.ts || 0 });
+  }
+  let b; try { b = await request.json(); } catch (e) { b = {}; }
+  const a = await authUser(env, request, b);
+  if (a.err) return mj({ error: a.err }, 401);
+  const u = a.u;
+  if (path === '/api/map/sync') {
+    const reports = Array.isArray(b.reports) ? b.reports.slice(0, 120) : null;
+    const cleared = (b.cleared && typeof b.cleared === 'object' && !Array.isArray(b.cleared)) ? b.cleared : {};
+    const waypoints = Array.isArray(b.waypoints) ? b.waypoints.slice(0, 30) : null;
+    if (reports || waypoints) {
+      const mine = { reports: reports || [], cleared: cleared, waypoints: waypoints || [], ts: Date.now() };
+      try { await env.ACCOUNTS.put('mp:' + u.e, JSON.stringify(mine)); } catch (e) {}
+    }
+    let blob; try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) { blob = { blips: [] }; }
+    blob.blips = blob.blips || [];
+    let changed = false;
+    if (reports) {
+      reports.forEach(function(r) {
+        if (!r || !r.id || r.feed) return;
+        const lat = Number(r.lat), lng = Number(r.lng);
+        if (!(lat >= 36.8 && lat <= 41.2 && lng < -108 && lng > -110.2)) return;
+        const ex = blob.blips.filter(function(x) { return x.id === r.id; })[0];
+        if (r.status === 'cleared') { if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; } return; }
+        if (r.status !== 'active') return;
+        const rec = { id: String(r.id).slice(0, 40), type: String(r.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(r.note || '').slice(0, 160), ts: Number(r.ts) || Date.now(), by: String(u.n || u.e.split('@')[0]).slice(0, 24) };
+        if (ex) { if (ex.clr) { delete ex.clr; } ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; changed = true; }
+        else { blob.blips.push(rec); changed = true; }
+      });
+    }
+    Object.keys(cleared).forEach(function(cid) {
+      const ex = blob.blips.filter(function(x) { return x.id === cid; })[0];
+      if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; }
+    });
+    if (changed) {
+      const now = Date.now();
+      blob.blips = blob.blips.filter(function(x) { return !(x.clr && now - x.clr.at > 259200000); });
+      blob.blips.sort(function(p, q) { return (q.ts || 0) - (p.ts || 0); });
+      if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
+      blob.ts = now;
+      try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
+    }
+    const now2 = Date.now();
+    return mj({ ok: true, saved: true, blips: (blob.blips || []).filter(function(x) { return !(x.clr && now2 - x.clr.at > 259200000); }) });
+  }
+  if (path === '/api/map/load') {
+    let mine = {}; try { mine = JSON.parse(await env.ACCOUNTS.get('mp:' + u.e) || '{}'); } catch (e) {}
+    return mj({ ok: true, reports: mine.reports || [], cleared: mine.cleared || {}, waypoints: mine.waypoints || [] });
+  }
+  return mj({ error: 'not found' }, 404);
+}
 
 /* ===== Accounts v1 (KV-backed: email signup/login, saved addresses, order history) ===== */
 const enc = new TextEncoder();
