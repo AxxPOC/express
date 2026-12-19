@@ -28,17 +28,20 @@
         {
           "n": "Double-Double Combo",
           "p": 12.93,
-          "d": "Double-Double with fries and a medium drink."
+          "d": "Double-Double with fries and a medium drink.",
+          "img": "https://www.in-n-out.com/ResourcePackages/INNOUT/content/images/menu/double-double-meal.webp?package=INNOUT&v=2023"
         },
         {
           "n": "Cheeseburger Combo",
           "p": 10.61,
-          "d": "Cheeseburger with fries and a medium drink."
+          "d": "Cheeseburger with fries and a medium drink.",
+          "img": "https://www.in-n-out.com/ResourcePackages/INNOUT/content/images/menu/cheeseburger-meal.webp?package=INNOUT&v=2023"
         },
         {
           "n": "Hamburger Combo",
           "p": 9.94,
-          "d": "Hamburger with fries and a medium drink."
+          "d": "Hamburger with fries and a medium drink.",
+          "img": "https://www.in-n-out.com/ResourcePackages/INNOUT/content/images/menu/hamburger-meal.webp?package=INNOUT&v=2023"
         }
       ]
     },
@@ -48,7 +51,8 @@
         {
           "n": "French Fries",
           "p": 2.75,
-          "d": "Fresh, hand-cut potatoes fried in 100% sunflower oil."
+          "d": "Fresh, hand-cut potatoes fried in 100% sunflower oil.",
+          "img": "https://www.in-n-out.com/Frontend-Assembly/Telerik.Sitefinity.Frontend/content/images/menu/fries/fries.jpg?v=2023&package=INNOUT"
         }
       ]
     },
