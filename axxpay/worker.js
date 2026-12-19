@@ -1094,7 +1094,7 @@ async function accountsApi(request,env,url){
   if(path==='/api/admin-overview'){
     if(!isAdmin(u))return json({error:'not found'},404);
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
-    const out={apps:[],drivers:[],open:[],active:[],done:[],requests:{rest:[],wait:[],restTotal:0,waitTotal:0}};
+    const out={apps:[],drivers:[],open:[],active:[],done:[],requests:{rest:[],wait:[],waitAll:[],restTotal:0,waitTotal:0}};
     const dl=await env.ACCOUNTS.list({prefix:'drv:'});
     for(const k of dl.keys){
       const d=await getDrv(env,k.name.slice(4));if(!d)continue;
@@ -1119,18 +1119,19 @@ async function accountsApi(request,env,url){
       for(const k of rl.keys){
         let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}
         if(!r||!r.kind)continue;
-        if(r.kind==='restaurant'){rest.push({name:r.name||'',email:r.email||'',note:r.note||'',ts:r.ts||''});}
+        if(r.kind==='restaurant'){rest.push({id:k.name,name:r.name||'',email:r.email||'',note:r.note||'',ip:r.ip||'',ts:r.ts||''});}
         else{
           let z=(String(r.zip||'').match(/\d{5}/)||[])[0]||'';
           if(!z)z=(String(r.address||'').match(/\b\d{5}\b/)||[])[0]||'';
           if(!z)z='other';
           const g=byZip[z]||(byZip[z]={zip:z,count:0,last:'',emails:[]});
           g.count++;if(!g.last)g.last=r.ts||'';if(r.email&&g.emails.indexOf(r.email)<0&&g.emails.length<8)g.emails.push(r.email);
+          out.requests.waitAll.push({id:k.name,email:r.email||'',address:r.address||'',zip:z,ip:r.ip||'',ts:r.ts||''});
         }
       }
       out.requests.wait=Object.keys(byZip).map(function(z){return byZip[z];}).sort(function(a,b){return b.count-a.count;});
       out.requests.waitTotal=out.requests.wait.reduce(function(s,g){return s+g.count;},0);
-      out.requests.restTotal=rest.length;out.requests.rest=rest.slice(-40).reverse();
+      out.requests.restTotal=rest.length;out.requests.rest=rest.slice(-40).reverse();out.requests.waitAll=out.requests.waitAll.slice(-100).reverse();
     }catch(e){}
     return json({ok:true,drivers:out.drivers,apps:out.apps,open:out.open,active:out.active,done:out.done,requests:out.requests});
   }
@@ -1217,6 +1218,14 @@ async function accountsApi(request,env,url){
       cu.plus=0;cu.plusGift=0;cu.plusGiftEnded=stamp();
       await putUser(env,cu);
       return json({ok:true,wid:cw,email:cu.e,name:cu.n||''});
+    }
+    if(op==='reqdel'){
+      const rid=String(a.body.id||'');
+      if(!/^req:[a-z0-9]+:[a-z0-9]+$/.test(rid))return json({error:'bad id'},400);
+      let rr=null;try{rr=JSON.parse(await env.ACCOUNTS.get(rid)||'null');}catch(e){}
+      if(!rr||!rr.kind)return json({error:'Request not found'},404);
+      await env.ACCOUNTS.delete(rid);
+      return json({ok:true,id:rid,kind:rr.kind});
     }
     return json({error:'unknown op'},400);
   }

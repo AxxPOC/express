@@ -22,7 +22,7 @@ label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var ADM_VER='2';
+var ADM_VER='3';
 try{var avSeen=sessionStorage.getItem('axxavchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.admin?String(j.admin):'';if(v&&v!==ADM_VER&&avSeen!==v){sessionStorage.setItem('axxavchk',v);location.replace('admin.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxadm_tok')||'',x=localStorage.getItem('axxtok')||'';if(a){TOK=a;TOKKEY='axxadm_tok';}else if(x){TOK=x;TOKKEY='axxtok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DATA=null,T=null;
@@ -122,6 +122,11 @@ function cancelGift(){
   if(j&&j.ok){alert('Gift membership cancelled for '+j.email+'.');widLookup();}else alert((j&&j.error)||'Could not cancel gift');
  }).catch(function(){alert('Could not cancel gift');});
 }
+function rToggle(id){var d=document.getElementById('rqd_'+id);if(d)d.style.display=(d.style.display==='none')?'block':'none';}
+function reqDel(id){
+ if(!confirm('Remove this request from the dashboard?'))return;
+ api('/api/admin-act',{op:'reqdel',id:id}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Could not remove the request');});
+}
 function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
@@ -131,8 +136,10 @@ function render(){
  if(!rq.restTotal&&!rq.waitTotal)h+='<div class=sub>No restaurant requests or waitlist signups yet.</div>';
  if(rq.waitTotal){h+='<div class=sub style="margin-bottom:6px"><b>'+rq.waitTotal+'</b> waitlist signup'+(rq.waitTotal===1?'':'s')+', by area:</div>';
   (rq.wait||[]).forEach(function(g){h+='<div style="margin:4px 0"><span class="pill on">'+esc(g.zip)+'</span> '+g.count+' waiting &middot; <span class=mono>'+esc((g.emails||[]).slice(0,3).join(', '))+((g.emails||[]).length>3?' +'+(g.emails.length-3)+' more':'')+'</span></div>';});}
- if(rq.restTotal){h+='<div class=sub style="margin:8px 0 4px"><b>'+rq.restTotal+'</b> restaurant request'+(rq.restTotal===1?'':'s')+':</div>';
-  (rq.rest||[]).forEach(function(r){h+='<div style="margin:6px 0;border-top:1px solid var(--line);padding-top:6px"><b>'+esc(r.name)+'</b> <span class=mono>'+esc(r.email)+'</span>'+(r.note?'<div class=sub>'+esc(r.note)+'</div>':'')+'<div class=mono>'+esc(r.ts||'')+'</div></div>';});}
+ if(rq.restTotal){h+='<div class=sub style="margin:8px 0 4px"><b>'+rq.restTotal+'</b> restaurant request'+(rq.restTotal===1?'':'s')+' (tap one for details):</div>';
+  (rq.rest||[]).forEach(function(r){h+='<div style="margin:6px 0;border-top:1px solid var(--line);padding-top:6px"><div onclick="rToggle(\''+esc(r.id)+'\')" style="cursor:pointer"><b>'+esc(r.name)+'</b> <span class=mono>'+esc(r.ts||'')+'</span></div><div id="rqd_'+esc(r.id)+'" style="display:none;margin-top:4px"><div class=sub>'+esc(r.email)+' &middot; from '+esc(r.ip||'&mdash;')+'</div>'+(r.note?'<div class=sub>&ldquo;'+esc(r.note)+'&rdquo;</div>':'')+'<button class="btn deny" style="width:auto;padding:6px 10px;margin-top:6px" onclick="reqDel(\''+esc(r.id)+'\')">Clear request</button></div></div>';});}
+ if(rq.waitTotal){h+='<div class=sub style="margin:8px 0 4px">Waitlist signups (tap one for details):</div>';
+  (rq.waitAll||[]).forEach(function(w){h+='<div style="margin:6px 0;border-top:1px solid var(--line);padding-top:6px"><div onclick="rToggle(\''+esc(w.id)+'\')" style="cursor:pointer"><span class="pill on">'+esc(w.zip)+'</span> <span class=mono>'+esc((w.address||'').slice(0,44))+((w.address||'').length>44?'&hellip;':'')+'</span> <span class=mono>'+esc(w.ts||'')+'</span></div><div id="rqd_'+esc(w.id)+'" style="display:none;margin-top:4px"><div class=sub>'+esc(w.address||'')+'</div><div class=sub>'+esc(w.email)+' &middot; from '+esc(w.ip||'&mdash;')+'</div><div class=mono>'+esc(w.ts||'')+'</div><button class="btn deny" style="width:auto;padding:6px 10px;margin-top:6px" onclick="reqDel(\''+esc(w.id)+'\')">Clear signup</button></div></div>';});}
  h+='</div>';
  var open=DATA.open||[];
  if(open.length){
