@@ -18,7 +18,8 @@ function refresh(){
   if(!AXA.tok)return Promise.resolve();
   return api('/api/me').then(function(res){
     if(res.ok&&res.j&&res.j.ok){AXA.me=res.j;save();fire();}
-    else{AXA.tok=null;AXA.me=null;save();fire();}
+    else if(res.j&&res.j.error==='not signed in'){AXA.tok=null;AXA.me=null;save();fire();}
+    else{fire();}
   }).catch(function(){});
 }
 AXA.api=api;AXA.refresh=refresh;AXA.save=save;AXA.fire=fire;window.AXA=AXA;

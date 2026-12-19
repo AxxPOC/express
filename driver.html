@@ -30,13 +30,13 @@ td:last-child{text-align:right;font-weight:600}
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxtok')||'',d=localStorage.getItem('axxdrv_tok')||'';if(a){TOK=a;TOKKEY='axxtok';}else if(d){TOK=d;TOKKEY='axxdrv_tok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
-var DRV_VER='2.6';
+var DRV_VER='2.7';
 try{var dvSeen=sessionStorage.getItem('axxdvchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.v?String(j.v):'';if(v&&v!==DRV_VER&&dvSeen!==v){sessionStorage.setItem('axxdvchk',v);location.replace('driver.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='';
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
-function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:TOK},b||{}))}).then(function(r){return r.json();}).catch(function(){return {error:'Network hiccup, trying again'};});}
+function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:TOK},b||{}))}).then(function(r){return r.json();}).catch(function(){return {error:'Network hiccup, trying again',net:1};});}
 
 var SEEN={},SEENI=false,VAPIDPUB='';
 function b64u2u8(s2){s2=String(s2).replace(/-/g,'+').replace(/_/g,'/');while(s2.length%4)s2+='=';var b=atob(s2),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -115,9 +115,18 @@ function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{l
  var ks=Object.keys(SEEN);if(ks.length>200){SEEN={};for(var i2=0;i2<off.length;i2++)SEEN[off[i2].oid]=1;}
  if(SEENI&&fresh&&ME.av){ding();noteIfHidden('A new order is waiting near you');}
  ME.offers=off;ME.active=j.active||null;render();SEENI=true;}});});}
+var BOOTRT=0;
+function bootFail(){
+ BOOTRT++;
+ if(BOOTRT<=4){try{$('app').innerHTML='<h1>Axx Express Driver</h1><div class=card><p class=sub>Connection problem, retrying&hellip;</p></div>';}catch(x){}
+  setTimeout(boot,1500*BOOTRT);return;}
+ try{$('app').innerHTML='<h1>Axx Express Driver</h1><div class=card><h2>Connection problem</h2><p class=sub>Could not reach dispatch. Your session is kept safe.</p><button class="btn acc" onclick="BOOTRT=0;boot()">Try again</button></div>';}catch(x){}
+}
 function boot(){
  if(!TOK){renderLogin();return;}
  api('/api/driver-me').then(function(j){
+  if(j&&(j.net||j.error==='Network hiccup, trying again')){bootFail();return;}
+  if(j&&j.error&&j.error!=='not signed in'){bootFail();return;}
   if(!j||j.error){
    var alt='';try{alt=(TOKKEY==='axxtok')?(localStorage.getItem('axxdrv_tok')||''):'';}catch(x){}
    if(alt&&alt!==TOK){TOK=alt;TOKKEY='axxdrv_tok';boot();return;}
