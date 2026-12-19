@@ -413,7 +413,7 @@ async function mapApi(request, env, url) {
       reports.forEach(function(r) {
         if (!r || !r.id || r.feed) return;
         const lat = Number(r.lat), lng = Number(r.lng);
-        if (!(lat >= 36.8 && lat <= 41.2 && lng < -108 && lng > -110.2)) return;
+        if (!(lat >= 36.8 && lat <= 41.2 && lng < -102 && lng > -109.2)) return;
         const ex = blob.blips.filter(function(x) { return x.id === r.id; })[0];
         if (r.status === 'cleared') { if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; } return; }
         if (r.status !== 'active') return;
