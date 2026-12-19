@@ -5701,5 +5701,50 @@
   "lng": -104.8239603,
   "cat": "food",
   "tier": "standard"
+ },
+ {
+  "brand": "slim-chickens",
+  "name": "Slim Chickens (Interquest & Voyager)",
+  "street": "1864 Democracy Point",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80908",
+  "phone": "+1 719-463-0044",
+  "hours": "10:00 AM-10:00 PM, every day",
+  "slug": "interquest-voyager",
+  "lat": 38.9902923,
+  "lng": -104.7952587,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "slim-chickens",
+  "name": "Slim Chickens (Austin Bluffs & Beverly)",
+  "street": "4265 Austin Bluffs Pkwy",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80918",
+  "phone": "+1 719-888-2004",
+  "hours": "Mon-Thu 10:00 AM-10:00 PM, Fri-Sat 10:00 AM-11:00 PM, Sun 10:00 AM-10:00 PM",
+  "slug": "austin-bluffs-beverly",
+  "lat": 38.8931286,
+  "lng": -104.7518858,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "slim-chickens",
+  "name": "Slim Chickens (Falcon Market Pl & Woodmen)",
+  "street": "7535 Falcon Mkt Pl",
+  "city": "falcon",
+  "state": "co",
+  "zip": "80831",
+  "phone": "+1 719-401-5720",
+  "hours": "10:00 AM-10:00 PM, every day",
+  "slug": "falcon-market-woodmen",
+  "lat": 38.9414844,
+  "lng": -104.6100572,
+  "cat": "food",
+  "tier": "standard"
  }
 ]

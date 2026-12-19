@@ -1,0 +1,679 @@
+{
+ "brand": "slim-chickens",
+ "name": "Slim Chickens",
+ "cats": [
+  {
+   "name": "Tender & Wing Meals",
+   "items": [
+    {
+     "n": "Classic Meal",
+     "p": 16.37,
+     "d": "4 tenders served with Texas toast, a side, a drink and 1 dipping sauce."
+    },
+    {
+     "n": "Chick's Meal",
+     "p": 14.06,
+     "d": "3 tenders served with Texas toast, a side of your choice, 1 dipping sauce and a drink."
+    },
+    {
+     "n": "Slim's Meal",
+     "p": 19.1,
+     "d": "5 tenders served with Texas toast, a side of your choice, 2 dipping sauces and a drink."
+    },
+    {
+     "n": "Hungry Meal",
+     "p": 22.67,
+     "d": "7 tenders served with Texas toast, a side, 2 dipping sauces and a drink."
+    },
+    {
+     "n": "6 Wing Meal",
+     "p": 17.73,
+     "d": "6 wings, your choice of wing flavor and 1 dipping sauce. Served with Texas toast, a side and a drink."
+    },
+    {
+     "n": "8 Wing Meal",
+     "p": 20.46,
+     "d": "8 wings, your choice of wing flavor and 2 dipping sauces. Served with Texas toast, a side and a drink."
+    },
+    {
+     "n": "3 & 3 Meal",
+     "p": 18.47,
+     "d": "Wings shaken in the flavor of your choice, with fried or grilled tenders, a side, 2 dipping sauces and a drink."
+    },
+    {
+     "n": "5 & 5 Meal",
+     "p": 23.19,
+     "d": "Wings shaken in the flavor of your choice, with fried or grilled tenders, a side, 2 dipping sauces and a drink."
+    },
+    {
+     "n": "3 Tenders",
+     "p": 9.02,
+     "d": "3 tenders with 1 dipping sauce."
+    },
+    {
+     "n": "5 Tenders",
+     "p": 14.06,
+     "d": "5 tenders with 2 dipping sauces."
+    },
+    {
+     "n": "7 Tenders",
+     "p": 19.41,
+     "d": "7 tenders with 2 dipping sauces."
+    },
+    {
+     "n": "6 Wings",
+     "p": 14.48,
+     "d": "6 wings with 1 dipping sauce."
+    },
+    {
+     "n": "8 Wings",
+     "p": 16.68,
+     "d": "8 wings with 2 dipping sauces."
+    }
+   ]
+  },
+  {
+   "name": "Tender Bites",
+   "items": [
+    {
+     "n": "10 Piece Slim's Tender Bites Meal",
+     "p": 17.63,
+     "d": "Ten Tender Bites served with Texas toast, a side, a medium drink and two House Dipping Sauces."
+    },
+    {
+     "n": "6 Piece Slim's Tender Bites Meal",
+     "p": 12.69,
+     "d": "Six Tender Bites served with Texas toast, a side, a medium drink and one House Dipping Sauce."
+    },
+    {
+     "n": "10 Piece Slim's Tender Bites",
+     "p": 13.53,
+     "d": "Ten Tender Bites served with two House Dipping Sauces."
+    },
+    {
+     "n": "6 Piece Slim's Tender Bites",
+     "p": 8.6,
+     "d": "Six Tender Bites served with one House Dipping Sauce."
+    }
+   ]
+  },
+  {
+   "name": "Craft Sandwiches and Wraps",
+   "items": [
+    {
+     "n": "Crispy Chicken Sandwich Meal",
+     "p": 13.64,
+     "d": "Fried chicken breast with fresh pickles and ranch mayo on a toasted brioche bun. Served with a side and a drink."
+    },
+    {
+     "n": "Cayenne Ranch Chicken Sandwich Meal",
+     "p": 16.26,
+     "d": "Fried chicken breast with crispy fried onions, lettuce, pickles and cayenne ranch mayo on a toasted brioche bun. Served with a side and a drink."
+    },
+    {
+     "n": "Chicken Club Sandwich Meal",
+     "p": 16.37,
+     "d": "Fried chicken breast with crispy bacon, Monterey Jack cheese, tomato, lettuce and ranch mayo on a toasted brioche bun. Served with a side and a drink."
+    },
+    {
+     "n": "Slim's Wrap Meal",
+     "p": 15.0,
+     "d": "Chopped tenders, green leaf lettuce, ranch sauce and shredded cheddar jack cheese in a grilled cheddar jalapeno tortilla, served with your choice of sauce on the side, a side and a drink."
+    },
+    {
+     "n": "Crispy Chicken Sandwich",
+     "p": 9.96,
+     "d": "Fried chicken breast with fresh pickles and ranch mayo on a toasted brioche bun."
+    },
+    {
+     "n": "Cayenne Ranch Chicken Sandwich",
+     "p": 12.69,
+     "d": "Fried chicken breast with crispy fried onions, lettuce, pickles and cayenne ranch mayo on a toasted brioche bun."
+    },
+    {
+     "n": "Chicken Club Sandwich",
+     "p": 13.11,
+     "d": "Fried chicken breast with crispy bacon, Monterey Jack cheese, tomato, lettuce and ranch mayo on a toasted brioche bun."
+    },
+    {
+     "n": "Slim's Wrap",
+     "p": 10.28,
+     "d": "Chopped tenders, green leaf lettuce, ranch sauce and shredded cheddar jack cheese in a grilled cheddar jalapeno tortilla, served with your choice of sauce on the side."
+    }
+   ]
+  },
+  {
+   "name": "Tender Mac Bowls",
+   "items": [
+    {
+     "n": "Buffalo Mac & Cheese Bowl Meal",
+     "p": 15.0,
+     "d": "Mac & cheese topped with chopped tenders, crispy fried onions, scallions, shredded cheese, Buffalo and Cayenne Ranch sauce. Served with Texas toast and a medium drink."
+    },
+    {
+     "n": "Tender Mac & Cheese Bowl Meal",
+     "p": 13.64,
+     "d": "Mac & cheese topped with chopped, hand-breaded tenders and shredded cheese. Served with Texas toast and a medium drink."
+    },
+    {
+     "n": "Spicy Tender Mac & Cheese Bowl Meal",
+     "p": 13.64,
+     "d": "Mac & cheese topped with chopped, hand-breaded spicy tenders and shredded cheese. Served with Texas toast and a medium drink."
+    },
+    {
+     "n": "Spicy Buffalo Mac & Cheese Bowl Meal",
+     "p": 15.0,
+     "d": "Mac & cheese topped with chopped, hand-breaded spicy tenders, crispy fried onions, scallions, shredded cheese, Buffalo and Cayenne Ranch sauce. Served with Texas toast and a medium drink."
+    }
+   ]
+  },
+  {
+   "name": "Chicken & Waffles",
+   "items": [
+    {
+     "n": "Chicken & Waffles",
+     "p": 14.37,
+     "d": "3 tenders over a waffle, served with syrup, butter and a drink."
+    },
+    {
+     "n": "Waffle Only",
+     "p": 8.18,
+     "d": "1 waffle with butter and syrup."
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Slim's Salad",
+     "p": 13.64,
+     "d": "Fresh greens, tenders, cheese, tomatoes, cucumbers, fried onions, carrots and croutons, served with a drink. Dressing served on the side."
+    }
+   ]
+  },
+  {
+   "name": "Slim's Sweets",
+   "items": [
+    {
+     "n": "Reese's Peanut Butter Brownie Jar",
+     "p": 10.28,
+     "d": "Brownie, chocolate pudding, Reese's peanut butter sauce, crushed Reese's Cups, and whipped topping."
+    },
+    {
+     "n": "Cherry Cheesecake Jar",
+     "p": 10.28,
+     "d": "Layers of cherry pie filling, New York style cheesecake, and sweet whipped cream."
+    },
+    {
+     "n": "Nilla Banana Pudding Jar",
+     "p": 10.28,
+     "d": "Layers of banana pudding, Mini Nilla Wafers, and whipped topping."
+    },
+    {
+     "n": "Chocolate Chip Brownie",
+     "p": 3.03,
+     "d": "Fudgy chocolate chip brownie."
+    },
+    {
+     "n": "Jar Dessert 4 Pack",
+     "p": 32.85,
+     "d": "Choose 4 of our signature jar dessert flavors to build your own pack."
+    }
+   ]
+  },
+  {
+   "name": "Hand-Spun Milkshakes",
+   "items": [
+    {
+     "n": "OREO Milkshake",
+     "p": 6.18,
+     "d": "Vanilla milkshake with Oreo cookies."
+    },
+    {
+     "n": "Chocolate Milkshake",
+     "p": 6.18,
+     "d": "Chocolate milkshake."
+    },
+    {
+     "n": "Strawberry Milkshake",
+     "p": 6.18,
+     "d": "Milkshake with fresh strawberry flavor."
+    },
+    {
+     "n": "Vanilla Milkshake",
+     "p": 6.18,
+     "d": "Classic vanilla milkshake."
+    }
+   ]
+  },
+  {
+   "name": "Kids Meals",
+   "items": [
+    {
+     "n": "Kids Tender Bite Meal",
+     "p": 8.91,
+     "d": "4 Tender Bites with Texas toast, a side, 1 dipping sauce and a drink."
+    },
+    {
+     "n": "Kids Tender Meal",
+     "p": 8.91,
+     "d": "2 tenders served with Texas toast, a side, 1 dipping sauce and a drink."
+    },
+    {
+     "n": "Kids Mac",
+     "p": 6.81,
+     "d": "Kid's Mac & Cheese served with Texas Toast and a drink."
+    }
+   ]
+  },
+  {
+   "name": "Family Meals",
+   "items": [
+    {
+     "n": "Southern Style Family Meal",
+     "p": 46.4,
+     "d": "12 Tenders or 24 Tender Bites, 4 House Sauces, 2 Large Sides, 4 Texas Toast Slices and a gallon of tea."
+    },
+    {
+     "n": "Grab & Go Pack",
+     "p": 35.48,
+     "d": "10 tenders or 20 Tender Bites, 2 Large Sides, 4 Texas Toast slices and 4 sauces."
+    },
+    {
+     "n": "Tailgate Pack",
+     "p": 54.59,
+     "d": "12 Tenders or 24 Tender Bites, 10 Wings, 2 Large Sides, 10 sauces and 6 Texas Toast slices."
+    }
+   ]
+  },
+  {
+   "name": "Party Trays",
+   "items": [
+    {
+     "n": "25 Tenders",
+     "p": 61.41,
+     "d": "Serves 8 and includes your choice of 10 2oz dipping sauces."
+    },
+    {
+     "n": "20 Wings",
+     "p": 47.76,
+     "d": "Serves 4 and includes your choice of 5 2oz dipping sauces."
+    },
+    {
+     "n": "50 Tender Bites",
+     "p": 61.41,
+     "d": "Fifty Tender Bite tray, served with 10 dipping sauces, choose two 5 packs."
+    },
+    {
+     "n": "10 Tenders",
+     "p": 25.92,
+     "d": "10 tenders, 4 sauces. Serves 2-3."
+    },
+    {
+     "n": "10 Wings",
+     "p": 24.56,
+     "d": "10 wings served with 2 dipping sauces. Serves 1-2."
+    },
+    {
+     "n": "Texas Toast Tray",
+     "p": 8.18,
+     "d": "Eight slices of Texas toast coated with garlic butter, cut in half for 16 half slices."
+    },
+    {
+     "n": "Small Crowd Mac & Cheese",
+     "p": 34.11,
+     "d": "Small crowd size, serves 8."
+    },
+    {
+     "n": "Small Crowd Potato Salad",
+     "p": 30.02
+    },
+    {
+     "n": "Brownie Tray",
+     "p": 20.46
+    },
+    {
+     "n": "Wrap Tray",
+     "p": 62.15
+    },
+    {
+     "n": "Okra Tray",
+     "p": 30.96
+    },
+    {
+     "n": "Veggie Wrap Tray",
+     "p": 54.59
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Coca-Cola",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Diet Coke",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Coke Zero",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Coca-Cola Cherry",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Sprite",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Dr Pepper",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Dr Pepper Zero",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Root Beer",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Hi-C Fruit Punch",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Fanta Orange",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Sweet Tea",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Unsweet Tea",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Raspberry Tea",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Peach Tea",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Lemonade",
+     "p": 4.08,
+     "d": "32 oz."
+    },
+    {
+     "n": "Coca-Cola",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Diet Coke",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Coke Zero",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Coca-Cola Cherry",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Sprite",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Dr Pepper",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Dr Pepper Zero",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Root Beer",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Hi-C Fruit Punch",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Fanta Orange",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Sweet Tea",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Unsweet Tea",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Raspberry Tea",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Peach Tea",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Lemonade",
+     "p": 3.35,
+     "d": "20 oz."
+    },
+    {
+     "n": "Bottled Water",
+     "p": 3.45
+    },
+    {
+     "n": "Gallon of Lemonade",
+     "p": 15.0
+    },
+    {
+     "n": "Gallon of Sweet Tea",
+     "p": 9.54
+    },
+    {
+     "n": "Gallon of Unsweet Tea",
+     "p": 9.54
+    },
+    {
+     "n": "Gallon of Peach Tea",
+     "p": 9.54
+    },
+    {
+     "n": "Gallon of Raspberry Tea",
+     "p": 9.54
+    }
+   ]
+  },
+  {
+   "name": "Sides & Add-ons",
+   "items": [
+    {
+     "n": "Fries (Regular)",
+     "p": 4.08
+    },
+    {
+     "n": "Fries (Large)",
+     "p": 9.54
+    },
+    {
+     "n": "Mac & Cheese (Regular)",
+     "p": 5.45
+    },
+    {
+     "n": "Mac & Cheese (Large)",
+     "p": 8.18
+    },
+    {
+     "n": "Fried Pickles",
+     "p": 8.18
+    },
+    {
+     "n": "Fried Mushrooms",
+     "p": 8.18
+    },
+    {
+     "n": "Fried Okra",
+     "p": 8.18
+    },
+    {
+     "n": "Potato Salad (Regular)",
+     "p": 5.45
+    },
+    {
+     "n": "Potato Salad (Large)",
+     "p": 8.18
+    },
+    {
+     "n": "Side Salad",
+     "p": 5.45
+    },
+    {
+     "n": "Texas Toast",
+     "p": 0.72
+    },
+    {
+     "n": "Side of Butter",
+     "p": 0.51
+    },
+    {
+     "n": "Side of Syrup",
+     "p": 0.51
+    }
+   ]
+  },
+  {
+   "name": "House Sauces",
+   "items": [
+    {
+     "n": "Ranch",
+     "p": 0.62
+    },
+    {
+     "n": "Slim Sauce",
+     "p": 0.62
+    },
+    {
+     "n": "Cayenne Ranch",
+     "p": 0.62
+    },
+    {
+     "n": "Honey Mustard",
+     "p": 0.62
+    },
+    {
+     "n": "Honey BBQ",
+     "p": 0.62
+    },
+    {
+     "n": "Buffalo",
+     "p": 0.62
+    },
+    {
+     "n": "Spicy BBQ",
+     "p": 0.62
+    },
+    {
+     "n": "Gravy",
+     "p": 0.62
+    },
+    {
+     "n": "Garlic Parmesan",
+     "p": 0.62
+    },
+    {
+     "n": "Mango Habanero",
+     "p": 0.62
+    },
+    {
+     "n": "Blue Cheese",
+     "p": 0.62
+    },
+    {
+     "n": "Sweet Red Chili",
+     "p": 0.62
+    },
+    {
+     "n": "Korean BBQ",
+     "p": 0.62
+    },
+    {
+     "n": "Hot",
+     "p": 0.62
+    },
+    {
+     "n": "Cranberry Ranch",
+     "p": 0.72
+    },
+    {
+     "n": "Inferno",
+     "p": 0.62
+    },
+    {
+     "n": "Lite Italian Dressing Packet",
+     "p": 0.62
+    },
+    {
+     "n": "Balsamic Vinaigrette Packet",
+     "p": 0.62
+    },
+    {
+     "n": "Pack of 5 Sauces",
+     "p": 2.72,
+     "d": "Choose any of our 2oz sauces to mix and match your favorite flavors."
+    },
+    {
+     "n": "Pack of 10 Sauces",
+     "p": 5.45,
+     "d": "Choose any of our 2oz sauces to mix and match your favorite flavors."
+    },
+    {
+     "n": "Pack of 20 Sauces",
+     "p": 9.54,
+     "d": "Choose any of our 2oz sauces to mix and match your favorite flavors."
+    }
+   ]
+  }
+ ]
+}
