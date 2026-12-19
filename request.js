@@ -47,11 +47,11 @@
   if(kind==='restaurant'){
    t.textContent='Request a restaurant';
    s.textContent='Missing a favorite spot? Tell us which restaurant you want on Axx Express and we will look into adding it.';
-   f.innerHTML=field('axxn','','','Restaurant name (required)')+field('axxe','','','Your email (required)')+field('axxnote','','','Anything else? (optional)',1);
+   f.innerHTML=field('axxn','Restaurant name (required)')+field('axxe','Your email (required)')+field('axxnote','Anything else? (optional)','',1);
   }else{
    t.textContent='Join the waitlist for your area';
    s.textContent='Not delivering to you yet? Leave your delivery address and email, and we will email you the day Axx Express starts serving it.';
-   f.innerHTML=field('axxa',addr,'','Delivery address (required)')+field('axxe','','','Your email (required)');
+   f.innerHTML=field('axxa','Delivery address (required)',addr)+field('axxe','Your email (required)');
   }
   ov.hidden=false;
  }
