@@ -580,7 +580,7 @@ async function accountsApi(request,env,url){
     if(act==='setbal'){const em=await env.ACCOUNTS.get('t:'+String(a.body.token||''));if(!em)return json({error:'bad token'},400);const u=await getUser(env,em);u.bal=Math.round((Number(a.body.bal)||0)*100)/100;await putUser(env,u);return json({ok:true,bal:u.bal});}
     if(act==='mkgift'){const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code,a:Number(a.body.amount)||10,to_email:'',to_name:'',from_name:'dev',from_email:'dev@x',message:'',paid_at:stamp(),redeemed:null}));return json({ok:true,code});}
     if(act==='drvapps'){const l=await env.ACCOUNTS.list({prefix:'drv:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'',applied:d.appliedAt||'',compStatus:d.compStatus||'none'});}catch(e){}}return json({ok:true,apps:out});}
-    if(act==='drvset'){const em=String(a.body.email||'').toLowerCase().trim();const st=String(a.body.status||'');if(!em||['approved','denied','pending'].indexOf(st)<0)return json({error:'bad'},400);const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);d.status=st;d.decidedAt=stamp();await putDrv(env,d);return json({ok:true,email:em,status:st});}
+    if(act==='drvset'){const em=String(a.body.email||'').toLowerCase().trim();const st=String(a.body.status||'');if(!em||['approved','denied','pending'].indexOf(st)<0)return json({error:'bad'},400);const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);d.status=st;d.decidedAt=stamp();await putDrv(env,d);if(st==='approved'){const uu=await getUser(env,em);if(uu&&!uu.drv){uu.drv=1;await putUser(env,uu);}}return json({ok:true,email:em,status:st});}
     if(act==='drvcomp'){const em=String(a.body.email||'').toLowerCase().trim();const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);if(d.compStatus==='approved'&&d.compCode)return json({ok:true,code:d.compCode,email:em});const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:Number(d.compTier)||50,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));d.compStatus='approved';d.compCode=code;await putDrv(env,d);return json({ok:true,code:code,email:em,amount:Number(d.compTier)||50});}
     if(act==='setmailkey'){const k=String(a.body.k||'').trim();if(!k)return json({error:'no key'},400);await env.ACCOUNTS.put('cfg:mailkey',k);return json({ok:true});}
     if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[]};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:[]}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
@@ -821,7 +821,7 @@ async function accountsApi(request,env,url){
   if(path==='/api/driver-me'){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const d=await getDrv(env,u.e);
-    if(!d)return json({ok:true,status:'none'});
+    if(!d)return json({ok:true,status:'none',name:u.n||'',phone:u.ph||''});
     let active=null;
     if(d.status==='approved'){
       const l=await env.ACCOUNTS.list({prefix:'off:'});
@@ -980,6 +980,7 @@ async function accountsApi(request,env,url){
     if(['approve','deny','pend'].indexOf(op)>=0){
       const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);
       d.status=op==='approve'?'approved':(op==='deny'?'denied':'pending');d.decidedAt=stamp();await putDrv(env,d);
+      if(op==='approve'){const uu=await getUser(env,em);if(uu&&!uu.drv){uu.drv=1;await putUser(env,uu);}}
       return json({ok:true,email:em,status:d.status});
     }
     if(op==='comp'){

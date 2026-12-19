@@ -29,7 +29,7 @@ td:last-child{text-align:right;font-weight:600}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var TOK=localStorage.getItem('axxdrv_tok')||'';
+var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxtok')||'',d=localStorage.getItem('axxdrv_tok')||'';if(a){TOK=a;TOKKEY='axxtok';}else if(d){TOK=d;TOKKEY='axxdrv_tok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='';
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -43,7 +43,11 @@ function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{l
 function boot(){
  if(!TOK){renderLogin();return;}
  api('/api/driver-me').then(function(j){
-  if(!j||j.error){TOK='';localStorage.removeItem('axxdrv_tok');renderLogin();return;}
+  if(!j||j.error){
+   var alt='';try{alt=(TOKKEY==='axxtok')?(localStorage.getItem('axxdrv_tok')||''):'';}catch(x){}
+   if(alt&&alt!==TOK){TOK=alt;TOKKEY='axxdrv_tok';boot();return;}
+   try{if(TOKKEY)localStorage.removeItem(TOKKEY);localStorage.removeItem('axxdrv_tok');}catch(x){}
+   TOK='';ME=null;renderLogin();return;}
   ME=j;render();
   if(j.status==='approved')startPoll();
  });
@@ -53,16 +57,16 @@ function renderLogin(){
  +'<label>Email</label><input id=le type=email autocomplete=email>'
  +'<label>Password</label><input id=lp type=password>'
  +'<button class="btn acc" onclick=doLogin()>Sign in</button>'
- +'<div class=sub style="margin-top:10px">Need an account? <a href="/account.html">Create one first</a>, then apply here.</div></div>';
+ +'<div class=sub style="margin-top:10px">Sign in with your Axx Express account to apply. Need one? <a href="/account.html">Create it here</a>.</div></div>';
 }
 function doLogin(){
  var e=$('le').value.trim(),p=$('lp').value;
  fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json();}).then(function(j){
-  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxdrv_tok',TOK);}catch(x){}boot();}
+  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxdrv_tok',TOK);localStorage.setItem('axxtok',TOK);}catch(x){}TOKKEY='axxtok';boot();}
   else alert((j&&j.error)||'Sign-in failed');
  });
 }
-function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');}catch(x){}renderLogin();}
+function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');localStorage.removeItem('axxtok');}catch(x){}renderLogin();}
 function render(){
  if(!ME)return;
  var h='<div style="display:flex;gap:8px;margin:4px 0 2px"><button class="btn small" style="width:auto" onclick=toggleHelp()>How to use</button><button class="btn small" style="width:auto" onclick=toggleMsg()>Message dispatch</button></div><div id=helpbox></div><div id=msgbox></div>';
@@ -99,8 +103,8 @@ function hero(){
 }
 function applyForm(){
  return '<div class=card><h2>Apply to drive</h2>'
- +'<label>Your name</label><input id=an>'
- +'<label>Phone number</label><input id=aph type=tel>'
+ +'<label>Your name</label><input id=an value="'+esc(ME.name||'')+'">'
+ +'<label>Phone number</label><input id=aph type=tel value="'+esc(ME.phone||'')+'">'
  +'<label>Vehicle</label><select id=av><option>Own car</option><option>SUV</option><option>Pickup truck</option><option>Van</option><option>Motorcycle / scooter</option></select>'
  +'<label>Areas you can cover</label><input id=aa value="Colorado Springs, CO">'
  +'<label>Photo of your driver\u2019s license <span class=bad>required</span> \u2014 used for identity verification</label>'
