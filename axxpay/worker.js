@@ -12,8 +12,11 @@ const CORS = {
 };
 const cents = (n) => Math.round(Number(n) * 100);
 const money = (n) => '$' + (Math.round(Number(n) * 100) / 100).toFixed(2);
+const CORS_SITES = ['https://express.axxpoc.com', 'https://map.axxpoc.com', 'https://axxpoc.com', 'https://www.axxpoc.com'];
+let CORSO = SITE;
+const corsHeaders = () => { const h = Object.assign({}, CORS); h['Access-Control-Allow-Origin'] = CORSO; return h; };
 const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...CORS } });
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...corsHeaders() } });
 
 function stamp() {
   try { return new Date().toLocaleString('en-US', { timeZone: 'America/Denver' }) + ' MT'; }
@@ -353,6 +356,7 @@ export default {
   async fetch(request, env, ctx) {
     CTX=ctx||null;
     const url = new URL(request.url);
+    { const _ro = request.headers.get('Origin') || ''; CORSO = CORS_SITES.indexOf(_ro) >= 0 ? _ro : SITE; }
     if (request.method === 'OPTIONS') {
       const _o = request.headers.get('origin') || '';
       const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
@@ -626,10 +630,11 @@ async function hashPassword(pw,saltHex){
 function bytesToHex(b){var s='';for(var i=0;i<b.length;i++)s+=('0'+b[i].toString(16)).slice(-2);return s;}
 function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||''));}
+function validUn(x){return /^[a-zA-Z0-9_]{3,20}$/.test(String(x||''));}
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),spout:(u.spout||[]).slice().reverse(),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
+function pubUser(u){return {email:u.e,un:u.un||'',name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),spout:(u.spout||[]).slice().reverse(),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
 async function plusSync(env,u){
   if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
   let su=null;
@@ -846,14 +851,18 @@ async function statAdd(env,field,page){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const ex=await getUser(env,email);
     if(ex)return json({error:'An account with that email already exists. Sign in instead.'},409);
+    const uname=String(b.username||'').trim().toLowerCase();
+    if(uname&&!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname){const unEx=await env.ACCOUNTS.get('un:'+uname);if(unEx&&unEx!==email)return json({error:'That username is taken'},409);}
     const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
     const hash=await hashPassword(pw,salt);
     const tok=newToken();
-    const u={e:email,n:name,ph:phone,hash,salt,created:new Date().toISOString(),addrs:[],orders:[],tokens:{}};
+    const u={e:email,n:name,ph:phone,un:uname,hash,salt,created:new Date().toISOString(),addrs:[],orders:[],tokens:{}};
     if(b.ref&&env.ACCOUNTS){const rc=normalizeCode(b.ref);if(rc){const rE=await env.ACCOUNTS.get('rc:'+rc);if(rE&&rE!==email){const rr0=await getUser(env,rE);if(rr0)u.refby=rE;}}}
     u.tokens[tok]=new Date().toISOString();
     await putUser(env,u);
     await putToken(env,email,tok);
+    if(uname)await env.ACCOUNTS.put('un:'+uname,email);
     if(u.refby){
       try{
         u.bal=Math.round(((Number(u.bal)||0)+5)*100)/100;led(u,5,'Referral welcome credit');
@@ -883,6 +892,26 @@ async function statAdd(env,field,page){
   const u=a.u;
   if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);if(u.plus&&u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now()){u.plus=0;u.plusGift=0;u.plusGiftEnded=stamp();await putUser(env,u);}const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
+  if(path==='/api/uncheck'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const uname=String(b.un||'').trim().toLowerCase();
+    if(!validUn(uname))return json({ok:true,available:false,reason:'Username must be 3-20 letters, numbers or underscores'});
+    const taken=await env.ACCOUNTS.get('un:'+uname);
+    return json({ok:true,available:!taken||taken===u.e});
+  }
+  if(path==='/api/un'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const uname=String(b.un||'').trim().toLowerCase();
+    if(!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname!==(u.un||'').toLowerCase()){
+      const taken=await env.ACCOUNTS.get('un:'+uname);
+      if(taken&&taken!==u.e)return json({error:'That username is taken'},409);
+      if(u.un)await env.ACCOUNTS.delete('un:'+String(u.un).toLowerCase());
+      u.un=uname;await putUser(env,u);
+      await env.ACCOUNTS.put('un:'+uname,u.e);
+    }
+    return json({ok:true,un:u.un});
+  }
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
     if(st.length<6||!/^\d{5}$/.test(zip))return json({error:'Enter a street address and ZIP'},400);
