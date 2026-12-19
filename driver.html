@@ -193,23 +193,59 @@ function offerCard(o){
  +'<div class=row><div><button class="btn acc" onclick=claim("'+o.oid+'",true)>Accept</button></div><div><button class="btn deny" onclick=claim("'+o.oid+'",false)>Deny</button></div></div></div>';
 }
 function activeCard(o){
- var step1=!o.pickedMs;
- var h='<div class=card style="border-color:#3c5a2a"><span class="pill on">Active order</span><h2>'+esc(o.r)+'</h2>'
- +'<div class=sub>Pick up: '+esc(o.raddr||'')+'</div>'
- +'<div class=sub>Deliver to: '+esc(o.caddr||'')+'</div>'
- +'<div class=sub>For: '+esc(o.cname||'')+(o.cphone?' \u00b7 '+esc(o.cphone):'')+'</div>'
- +(o.cnotes?'<div class=warn style="font-size:13px">Notes: '+esc(o.cnotes)+'</div>':'')
- +'<div style="margin:6px 0"><span class=pill>'+(o.miles!=null?o.miles+' mi total':'')+'</span><span class=pill>'+o.mins+' min</span><span class="pill on">'+money(o.payC/100)+'</span></div>';
- if(o.caddr)h+='<a class=btn href="'+dirs(o.caddr)+'" target=_blank>Directions</a>';
- if(step1){
-  h+='<a class=btn href="'+dirs(o.raddr||'')+'" target=_blank>Directions to '+esc(o.r||'the restaurant')+'</a>'
-  +'<button class="btn acc" onclick=picked("'+o.oid+'")>I picked it up</button>';
+ var st=1;
+ if(o.pickedMs)st=4;else if(o.placedMs)st=3;else if(o.arrivedMs)st=2;
+ var h='<div class=card style="border-color:#3c5a2a"><span class="pill on">Active order</span><h2>'+esc(o.r||'')+'</h2>';
+ if(st===1){
+  h+='<div class=sub>Pick up: '+esc(o.raddr||'')+'</div>'
+  +'<div style="margin:6px 0"><span class=pill>'+(o.miles!=null?o.miles+' mi total':'')+'</span><span class=pill>'+o.mins+' min</span><span class="pill on">'+money(o.payC/100)+' for this run</span></div>'
+  +'<a class=btn href="'+dirs(o.raddr||'')+'" target=_blank>Directions</a>'
+  +'<button class="btn acc" onclick=arrived("'+o.oid+'")>I arrived</button>';
+ }else if(st===2){
+  h+='<span class="pill on">At the restaurant</span>'
+  +'<h3 style="margin-top:8px">Place this order</h3>'
+  +cartList(o)
+  +(o.totalC?'<div class=sub style="margin-top:6px">Total to pay: <b>'+money(o.totalC/100)+'</b></div>':'')
+  +'<button class="btn acc" onclick=placed("'+o.oid+'")>Order placed</button>';
+ }else if(st===3){
+  h+='<span class="pill on">Order placed</span><div class=sub>Food is being made. Mark it picked up when you have it in hand.</div>'
+  +'<button class="btn acc" onclick=picked("'+o.oid+'")>Order picked up</button>';
  }else{
-  h+='<button class="btn acc" onclick=$("pf").click()>Delivered \u2014 snap a photo of it on the porch</button>'
+  h+='<div class=sub>Deliver to: '+esc(o.caddr||'')+'</div>'
+  +'<div class=sub>For: '+esc(o.cname||'')+(o.cphone?' · '+esc(o.cphone):'')+'</div>'
+  +(o.cnotes?'<div class=warn style="font-size:13px">Notes: '+esc(o.cnotes)+'</div>':'')
+  +'<div style="margin:6px 0"><span class=pill>'+(o.miles!=null?o.miles+' mi total':'')+'</span><span class=pill>'+o.mins+' min</span><span class="pill on">'+money(o.payC/100)+'</span></div>'
+  +'<a class=btn href="'+dirs(o.caddr||'')+'" target=_blank>Directions</a>'
+  +'<button class="btn acc" onclick=$("pf").click()>Deliver now</button>'
   +'<input type=file id=pf accept="image/*" capture=environment style="display:none" onchange=sendPhoto("'+o.oid+'",this)>';
  }
  return h+'</div>';
 }
+function cartList(o){
+ var rows='';
+ if(o.cart&&o.cart.length){
+  for(var i=0;i<o.cart.length;i++){var it=o.cart[i];
+   rows+='<tr><td>'+(it.q||1)+'x '+esc(it.n||'')+(it.m&&it.m.length?'<div class=sub style="font-weight:400">'+esc(it.m.join(', '))+'</div>':'')+'</td></tr>';}
+ }else{
+  var arr=String(o.items||'').split('; ');
+  for(var i=0;i<arr.length;i++){if(!arr[i])continue;var px=arr[i].indexOf('x ');var q=px>0?parseInt(arr[i].slice(0,px),10):NaN;
+   rows+='<tr><td>'+(isFinite(q)?q+'x '+esc(arr[i].slice(px+2)):esc(arr[i]))+'</td></tr>';}
+ }
+ return '<table>'+rows+'</table>';
+}
+function arrived(oid){
+ BUSY=true;api('/api/driver-arrived',{oid:oid}).then(function(j){BUSY=false;
+  if(j&&j.ok){if(ME.active)ME.active.arrivedMs=1;render();}
+  else alert((j&&j.error)||'Could not update');
+ });
+}
+function placed(oid){
+ BUSY=true;api('/api/driver-placed',{oid:oid}).then(function(j){BUSY=false;
+  if(j&&j.ok){if(ME.active)ME.active.placedMs=1;render();}
+  else alert((j&&j.error)||'Could not update');
+ });
+}
+
 function toggleAv(){
  var on=!ME.av;
  geo(function(pos){

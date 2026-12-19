@@ -505,7 +505,7 @@ async function offerView(o,d,hourly){
   const road=leg1!=null?(leg1*1.25+miles):miles;
   const mins=Math.max(15,Math.round(road/25*60+(isPremium(o.brand,o.r)?20:10)+4));
   const payC=Math.round(mins/60*hourly*100);
-  return {oid:o.oid,r:o.r||'',raddr:o.raddr||'',caddr:o.caddr||'',cname:o.cname||'',cphone:o.cphone||'',cnotes:o.cnotes||'',items:String(o.items||'').slice(0,400),totalC:o.totalC||0,miles:Math.round((leg1!=null?leg1+miles:miles)*10)/10,mins:mins,payC:payC,at:o.at||''};
+  return {oid:o.oid,r:o.r||'',raddr:o.raddr||'',caddr:o.caddr||'',cname:o.cname||'',cphone:o.cphone||'',cnotes:o.cnotes||'',items:String(o.items||'').slice(0,400),cart:(o.cart||[]).slice(0,30),arrivedMs:o.arrivedMs||null,placedMs:o.placedMs||null,pickedMs:o.pickedMs||null,totalC:o.totalC||0,miles:Math.round((leg1!=null?leg1+miles:miles)*10)/10,mins:mins,payC:payC,at:o.at||''};
 }
 async function trimTokens(env,u){
   const keys=Object.keys(u.tokens);
@@ -922,6 +922,18 @@ async function accountsApi(request,env,url){
     if(!o||o.by!==u.e)return json({error:'Order not found'},404);
     o.pickedMs=Date.now();await putOff(env,o);return json({ok:true});
   }
+  if(path==='/api/driver-arrived'){
+    const o=await getOff(env,String(a.body.oid||''));
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    if(!o.arrivedMs){o.arrivedMs=Date.now();await putOff(env,o);}
+    return json({ok:true});
+  }
+  if(path==='/api/driver-placed'){
+    const o=await getOff(env,String(a.body.oid||''));
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    if(!o.placedMs){o.placedMs=Date.now();await putOff(env,o);}
+    return json({ok:true});
+  }
   if(path==='/api/driver-delivered'){
     const oid=String(a.body.oid||'');
     const o=await getOff(env,oid);
@@ -1094,7 +1106,7 @@ async function fileOrder(env,sid){
   if(u.orders.length>20)u.orders=u.orders.slice(u.orders.length-20);
   await putUser(env,u);
   await env.ACCOUNTS.delete('p:'+sid);
-  try{await broadcastOrder(env,{oid:oidFO,brand:p.brand,r:p.restaurant,raddr:(p.street?p.street+', ':'')+p.city,caddr:p.caddr||'',cname:p.cname||'',cphone:p.cphone||'',cnotes:p.cnotes||'',items:(p.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}).join('; ').slice(0,980),miles:Number(p.miles)||0,rlat:p.rlat,rlng:p.rlng,clat:p.clat,clng:p.clng,totalC:Math.round(Number(p.total||0)*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
+  try{await broadcastOrder(env,{oid:oidFO,brand:p.brand,r:p.restaurant,raddr:(p.street?p.street+', ':'')+p.city,caddr:p.caddr||'',cname:p.cname||'',cphone:p.cphone||'',cnotes:p.cnotes||'',cart:(p.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:(p.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}).join('; ').slice(0,980),miles:Number(p.miles)||0,rlat:p.rlat,rlng:p.rlng,clat:p.clat,clng:p.clng,totalC:Math.round(Number(p.total||0)*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
 }
 
 /* ===== Wallet v3: balance, top-ups (+5% bonus), gift cards ===== */
@@ -1223,6 +1235,6 @@ async function placeFree(env,b,u){
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
   await refReward(env,u);if(u.refPaid)await putUser(env,u);
-  try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
+  try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(b.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
   return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
 }
