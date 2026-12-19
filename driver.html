@@ -32,7 +32,7 @@ var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxtok')||'',d=localStorage.getItem('axxdrv_tok')||'';if(a){TOK=a;TOKKEY='axxtok';}else if(d){TOK=d;TOKKEY='axxdrv_tok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DRV_VER='2.7';
 try{var dvSeen=sessionStorage.getItem('axxdvchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.v?String(j.v):'';if(v&&v!==DRV_VER&&dvSeen!==v){sessionStorage.setItem('axxdvchk',v);location.replace('driver.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
-var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='';
+var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='',CPOS=0;
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
@@ -110,7 +110,7 @@ var MAP='';try{MAP=localStorage.getItem('axxmap')||'Google Maps';}catch(e){MAP='
 function dirs(addr){var e2=encodeURIComponent(addr||'');if(MAP==='Apple Maps')return 'https://maps.apple.com/?daddr='+e2+'&dirflg=d';if(MAP==='Waze')return 'https://waze.com/ul?q='+e2+'&navigate=yes';return 'https://www.google.com/maps/dir/?api=1&destination='+e2;}
 function stopPoll(){if(POLLT){clearInterval(POLLT);POLLT=null;}}
 function startPoll(){stopPoll();POLLT=setInterval(poll,8000);poll();}
-function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){if(j&&j.status==='approved'){var wasAv=ME&&ME.av;ME=ME||{};ME.av=!!j.av;if(j.autoOff&&!wasAv){ME.autoOff=1;stopPoll();ME.offers=[];ME.active=null;try{ding();}catch(e2){}noteIfHidden(j.kicked?'Dispatch switched you to off duty':'You were switched to off duty - no order accepted for 15 minutes');}var off=j.offers||[];var fresh=false;
+function poll(){if(BUSY||!TOK)return;geo(function(pos){if(pos&&ME&&ME.av&&(Date.now()-CPOS>45000)){CPOS=Date.now();api('/api/cad/drvpos',{lat:pos.lat,lng:pos.lng,st:'available'});}api('/api/driver-poll',{lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){if(j&&j.status==='approved'){var wasAv=ME&&ME.av;ME=ME||{};ME.av=!!j.av;if(j.autoOff&&!wasAv){ME.autoOff=1;stopPoll();ME.offers=[];ME.active=null;try{ding();}catch(e2){}noteIfHidden(j.kicked?'Dispatch switched you to off duty':'You were switched to off duty - no order accepted for 15 minutes');}var off=j.offers||[];var fresh=false;
  for(var i=0;i<off.length;i++){if(!SEEN[off[i].oid]){fresh=true;SEEN[off[i].oid]=1;}}
  var ks=Object.keys(SEEN);if(ks.length>200){SEEN={};for(var i2=0;i2<off.length;i2++)SEEN[off[i2].oid]=1;}
  if(SEENI&&fresh&&ME.av){ding();noteIfHidden('A new order is waiting near you');}
@@ -307,7 +307,7 @@ function toggleAv(){
  var on=!ME.av;
  geo(function(pos){
   BUSY=true;api('/api/driver-avail',{on:on,lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){BUSY=false;
-   if(j&&j.ok){ME.av=on;if(on){ME.autoOff=0;startPoll();ensurePush();}else{stopPoll();ME.offers=[];ME.active=null;}render();}
+   if(j&&j.ok){ME.av=on;if(on){ME.autoOff=0;startPoll();ensurePush();}else{stopPoll();ME.offers=[];ME.active=null;}api('/api/cad/drvpos',{st:on?'available':'offduty'});render();}
    else alert((j&&j.error)||'Could not update');
   });
  });
