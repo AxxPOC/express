@@ -1,0 +1,1574 @@
+{
+ "brand": "ihop",
+ "cats": [
+  {
+   "name": "Breakfast Combos",
+   "items": [
+    {
+     "n": "Breakfast Sampler",
+     "p": 19.19,
+     "d": "Two buttermilk pancakes, two eggs, two bacon strips and two pork sausage links, with hash browns or breakfast potatoes",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Country Fried Steak & Eggs",
+     "p": 21.95,
+     "d": "Country-fried steak smothered in sausage gravy, two eggs, hash browns and two buttermilk pancakes",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Split Decision Breakfast",
+     "p": 18.59,
+     "d": "Two buttermilk pancakes, two eggs, one bacon strip, one pork sausage link, one French toast and one waffle",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "T-Bone Steak & Eggs",
+     "p": 23.75,
+     "d": "Grilled 12 oz T-bone with two eggs, hash browns and two buttermilk pancakes",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sirloin Steak Tips & Eggs",
+     "p": 22.79,
+     "d": "Flame-grilled sirloin steak tips with two eggs, hash browns and two buttermilk pancakes",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Quick 2-Egg Breakfast",
+     "p": 15.59,
+     "d": "Two eggs, hash browns, two bacon strips or two pork sausage links, and buttered toast",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chicken & Pancakes",
+     "p": 19.55,
+     "d": "Crispy buttermilk chicken strips with four buttermilk pancakes, plus your choice of sauce",
+     "mods": [
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Avocado Toast",
+     "p": 14.99,
+     "d": "Smashed avocado on toasted multigrain with tomatoes and two eggs",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Smokehouse Combo",
+     "p": 19.79,
+     "d": "Buttermilk pancakes layered with hickory-smoked bacon, eggs and hash browns",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Syrup",
+       "max": 1,
+       "opts": [
+        [
+         "Original Buttermilk Lite",
+         0
+        ],
+        [
+         "Sugar Free",
+         0
+        ],
+        [
+         "Butter Pecan",
+         0
+        ],
+        [
+         "Strawberry",
+         0
+        ],
+        [
+         "Blueberry",
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Omelettes",
+   "items": [
+    {
+     "n": "Spicy Poblano Omelette",
+     "p": 20.75,
+     "d": "Poblano peppers, onions, spinach, fire-roasted poblano sauce and Monterey Jack & Cheddar, served with three buttermilk pancakes",
+     "mods": [
+      {
+       "name": "Add Extra",
+       "max": 4,
+       "opts": [
+        [
+         "Extra Bacon",
+         2.75
+        ],
+        [
+         "Extra Sausage",
+         2.75
+        ],
+        [
+         "Extra Cheese",
+         1.55
+        ],
+        [
+         "Extra Avocado",
+         2.87
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Big Steak Omelette",
+     "p": 22.31,
+     "d": "Prime rib, hash browns, onions, green peppers, mushrooms and Jack & Cheddar, served with three buttermilk pancakes"
+    },
+    {
+     "n": "Chicken Fajita Omelette",
+     "p": 20.99,
+     "d": "Grilled chicken, poblanos, onions, fire-roasted poblano sauce and Monterey Jack, served with three buttermilk pancakes"
+    },
+    {
+     "n": "Colorado Omelette",
+     "p": 22.79,
+     "d": "Shredded beef, pork carnitas, green chiles, onions, avocado and sour cream, served with three buttermilk pancakes"
+    },
+    {
+     "n": "Bacon Temptation Omelette",
+     "p": 19.79,
+     "d": "Hickory-smoked bacon, white cheddar and bacon bits, served with three buttermilk pancakes"
+    },
+    {
+     "n": "Spinach & Mushroom Omelette",
+     "p": 19.55,
+     "d": "Fresh spinach, mushrooms, onions and Swiss cheese, served with three buttermilk pancakes"
+    },
+    {
+     "n": "Veggie Egg White Omelette",
+     "p": 19.19,
+     "d": "Spinach, mushrooms, tomatoes, onions and avocado with egg whites, served with fresh fruit"
+    },
+    {
+     "n": "Build Your Own Omelette",
+     "p": 14.75,
+     "d": "Three-egg omelette you build with your choice of fresh ingredients, served with three buttermilk pancakes",
+     "mods": [
+      {
+       "name": "Fillings",
+       "max": 3,
+       "opts": [
+        [
+         "Ham",
+         2.75
+        ],
+        [
+         "Bacon",
+         2.75
+        ],
+        [
+         "Sausage",
+         2.75
+        ],
+        [
+         "Cheddar",
+         1.55
+        ],
+        [
+         "Swiss",
+         1.55
+        ],
+        [
+         "Spinach",
+         0
+        ],
+        [
+         "Mushrooms",
+         0
+        ],
+        [
+         "Onions",
+         0
+        ],
+        [
+         "Tomatoes",
+         0
+        ],
+        [
+         "Green Peppers",
+         0
+        ],
+        [
+         "Avocado",
+         2.87
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "World-Famous Pancakes",
+   "items": [
+    {
+     "n": "Pancake Flight Combo",
+     "p": 18.35,
+     "d": "Three buttermilk, three chocolate chip and three banana pancakes with scrambled eggs and hash browns"
+    },
+    {
+     "n": "Pumpkin Spice Pancake Combo",
+     "p": 17.99,
+     "d": "Four pumpkin spice pancakes with two eggs, hash browns or breakfast potatoes"
+    },
+    {
+     "n": "Pumpkin Spice Pancakes (Full Stack)",
+     "p": 15.59,
+     "d": "Four pumpkin spice pancakes topped with whipped butter"
+    },
+    {
+     "n": "Pumpkin Spice Pancakes (Side)",
+     "p": 12.35,
+     "d": "A side order of two pumpkin spice pancakes"
+    },
+    {
+     "n": "World-Famous Pancake Combo",
+     "p": 17.99,
+     "d": "Buttermilk pancakes with two eggs and hash browns"
+    },
+    {
+     "n": "Protein Power Pancakes Combo",
+     "p": 17.39,
+     "d": "Multigrain pancakes packed with protein and whole grains, with two eggs and hash browns"
+    },
+    {
+     "n": "Original Buttermilk Pancakes (Full Stack)",
+     "p": 13.79,
+     "d": "Five fluffy buttermilk pancakes"
+    },
+    {
+     "n": "Original Buttermilk Pancakes (Short Stack)",
+     "p": 11.15,
+     "d": "Three fluffy buttermilk pancakes"
+    },
+    {
+     "n": "New York Cheesecake Pancakes",
+     "p": 15.59,
+     "d": "Four fluffy pancakes layered with cheesecake bites and topped with strawberries, whipped cream and powdered sugar"
+    },
+    {
+     "n": "Cinn-A-Stack Pancakes",
+     "p": 15.35,
+     "d": "Four fluffy pancakes layered with cream cheese frosting and cinnamon roll filling"
+    },
+    {
+     "n": "Double Blueberry Pancakes",
+     "p": 15.35,
+     "d": "Four fluffy pancakes filled and topped with blueberries"
+    },
+    {
+     "n": "Mexican Tres Leches Pancakes",
+     "p": 15.59,
+     "d": "Four fluffy pancakes topped with tres leches sauce, strawberries and whipped cream"
+    },
+    {
+     "n": "Strawberry Banana Pancakes",
+     "p": 15.35,
+     "d": "Four fluffy pancakes topped with fresh strawberries, banana slices and whipped cream"
+    },
+    {
+     "n": "Protein Power Pancakes",
+     "p": 15.59,
+     "d": "Multigrain pancakes packed with protein and whole grains, topped with banana slices"
+    },
+    {
+     "n": "Chocolate Chocolate Chip Pancakes",
+     "p": 15.59,
+     "d": "Four fluffy pancakes loaded with chocolate chips and topped with chocolate drizzle"
+    },
+    {
+     "n": "Buttermilk Chocolate Chip Pancakes",
+     "p": 15.59,
+     "d": "Four fluffy buttermilk pancakes with chocolate chips and whipped butter"
+    }
+   ]
+  },
+  {
+   "name": "Breakfast Sides",
+   "items": [
+    {
+     "n": "Hickory-Smoked Bacon Strips",
+     "p": 5.27,
+     "d": "Hickory-smoked bacon strips"
+    },
+    {
+     "n": "Pork Sausage Links",
+     "p": 5.27,
+     "d": "Pork sausage links"
+    },
+    {
+     "n": "Smoked Sausage Links (2)",
+     "p": 6.95,
+     "d": "Two smoked sausage links"
+    },
+    {
+     "n": "Turkey Bacon Strips",
+     "p": 5.27,
+     "d": "Turkey bacon strips"
+    },
+    {
+     "n": "Slice of Ham",
+     "p": 7.43,
+     "d": "Ham slice off the bone"
+    },
+    {
+     "n": "2 Eggs",
+     "p": 3.71,
+     "d": "Two eggs cooked your way",
+     "mods": [
+      {
+       "name": "Egg Style",
+       "max": 1,
+       "opts": [
+        [
+         "Scrambled",
+         0
+        ],
+        [
+         "Over Easy",
+         0
+        ],
+        [
+         "Over Medium",
+         0
+        ],
+        [
+         "Over Hard",
+         0
+        ],
+        [
+         "Sunny Side Up",
+         0
+        ],
+        [
+         "Poached",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Seasonal Fresh Fruit",
+     "p": 5.63,
+     "d": "A cup of seasonal fresh fruit"
+    },
+    {
+     "n": "Buttered English Muffin",
+     "p": 5.15,
+     "d": "English muffin with butter and fruit preserves"
+    },
+    {
+     "n": "Buttered Toast",
+     "p": 5.15,
+     "d": "White, wheat or rye toast with butter and fruit preserves",
+     "mods": [
+      {
+       "name": "Bread",
+       "max": 1,
+       "opts": [
+        [
+         "White",
+         0
+        ],
+        [
+         "Wheat",
+         0
+        ],
+        [
+         "Rye",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Hash Browns",
+     "p": 5.99,
+     "d": "Golden shredded hash browns"
+    },
+    {
+     "n": "Crispy Breakfast Potatoes",
+     "p": 6.23,
+     "d": "Crispy seasoned breakfast potatoes"
+    },
+    {
+     "n": "French Fries",
+     "p": 5.39,
+     "d": "Golden fries with sea salt"
+    },
+    {
+     "n": "Onion Rings",
+     "p": 5.99,
+     "d": "Golden onion rings"
+    },
+    {
+     "n": "Avocado",
+     "p": 3.59,
+     "d": "Sliced fresh avocado"
+    }
+   ]
+  },
+  {
+   "name": "Stuffed French Toast",
+   "items": [
+    {
+     "n": "Stuffed French Toast BreakFEAST",
+     "p": 19.55,
+     "d": "Stuffed French toast with two eggs, hash browns and a side of bacon or sausage"
+    },
+    {
+     "n": "Stuffed French Toast Combo",
+     "p": 18.35,
+     "d": "Stuffed French toast with two eggs and hash browns"
+    },
+    {
+     "n": "Stuffed French Toast",
+     "p": 17.15,
+     "d": "Thick French toast stuffed with sweet cream cheese filling, topped with powdered sugar and warm syrup"
+    }
+   ]
+  },
+  {
+   "name": "Thick 'N Fluffy French Toast",
+   "items": [
+    {
+     "n": "Thick 'N Fluffy French Toast Combo",
+     "p": 17.99,
+     "d": "Thick 'N Fluffy French toast with two eggs and hash browns"
+    },
+    {
+     "n": "Thick 'N Fluffy Classic French Toast",
+     "p": 14.15,
+     "d": "Thick artisan bread dipped in our vanilla cinnamon batter, griddled golden, dusted with powdered sugar and served with warm syrup"
+    },
+    {
+     "n": "Thick 'N Fluffy Strawberry Banana French Toast",
+     "p": 16.19,
+     "d": "Thick artisan bread dipped in our vanilla cinnamon batter, griddled golden, dusted with powdered sugar and served with warm syrup topped with fresh strawberries and banana slices"
+    }
+   ]
+  },
+  {
+   "name": "Waffles & Crepes",
+   "items": [
+    {
+     "n": "Waffle Combo",
+     "p": 19.19,
+     "d": "Belgian waffle with two eggs and hash browns"
+    },
+    {
+     "n": "Strawberry Cheesecake Waffle",
+     "p": 14.99,
+     "d": "Belgian waffle topped with strawberries, cheesecake pieces and whipped cream"
+    },
+    {
+     "n": "Chicken & Waffles",
+     "p": 19.19,
+     "d": "Crispy buttermilk chicken tenders with a Belgian waffle and maple-flavored syrup"
+    },
+    {
+     "n": "Belgian Waffle",
+     "p": 14.15,
+     "d": "Golden Belgian waffle with whipped butter"
+    },
+    {
+     "n": "Crepe Combo",
+     "p": 17.39,
+     "d": "Two crepes with two eggs and hash browns"
+    },
+    {
+     "n": "Chicken Florentine Crepes",
+     "p": 17.75,
+     "d": "Grilled chicken, spinach, mushrooms, onions and cheese in crepes with Hollandaise"
+    },
+    {
+     "n": "Breakfast Crepes",
+     "p": 16.79,
+     "d": "Crepes with scrambled eggs, sausage crumbles and shredded cheese"
+    },
+    {
+     "n": "Cinnamon Bun Crepes",
+     "p": 16.55,
+     "d": "Crepes with cinnamon roll filling, cream cheese frosting and whipped cream"
+    },
+    {
+     "n": "Fresh Berry Crepes",
+     "p": 16.79,
+     "d": "Crepes filled with cheesecake mousse and fresh berries"
+    }
+   ]
+  },
+  {
+   "name": "Benedicts, Burritos & Biscuits",
+   "items": [
+    {
+     "n": "Classic Eggs Benedict",
+     "p": 15.59,
+     "d": "Poached eggs, Canadian bacon and Hollandaise on toasted English muffins with hash browns"
+    },
+    {
+     "n": "Bacon Avocado Eggs Benedict",
+     "p": 16.79,
+     "d": "Poached eggs, bacon, avocado and Hollandaise on toasted English muffins with hash browns"
+    },
+    {
+     "n": "Spicy Poblano Eggs Benedict",
+     "p": 17.99,
+     "d": "Poached eggs, pulled pork, poblano queso and sliced avocado on toasted English muffins with hash browns"
+    },
+    {
+     "n": "Spicy Poblano Burrito",
+     "p": 17.99,
+     "d": "Pulled pork, poblano queso, black beans, eggs and hash browns wrapped in a grilled tortilla, with salsa and sour cream"
+    }
+   ]
+  },
+  {
+   "name": "Appetizers",
+   "items": [
+    {
+     "n": "Chicken Quesadilla",
+     "p": 16.79,
+     "d": "Grilled chicken, cheese, roasted red peppers, green chiles and onions in a grilled tortilla, with salsa and sour cream"
+    },
+    {
+     "n": "Mozza Sticks",
+     "p": 12.95,
+     "d": "Crispy mozzarella sticks with marinara and ranch"
+    },
+    {
+     "n": "Appetizer Sampler",
+     "p": 18.71,
+     "d": "Mozza sticks, crispy shrimp, onion rings and quesadilla with three dipping sauces"
+    },
+    {
+     "n": "Crispy Shrimp",
+     "p": 15.59,
+     "d": "Crispy shrimp with cocktail sauce"
+    },
+    {
+     "n": "Tomato Basil Soup",
+     "p": 8.39,
+     "d": "Creamy tomato basil soup with garlic bread"
+    }
+   ]
+  },
+  {
+   "name": "Steakburgers & Sandwiches",
+   "items": [
+    {
+     "n": "Bacon Avocado Ranch",
+     "p": 18.35,
+     "d": "Hickory-smoked bacon, avocado, lettuce, tomato and buttermilk ranch on a brioche-style bun"
+    },
+    {
+     "n": "The Classic",
+     "p": 17.15,
+     "d": "Beef patty with lettuce, tomato, red onion, pickles and special sauce on a brioche-style bun"
+    },
+    {
+     "n": "The Classic with Bacon",
+     "p": 17.99,
+     "d": "Beef patty with hickory-smoked bacon, lettuce, tomato, red onion, pickles and special sauce on a brioche-style bun"
+    },
+    {
+     "n": "Cowboy BBQ",
+     "p": 18.35,
+     "d": "Beef patty with hickory-smoked bacon, onion rings, cheddar and BBQ sauce on a brioche-style bun"
+    },
+    {
+     "n": "Jalapeno Kick",
+     "p": 18.59,
+     "d": "Beef patty with jalapenos, pepper jack, lettuce, tomato and jalapeno sauce on a brioche-style bun"
+    },
+    {
+     "n": "Big Brunch",
+     "p": 17.99,
+     "d": "Beef patty with hickory-smoked bacon, fried egg, hash browns, white cheddar and maple syrup drizzle on a brioche-style bun"
+    },
+    {
+     "n": "Classic Chicken Sandwich",
+     "p": 17.99,
+     "d": "Grilled or crispy chicken breast with bacon, lettuce, tomato, four-cheese blend, avocado and buttermilk ranch on a grilled roll",
+     "mods": [
+      {
+       "name": "Protein",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "Grilled Chicken",
+         0
+        ],
+        [
+         "Crispy Chicken",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Side",
+       "max": 1,
+       "opts": [
+        [
+         "French Fries",
+         0
+        ],
+        [
+         "Onion Rings",
+         0
+        ],
+        [
+         "Seasonal Fresh Fruit",
+         0
+        ],
+        [
+         "2 Buttermilk Pancakes",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Cali Roasted Turkey Melt",
+     "p": 18.35,
+     "d": "Roasted turkey, bacon, avocado, lettuce, tomato and buttermilk ranch on grilled multigrain"
+    },
+    {
+     "n": "Philly Cheese Steak Stacker",
+     "p": 18.35,
+     "d": "Sliced steak with peppers, onions and melted cheese on grilled sourdough"
+    }
+   ]
+  },
+  {
+   "name": "Dinner Entrees & Platters",
+   "items": [
+    {
+     "n": "Country Fried Steak",
+     "p": 21.59,
+     "d": "Country-fried steak with choice of two sides and a buttermilk biscuit",
+     "mods": [
+      {
+       "name": "Sides",
+       "max": 2,
+       "opts": [
+        [
+         "French Fries",
+         0
+        ],
+        [
+         "Onion Rings",
+         0
+        ],
+        [
+         "Hash Browns",
+         0
+        ],
+        [
+         "Crispy Breakfast Potatoes",
+         0
+        ],
+        [
+         "Buttered Toast",
+         0
+        ],
+        [
+         "Buttered English Muffin",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "T-Bone Steak Dinner",
+     "p": 24.71,
+     "d": "Grilled 12 oz T-bone with choice of two sides and a buttermilk biscuit"
+    },
+    {
+     "n": "Sirloin Steak Tips",
+     "p": 21.59,
+     "d": "Flame-grilled sirloin steak tips with choice of two sides and a buttermilk biscuit"
+    },
+    {
+     "n": "Atlantic Salmon",
+     "p": 22.19,
+     "d": "Grilled Atlantic salmon with choice of two sides and a buttermilk biscuit"
+    },
+    {
+     "n": "Sirloin Steak Tips & Crispy Shrimp",
+     "p": 24.95,
+     "d": "Flame-grilled sirloin steak tips with crispy shrimp and choice of two sides"
+    },
+    {
+     "n": "Crispy Shrimp & Fries Platter",
+     "p": 17.99,
+     "d": "Crispy shrimp with fries, coleslaw, cocktail and tartar sauce"
+    },
+    {
+     "n": "Crispy Fish & Fries Platter",
+     "p": 18.59,
+     "d": "Crispy fish with fries, coleslaw, cocktail and tartar sauce"
+    },
+    {
+     "n": "Fisherman's Platter",
+     "p": 19.19,
+     "d": "Crispy shrimp and crispy fish with fries, coleslaw, cocktail and tartar sauce"
+    },
+    {
+     "n": "Buttermilk Crispy Chicken Strips & Fries",
+     "p": 16.55,
+     "d": "Buttermilk crispy chicken strips with fries and your choice of dipping sauce",
+     "mods": [
+      {
+       "name": "Dipping Sauce",
+       "max": 1,
+       "opts": [
+        [
+         "Ranch",
+         0
+        ],
+        [
+         "Honey Mustard",
+         0
+        ],
+        [
+         "BBQ",
+         0
+        ],
+        [
+         "Buffalo",
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Family Feasts",
+   "items": [
+    {
+     "n": "Breakfast Family Feast",
+     "p": 45.59,
+     "d": "Feeds four: eight buttermilk pancakes, eight eggs, four bacon strips, four sausage links, hash browns and a beverage bundle"
+    },
+    {
+     "n": "Buttermilk Crispy Chicken Family Feast",
+     "p": 45.59,
+     "d": "Feeds four: 12 chicken strips, four waffles or pancakes, four sides and a beverage bundle"
+    },
+    {
+     "n": "Steakburgers Family Feast",
+     "p": 45.59,
+     "d": "Feeds four: four steakburgers with fries and a beverage bundle"
+    },
+    {
+     "n": "Breakfast Beverage Bundle",
+     "p": 11.99,
+     "d": "Four beverages to go with your feast"
+    },
+    {
+     "n": "Lunch/Dinner Beverage Bundle",
+     "p": 11.99,
+     "d": "Four beverages to go with your feast"
+    }
+   ]
+  },
+  {
+   "name": "Kids Menu (12 & Under)",
+   "items": [
+    {
+     "n": "Happy Face Pancake",
+     "p": 10.31,
+     "d": "Buttermilk pancake with a happy face"
+    },
+    {
+     "n": "French Toast Sticks",
+     "p": 10.31,
+     "d": "Golden French toast sticks with syrup"
+    },
+    {
+     "n": "Jr. Waffle",
+     "p": 10.31,
+     "d": "Golden Belgian waffle"
+    },
+    {
+     "n": "Jr. Cheeseburger",
+     "p": 10.31,
+     "d": "Cheeseburger with fries or apple slices"
+    },
+    {
+     "n": "Jr. Chicken Strips",
+     "p": 10.31,
+     "d": "Buttermilk crispy chicken strips with fries or apple slices"
+    },
+    {
+     "n": "Jr. Protein Pancake",
+     "p": 10.31,
+     "d": "Protein-packed multigrain pancake"
+    },
+    {
+     "n": "Jr. Cinn-A-Dippers",
+     "p": 5.99,
+     "d": "Cinnamon dippers with cream cheese frosting"
+    },
+    {
+     "n": "Jr. Cupcake Pancake",
+     "p": 10.31,
+     "d": "Cupcake-shaped pancake with whipped cream and a cherry"
+    },
+    {
+     "n": "Kraft Mac & Cheese",
+     "p": 10.31,
+     "d": "Kids favorite mac and cheese"
+    },
+    {
+     "n": "Silver 5",
+     "p": 10.31,
+     "d": "Buttermilk pancakes with one egg and one bacon strip or one sausage link"
+    }
+   ]
+  },
+  {
+   "name": "Desserts & Milkshakes",
+   "items": [
+    {
+     "n": "World-Famous Pancake Flight",
+     "p": 15.59,
+     "d": "Three buttermilk, three chocolate chip and three banana pancakes with syrups"
+    },
+    {
+     "n": "Cinn-A-Dippers",
+     "p": 8.39,
+     "d": "Cinnamon dippers with cream cheese frosting"
+    },
+    {
+     "n": "Pumpkin Spice Milkshake",
+     "p": 8.39,
+     "d": "Pumpkin spice milkshake with whipped cream"
+    },
+    {
+     "n": "Vanilla Cola Float",
+     "p": 5.99,
+     "d": "Vanilla ice cream floating in cola"
+    }
+   ]
+  },
+  {
+   "name": "Beverages",
+   "items": [
+    {
+     "n": "Coffee",
+     "p": 4.79,
+     "d": "International House Roast coffee, regular or decaf",
+     "mods": [
+      {
+       "name": "Type",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "Regular",
+         0
+        ],
+        [
+         "Decaf",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Iced Coffee",
+     "p": 4.79,
+     "d": "Rich creamy iced coffee, ice-cold",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "16 oz",
+         0
+        ],
+        [
+         "30 oz",
+         0.36
+        ]
+       ]
+      },
+      {
+       "name": "Flavor",
+       "max": 1,
+       "opts": [
+        [
+         "Vanilla",
+         0
+        ],
+        [
+         "Chocolate",
+         0
+        ],
+        [
+         "Dulce de Leche",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "French Toast Hot Chocolate",
+     "p": 5.63,
+     "d": "Hot chocolate with French toast syrup and whipped cream"
+    },
+    {
+     "n": "Hot Chocolate",
+     "p": 5.03,
+     "d": "Hot chocolate with whipped cream"
+    },
+    {
+     "n": "Fountain Drink",
+     "p": 5.03,
+     "d": "Pepsi products, 16 oz or 30 oz",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "Pepsi",
+         0
+        ],
+        [
+         "Pepsi Zero Sugar",
+         0
+        ],
+        [
+         "Mountain Dew",
+         0
+        ],
+        [
+         "Starry",
+         0
+        ],
+        [
+         "Dr Pepper",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Size",
+       "max": 1,
+       "opts": [
+        [
+         "16 oz",
+         0
+        ],
+        [
+         "30 oz",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Tea & Lemonade",
+     "p": 4.79,
+     "d": "Fresh-brewed tea or lemonade, 16 oz or 30 oz",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "Lemonade",
+         0
+        ],
+        [
+         "Strawberry Lemonade",
+         0
+        ],
+        [
+         "Blue Raspberry Lemonade",
+         0
+        ],
+        [
+         "Unsweetened Iced Tea",
+         0
+        ],
+        [
+         "Raspberry Iced Tea",
+         0.12
+        ]
+       ]
+      },
+      {
+       "name": "Size",
+       "max": 1,
+       "opts": [
+        [
+         "16 oz",
+         0
+        ],
+        [
+         "30 oz",
+         0.24
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Lemonade Iced Tea",
+     "p": 5.15,
+     "d": "Half lemonade, half iced tea, 16 oz or 30 oz",
+     "mods": [
+      {
+       "name": "Size",
+       "max": 1,
+       "opts": [
+        [
+         "16 oz",
+         0
+        ],
+        [
+         "30 oz",
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Orange Juice (16 oz)",
+     "p": 5.99,
+     "d": "16 oz 100% premium orange juice"
+    },
+    {
+     "n": "Apple Juice (16 oz)",
+     "p": 5.99,
+     "d": "16 oz apple juice"
+    },
+    {
+     "n": "Jr. Orange Juice",
+     "p": 2.39,
+     "d": "Jr 100% premium orange juice"
+    },
+    {
+     "n": "Jr. Apple Juice",
+     "p": 2.39,
+     "d": "Jr apple juice"
+    },
+    {
+     "n": "Milk (16 oz)",
+     "p": 5.03,
+     "d": "16 oz 1% milk"
+    },
+    {
+     "n": "Chocolate Milk (16 oz)",
+     "p": 5.03,
+     "d": "16 oz chocolate milk"
+    },
+    {
+     "n": "Jr. Milk",
+     "p": 2.39,
+     "d": "Jr 1% milk"
+    },
+    {
+     "n": "Jr. Chocolate Milk",
+     "p": 2.39,
+     "d": "Jr chocolate milk"
+    },
+    {
+     "n": "Splasher",
+     "p": 5.99,
+     "d": "Lemonade, lemon-lime soda and flavored syrup topped with fresh fruit",
+     "mods": [
+      {
+       "name": "Flavor",
+       "req": true,
+       "max": 1,
+       "opts": [
+        [
+         "Strawberry Lemonade",
+         0
+        ],
+        [
+         "Blue Raspberry Lemonade",
+         0
+        ]
+       ]
+      },
+      {
+       "name": "Size",
+       "max": 1,
+       "opts": [
+        [
+         "16 oz",
+         0
+        ],
+        [
+         "30 oz",
+         0.72
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
