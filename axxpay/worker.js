@@ -1002,7 +1002,18 @@ async function accountsApi(request,env,url){
     if(!em)return json({ok:true,found:false});
     const c=await getUser(env,em);
     if(!c)return json({ok:true,found:false});
-    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',bal:Number(c.bal)||0,plus:!!c.plus});
+    let wo_pfp='';try{wo_pfp=(await env.ACCOUNTS.get('pfp:'+(c.an||'')))||'';}catch(e){}
+    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',ph:c.ph||'',pfp:wo_pfp,bal:Number(c.bal)||0,plus:!!c.plus});
+  }
+  if(path==='/api/admin-orders'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const wo_em=String(a.body.email||'').toLowerCase().trim();
+    if(!wo_em)return json({error:'missing email'},400);
+    const wo_c=await getUser(env,wo_em);
+    if(!wo_c)return json({ok:true,orders:[]});
+    const wo_orders=(wo_c.orders||[]).slice().reverse().map(function(o){return {id:o.id||'',date:o.date||'',restaurant:o.restaurant||'',street:o.street||'',city:o.city||'',items:(o.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}),url:o.url||''};});
+    return json({ok:true,orders:wo_orders});
   }
   if(path==='/api/admin-dphoto'){
     if(!isAdmin(u))return json({error:'not found'},404);

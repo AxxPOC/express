@@ -61,9 +61,20 @@ function widLookup(){
  if(!w){$('widout').textContent='Type a Wallet ID first';return;}
  $('widout').textContent='Looking up\u2026';
  api('/api/admin-widlookup',{wid:w}).then(function(j){
-  if(j&&j.found)$('widout').innerHTML='<b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>';
+  if(j&&j.found){var hh='<div style="display:flex;gap:10px;align-items:flex-start">'+(j.pfp?'<img src="'+j.pfp+'" alt="Profile photo" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">':'')+'<div><b>'+esc(j.name||j.email)+'</b> &middot; account #'+esc(j.an||'?')+' &middot; balance '+money(j.bal)+(j.plus?' &middot; Express+ member':'')+'<br><span class=mono>'+esc(j.email)+'</span>'+(j.ph?'<br><span class=mono>'+esc(j.ph)+'</span>':'')+'</div></div><button class=btn style="width:auto;padding:8px 12px;margin-top:8px" onclick="widOrders(\''+esc(j.email)+'\')">View order history</button><div id=widorders class=sub style="margin-top:8px"></div>';$('widout').innerHTML=hh;}
   else if(j&&j.ok===false)$('widout').textContent=(j.error||'Lookup failed');
   else $('widout').textContent='No account found with that Wallet ID';
+ });
+}
+function widOrders(em){
+ $('widorders').textContent='Loading orders\u2026';
+ api('/api/admin-orders',{email:em}).then(function(j){
+  if(!j||j.ok===false){$('widorders').textContent=((j&&j.error)||'Failed to load orders');return;}
+  var o=j.orders||[];
+  if(!o.length){$('widorders').textContent='No orders on file yet';return;}
+  var h='<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px"><b>'+o.length+' order'+(o.length===1?'':'s')+' on file, newest first</b></div>';
+  o.forEach(function(x){var its=(x.items||[]);h+='<div style="margin:6px 0">'+esc(x.date||'')+' &middot; <b>'+esc(x.restaurant||'')+'</b> &middot; '+esc(its.slice(0,3).join(', '))+(its.length>3?' +'+(its.length-3)+' more':'')+'</div>';});
+  $('widorders').innerHTML=h;
  });
 }
 function render(){
