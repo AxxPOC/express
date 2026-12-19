@@ -483,7 +483,7 @@ async function trimTokens(env,u){
   }
   try{await putUser(env,u);}catch(e){}
 }
-function isAdmin(u){return ['jacobuslucasbrandt@gmail.com'].indexOf(String(u&&u.e||'').toLowerCase())>=0;}
+function isAdmin(u){return ['jacobuslucasbrandt@gmail.com','ytwolf32@gmail.com'].indexOf(String(u&&u.e||'').toLowerCase())>=0;}
 async function authUser(env,request,b){
   if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
   const tok=String(b.token||'');
