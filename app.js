@@ -358,13 +358,14 @@ function feeLineHtml(t){
  if(t.d.pending)return '<div class="feenote">Checking your address\u2026</div>';
  if(t.d.err)return '<div class="feenote warn">Couldn\u2019t verify that address. Check it and try again.</div>';
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
- return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.d.fee)+' ('+money(t.d.base)+' + '+money(PER_MI)+'/mile'+(LOC&&LOC.noloc?' from our Woodmen & Powers hub':'')+').</div>';
+ return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.fee!=null?t.fee:t.d.fee)+' ('+money(t.PLUS?Math.floor(t.d.base*50)/100:t.d.base)+' + '+money(PER_MI)+'/mile'+(t.PLUS?', half off with Express+':'')+(LOC&&LOC.noloc?' from our Woodmen & Powers hub':'')+').</div>';
 }
 function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';if(SPLIT.on)computeSplit();}}
 function sumRows(t){
+ var pf=t.PLUS?Math.floor(t.d.base*50)/100:t.d.base;
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
-  +'<div><span>Delivery Fee</span><span>'+(t.fee!=null?money(t.d.base):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-t.d.base):'\u2014')+'</span></div>'
+  +'<div><span>Delivery Fee'+(t.PLUS?' (Express+ half off)':'')+'</span><span>'+(t.fee!=null?money(pf):'\u2014')+'</span></div><div><span>Mileage</span><span>'+(t.fee!=null?money(t.fee-pf):'\u2014')+'</span></div>'
   +'<div><span>'+(t.PLUS?'Service fee (8%)':'Service fee (10%)')+'</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
   +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
