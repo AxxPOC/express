@@ -63,7 +63,7 @@ var ORDER_PHONE='+1 719-425-5297';
 var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 (function(){var t=document.createElement('script');t.src='/accounts.js?v=2';t.defer=true;document.head.appendChild(t);})();
 
-var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoVal='';
+var LOC=null, MENU=null, CART=[], tab=0, modal=null, geo=null, geoBusy=false, geoErr=null, geoSeq=0;
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
 
 function cartKey(){return 'axxcart:'+LOC.slug;}
@@ -84,22 +84,33 @@ function distanceAndFee(addr){
  }
  return{pending:true};
 }
-function geocode(addr){
- var a=addr.trim();geoVal=a;geoBusy=true;geoErr=null;renderFee();
+function geocode(addr,key){
+ var a=addr.trim(),k=(key!=null?key:a);var sq=++geoSeq;geoBusy=true;geoErr=null;renderFee();
  var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=0&countrycodes=us&q='+encodeURIComponent(a);
- fetch(url).then(function(r){return r.json();}).then(function(js){
-  geoBusy=false;
-  if(geoVal!==a)return;
-  if(!js||!js.length){geo={addr:a,err:true};}
-  else{
-   var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
-   var dLat2=(LOC.lat!=null?LOC.lat:HUB.lat),dLng2=(LOC.lng!=null?LOC.lng:HUB.lng);
-   var miles=Math.round(haversine(lat,lng,dLat2,dLng2)*ROAD*10)/10;
-   geo={addr:a,miles:miles,lat:lat,lng:lng};
-  }
-  renderFee();
- }).catch(function(){geoBusy=false;if(geoVal===a){geo={addr:a,err:true};renderFee();}
-  var pb=document.getElementById('c-place');if(pb&&pb.disabled){pb.disabled=false;pb.textContent='Place order';}});
+ var go=function(tries){
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=ctl?setTimeout(function(){ctl.abort();},12000):null;
+  fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(js){
+   if(sq!==geoSeq)return;
+   if(to){clearTimeout(to);to=null;}
+   geoBusy=false;
+   if(!js||!js.length){geo={addr:k,err:true};}
+   else{
+    var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
+    var dLat2=(LOC.lat!=null?LOC.lat:HUB.lat),dLng2=(LOC.lng!=null?LOC.lng:HUB.lng);
+    var miles=Math.round(haversine(lat,lng,dLat2,dLng2)*ROAD*10)/10;
+    geo={addr:k,miles:miles,lat:lat,lng:lng};
+   }
+   renderFee();
+  }).catch(function(){
+   if(sq!==geoSeq)return;
+   if(to){clearTimeout(to);to=null;}
+   if(tries>0){setTimeout(function(){if(sq===geoSeq)go(tries-1);},1500);return;}
+   geoBusy=false;geo={addr:k,err:true};renderFee();
+   var pb=document.getElementById('c-place');if(pb&&pb.disabled){pb.disabled=false;pb.textContent='Place order';}
+  });
+ };
+ go(1);
 }
 
 function modLabel(mods){
@@ -381,6 +392,7 @@ function bindCart(st,open){
  if(last){addr.value=last;geocode(last);}
  var tm=null;
  addr.addEventListener('input',function(){
+  var sc2=document.getElementById('f-saveaddr');if(sc2)sc2.parentNode.style.display='';
   clearTimeout(tm);var v=addr.value;geo=null;
   tm=setTimeout(function(){if(v.trim().length>=8){geocode(v);}},700);
  });
@@ -388,7 +400,7 @@ function bindCart(st,open){
  if(sv)sv.onchange=function(){var A=SAVED_ADS[+sv.value];if(!A)return;
   var n=document.getElementById('f-name'),p2=document.getElementById('f-phone'),a2=document.getElementById('f-addr'),ap2=document.getElementById('f-apt'),c2=document.getElementById('f-city'),z2=document.getElementById('f-zip'),nt=document.getElementById('f-notes');
   if(n&&!n.value&&SAVED_ME&&SAVED_ME.name)n.value=SAVED_ME.name;if(p2&&!p2.value&&SAVED_ME&&SAVED_ME.phone)p2.value=SAVED_ME.phone;
-  if(a2){a2.value=A.street;geocode(A.street+', '+(A.city||'Colorado Springs')+' '+(A.zip||''));}if(ap2)ap2.value=A.apt||'';if(c2)c2.value=A.city||'Colorado Springs';if(z2)z2.value=A.zip||'';if(nt&&!nt.value)nt.value=A.notes||'';
+  if(a2){a2.value=A.street;geocode(A.street+', '+(A.city||'Colorado Springs')+' '+(A.zip||''),A.street);var sc=document.getElementById('f-saveaddr');if(sc)sc.parentNode.style.display='none';}if(ap2)ap2.value=A.apt||'';if(c2)c2.value=A.city||'Colorado Springs';if(z2)z2.value=A.zip||'';if(nt&&!nt.value)nt.value=A.notes||'';
  };
  var sl=document.getElementById('f-signin');if(sl)sl.onclick=function(e){e.preventDefault();if(window.AXA&&AXA.openModal)AXA.openModal();};
  $('#c-place').onclick=function(){placeOrder();};

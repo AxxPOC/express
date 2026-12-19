@@ -117,7 +117,7 @@ var STORE={name:'AxxGrocery',kind:'Grocery store'};
 var ORDER_INBOX='dispatch.axxguard@gmail.com';var ORDER_KEY='bc0a3f87-df25-4a97-9532-0fd807411ddf';
 var PAY_API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var ORDER_PHONE='+1 719-425-5297';
-var MENU=null,CART=[],tab=0,modal=null,geo=null,geoBusy=false,geoVal='';
+var MENU=null,CART=[],tab=0,modal=null,geo=null,geoBusy=false,geoSeq=0;
 var LS=function(){try{return window.localStorage;}catch(e){return {getItem:function(){return null;},setItem:function(){},removeItem:function(){}};}};
 
 function cartKey(){return 'axxcart:'+BRAND;}
@@ -137,21 +137,32 @@ function distanceAndFee(addr){
  }
  return{pending:true};
 }
-function geocode(addr){
- var a=addr.trim();geoVal=a;geoBusy=true;renderFee();
+function geocode(addr,key){
+ var a=addr.trim(),k=(key!=null?key:a);var sq=++geoSeq;geoBusy=true;renderFee();
  var url='https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=0&countrycodes=us&q='+encodeURIComponent(a);
- fetch(url).then(function(r){return r.json();}).then(function(js){
-  geoBusy=false;
-  if(geoVal!==a)return;
-  if(!js||!js.length){geo={addr:a,err:true};}
-  else{
-   var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
-   var miles=Math.round(haversine(lat,lng,HUB.lat,HUB.lng)*ROAD*10)/10;
-   geo={addr:a,miles:miles};
-  }
-  renderFee();
- }).catch(function(){geoBusy=false;if(geoVal===a){geo={addr:a,err:true};renderFee();}
-  var pb=document.getElementById('c-place');if(pb&&pb.disabled){pb.disabled=false;pb.textContent='Place order';}});
+ var go=function(tries){
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=ctl?setTimeout(function(){ctl.abort();},12000):null;
+  fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(js){
+   if(sq!==geoSeq)return;
+   if(to){clearTimeout(to);to=null;}
+   geoBusy=false;
+   if(!js||!js.length){geo={addr:k,err:true};}
+   else{
+    var lat=parseFloat(js[0].lat),lng=parseFloat(js[0].lon);
+    var miles=Math.round(haversine(lat,lng,HUB.lat,HUB.lng)*ROAD*10)/10;
+    geo={addr:k,miles:miles};
+   }
+   renderFee();
+  }).catch(function(){
+   if(sq!==geoSeq)return;
+   if(to){clearTimeout(to);to=null;}
+   if(tries>0){setTimeout(function(){if(sq===geoSeq)go(tries-1);},1500);return;}
+   geoBusy=false;geo={addr:k,err:true};renderFee();
+   var pb=document.getElementById('c-place');if(pb&&pb.disabled){pb.disabled=false;pb.textContent='Place order';}
+  });
+ };
+ go(1);
 }
 
 function addToCart(item,qty){
@@ -305,6 +316,7 @@ function bindCart(){
  if(last){addr.value=last;geocode(last);}
  var tm=null;
  addr.addEventListener('input',function(){
+  var sc2=document.getElementById('f-saveaddr');if(sc2)sc2.parentNode.style.display='';
   clearTimeout(tm);var v=addr.value;geo=null;
   tm=setTimeout(function(){if(v.trim().length>=8){geocode(v);}},700);
  });
