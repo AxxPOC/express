@@ -501,7 +501,7 @@ async function notifyDrivers(env){
   try{const s=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');if(s&&s.e&&String(s.e).indexOf('https://')===0)await sendPush(env,{e:s.e,k:k.name});}catch(e){}
  }
 }
-async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{const bw=async function(){try{await sweepDuty(env);}catch(e){}return notifyDrivers(env);};if(CTX&&CTX.waitUntil)CTX.waitUntil(bw().catch(function(){}));else bw().catch(function(){});}catch(e){}}
+async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await statAdd(env,'or');}catch(e){}try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{const bw=async function(){try{await sweepDuty(env);}catch(e){}return notifyDrivers(env);};if(CTX&&CTX.waitUntil)CTX.waitUntil(bw().catch(function(){}));else bw().catch(function(){});}catch(e){}}
 async function sweepDuty(env){
   if(!env.ACCOUNTS)return;
   const now=Date.now();
@@ -556,6 +556,25 @@ async function authUser(env,request,b){
 async function accountsApi(request,env,url){
   const path=url.pathname;
   let b;try{b=await request.json();}catch(e){b={};}
+async function statAdd(env,field,page){
+  if(!env.ACCOUNTS)return;
+  try{
+    const day=new Date().toISOString().slice(0,10);
+    const k='stat:'+day;
+    let s={};try{s=JSON.parse(await env.ACCOUNTS.get(k)||'{}')||{};}catch(e){}
+    if(field==='pv'){s.pv=s.pv||{};s.pv[page]=(s.pv[page]||0)+1;}
+    else{s[field]=(s[field]||0)+1;}
+    await env.ACCOUNTS.put(k,JSON.stringify(s));
+  }catch(e){}
+}
+  if(path==='/api/track'){
+    if(!env.ACCOUNTS)return json({ok:true});
+    let pg=String((b&&b.p)||'').slice(0,80).replace(/^https?:\/\/[^\/]+/,'').split('?')[0];
+    if(pg===''||pg==='/')pg='home';
+    else{pg=pg.replace(/\/+$/,'');const seg=pg.split('/').filter(Boolean);pg=(seg.length?seg[seg.length-1]:'home').slice(0,48)||'home';}
+    try{await statAdd(env,'pv',pg);}catch(e){}
+    return json({ok:true});
+  }
   if(path==='/api/request'){
     if(!env.ACCOUNTS)return json({error:'not ready'},503);
     const kind=String(b.kind||'restaurant');
@@ -602,6 +621,7 @@ async function accountsApi(request,env,url){
       }catch(e){}
       await putUser(env,u);
     }
+    try{await statAdd(env,'su');}catch(e){}
     return json({ok:true,token:tok,...pubUser(u)});
   }
   if(path==='/api/login'){
@@ -1160,6 +1180,21 @@ async function accountsApi(request,env,url){
       out.requests.restTotal=rest.length;out.requests.rest=rest.slice(-40).reverse();out.requests.waitAll=out.requests.waitAll.slice(-100).reverse();
     }catch(e){}
     return json({ok:true,drivers:out.drivers,apps:out.apps,open:out.open,active:out.active,done:out.done,requests:out.requests});
+  }
+  if(path==='/api/admin-stats'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'not ready'},503);
+    const now=Date.now();const days=[];let tpv=0,tsu=0,tor=0;const agg={};
+    for(let i=13;i>=0;i--){
+      const d=new Date(now-i*86400000).toISOString().slice(0,10);
+      let s={};try{s=JSON.parse(await env.ACCOUNTS.get('stat:'+d)||'{}')||{};}catch(e){}
+      const by=s.pv||{};let pvc=0;for(const pk in by)pvc+=by[pk];
+      days.push({d:d,pv:pvc,su:s.su||0,or:s.or||0});
+      tpv+=pvc;tsu+=(s.su||0);tor+=(s.or||0);
+      for(const pk in by)agg[pk]=(agg[pk]||0)+by[pk];
+    }
+    const top=Object.keys(agg).map(function(k){return {p:k,n:agg[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
+    return json({ok:true,days:days,totals:{pv:tpv,su:tsu,or:tor},top:top});
   }
   if(path==='/api/admin-act'){
     if(!isAdmin(u))return json({error:'not found'},404);

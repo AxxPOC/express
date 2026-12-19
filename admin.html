@@ -22,7 +22,7 @@ label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var ADM_VER='4';
+var ADM_VER='5';
 try{var avSeen=sessionStorage.getItem('axxavchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.admin?String(j.admin):'';if(v&&v!==ADM_VER&&avSeen!==v){sessionStorage.setItem('axxavchk',v);location.replace('admin.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxadm_tok')||'',x=localStorage.getItem('axxtok')||'';if(a){TOK=a;TOKKEY='axxadm_tok';}else if(x){TOK=x;TOKKEY='axxtok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DATA=null,T=null;
@@ -33,7 +33,7 @@ function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'app
 function boot(){
  if(!TOK){login();return;}
  api('/api/admin-overview').then(function(j){
-  if(j&&j.ok){DATA=j;render();if(!T)T=setInterval(load,25000);}
+  if(j&&j.ok){DATA=j;render();loadStats();if(!T)T=setInterval(load,25000);}
   else if(j&&j.error==='not found'){
    var alt='';try{alt=(TOKKEY==='axxadm_tok')?(localStorage.getItem('axxtok')||''):'';}catch(x){}
    if(alt&&alt!==TOK){TOK=alt;TOKKEY='axxtok';boot();return;}
@@ -41,7 +41,7 @@ function boot(){
   else{login();}
  });
 }
-function load(){api('/api/admin-overview').then(function(j){if(j&&j.ok){DATA=j;render();}});}
+function load(){api('/api/admin-overview').then(function(j){if(j&&j.ok){DATA=j;render();loadStats();}});}
 function drvPhoto(em,ty){api('/api/admin-dphoto',{email:em,type:ty}).then(function(j){if(j&&j.ok&&j.photo){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<img src="'+j.photo+'" style="max-width:100%;max-height:85vh;border-radius:10px" alt="Driver ID photo">';d.onclick=function(){d.remove();};document.body.appendChild(d);}else alert('No photo on file');});}
 function login(){
  $('app').innerHTML='<h1>Axx Express Admin</h1><div class=card><label>Email</label><input id=le type=email><label>Password</label><input id=lp type=password><button class="btn acc" onclick=doLogin()>Sign in</button><div class=sub style="margin-top:8px">Locked to the owner account.</div></div>';
@@ -129,10 +129,23 @@ function reqDel(id){
  if(!confirm('Remove this request from the dashboard?'))return;
  api('/api/admin-act',{op:'reqdel',id:id}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Could not remove the request');});
 }
+function loadStats(){
+ api('/api/admin-stats').then(function(j){
+  var el=document.getElementById('statout');if(!el)return;
+  if(!j||!j.ok){el.textContent='Stats unavailable';return;}
+  var t=j.totals||{};
+  var h='<div><b>'+esc(t.pv||0)+'</b> page views &middot; <b>'+esc(t.su||0)+'</b> signups &middot; <b>'+esc(t.or||0)+'</b> orders</div>';
+  h+='<div class=mono style="margin-top:8px">day &middot; views &middot; signups &middot; orders</div>';
+  (j.days||[]).forEach(function(d){h+='<div class=mono>'+esc(d.d)+' &middot; '+d.pv+' &middot; '+d.su+' &middot; '+d.or+'</div>';});
+  if((j.top||[]).length){h+='<div class=sub style="margin-top:8px">Most visited pages:</div>';(j.top||[]).forEach(function(pg){h+='<div class=mono>'+esc(pg.p)+' &middot; '+pg.n+'</div>';});}
+  el.innerHTML=h;
+ }).catch(function(){var el=document.getElementById('statout');if(el)el.textContent='Stats unavailable';});
+}
 function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
  h+='<div class=sub>Auto-refreshes every 25 seconds</div>'; h+='<div class="card"><h2>Wallet / Account lookup</h2><input id=widq placeholder="Wallet ID or Account #"><button class=btn onclick=widLookup()>Look up</button><div id=widout class=sub style="margin-top:8px"></div></div>';
+ h+='<div class=card><h2>Analytics &middot; last 14 days</h2><div id=statout class=sub>Loading…</div></div>';
  var rq=DATA.requests||{rest:[],wait:[],restTotal:0,waitTotal:0};
  h+='<div class=card><h2>Requests &amp; waitlist</h2>';
  if(!rq.restTotal&&!rq.waitTotal)h+='<div class=sub>No restaurant requests or waitlist signups yet.</div>';
