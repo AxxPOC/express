@@ -16,7 +16,7 @@ function parseHours(str){
   var dm=s.match(/^(sun|mon|tue|wed|thu|fri|sat)(?:[-\u2013]([a-z]{3}))?\s*/i);
   var list=null,rest=s;
   if(dm){var a=dmap[dm[1].toLowerCase()],b=dm[2]?dmap[dm[2].toLowerCase()]:a;list=[a];var d=a;while(d!==b){d=(d+1)%7;list.push(d);}rest=s.slice(dm[0].length);}
-  if(/24\s?h/i.test(rest)){if(list){for(var q=0;q<list.length;q++)over[list[q]]={o:0,c:1440};}else if(!bare)bare={o:0,c:1440};continue;}
+  if(/24\s?h|24\s*\/\s*7/i.test(rest)){if(list){for(var q=0;q<list.length;q++)over[list[q]]={o:0,c:1440};}else if(!bare)bare={o:0,c:1440};continue;}
   var m=rest.match(/^\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*[-\u2013]\s*(\d{1,2}):(\d{2})\s*(am|pm)/i);
   if(m){var toMin=function(h,mi,ap){h=+h;mi=+mi;if(ap&&/p/i.test(ap)&&h!==12)h+=12;if(ap&&/a/i.test(ap)&&h===12)h=0;return h*60+mi;};var o=toMin(m[1],m[2],m[3]),c=toMin(m[4],m[5],m[6]);if(c<=o)c+=1440;if(list){for(var q2=0;q2<list.length;q2++)over[list[q2]]={o:o,c:c};}else if(!bare)bare={o:o,c:c};continue;}
   var mc=rest.match(/^\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*$/i);
