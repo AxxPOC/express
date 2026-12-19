@@ -54,6 +54,8 @@ function ding(){
   }
  }catch(e){}
 }
+var unlockSnd=function(){try{var C=window.AudioContext||window.webkitAudioContext;if(C){var ac=ding.ac||(ding.ac=new C());if(ac.state==='suspended')ac.resume();}}catch(e){}document.removeEventListener('touchstart',unlockSnd);document.removeEventListener('click',unlockSnd);};
+try{document.addEventListener('touchstart',unlockSnd,{passive:true});document.addEventListener('click',unlockSnd);}catch(e){}
 function noteIfHidden(body){
  try{if(document.visibilityState==='hidden'&&'Notification' in window&&Notification.permission==='granted'){new Notification('New Axx Express order',{body:body,icon:'/favicon.png',tag:'axx-offer'});}}catch(e){}
 }
