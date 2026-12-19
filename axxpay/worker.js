@@ -967,7 +967,7 @@ async function accountsApi(request,env,url){
     const d=await getDrv(env,u.e);
     if(!d||d.status!=='approved')return json({error:'Driver account not approved yet'},403);
     d.av=a.body.on?1:0;
-    if(a.body.on){d.dutyOnMs=Date.now();d.lastAccMs=0;}
+    if(a.body.on){d.dutyOnMs=Date.now();d.lastAccMs=0;d.kicked=0;}
     const la=Number(a.body.lat),lo=Number(a.body.lng);
     if(isFinite(la)&&isFinite(lo)){d.lat=la;d.lng=lo;d.locatMs=Date.now();}
     await putDrv(env,d);
@@ -996,13 +996,13 @@ async function accountsApi(request,env,url){
       const pref=Math.max(Number(d.dutyOnMs)||0,Number(d.lastAccMs)||0);
       if(pref&&Date.now()-pref>900000){d.av=0;d.dutyOnMs=0;d.autoOffMs=Date.now();autoOff=1;await putDrv(env,d);}
     }
-    if(active)return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,active:await offerView(active,d,hourly),offers:[]});
+    if(active)return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,kicked:(d.kicked?1:0),active:await offerView(active,d,hourly),offers:[]});
     const views=[];
     for(const o of offers.slice(0,12)){
       try{views.push(await offerView(o,d,hourly));}catch(e){}
     }
     views.sort(function(x,y){return x.mins-y.mins;});
-    return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,offers:views,active:null});
+    return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,kicked:(d.kicked?1:0),offers:views,active:null});
   }
   if(path==='/api/driver-claim'){
     const oid=String(a.body.oid||'');
@@ -1177,6 +1177,25 @@ async function accountsApi(request,env,url){
       await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:tier,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));
       d.compStatus='approved';d.compCode=code;await putDrv(env,d);
       return json({ok:true,code:code,email:em,amount:tier});
+    }
+    if(op==='kick'){
+      const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);
+      if(d.status!=='approved')return json({error:'Only approved drivers can be kicked'},409);
+      d.av=0;d.dutyOnMs=0;d.kicked=1;d.autoOffMs=Date.now();await putDrv(env,d);
+      return json({ok:true,email:em,av:0});
+    }
+    if(op==='fire'){
+      const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);
+      if(d.status!=='approved')return json({error:'Only approved drivers can be fired'},409);
+      const al=await env.ACCOUNTS.list({prefix:'off:'});
+      for(const k of al.keys){
+        const ao=await getOff(env,k.name.slice(4));
+        if(ao&&ao.st==='claimed'&&ao.by===em)return json({error:'Driver has a delivery in progress - wait for it to finish or cancel the order first'},409);
+      }
+      d.status='fired';d.av=0;d.dutyOnMs=0;d.kicked=0;await putDrv(env,d);
+      const uu=await getUser(env,em);
+      if(uu){uu.drv=0;await putUser(env,uu);}
+      return json({ok:true,email:em,status:'fired'});
     }
     if(op==='cancelorder'){
       const coid=String(a.body.oid||'');const co=await getOff(env,coid);

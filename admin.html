@@ -22,7 +22,7 @@ label{font-size:13px;color:var(--sub);display:block;margin-top:4px}
 </style></head><body><div class=wrap><div id=app><div class=card>Loading…</div></div></div>
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
-var ADM_VER='3';
+var ADM_VER='4';
 try{var avSeen=sessionStorage.getItem('axxavchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.admin?String(j.admin):'';if(v&&v!==ADM_VER&&avSeen!==v){sessionStorage.setItem('axxavchk',v);location.replace('admin.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxadm_tok')||'',x=localStorage.getItem('axxtok')||'';if(a){TOK=a;TOKKEY='axxadm_tok';}else if(x){TOK=x;TOKKEY='axxtok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
 var DATA=null,T=null;
@@ -54,6 +54,8 @@ function doLogin(){
 }
 function nope(){if(T){clearInterval(T);T=null;}$('app').innerHTML='<h1>Axx Express Admin</h1><div class="card hot"><b>Not authorized</b><div class=sub>This dashboard is locked to the owner account. Sign in with jacobuslucasbrandt@gmail.com on the account page first.</div></div><div class=sub><a href="#" onclick="localStorage.removeItem(\'axxadm_tok\');TOK=\'\';login();return false">Switch account</a></div>';}
 function logout(){TOK='';DATA=null;if(T){clearInterval(T);T=null;}try{localStorage.removeItem('axxadm_tok');}catch(x){}login();}
+function kickDrv(em){api('/api/admin-act',{op:'kick',email:em}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Failed');});}
+function fireDrv(em){if(!confirm('Fire '+em+'? This removes their driver access and takes them off the drivers list.'))return;api('/api/admin-act',{op:'fire',email:em}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Failed');});}
 function act(email,op){
  if(op==='deny'&&!confirm('Deny '+email+'?'))return;
  api('/api/admin-act',{op:op,email:email}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Failed');});
@@ -150,12 +152,12 @@ function render(){
  var apps=DATA.apps||[];
  h+='<div class=card><h2>Driver applications ('+apps.length+')</h2>';
  if(!apps.length)h+='<div class=sub>No applications waiting.</div>';
- apps.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class=mono>'+esc(d.email)+'</span><div class=sub>'+esc(d.phone||'')+' \u00b7 '+esc(d.vehicle||'')+' \u00b7 '+esc(d.areas||'')+'</div><div class=mono>applied '+esc(d.applied||'')+'</div><button class=btn style="width:auto;padding:8px 12px" onclick=drvPhoto(\''+esc(d.email)+'\',\'lic\')>View license</button><button class=btn style="width:auto;padding:8px 12px;margin-left:6px" onclick=drvPhoto(\''+esc(d.email)+'\',\'prof\')>View photo</button><button class="btn acc" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'approve\')>Approve</button><button class="btn deny" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'deny\')>Deny</button></div>';});
+ apps.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class=mono>'+esc(d.email)+'</span>'+(d.status==='fired'?'<span class="pill bad">fired</span>':(d.status==='denied'?'<span class="pill bad">denied</span>':''))+'<div class=sub>'+esc(d.phone||'')+' \u00b7 '+esc(d.vehicle||'')+' \u00b7 '+esc(d.areas||'')+'</div><div class=mono>applied '+esc(d.applied||'')+'</div><button class=btn style="width:auto;padding:8px 12px" onclick=drvPhoto(\''+esc(d.email)+'\',\'lic\')>View license</button><button class=btn style="width:auto;padding:8px 12px;margin-left:6px" onclick=drvPhoto(\''+esc(d.email)+'\',\'prof\')>View photo</button><button class="btn acc" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'approve\')>Approve</button><button class="btn deny" style="width:auto;padding:8px 12px;margin-left:6px" onclick=act(\''+esc(d.email)+'\',\'deny\')>Deny</button></div>';});
  h+='</div>';
  var dr=DATA.drivers||[];
  h+='<div class=card><h2>Drivers ('+dr.length+')</h2>';
  if(!dr.length)h+='<div class=sub>No approved drivers yet.</div>';
- dr.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class="pill '+(d.av?'on':'')+'">'+(d.av?'available':'off duty')+'</span>'+(d.status==='denied'?'<span class="pill bad">denied</span>':'')+'<div class=sub>'+esc(d.email)+' \u00b7 '+esc(d.vehicle||'')+'</div><div class=sub>earned '+money(d.earned)+' \u00b7 '+(d.weekHrs||0)+' active hrs this week \u00b7 last seen '+esc(d.lastSeen||'\u2014')+'</div>'+(d.compStatus==='applied'?'<div class="pill warn">comp card $'+d.compTier+' requested ('+esc(d.compMethod)+')</div><button class="btn" onclick=act(\''+esc(d.email)+'\',\'comp\')>Issue comp card</button>':'')+(d.compStatus==='approved'?'<span class="pill on">comp card issued</span>':'')+'</div>';});
+ dr.forEach(function(d){h+='<div style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px"><b>'+esc(d.name||d.email)+'</b> <span class="pill '+(d.av?'on':'')+'">'+(d.av?'available':'off duty')+'</span>'+(d.status==='denied'?'<span class="pill bad">denied</span>':'')+'<div class=sub>'+esc(d.email)+' \u00b7 '+esc(d.vehicle||'')+'</div><div class=sub>earned '+money(d.earned)+' \u00b7 '+(d.weekHrs||0)+' active hrs this week \u00b7 last seen '+esc(d.lastSeen||'\u2014')+'</div>'+(d.compStatus==='applied'?'<div class="pill warn">comp card $'+d.compTier+' requested ('+esc(d.compMethod)+')</div><button class="btn" onclick=act(\''+esc(d.email)+'\',\'comp\')>Issue comp card</button>':'')+'<div style="margin-top:6px"><button class="btn" style="width:auto;padding:8px 12px" onclick=kickDrv(\''+esc(d.email)+'\')>Kick (off duty)</button><button class="btn deny" style="width:auto;padding:8px 12px;margin-left:6px" onclick=fireDrv(\''+esc(d.email)+'\')>Fire</button></div></div>';});
  h+='</div>';
  var ac=DATA.active||[];
  h+='<div class=card><h2>On delivery now ('+ac.length+')</h2>';
