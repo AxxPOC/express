@@ -5506,5 +5506,50 @@
   "lng": -104.722609,
   "cat": "food",
   "tier": "standard"
+ },
+ {
+  "brand": "schlotzskys",
+  "name": "Schlotzsky's (N Academy Blvd)",
+  "street": "2381 N Academy Blvd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80909",
+  "phone": "+1 719-574-0337",
+  "hours": "8:00 AM-8:00 PM, every day",
+  "slug": "academy",
+  "lat": 38.8664564,
+  "lng": -104.7568963,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "schlotzskys",
+  "name": "Schlotzsky's (Centennial Blvd)",
+  "street": "4560 Centennial Blvd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80919",
+  "phone": "+1 719-528-5678",
+  "hours": "Mon-Sat 10:30 AM-9:00 PM, Sun 10:30 AM-7:00 PM",
+  "slug": "centennial",
+  "lat": 38.8982081,
+  "lng": -104.8517021,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "schlotzskys",
+  "name": "Schlotzsky's (Razorback Rd)",
+  "street": "8310 Razorback Rd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80920",
+  "phone": "+1 719-536-0001",
+  "hours": "10:00 AM-8:00 PM, every day",
+  "slug": "razorback",
+  "lat": 38.9518624,
+  "lng": -104.8015119,
+  "cat": "food",
+  "tier": "standard"
  }
 ]
