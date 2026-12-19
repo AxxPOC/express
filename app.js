@@ -155,6 +155,7 @@ function chip(st){
 }
 
 var VIEW='menu'; // menu | cart | done
+var SAVED_ADS=[],SAVED_ME=null,SPLIT={on:false,theirs:null,mine:0,fn:''},SPLIT_SENT=null;
 
 var BF={s:6*60,eWd:10*60+30,eWe:11*60};function bftext(){var f=function(m){var h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM';return (h%12||12)+':'+(mm<10?'0':'')+mm+' '+ap;};return f(BF.s)+' \u2013 '+f(Math.min(BF.eWd,BF.eWe));}function bfastWindow(now){var q=/[?&]bf=(\d)/.exec(window.location.search);if(q)return q[1]==='1';var d=now.getDay(),mn=now.getHours()*60+now.getMinutes();var end=(d===0||d===6)?BF.eWe:BF.eWd;return mn>=BF.s&&mn<end;}
 function catAvail(c,bf){return c.bf?bf:!bf;}
@@ -306,6 +307,7 @@ function renderCart(st,open){
   h+='<div class="form" id="ckform">';
   h+='<h3 class="sect">Delivery details</h3>';
   var ME=(window.AXA&&AXA.me)||null;var ADS=ME?((ME.addresses)||[]):[];
+  SAVED_ADS=ADS;SAVED_ME=ME;
   if(ADS.length){h+='<div class="frow"><label>Saved addresses</label><select id="f-saved" style="width:100%;background:#1d211b;border:1px solid #333b2b;color:#e7eae3;border-radius:10px;padding:10px 12px;font-size:15px"><option value="">Choose a saved address…</option>';
    for(var ai=0;ai<ADS.length;ai++){var A0=ADS[ai];h+='<option value="'+ai+'">'+(A0.label?A0.label+' · ':'')+A0.street+', '+A0.city+' '+A0.zip+'</option>';}
    h+='</select></div>';}
@@ -319,6 +321,20 @@ function renderCart(st,open){
   h+='<div id="feeline">'+feeLineHtml(t)+'</div>';
   h+='<div class="sum">'+sumRows(t)+'</div>';
   if(window.AXA&&AXA.tok)h+='<label id="balrow" style="display:none;gap:8px;align-items:center;font-size:13px;color:#9aa39a;margin:2px 0 8px"><input type="checkbox" id="f-usebal" style="width:auto"> <span id="baltext">Use my account balance</span></label>';
+  var FR=(window.AXA&&AXA.me&&AXA.me.friends)||[];
+  if(window.AXA&&AXA.tok&&FR.length){
+   h+='<button id="spbtn" class="ghost" style="width:100%;margin:8px 0 2px">Split this order with a friend</button>';
+   h+='<div id="sppanel" style="display:none;margin:6px 0 10px;padding:12px;border:1px solid #333b2b;border-radius:12px;background:#181b15">';
+   h+='<label style="display:block;font-size:12px;color:#9aa39a;margin:0 0 4px;font-weight:600">Split with</label>';
+   h+='<select id="sp-friend" style="width:100%;background:#1d211b;border:1px solid #333b2b;color:#e7eae3;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 10px"><option value="">Choose a friend\u2026</option>';
+   for(var fi=0;fi<FR.length;fi++)h+='<option value="'+esc(FR[fi].an)+'">'+esc(FR[fi].n||'friend')+' #'+esc(FR[fi].an)+'</option>';
+   h+='</select>';
+   h+='<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#cfd6cb;margin:0 0 4px"><input type="radio" name="spmode" value="even" checked style="width:auto"> Split it evenly</label>';
+   h+='<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#cfd6cb;margin:0 0 8px"><input type="radio" name="spmode" value="custom" style="width:auto"> Choose the amounts</label>';
+   h+='<div id="sp-custom" style="display:none"><label style="display:block;font-size:12px;color:#9aa39a;margin:0 0 4px;font-weight:600">Friend pays ($)</label><input id="sp-theirs" inputmode="decimal" placeholder="0.00" style="width:100%;background:#1d211b;border:1px solid #333b2b;color:#e7eae3;border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 4px"></div>';
+   h+='<div id="sp-sum" style="font-size:13px;color:#9aa39a;margin:2px 0 2px"></div>';
+   h+='</div>';
+  }
   h+='<button class="primary big" id="c-place">Place order</button>';
   h+='<a class="ghost" href="#" id="c-back">Back to menu</a></div>';
  }
@@ -333,7 +349,7 @@ function feeLineHtml(t){
  if(t.d.out)return '<div class="feenote warn">That address is about '+t.d.out.toFixed(1)+' miles away \u2014 outside the '+MAX_MI+'-mile delivery zone.</div>';
  return '<div class="feenote ok">About '+t.d.cust.toFixed(1)+' miles to you \u00b7 delivery '+money(t.d.fee)+' ('+money(t.d.base)+' + '+money(PER_MI)+'/mile'+(LOC&&LOC.noloc?' from our Woodmen & Powers hub':'')+').</div>';
 }
-function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';}}
+function renderFee(){var el=$('#feeline');if(el){var t=totals();el.innerHTML=feeLineHtml(t);var s=$('.sum');if(s)s.outerHTML='<div class="sum">'+sumRows(t)+'</div>';if(SPLIT.on)computeSplit();}}
 function sumRows(t){
  return '<div><span>Items</span><span>'+money(t.sub)+'</span></div>'
   +'<div><span>Sales tax</span><span>'+(t.tax?money(t.tax):'\u2014')+'</span></div>'
@@ -341,6 +357,20 @@ function sumRows(t){
   +'<div><span>'+(t.PLUS?'Service fee (8%)':'Service fee (10%)')+'</span><span>'+(t.svc?money(t.svc):'\u2014')+'</span></div>'
   +(t.small?'<div><span>Small order fee</span><span>'+money(t.small)+'</span></div>':'')
   +'<div class="tot"><span>Total</span><span>'+(t.fee!=null?money(t.total):'\u2014')+'</span></div>';
+}
+function computeSplit(){
+ var el=document.getElementById('sp-sum');if(!el)return;
+ var t=totals();
+ if(t.fee==null){el.textContent='Pick your delivery address first \u2014 the total is needed to split it.';SPLIT.theirs=null;return;}
+ var f=document.getElementById('sp-friend');var fn=(f&&f.value&&f.selectedIndex>-1&&f.options[f.selectedIndex])?f.options[f.selectedIndex].text.split(' #')[0]:'';
+ if(!f||!f.value){el.textContent='Order total '+money(t.total)+'. Choose the friend to split with.';SPLIT.theirs=null;SPLIT.fn='';return;}
+ var mode='even',rs=document.querySelectorAll('input[name=spmode]');for(var i=0;i<rs.length;i++)if(rs[i].checked)mode=rs[i].value;
+ var c=Math.round(t.total*100),theirsC,mineC;
+ if(mode==='even'){theirsC=Math.floor(c/2);mineC=c-theirsC;}
+ else{theirsC=Math.round(Number((document.getElementById('sp-theirs')||{value:''}).value||0)*100);mineC=c-theirsC;}
+ if(!(theirsC>=1)||!(mineC>=1)){el.textContent='Order total '+money(t.total)+'. Both shares must be at least $0.01.';SPLIT.theirs=null;SPLIT.fn=fn;return;}
+ SPLIT.theirs=theirsC/100;SPLIT.mine=mineC/100;SPLIT.fn=fn;
+ el.textContent='Total '+money(t.total)+': you pay '+money(mineC/100)+', '+fn+' pays '+money(theirsC/100)+'. The order places when they approve.';
 }
 function bindCart(st,open){
  var back=document.getElementById('c-back');if(back)back.onclick=function(e){e.preventDefault();VIEW='menu';render();};
@@ -362,6 +392,20 @@ function bindCart(st,open){
  };
  var sl=document.getElementById('f-signin');if(sl)sl.onclick=function(e){e.preventDefault();if(window.AXA&&AXA.openModal)AXA.openModal();};
  $('#c-place').onclick=function(){placeOrder();};
+ var sb=document.getElementById('spbtn');
+ if(sb){var panel=document.getElementById('sppanel');
+  var balFix=function(on){
+   var bal=document.getElementById('f-usebal'),tx=document.getElementById('baltext');
+   if(bal){if(on){bal.checked=false;bal.disabled=true;}else{bal.disabled=false;}
+    if(tx&&bal.getAttribute('data-bal'))tx.textContent=on?'Splitting with a friend':'Use my account balance ('+money(Number(bal.getAttribute('data-bal')))+' available)';}
+  };
+  sb.onclick=function(){if(!panel)return;var show=panel.style.display==='none';panel.style.display=show?'block':'none';balFix(show);SPLIT.on=show;computeSplit();};
+  var rs2=panel?panel.querySelectorAll('input[name=spmode]'):[];
+  for(var r2=0;r2<rs2.length;r2++)(function(rd){rd.onchange=function(){var c2=document.getElementById('sp-custom');if(c2)c2.style.display=(rd.value==='custom'&&rd.checked)?'block':'none';computeSplit();};})(rs2[r2]);
+  var sth=document.getElementById('sp-theirs');if(sth)sth.addEventListener('input',computeSplit);
+  var sf=document.getElementById('sp-friend');if(sf)sf.onchange=computeSplit;
+  if(SPLIT.on&&panel){panel.style.display='block';balFix(true);computeSplit();}
+ }
  if(window.AXA&&AXA.tok){AXA.api('/api/balance').then(function(r){var row=document.getElementById('balrow'),el=document.getElementById('f-usebal');if(!row||!el)return;if(r.ok&&r.j&&r.j.ok){var b=Number(r.j.bal)||0;if(b>0){row.style.display='flex';el.setAttribute('data-bal',b);var tx=document.getElementById('baltext');if(tx)tx.textContent='Use my account balance ('+money(b)+' available)';}}}).catch(function(){});}
 }
 function placeOrder(){
@@ -378,6 +422,26 @@ function placeOrder(){
  if(d.err){$('#c-place').textContent='Check your address and try again';return;}
  if(d.out){$('#c-place').textContent='Outside the '+MAX_MI+'-mile zone';return;}
  var t=totals();
+ if(SPLIT.on){
+  if(!window.AXA||!AXA.tok){$('#c-place').textContent='Sign in to split with a friend';return;}
+  var fAn=(document.getElementById('sp-friend')||{value:''}).value||'';
+  if(!fAn||!SPLIT.theirs){$('#c-place').textContent='Choose a friend and the split amounts';return;}
+  var btn=$('#c-place');btn.textContent='Sending split request\u2026';btn.disabled=true;
+  try{LS().setItem('axxaddr:'+LOC.slug,addr);}catch(e){}
+  var spItems=[];
+  for(var ci2=0;ci2<CART.length;ci2++){var cc2=CART[ci2],mods2=[];
+   if(cc2.sel){for(var gi2=0;gi2<cc2.sel.length;gi2++)if(cc2.sel[gi2]&&cc2.sel[gi2].length)mods2.push({sel:cc2.sel[gi2]});}
+   spItems.push({n:cc2.n,qty:cc2.qty,mods:mods2});}
+  AXA.api('/api/split-req',{kind:'order',an:fAn,theirs:SPLIT.theirs,orderKey:'ck'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),brand:LOC.brand,slug:LOC.slug,restaurant:LOC.name,street:LOC.street,city:LOC.city,base:d.base,miles:d.cust,leg1:0,rlat:(LOC.lat!=null?LOC.lat:null),rlng:(LOC.lng!=null?LOC.lng:null),clat:(geo&&geo.lat!=null?geo.lat:null),clng:(geo&&geo.lng!=null?geo.lng:null),customer:{name:name,phone:phone,address:addr,apt:apt,city:city,zip:zip,notes:notes},items:spItems}).then(function(res){
+   if(res.ok&&res.j&&res.j.ok){
+    SPLIT_SENT={fn:SPLIT.fn,mine:(res.j.mine!=null?res.j.mine:SPLIT.mine),theirs:(res.j.theirs!=null?res.j.theirs:SPLIT.theirs),total:(res.j.total!=null?res.j.total:t.total)};
+    SPLIT.on=false;SPLIT.theirs=null;
+    try{var cb2=document.getElementById('f-saveaddr');if(cb2&&cb2.checked&&window.AXA&&AXA.tok){AXA.api('/api/addr',{a:{label:'',street:addr,apt:apt,city:city,zip:zip,notes:notes}}).then(function(r2){if(r2.ok&&r2.j&&r2.j.ok){AXA.me.addresses=r2.j.addresses;AXA.save();}});}}catch(e){}
+    VIEW='done';window.scrollTo(0,0);render();
+   } else {btn.disabled=false;btn.textContent=(res.j&&res.j.error)?String(res.j.error).slice(0,60):'Could not send the split request. Try again.';}
+  }).catch(function(){btn.disabled=false;btn.textContent='Could not send the split request. Try again.';});
+  return;
+ }
  var balChk=document.getElementById('f-usebal'),wantBal=balChk&&balChk.checked?Number(balChk.getAttribute('data-bal')||0):0;
  var btn=$('#c-place');btn.textContent='Placing order\u2026';btn.disabled=true;
  try{LS().setItem('axxaddr:'+LOC.slug,addr);}catch(e){}
@@ -434,6 +498,16 @@ function placeOrder(){
  var run=function(i){if(i>=tries.length){ofail('Something went wrong \u2014 call or text '+ORDER_PHONE);return;}tries[i]().then(ofinish,function(){run(i+1);});};run(0);
 }
 function renderDone(){
+ if(SPLIT_SENT){
+  var s2=SPLIT_SENT;
+  try{LS().removeItem(cartKey());}catch(e){}
+  CART=[];
+  return '<div class="done"><div class="done-ic">\u2705</div><h2>Split request sent</h2>'
+   +'<p>We asked '+esc(s2.fn)+' to chip in '+money(s2.theirs)+' of your '+money(s2.total)+' order from '+esc(LOC.name)+'.</p>'
+   +'<p>You pay '+money(s2.mine)+' and '+esc(s2.fn)+' pays '+money(s2.theirs)+', straight from your account balances. The order places as soon as they approve it in their account. If they decline, nothing is charged.</p>'
+   +'<p class="sub">Questions? Call or text '+ORDER_PHONE+'.</p>'
+   +'<a class="primary ghosted" href="/">Order from somewhere else</a></div>';
+ }
  var paidBal=false;try{paidBal=sessionStorage.getItem('axxpaidwith')==='balance';if(paidBal)sessionStorage.removeItem('axxpaidwith');}catch(e){}
  var h='<div class="done"><div class="done-ic">\u2705</div><h2>Order placed!</h2>'
   +'<p>We\u2019ve got your order for '+esc(LOC.name)+' ('+esc(LOC.street)+').</p>'

@@ -244,8 +244,20 @@ function drawFriends(){
  h+='<div style="margin:10px 0 4px"><a class="reob" href="/friends.html" style="display:inline-block;text-decoration:none;margin-top:0">View friends</a>'+(fin.length?' <span class="adsub" style="margin-left:8px">'+fin.length+' friend request'+(fin.length>1?'s':'')+' waiting</span>':'')+'</div>';
  h+='<div class="err" id="fr-err"></div>';
  var i;
- for(i=0;i<sin.length;i++){var r=sin[i];h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants you to pay '+money(r.amt)+' of an order'+(r.note?' &middot; '+esc(r.note):'')+'</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Pay</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">No</button></div>';}
+ for(i=0;i<sin.length;i++){var r=sin[i];
+  if(r.kind==='order'){
+   h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants to split a '+money((r.totalC||0)/100)+' order at '+esc(r.rest||'')+'. They pay '+money((r.mineC||0)/100)+', you pay '+money((r.theirsC||0)/100)+' from your balance.</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Approve</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">Decline</button></div>';
+  } else {
+   h+='<div class="frow"><div class="adtxt"><b>'+esc(r.n||'Friend')+' #'+esc(r.an)+'</b><br><span class="adsub">wants you to pay '+money(r.amt)+' of an order'+(r.note?' &middot; '+esc(r.note):'')+'</span></div><button class="unfav" data-sp-ok="'+esc(r.an)+'">Pay</button> <button class="unfav" data-sp-no="'+esc(r.an)+'">No</button></div>';
+  }
+ }
  if(!sin.length)h+='<p class="muted">Split requests you owe will show here.</p>';
+ var spo=((m.spout||[]).filter(function(s){return s&&s.k==='order';})).slice(0,5);
+ if(spo.length){h+='<p class="adsub" style="margin:10px 0 4px;font-weight:600">Split orders you sent</p>';
+  var stmap={pending:'waiting for their approval',placed:'approved \u2014 order placed',declined:'declined \u2014 nothing charged',cancelled:'cancelled'};
+  for(i=0;i<spo.length;i++){var so=spo[i];
+   h+='<div class="frow"><div class="adtxt"><b>'+esc(so.n||'friend')+' #'+esc(so.an)+'</b><br><span class="adsub">order at '+esc(so.rest||'')+' &middot; you pay '+money(so.mine)+' of '+money(so.total)+' &middot; '+esc(stmap[so.st]||so.st)+'</span></div>'+(so.st==='pending'?'<button class="unfav" data-sp-cancel="'+esc(so.an)+'">Cancel</button>':'')+'</div>';
+  }}
  box.innerHTML=h;
  var err=function(t){var e=document.getElementById('fr-err');if(e)e.textContent=t;};
  var done=function(){refreshMe(draw);};
@@ -257,6 +269,8 @@ function drawFriends(){
    if(b.hasAttribute('data-sp-no'))return api('/api/split-resp',{an:an,accept:false}).then(done);
   };
  })(qs[z]);
+ var qc=box.querySelectorAll('[data-sp-cancel]'),zc;
+ for(zc=0;zc<qc.length;zc++)(function(b2){b2.onclick=function(){var an=b2.getAttribute('data-sp-cancel');b2.disabled=true;api('/api/split-cancel',{an:an}).then(function(r){if(r.ok&&r.j&&r.j.ok){done();}else{err((r.j&&r.j.error)||'Could not cancel.');refreshMe(draw);}}).catch(function(){err('Connection problem.');});};})(qc[zc]);
 }
 function drawOut(){
  var app=document.getElementById('app');

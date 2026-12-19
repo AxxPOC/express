@@ -386,7 +386,7 @@ function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'')
 async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
 async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
 function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
-function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
+function pubUser(u){return {email:u.e,name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),spout:(u.spout||[]).slice().reverse(),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
 async function plusSync(env,u){
   if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
   let su=null;
@@ -452,7 +452,7 @@ async function friendViews(env,u){
       const nm=k.name;const i=nm.indexOf('_',4);if(i<0)continue;
       const to=nm.slice(4,i),from=nm.slice(i+1);
       let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
-      if(to===an&&!hs[from]){out.sin.push({an:from,n:v.n||'friend',from:v.from||'',amt:v.amt,note:v.note||'',at:v.at});hs[from]=1;}
+      if(to===an&&!hs[from]){out.sin.push({an:from,n:v.n||'friend',from:v.from||'',amt:v.amt,note:v.note||'',at:v.at,kind:v.kind||'',rest:v.rest||'',totalC:v.totalC||0,mineC:v.mineC||0,theirsC:v.theirsC||0});hs[from]=1;}
     }
   }catch(e){}
   try{ if(env.ACCOUNTS&&out.friends.length){ const pfs=await Promise.all(out.friends.map(function(f){return env.ACCOUNTS.get('pfp:'+f.an).catch(function(){return null;});})); out.friends.forEach(function(f,i){f.pf=pfs[i]||'';}); } }catch(e){}
@@ -790,15 +790,41 @@ async function accountsApi(request,env,url){
   }
   if(path==='/api/split-req'){
     const want=String(a.body.an||'').trim();
-    const amt=Math.round(Number(a.body.amt)*100)/100;
-    const note=String(a.body.note||'').trim().slice(0,120);
     if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
-    if(!(amt>=1&&amt<=500))return json({error:'Request between $1 and $500'},400);
     if(!((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want)))return json({error:'Split the bill works with friends only'},400);
     if(!u.an)await ensureAn(env,u);
     const em=await env.ACCOUNTS.get('an:'+want);
     const t=em?await getUser(env,em):null;
     if(!t)return json({error:'Friend account not found'},404);
+    if(a.body.kind==='order'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const b=a.body||{};
+      const p={};let T;
+      try{await menuFor(b.brand,p);T=orderTotals(b,p,!!(u&&u.plus));}catch(e){return json({error:(e&&e.msg)||'could not price the order'},(e&&e.code)||400);}
+      if(T.miles>=15)return json({error:'outside the 15-mile zone'},400);
+      const totalC=Math.round(T.total);
+      if(totalC<100)return json({error:'order total too low'},400);
+      const cu=b.customer||{};
+      if(!cu.name||!cu.phone||!cu.address||!cu.city||!cu.zip)return json({error:'missing customer details'},400);
+      const items=(b.items||[]).map(function(it){return {n:String(it.n||'').slice(0,120),qty:Number(it.qty)||1,mods:(it.mods||[]).map(String).slice(0,8)};}).slice(0,30);
+      if(!items.length)return json({error:'your order is empty'},400);
+      const theirsC=Math.round(Number(b.theirs)*100);
+      if(!(theirsC>=1&&theirsC<totalC))return json({error:'Choose how much your friend pays'},400);
+      const mineC=totalC-theirsC;
+      if(mineC<1)return json({error:'Your share comes to less than $0.01'},400);
+      if(!((Number(u.bal)||0)+1e-9>=mineC/100))return json({error:'Your balance is short for your share \u2014 add funds first',bal:Number(u.bal)||0},402);
+      if(!((Number(t.bal)||0)+1e-9>=theirsC/100))return json({error:(t.n||'Your friend')+'\'s balance is short for their share'},400);
+      const rec={amt:theirsC/100,note:'',n:u.n||'friend',from:u.e,at:stamp(),kind:'order',rest:String(b.restaurant||b.brand||'').slice(0,100),totalC:totalC,mineC:mineC,theirsC:theirsC,plines:(T.priced&&T.priced.lines)||[],ord:{orderKey:String(b.orderKey||'sp'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(0,80),brand:String(b.brand||''),slug:String(b.slug||''),restaurant:String(b.restaurant||''),street:String(b.street||''),city:String(b.city||''),base:Number(b.base)||0,miles:Number(b.miles)||0,leg1:Number(b.leg1)||0,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,customer:cu,items:items}};
+      try{await env.ACCOUNTS.put('srq:'+want+'_'+u.an,JSON.stringify(rec),{expirationTtl:86400});}catch(e){}
+      const olds=(u.spout||[]).filter(function(s){return s&&s.k==='order'&&s.st==='pending'&&s.an!==want;});
+      for(const s2 of olds){try{await env.ACCOUNTS.delete('srq:'+s2.an+'_'+u.an);}catch(e){}}
+      u.spout=[{k:'order',an:want,n:t.n||'friend',at:stamp(),st:'pending',rest:rec.rest,mine:mineC/100,theirs:theirsC/100,total:totalC/100}].concat((u.spout||[]).filter(function(s){return s&&s.k==='order'&&s.st!=='pending';}).slice(0,9));
+      await putUser(env,u);
+      return json({ok:true,mine:mineC/100,theirs:theirsC/100,total:totalC/100});
+    }
+    const amt=Math.round(Number(a.body.amt)*100)/100;
+    const note=String(a.body.note||'').trim().slice(0,120);
+    if(!(amt>=1&&amt<=500))return json({error:'Request between $1 and $500'},400);
     try{await env.ACCOUNTS.put('srq:'+want+'_'+u.an,JSON.stringify({amt:amt,note:note,n:u.n||'friend',from:u.e,at:stamp()}));}catch(e){}
     if(t.an===want){t.sin=(t.sin||[]).filter(function(f){return f.an!==u.an;});t.sin.push({an:u.an,n:u.n||'friend',from:u.e,amt:amt,note:note,at:stamp()});
       if(t.sin.length>20)t.sin=t.sin.slice(-20);
@@ -812,6 +838,17 @@ async function accountsApi(request,env,url){
     const rq=(u.sin||[]).find(function(f){return f.an===want&&f.amt>0;});
     if(!skRaw&&!rq)return json({error:'No split request from that account'},404);
     let rinfo={};try{rinfo=JSON.parse(skRaw||'{}');}catch(e){}
+    if(rinfo&&rinfo.kind==='order'){
+      if(!a.body.accept){
+        if(sk)try{await env.ACCOUNTS.delete(sk);}catch(e){}
+        const t2=await getUser(env,rinfo.from);
+        if(t2){t2.spout=(t2.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===u.an&&s.st==='pending')?Object.assign({},s,{st:'declined',at:stamp()}):s;});await putUser(env,t2);}
+        return json({ok:true,declined:true});
+      }
+      const pr=await placeSplitOrder(env,rinfo,u);
+      if(pr.ok)return json({ok:true,bal:Number(u.bal)||0,already:!!pr.already});
+      return json({error:pr.error||'Could not place the split order',bal:Number(u.bal)||0},pr.code||400);
+    }
     const amt=Math.round(Number(skRaw?rinfo.amt:(rq&&rq.amt))*100)/100;
     const note=(skRaw?rinfo.note:(rq&&rq.note))||'';
     const fname=(skRaw?rinfo.n:(rq&&rq.n))||'friend';
@@ -828,6 +865,17 @@ async function accountsApi(request,env,url){
     u.sin=(u.sin||[]).filter(function(f){return !(f.an===want&&f.amt>0);});
     await putUser(env,u);
     return json({ok:true,bal:Number(u.bal)||0});
+  }
+  if(path==='/api/split-cancel'){
+    const want=String(a.body.an||'').trim();
+    if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
+    const sk2='srq:'+u.an+'_'+want;
+    const raw2=await env.ACCOUNTS.get(sk2);
+    if(!raw2)return json({error:'No pending split request for that friend'},404);
+    try{await env.ACCOUNTS.delete(sk2);}catch(e){}
+    u.spout=(u.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===want&&s.st==='pending')?Object.assign({},s,{st:'cancelled',at:stamp()}):s;});
+    await putUser(env,u);
+    return json({ok:true});
   }
   if(path==='/api/driver-apply'){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
@@ -1272,6 +1320,58 @@ async function redeemGift(env,b,u){
   await putUser(env,u);
   await env.ACCOUNTS.put('gc:'+norm,JSON.stringify(rec));
   return json({ok:true,bal:u.bal,amount:Number(rec.a)});
+}
+async function placeSplitOrder(env,rinfo,friendU){
+  if(!env.ACCOUNTS)return {ok:false,error:'accounts storage not ready'};
+  const o=rinfo.ord||{};
+  const totalC=Math.round(Number(rinfo.totalC)||0),mineC=Math.round(Number(rinfo.mineC)||0),theirsC=Math.round(Number(rinfo.theirsC)||0);
+  if(!o.orderKey||!(totalC>0)||!(mineC>0)||!(theirsC>0))return {ok:false,error:'That split request is incomplete'};
+  const sender=await getUser(env,rinfo.from);
+  if(!sender)return {ok:false,error:'Could not find the account that sent the request'};
+  if(!((Number(sender.bal)||0)+1e-9>=mineC/100))return {ok:false,error:(sender.n||'They')+'\'s balance is short for their share now',code:402};
+  if(!((Number(friendU.bal)||0)+1e-9>=theirsC/100))return {ok:false,error:'Not enough balance to cover the split',bal:Number(friendU.bal)||0,code:402};
+  const dup=await env.ACCOUNTS.get('of:'+o.orderKey);
+  if(dup){try{await env.ACCOUNTS.delete('srq:'+friendU.an+'_'+(sender.an||''));}catch(e){}
+    sender.spout=(sender.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===friendU.an&&s.st==='pending')?Object.assign({},s,{st:'placed',at:stamp()}):s;});
+    await putUser(env,sender);
+    return {ok:true,already:true};}
+  const cu=o.customer||{};
+  const total=totalC/100,mine=mineC/100,theirs=theirsC/100;
+  const md={restaurant:String(o.restaurant||o.brand||'').slice(0,100),
+    street:String(o.street||'').slice(0,100),
+    city:String(o.city||'').slice(0,60),
+    page:String(o.brand||'')+'/'+String(o.slug||''),
+    customer:String(cu.name||'').slice(0,100),
+    phone:String(cu.phone||'').slice(0,30),
+    address:(String(cu.address||'')+(cu.apt?', Apt '+cu.apt:'')+', '+cu.city+', CO '+cu.zip).slice(0,400),
+    notes:String(cu.notes||'(none)').slice(0,400),
+    items:((rinfo.plines||[]).join('; ')).slice(0,980),
+    miles:(Number(o.miles)||0).toFixed(1)+' mi'+(Number(o.leg1)>0?' + '+Number(o.leg1).toFixed(1)+' mi to the restaurant':''),
+    total:money(total),
+    placed_at:stamp(),
+    split:'sender '+(sender.n||'friend')+' $'+mine.toFixed(2)+' \u00b7 '+(friendU.n||'friend')+' #'+(friendU.an||'')+' $'+theirs.toFixed(2)};
+  friendU.bal=Math.round(((Number(friendU.bal)||0)-theirs)*100)/100;
+  led(friendU,-theirs,'Split order at '+(rinfo.rest||md.restaurant)+' with '+(sender.n||'friend')+' #'+(sender.an||''));
+  sender.bal=Math.round(((Number(sender.bal)||0)-mine)*100)/100;
+  led(sender,-mine,'Order at '+md.restaurant+' (split with '+(friendU.n||'friend')+' #'+(friendU.an||'')+')');
+  sender.spend=Math.round(((Number(sender.spend)||0)+mine)*100)/100;
+  sender.orders=sender.orders||[];
+  const oidS=newId();
+  sender.orders.push({id:oidS,date:stamp(),brand:String(o.brand||''),slug:String(o.slug||''),restaurant:md.restaurant,street:md.street||'',city:String(o.city||''),items:(o.items||[]).map(function(it){return {n:it.n,qty:it.qty,mods:it.mods||[]};}),total:0,url:'/co/'+String(o.city||'')+'/'+String(o.brand||'')+'/'+String(o.slug||'')});
+  if(sender.orders.length>20)sender.orders=sender.orders.slice(sender.orders.length-20);
+  await putUser(env,sender);
+  await env.ACCOUNTS.put('of:'+o.orderKey,JSON.stringify({at:stamp(),email:sender.e,total:total,split:friendU.an}),{expirationTtl:86400});
+  let ok=null;try{ok=await sendOrder(env,{id:'bal_'+o.orderKey,metadata:md},'PAID with account balance (split: '+(sender.n||'friend')+' $'+mine.toFixed(2)+' + '+(friendU.n||'friend')+' $'+theirs.toFixed(2)+')');}catch(e){ok=null;}
+  const cbRate=isPremium(o.brand,md.restaurant)?(sender&&sender.plus?0.03:0.02):(sender&&sender.plus?0.02:0.01);
+  const cb=Math.round(mine*cbRate*100)/100;
+  if(cb>0){sender.bal=Math.round((sender.bal+cb)*100)/100;led(sender,cb,'Cash back \u2014 '+md.restaurant+' ('+Math.round(cbRate*100)+'%)');}
+  await refReward(env,sender);
+  sender.spout=(sender.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===friendU.an&&s.st==='pending')?Object.assign({},s,{st:'placed',at:stamp()}):s;});
+  await putUser(env,sender);
+  await putUser(env,friendU);
+  try{await env.ACCOUNTS.delete('srq:'+friendU.an+'_'+(sender.an||''));}catch(e){}
+  try{await broadcastOrder(env,{oid:oidS,brand:String(o.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(o.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:Number(o.miles)||0,rlat:isFinite(Number(o.rlat))?Number(o.rlat):null,rlng:isFinite(Number(o.rlng))?Number(o.rlng):null,clat:isFinite(Number(o.clat))?Number(o.clat):null,clng:isFinite(Number(o.clng))?Number(o.clng):null,totalC:totalC,at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:sender.e});}catch(e){}
+  return {ok:true};
 }
 async function placeFree(env,b,u){
   if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);

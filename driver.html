@@ -30,7 +30,7 @@ td:last-child{text-align:right;font-weight:600}
 <script>
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 var TOK='',TOKKEY='';function readTok(){try{var a=localStorage.getItem('axxtok')||'',d=localStorage.getItem('axxdrv_tok')||'';if(a){TOK=a;TOKKEY='axxtok';}else if(d){TOK=d;TOKKEY='axxdrv_tok';}else{TOK='';TOKKEY='';}}catch(e){TOK='';TOKKEY='';}}readTok();
-var DRV_VER='2.0';
+var DRV_VER='2.1';
 try{var dvSeen=sessionStorage.getItem('axxdvchk');fetch('appver.json?ts='+Date.now()).then(function(r){return r.json();}).then(function(j){var v=j&&j.v?String(j.v):'';if(v&&v!==DRV_VER&&dvSeen!==v){sessionStorage.setItem('axxdvchk',v);location.replace('driver.html?nocache='+Date.now());}}).catch(function(){});}catch(e){}
 var ME=null,POS=null,POLLT=null,BUSY=false,LIC='',PROF='';
 function $(i){return document.getElementById(i);}
