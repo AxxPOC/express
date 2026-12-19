@@ -423,6 +423,20 @@ async function cadApi(request, env, url) {
     await env.ACCOUNTS.put('ct:' + tok, email);
     return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [] });
   }
+  if (path === '/api/cad/drvpos') {
+    const au = await authUser(env, request, b);
+    if (au.err) return cj({ error: au.err }, 401);
+    const dem = au.u.e;
+    const st0 = await cadState(env);
+    const du = st0.units.filter(function(x) { return x.email === dem; })[0];
+    if (!du) return cj({ error: 'no unit linked to this account' }, 404);
+    const dlat = Number(b.lat), dlng = Number(b.lng);
+    if (isFinite(dlat) && isFinite(dlng)) { du.lat = Math.round(dlat * 1e5) / 1e5; du.lng = Math.round(dlng * 1e5) / 1e5; du.seen = Date.now(); }
+    const dstn = String(b.st || '');
+    if (dstn && UNIT_STATUSES.indexOf(dstn) >= 0) du.st = dstn;
+    await cadSave(env, st0);
+    return cj({ ok: true });
+  }
   const acct = await cadAuth(env, String(b.token || ''));
   if (!acct) return cj({ error: 'not signed in' }, 401);
   const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
