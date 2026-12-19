@@ -105,7 +105,7 @@ function draw(){
  h+='</div><button class="ghost" id="adda">Add an address</button></section>';
 h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
  h+='<section class="psec"><h2>Friends</h2><div id="frbox"><p class="muted">Loading&#8230;</p></div></section>';
- h+='<section class="psec"><h2>Drive with us</h2><p class="muted">Want to deliver for Axx Express? Applications take about two minutes.</p><a class="reob" href="/driver.html" style="display:inline-block;text-decoration:none;margin-top:0">Apply to drive</a></section>';
+ h+='<section class="psec"><h2>Drive with us</h2><p class="muted">Want to deliver for Axx Express? Applications take about two minutes.</p><a class="reob" id="drvlnk" href="/driver.html" style="display:inline-block;text-decoration:none;margin-top:0">Apply to drive</a></section>';
  h+='<section class="psec"><h2>App settings</h2><div id="pushrow">'+pushRowHtml()+'</div></section>';
  var ors=(me.orders||[]).slice().reverse();
  h+='<section class="psec"><h2>Order history</h2><div id="orlist">';
@@ -122,6 +122,7 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
  var pc=document.getElementById('pluscancel');if(pc)pc.onclick=function(){if(!confirm('Cancel Express+? You keep your benefits through the end of the paid month and it will not renew.'))return;pc.disabled=true;api('/api/plus-cancel',{}).then(function(r){pc.disabled=false;if(r.ok&&r.j&&r.j.ok){AXA.refresh().then(draw);}else if(r.j&&r.j.error){alert(r.j.error);}}).catch(function(){pc.disabled=false;});};
  var ob=document.getElementById('outb');if(ob)ob.onclick=function(){api('/api/signout').then(function(){}).catch(function(){}).finally(function(){AXA.tok=null;AXA.me=null;AXA.save();draw();});};
  bindPushRow();
+ if(window.AXA&&AXA.tok){api('/api/driver-me',{}).then(function(r){var a2=document.getElementById('drvlnk');if(!a2||!r.ok||!r.j||!r.j.ok)return;var st=r.j.status||'none';if(st==='approved')a2.textContent='Driver dashboard';else if(st==='pending'||st==='denied')a2.textContent='Check status';}).catch(function(){});}
  var i,els;
  els=app.querySelectorAll('[data-unfav]');for(i=0;i<els.length;i++)(function(b){b.onclick=function(){AXA.setFav(b.getAttribute('data-unfav'),false).then(function(){draw();});};})(els[i]);
  els=app.querySelectorAll('[data-del]');for(i=0;i<els.length;i++)(function(b){b.onclick=function(){api('/api/addr-del',{id:b.getAttribute('data-del')}).then(function(res){if(res.ok&&res.j&&res.j.ok){AXA.me.addresses=res.j.addresses;AXA.save();draw();}});};})(els[i]);
