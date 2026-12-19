@@ -388,7 +388,7 @@ function bindCart(st,open){
  if(sv)sv.onchange=function(){var A=SAVED_ADS[+sv.value];if(!A)return;
   var n=document.getElementById('f-name'),p2=document.getElementById('f-phone'),a2=document.getElementById('f-addr'),ap2=document.getElementById('f-apt'),c2=document.getElementById('f-city'),z2=document.getElementById('f-zip'),nt=document.getElementById('f-notes');
   if(n&&!n.value&&SAVED_ME&&SAVED_ME.name)n.value=SAVED_ME.name;if(p2&&!p2.value&&SAVED_ME&&SAVED_ME.phone)p2.value=SAVED_ME.phone;
-  if(a2){a2.value=A.street;geocode(A.street);}if(ap2)ap2.value=A.apt||'';if(c2)c2.value=A.city||'Colorado Springs';if(z2)z2.value=A.zip||'';if(nt&&!nt.value)nt.value=A.notes||'';
+  if(a2){a2.value=A.street;geocode(A.street+', '+(A.city||'Colorado Springs')+' '+(A.zip||''));}if(ap2)ap2.value=A.apt||'';if(c2)c2.value=A.city||'Colorado Springs';if(z2)z2.value=A.zip||'';if(nt&&!nt.value)nt.value=A.notes||'';
  };
  var sl=document.getElementById('f-signin');if(sl)sl.onclick=function(e){e.preventDefault();if(window.AXA&&AXA.openModal)AXA.openModal();};
  $('#c-place').onclick=function(){placeOrder();};
