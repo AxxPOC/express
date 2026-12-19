@@ -1,0 +1,699 @@
+{
+ "brand": "capriottis",
+ "name": "Capriotti's",
+ "cats": [
+  {
+   "name": "Most Ordered",
+   "items": [
+    {
+     "n": "Classic Italian",
+     "p": 9.59,
+     "d": "Genoa salami, capicola, prosciuttini, provolone cheese, onions, lettuce, and tomato, finished with a drizzle of oil. Freshly prepared and ready fast, perfect for pickup or delivery when you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/dd25e189-538d-4dc7-aa8a-e9028c7724c8-retina-large.jpg"
+    },
+    {
+     "n": "The Hot Bobbie®",
+     "p": 9.59,
+     "d": "Experience comfort food with a kick—The Hot Bobbie®! Grilled slow-roasted turkey, cranberry sauce, handmade stuffing, and mayo. It's a flavorful twist on a classic favorite!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3c55eb10-9602-4a84-b64e-dcae41835740-retina-large.jpg"
+    },
+    {
+     "n": "Classic Cheesesteak",
+     "p": 10.79,
+     "d": "The Classic Cheesesteak is stacked with tender grilled steak, melty white American cheese, savory mushrooms, and grilled onions, with the option to add hot or sweet peppers. Freshly prepared and ready for pickup or delivery whenever you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/df00f037-4cde-4849-8a1c-f29f735e69a5-retina-large.jpg"
+    },
+    {
+     "n": "Homemade Turkey",
+     "p": 8.99,
+     "d": "Discover our delectable Homemade Turkey Sandwich featuring slow-roasted hand pulled turkey, no sliced cold cuts here, and topped with provolone, lettuce, tomato, onion, and mayo. A fresh and satisfying choice!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/81b1a39d-1a41-4555-98d8-6ae73d54cbd6-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu French Dip",
+     "p": 11.99,
+     "d": "Indulge in our mouthwatering American Wagyu French Dip Sandwich, featuring Prime Grade Wagyu Beef from Snake River Farms topped with melted Swiss cheese, mayo, and a dash of black pepper. Served with a side of hot Au Jus sauce for dipping.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f45580bd-b157-40c6-8ef5-2185766182fc-retina-large.png"
+    },
+    {
+     "n": "Grilled Italian",
+     "p": 9.59,
+     "d": "Experience our sizzling Grilled Italian Sandwich — stacked with premium Italian deli meats grilled to perfection, melty provolone, grilled onions, a splash of oil, crisp lettuce, and fresh tomato. Every bite is bold, craveable, and unmistakably Capriotti’s.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1bdc0d5b-6165-47dd-b357-714cf5e927ea-retina-large.jpg"
+    },
+    {
+     "n": "Capastrami",
+     "p": 10.79,
+     "d": "Try our Capastrami Sandwich—loaded with hot pastrami, melty Swiss cheese, crunchy coleslaw, and zesty Russian dressing. A Cap's classic delight!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/832eb57e-ec48-4892-8e30-b768a76f6275-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Cheesesteak",
+     "p": 11.99,
+     "d": "100% American Wagyu Prime Grade Beef from Snake River Farms, white American cheese, mushrooms, and onions. Add hot or sweet peppers. \n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/28eab071-f61a-4745-9555-56abf978f283-retina-large.jpg"
+    },
+    {
+     "n": "Classic Meatball",
+     "p": 9.59,
+     "d": "Satisfy your craving with our Classic Meatball Sandwich - savory meatballs topped with marinara sauce, provolone, and Romano cheese. A deliciously comforting choice!\n\nContains: Wheat, Soy, Eggs, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/cd21f0b8-f170-4500-a9a0-64ca66b8cb41-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Chipotle Crunch",
+     "p": 9.59,
+     "d": "The Chicken Chipotle Crunch is a cheesesteak with a kick. Thinly sliced premium grilled chicken, it’s layered with American cheese, crispy cheddar onions, fresh lettuce and tomato, and finished with chipotle ranch dressing for bold, crave-worthy flavor and serious crunch. \n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e6c2b83a-4f9b-454c-8b24-827a45890736-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Featured",
+   "items": [
+    {
+     "n": "Cooper® Sharp Cheesesteak",
+     "p": 15.59,
+     "d": "Tender grilled steak, mushrooms, onions, and\r\nsweet peppers loaded with extra Cooper® Sharp White\r\ncheese for an ultra-creamy, extra cheesy bite. Served on\r\nour new seeded roll.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6cb1bc5d-4ff9-40fe-91b1-b9150f967493-retina-large.png"
+    },
+    {
+     "n": "Classic Cheesesteak",
+     "p": 10.79,
+     "d": "The Classic Cheesesteak is stacked with tender grilled steak, melty white American cheese, savory mushrooms, and grilled onions, with the option to add hot or sweet peppers. Freshly prepared and ready for pickup or delivery whenever you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/df00f037-4cde-4849-8a1c-f29f735e69a5-retina-large.jpg"
+    },
+    {
+     "n": "The Bobbie®",
+     "p": 9.59,
+     "d": "Discover why The Bobbie® is \"The Greatest Sandwich in America\". This cold sub has slow-roasted hand-pulled turkey topped with cranberry sauce, handmade stuffing, and mayo. A Thanksgiving feast in every bite!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3c55eb10-9602-4a84-b64e-dcae41835740-retina-large.jpg"
+    },
+    {
+     "n": "Classic Italian",
+     "p": 9.59,
+     "d": "Genoa salami, capicola, prosciuttini, provolone cheese, onions, lettuce, and tomato, finished with a drizzle of oil. Freshly prepared and ready fast, perfect for pickup or delivery when you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/dd25e189-538d-4dc7-aa8a-e9028c7724c8-retina-large.jpg"
+    },
+    {
+     "n": "Capastrami",
+     "p": 10.79,
+     "d": "Hot pastrami, Swiss cheese, coleslaw, and Russian dressing. Freshly prepared and ready fast, perfect for pickup or delivery when you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/832eb57e-ec48-4892-8e30-b768a76f6275-retina-large.jpg"
+    },
+    {
+     "n": "Side of Gravy",
+     "p": 1.79,
+     "d": "Rich and flavorful gravy made to pair perfectly with our roasted turkey. Ideal for drizzling or dunking any of our extraordinary subs.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/738bcb69-dbc8-42a5-90af-9c9c80c6deda-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Bacon Ranch",
+     "p": 10.79,
+     "d": "The Chicken Bacon Ranch is made with thinly sliced premium grilled chicken, melty white American cheese, creamy ranch, and is topped with crispy bacon, fresh lettuce, and tomato for a bold, crave-worthy bite.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/638c4a04-7fc6-425e-8ea5-433eea76a93a-retina-large.png"
+    }
+   ]
+  },
+  {
+   "name": "Caps Duo",
+   "items": [
+    {
+     "n": "Duo with Chips, Drink & Cookie",
+     "p": 11.99,
+     "d": "Choose from select 4\" Mini subs paired with chips, a cookie, and a drink for everyday value. Freshly prepared and ready for pickup or delivery when you’re craving something truly satisfying.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/da74cd6e-877a-4714-acb4-0dddb22241e2-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Salad",
+     "p": 11.99,
+     "d": "Create your own meal! Choose a 4\" mini cold classic sub and any half salad from just $9.99.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1c1e3c03-8ac0-41ec-a504-f80423fa0207-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Soup",
+     "p": 11.99,
+     "d": "Create your own meal! Choose a 4\" mini cold classic sub and any soup from just $9.99.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/102dd806-cf9f-4dcf-86b6-9a5d4c79ff8b-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Salad and Bowl of Soup",
+     "p": 11.99,
+     "d": "Choose any Half Salad and Bowl of Soup",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/64ff5091-0143-46c9-bac5-5486e58fb2f8-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Cheesesteaks",
+   "items": [
+    {
+     "n": "Cooper® Sharp Cheesesteak",
+     "p": 15.59,
+     "d": "Tender grilled steak, mushrooms, onions, and\r\nsweet peppers loaded with extra Cooper® Sharp White\r\ncheese for an ultra-creamy, extra cheesy bite. Served on\r\nour new seeded roll.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6cb1bc5d-4ff9-40fe-91b1-b9150f967493-retina-large.png"
+    },
+    {
+     "n": "Cheesesteak BLT",
+     "p": 11.99,
+     "d": "Grilled steak, white American cheese, onions, bacon, lettuce, tomato, and mayo. Freshly prepared and ready fast, perfect for pickup or delivery when you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d90292c7-789b-4e78-90de-d03ab28620a1-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Cheesesteak",
+     "p": 11.99,
+     "d": "100% American Wagyu Prime Grade Beef from Snake River Farms, white American cheese, mushrooms, and onions. Add hot or sweet peppers. \n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/28eab071-f61a-4745-9555-56abf978f283-retina-large.jpg"
+    },
+    {
+     "n": "Classic Cheesesteak",
+     "p": 10.79,
+     "d": "The Classic Cheesesteak is stacked with tender grilled steak, melty white American cheese, savory mushrooms, and grilled onions, with the option to add hot or sweet peppers. Freshly prepared and ready for pickup or delivery whenever you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/df00f037-4cde-4849-8a1c-f29f735e69a5-retina-large.jpg"
+    },
+    {
+     "n": "Impossible Cheesesteak",
+     "p": 10.79,
+     "d": "Our Impossible Cheesesteak is a plant-based twist on a classic. It features savory Impossible meat, melty white American cheese, mushrooms, and grilled onions for big cheesesteak flavor in every bite.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f7534747-4633-40f0-968b-05474ee8b27d-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Cheesesteak",
+     "p": 9.59,
+     "d": "Thinly sliced premium grilled chicken, provolone cheese, mushrooms, and onions. Add hot or sweet peppers. Freshly prepared and ready for pickup or delivery when you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f78703fe-8f5a-489c-aeef-b497b83ff4e3-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Chipotle Crunch",
+     "p": 9.59,
+     "d": "The Chicken Chipotle Crunch is a cheesesteak with a kick. Thinly sliced premium grilled chicken, it’s layered with American cheese, crispy cheddar onions, fresh lettuce and tomato, and finished with chipotle ranch dressing for bold, crave-worthy flavor and serious crunch. \n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/e6c2b83a-4f9b-454c-8b24-827a45890736-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Kids",
+   "items": [
+    {
+     "n": "Kid's Meal",
+     "p": 8.99,
+     "d": "Any 4” mini sub, craisins, and a bottle of water. Kids under 12 only.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/2db5c617-6aa9-4444-86a6-94c79e7dea29-retina-large.jpg"
+    },
+    {
+     "n": "Kids Grilled Cheese Meal",
+     "p": 7.19,
+     "d": "Add Craisins and a bottle of water to your grilled cheese.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/9a98bfe8-561e-4d22-87ef-766c4e91e74b-retina-large.jpg"
+    },
+    {
+     "n": "Grilled Cheese",
+     "p": 3.59,
+     "d": "The classic grilled cheese is great for your kids who won't eat anything",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/5271a893-4878-4e9b-9b35-8639a25549b9-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Cold Subs",
+   "items": [
+    {
+     "n": "The Bobbie®",
+     "p": 9.59,
+     "d": "Discover why The Bobbie® is \"The Greatest Sandwich in America\". This cold sub has slow-roasted hand-pulled turkey topped with cranberry sauce, handmade stuffing, and mayo. A Thanksgiving feast in every bite!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3c55eb10-9602-4a84-b64e-dcae41835740-retina-large.jpg"
+    },
+    {
+     "n": "Classic Italian",
+     "p": 9.59,
+     "d": "Genoa salami, capicola, prosciuttini, provolone cheese, onions, lettuce, and tomato, finished with a drizzle of olive oil. \n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/ce6a2368-7fc2-432a-8542-42b3ba9eba89-retina-large.jpg"
+    },
+    {
+     "n": "Classic Club",
+     "p": 9.59,
+     "d": "Featuring slow-roasted, hand-pulled turkey; prosciuttini peppered ham; hickory-smoked bacon and provolone cheese topped with lettuce, tomatoes, onions and mayo.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0e2a1d45-b079-4ba4-b944-b8f3640109fa-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Club",
+     "p": 11.99,
+     "d": "Level up your Club experience with American Wagyu Prime Grade Beef from Snake River Farms; slow-roasted, hand-pulled turkey; hickory-smoked bacon and provolone cheese topped with lettuce, tomatoes, onions and mayo.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/19e1428e-28f9-4a13-9199-c556186773aa-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Slaw Be Jo®",
+     "p": 11.99,
+     "d": "An extraordinary sub layered with Prime Grade American Wagyu Beef from Snake River Farms, coleslaw, provolone cheese, Russian dressing, and mayo.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1a36893a-becd-4e04-82f9-250854b53977-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Roast Beef",
+     "p": 11.99,
+     "d": "Slow-roasted ultra-premium Prime Grade American Wagyu Beef from Snake River Farms, piled high then topped with provolone cheese, lettuce, tomato, onions, and mayo.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8f355dfb-e2a2-429c-9807-4aa5340e43fe-retina-large.jpg"
+    },
+    {
+     "n": "Homemade Turkey",
+     "p": 8.99,
+     "d": "Discover our delectable Homemade Turkey Sandwich featuring slow-roasted hand pulled turkey, no sliced cold cuts here, and topped with provolone, lettuce, tomato, onion, and mayo. A fresh and satisfying choice!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/81b1a39d-1a41-4555-98d8-6ae73d54cbd6-retina-large.jpg"
+    },
+    {
+     "n": "Cole Turkey",
+     "p": 9.59,
+     "d": "The Cole Turkey features slow-roasted hand pulled turkey, coleslaw, provolone cheese, Russian dressing, and mayo. A satisfying blend of flavors in every bite!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8ed3bd88-5f3b-49f8-aba9-c67d996bceed-retina-large.jpg"
+    },
+    {
+     "n": "BLT",
+     "p": 8.99,
+     "d": "Our BLT features crispy hickory-smoked bacon, fresh lettuce, and ripe tomatoes, all layered and topped with a creamy mayo spread. Simple, classic, and utterly delicious.\n\nContains: Wheat, Soy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/25100e04-d2a5-4810-b884-e42c5caa48ac-retina-large.jpg"
+    },
+    {
+     "n": "Homemade Tuna",
+     "p": 8.99,
+     "d": "Don't miss out on our Classic Homemade Tuna Sandwich—freshly made with provolone cheese, lettuce, tomato, and onions. An irresistible choice for tuna lovers! \n\nContains: Wheat, Soy, Fish, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/a0781b96-b511-4235-846a-6df5d01a21ac-retina-large.jpg"
+    },
+    {
+     "n": "Plant-Based Turkey",
+     "p": 9.59,
+     "d": "Sliced plant-based turkey with provolone cheese, lettuce, tomato, onion, and mayo. A delicious meat-free option packed with flavor!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/38f8caf4-48b4-4635-93cb-786f088ff5ae-retina-large.jpg"
+    },
+    {
+     "n": "Plant-Based Cole Turkey",
+     "p": 9.59,
+     "d": "Sliced plant-based turkey with coleslaw, provolone cheese, Russian dressing, and mayo. A delightful plant-based alternative to satisfy your taste buds!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/b96041c8-ed2b-4d69-96ec-977e4026ad5b-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Hot Subs",
+   "items": [
+    {
+     "n": "Cooper® Sharp Cheesesteak",
+     "p": 15.59,
+     "d": "Tender grilled steak, mushrooms, onions, and\r\nsweet peppers loaded with extra Cooper® Sharp White\r\ncheese for an ultra-creamy, extra cheesy bite. Served on\r\nour new seeded roll.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/6cb1bc5d-4ff9-40fe-91b1-b9150f967493-retina-large.png"
+    },
+    {
+     "n": "Classic Cheesesteak",
+     "p": 10.79,
+     "d": "The Classic Cheesesteak is stacked with tender grilled steak, melty white American cheese, savory mushrooms, and grilled onions, with the option to add hot or sweet peppers. Freshly prepared and ready for pickup or delivery whenever you’re craving something truly satisfying.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/df00f037-4cde-4849-8a1c-f29f735e69a5-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Bacon Ranch",
+     "p": 10.79,
+     "d": "The Chicken Bacon Ranch is made with thinly sliced premium grilled chicken, melty white American cheese, creamy ranch, and is topped with crispy bacon, fresh lettuce, and tomato for a bold, crave-worthy bite.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/638c4a04-7fc6-425e-8ea5-433eea76a93a-retina-large.png"
+    },
+    {
+     "n": "The Hot Bobbie®",
+     "p": 9.59,
+     "d": "Experience comfort food with a kick—The Hot Bobbie®! Grilled slow-roasted turkey, cranberry sauce, handmade stuffing, and mayo. It's a flavorful twist on a classic favorite!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3c55eb10-9602-4a84-b64e-dcae41835740-retina-large.jpg"
+    },
+    {
+     "n": "Capastrami",
+     "p": 10.79,
+     "d": "Try our Capastrami Sandwich—loaded with hot pastrami, melty Swiss cheese, crunchy coleslaw, and zesty Russian dressing. A Cap's classic delight!\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/832eb57e-ec48-4892-8e30-b768a76f6275-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Cheesesteak",
+     "p": 9.59,
+     "d": "Thinly sliced premium grilled chicken, mushrooms, onions, and topped with melty provolone cheese. Satisfaction guaranteed!\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f78703fe-8f5a-489c-aeef-b497b83ff4e3-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu French Dip",
+     "p": 11.99,
+     "d": "Indulge in our mouthwatering American Wagyu French Dip Sandwich, featuring Prime Grade Wagyu Beef from Snake River Farms topped with melted Swiss cheese, mayo, and a dash of black pepper. Served with a side of hot Au Jus sauce for dipping.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f45580bd-b157-40c6-8ef5-2185766182fc-retina-large.png"
+    },
+    {
+     "n": "Grilled Italian",
+     "p": 9.59,
+     "d": "Experience our sizzling Grilled Italian Sandwich — stacked with premium Italian deli meats grilled to perfection, melty provolone, grilled onions, a splash of oil, crisp lettuce, and fresh tomato. Every bite is bold, craveable, and unmistakably Capriotti’s.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1bdc0d5b-6165-47dd-b357-714cf5e927ea-retina-large.jpg"
+    },
+    {
+     "n": "American Wagyu Cheesesteak",
+     "p": 11.99,
+     "d": "Discover our American Wagyu Cheesesteak Sandwich featuring ultra-premium Prime Grade American Wagyu Beef from Snake River Farms. Topped with mushrooms, onions, and white American cheese for a gourmet twist on a classic favorite!\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/28eab071-f61a-4745-9555-56abf978f283-retina-large.jpg"
+    },
+    {
+     "n": "Cheesesteak BLT",
+     "p": 11.99,
+     "d": "This cheesesteak is packed with tender grilled steak and caramelized onions, then topped with savory bacon, crisp lettuce, juicy tomato, and creamy mayo for the perfect bite.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/d90292c7-789b-4e78-90de-d03ab28620a1-retina-large.jpg"
+    },
+    {
+     "n": "Impossible Cheesesteak",
+     "p": 10.79,
+     "d": "Made with Impossible™ meat, our Impossible Cheesesteak is a plant-based twist on a classic. It features savory Impossible meat, melty white American cheese, mushrooms, and grilled onions for big cheesesteak flavor in every bite.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f7534747-4633-40f0-968b-05474ee8b27d-retina-large.jpg"
+    },
+    {
+     "n": "Chicken Chipotle Crunch",
+     "p": 9.59,
+     "d": "The Chicken Chipotle Crunch is a cheesesteak with a kick. Made with thinly sliced premium grilled chicken, it’s layered with American cheese, crispy cheddar onions, fresh lettuce and tomato, and finished with chipotle ranch dressing for bold, crave-worthy flavor and serious crunch.\n\nContains: Wheat, Soy, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/da8a5ef0-b448-4b96-8411-73336c8a56e2-retina-large.jpg"
+    },
+    {
+     "n": "Classic Meatball",
+     "p": 9.59,
+     "d": "Satisfy your craving with our Classic Meatball Sandwich - savory meatballs topped with marinara sauce, provolone, and Romano cheese. A deliciously comforting choice!\n\nContains: Wheat, Soy, Eggs, Milk/Dairy, Sesame",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/cd21f0b8-f170-4500-a9a0-64ca66b8cb41-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Drinks/Sides",
+   "items": [
+    {
+     "n": "Side of Gravy",
+     "p": 1.79,
+     "d": "Rich and flavorful gravy made to pair perfectly with our roasted turkey. Ideal for drizzling or dunking any of our extraordinary subs.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/738bcb69-dbc8-42a5-90af-9c9c80c6deda-retina-large.jpg"
+    },
+    {
+     "n": "Chips",
+     "p": 2.99,
+     "d": "Crunchy side to round out any sub.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/fd1acf60-5995-4708-a7d8-6dcb948daee6-retina-large.jpg"
+    },
+    {
+     "n": "Fountain Drink",
+     "p": 3.95,
+     "d": "Pick your favorite from our fountain.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/bc8de963-93e9-489e-a64b-9b046051bcc8-retina-large.jpg"
+    },
+    {
+     "n": "Bottled Drinks",
+     "p": 4.67,
+     "d": "Choose from our selection of beverages.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4bc1f01e-f9c8-45db-b4ec-a1098e5cdb73-retina-large.png"
+    },
+    {
+     "n": "Capriotti's Water",
+     "p": 2.99,
+     "d": "16.9 fl oz bottled water",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/68e2ebfd-63f9-404a-a3b5-50ee98060284-retina-large.jpg"
+    },
+    {
+     "n": "Fries",
+     "p": 5.39,
+     "d": "Golden, crispy, and perfectly seasoned! Our new Fries deliver an irresistible crunch on the outside made to order fresh.\n\nContains: Wheat, Soy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/8d1431df-362d-4ffe-b37b-50c8e3a003d1-retina-large.jpg"
+    },
+    {
+     "n": "Capastrami Fries",
+     "p": 13.19,
+     "d": "Our new crispy, golden seasoned fries are piled high with hot, tender pastrami, melty Swiss cheese, crunchy coleslaw, and zesty Russian dressing — a bold, craveable take on a Cap’s classic.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/4ffd524b-2897-4935-badb-6c922a89ee55-retina-large.jpg"
+    },
+    {
+     "n": "Cheesesteak Fries",
+     "p": 11.99,
+     "d": "New crispy golden seasoned fries topped with grilled steak, white American cheese, mushrooms, and onions.\n\nContains: Wheat, Soy, Milk/Dairy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/81084b05-705d-490b-afc8-c47628bc3441-retina-large.jpg"
+    },
+    {
+     "n": "Wagyu Fries",
+     "p": 15.59,
+     "d": "Our new crispy, golden seasoned fries are loaded with 100% American Wagyu Prime Grade Beef from Snake River Farms, melty white American cheese, sautéed mushrooms, and caramelized onions — an indulgent, elevated twist on classic comfort food.\n\nContains: Wheat, Soy, Milk/Dairy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/710deb39-8ad6-4ff6-b0ad-98490c132c2f-retina-large.jpg"
+    },
+    {
+     "n": "Impossible Fries",
+     "p": 13.19,
+     "d": "Our new crispy, golden seasoned fries are loaded with savory Impossible® meat, melty white American cheese, sautéed mushrooms, and onions — a bold, plant-powered twist on classic comfort food.\n\nContains: Wheat, Soy, Milk/Dairy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/07fd6ca3-24e9-48a5-bef6-e243d31ecdf3-retina-large.jpg"
+    },
+    {
+     "n": "Dipping Sauce",
+     "p": 0.59,
+     "d": "Our signature dipping sauces.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/0647ff4b-6aa3-4437-af99-98021fe9e2ef-retina-large.jpg"
+    },
+    {
+     "n": "Brookie",
+     "p": 3.59,
+     "d": "An oversized bar with a rich, dense brownie bottom layer and topped with a chewy, golden-brown chocolate chip cookie layer. The best of both worlds in every bite.\n\nContains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7e2a6b29-69f1-4f91-83a0-b2332c5ff919-retina-large.jpg"
+    },
+    {
+     "n": "Cookie",
+     "p": 2.39,
+     "d": "You deserve a treat; cookies are the best.\r\n\r\nChocolate Chip Cookie contains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy\r\n\r\nPeanut Butter Cookie contains: Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Wheat, Soy\r\n\r\nSugar Cookie contains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/988eb582-4a5f-4fdb-8c83-1ec45137015b-retina-large.jpg"
+    },
+    {
+     "n": "Side of Au Jus",
+     "p": 1.79,
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/038a0b04-3662-4f83-9828-6a51421f90e8-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Dessert",
+   "items": [
+    {
+     "n": "Brookie",
+     "p": 3.59,
+     "d": "An oversized bar with a rich, dense brownie bottom layer and topped with a chewy, golden-brown chocolate chip cookie layer. The best of both worlds in every bite.\n\nContains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/7e2a6b29-69f1-4f91-83a0-b2332c5ff919-retina-large.jpg"
+    },
+    {
+     "n": "Cookie",
+     "p": 2.39,
+     "d": "You deserve a treat; cookies are the best.\r\n\r\nChocolate Chip Cookie contains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy\r\n\r\nPeanut Butter Cookie contains: Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Wheat, Soy\r\n\r\nSugar Cookie contains: Trace of Peanuts, Trace of Tree Nuts, Eggs, Milk/Dairy, Soy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/988eb582-4a5f-4fdb-8c83-1ec45137015b-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Salad/Soups",
+   "items": [
+    {
+     "n": "Duo with Salad",
+     "p": 11.99,
+     "d": "Create your own meal! Choose a 4\" mini cold classic sub and any half salad from just $9.99.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/1c1e3c03-8ac0-41ec-a504-f80423fa0207-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Soup",
+     "p": 11.99,
+     "d": "Create your own meal! Choose a 4\" mini cold classic sub and any soup from just $9.99.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/102dd806-cf9f-4dcf-86b6-9a5d4c79ff8b-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Chips, Drink & Cookie",
+     "p": 11.99,
+     "d": "Create your own meal! Choose a 4\" mini cold classic sub, chips, and cookie from just $9.99.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/da74cd6e-877a-4714-acb4-0dddb22241e2-retina-large.jpg"
+    },
+    {
+     "n": "Duo with Salad and Bowl of Soup",
+     "p": 11.99,
+     "d": "Choose any Half Salad and Bowl of Soup",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/64ff5091-0143-46c9-bac5-5486e58fb2f8-retina-large.jpg"
+    },
+    {
+     "n": "Balsamic Chicken",
+     "p": 10.79,
+     "d": "Premium grilled chicken breast, mixed greens, gorgonzola cheese crumbles, glazed cranberry walnuts, and balsamic dressing.\n\nContains: Tree Nuts, Wheat, Soy, Milk/Dairy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/a68e55c1-c7f2-444f-bede-3e321adfa2f1-retina-large.jpg"
+    },
+    {
+     "n": "BBQ Turkey",
+     "p": 10.79,
+     "d": "Slow roasted turkey, mixed greens, crispy cheddar onions, diced tomatoes, corn & black bean mix, chipotle ranch dressing, and bbq sauce.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f3a24c45-7ffe-4c81-82b0-85417ca45adc-retina-large.jpg"
+    },
+    {
+     "n": "BBQ Chicken",
+     "p": 10.79,
+     "d": "Chicken, mixed greens, crispy cheddar onions, diced tomatoes, corn & black bean mix, chipotle ranch dressing, and bbq sauce.\n\nContains: Wheat, Soy, Milk/Dairy, Eggs",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/347d3f73-1c63-47db-b0b2-9838c876c253-retina-large.jpg"
+    },
+    {
+     "n": "CAP'S Chopped Italian",
+     "p": 10.79,
+     "d": "Fresh chopped lettuce, tomatoes, provolone cheese, salami, capicola, prosciuttini, black olives, and red wine vinaigrette.\n\nContains: Soy, Milk/Dairy, Eggs",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/c3b72a65-7c52-4e7a-bada-f0b76761f856-retina-large.jpg"
+    },
+    {
+     "n": "CAP'S Creation",
+     "p": 10.79,
+     "d": "Garden salad with mixed greens and your choice of toppings.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/227280a7-38d6-47c5-bdf8-2f88b977619a-retina-large.jpg"
+    },
+    {
+     "n": "Bowl of Soup",
+     "p": 6.83,
+     "d": "A satisfying bowl of the soup of your choice.\r\n\r\nSoup Allergens:\r\nBroccoli Cheese Soup contains: Wheat, Milk/Dairy \r\nChicken Noodle Soup contains: Wheat, Soy, Eggs \r\nClam Chowder Soup contains: Wheat, Milk/Dairy, Fish \r\nMaryland Crab Soup contains: Wheat, Eggs, Fish \r\nTomato Soup contains: Wheat, Milk/Dairy",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/867734bb-9d0c-416a-b956-68bda64f1e58-retina-large.jpg"
+    },
+    {
+     "n": "Side of Coleslaw",
+     "p": 4.79,
+     "d": "Get a side of our delicious creamy coleslaw to complete your meal.\n\nContains: Soy, Eggs",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/247c15ef-3062-459e-91d7-23f23302c530-retina-large.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Catering",
+   "items": [
+    {
+     "n": "Cap's Box Lunch",
+     "p": 16.79,
+     "d": "Capriotti's Box Lunch includes a small (8\") size sub, chips or cole slaw, and a cookie.\r\n\r\nFor large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/f8775e5f-0424-43f0-92d0-0dbbf66d2ef0-retina-large.png"
+    },
+    {
+     "n": "The Sampler - Party Tray",
+     "p": 89.99,
+     "d": "Create your own party tray by choosing a combination of any of our cold subs.\r\n\r\nFor large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/fd618bc0-a89f-437c-906d-29a7b4789f6a-retina-large.jpg"
+    },
+    {
+     "n": "Classic Cheesesteak Party Tray",
+     "p": 92.39,
+     "d": "Bring the flavor of our award-winning cheesesteaks to your next gathering! This hearty tray includes 54 inches of tender grilled steak, melty white American cheese, and grilled mushrooms and onions—crafted to please every crowd. Add hot or sweet peppers for extra kick. Freshly prepared and ready for pickup or delivery when you’re craving something truly satisfying. Limit 2. For large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/13626a2a-27d0-4df1-9b7a-6f036ca45dd1-retina-large.jpg"
+    },
+    {
+     "n": "Capastrami Party Tray",
+     "p": 92.39,
+     "d": "Bring the bold flavor of our iconic Capastrami® to your next gathering! This hearty tray features 54 inches of hot pastrami topped with melty Swiss cheese, crisp coleslaw, and rich Russian dressing—layered for the perfect balance of savory and tangy in every bite. Freshly prepared and ready for pickup or delivery when you’re craving something truly satisfying. Limit 2. For large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/3e21d623-d044-4d47-8fb6-c11d2299c271-retina-large.png"
+    },
+    {
+     "n": "Delaware's Finest™ - Party Tray",
+     "p": 89.99,
+     "d": "Assortment of our Cap’s classics: The Bobbie®, American Wagyu Slaw Be Jo® and the Italian sub.\r\n\r\nFor large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/fd618bc0-a89f-437c-906d-29a7b4789f6a-retina-large.jpg"
+    },
+    {
+     "n": "The Bobbie® - Party Tray",
+     "p": 89.99,
+     "d": "A tray loaded with the greatest sandwich in America. Homemade turkey, cranberry sauce, stuffing and mayo.\r\n\r\nFor large orders, please call the shop.",
+     "img": "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/photosV2/38823adf-452f-48c0-9c3a-cd2121d9dffc-retina-large.jpg"
+    },
+    {
+     "n": "The Turkey Lover Party Tray",
+     "p": 89.99,
+     "d": "Our most popular subs, heavy on the turkey, on a party tray."
+    },
+    {
+     "n": "Little Italy Party Tray",
+     "p": 89.99,
+     "d": "Italian favorites on a party tray for your group."
+    },
+    {
+     "n": "The Vegetarian Party Tray",
+     "p": 89.99,
+     "d": "Vegetarian favorites on a party tray for your group."
+    },
+    {
+     "n": "The Club Party Tray",
+     "p": 103.19,
+     "d": "Club subs on a party tray for your group."
+    },
+    {
+     "n": "The American Wagyu Party Tray",
+     "p": 119.99,
+     "d": "American Wagyu subs on a party tray for your group."
+    },
+    {
+     "n": "Cap's Meatball Bar",
+     "p": 179.99,
+     "d": "A build-your-own meatball sub bar. Feeds 14-16. 24-hour notice required."
+    },
+    {
+     "n": "Balsamic Chicken Party Salad",
+     "p": 41.99,
+     "d": "Party-size Balsamic Chicken salad. Serves 6-8."
+    },
+    {
+     "n": "BBQ Turkey Party Salad",
+     "p": 41.99,
+     "d": "Party-size BBQ Turkey salad. Serves 6-8."
+    },
+    {
+     "n": "BBQ Chicken Party Salad",
+     "p": 41.99,
+     "d": "Party-size BBQ Chicken salad. Serves 6-8."
+    },
+    {
+     "n": "Cap's Chopped Italian Party Salad",
+     "p": 41.99,
+     "d": "Party-size Cap's Chopped Italian salad. Serves 6-8."
+    },
+    {
+     "n": "Cap's Creation Party Salad",
+     "p": 41.99,
+     "d": "Party-size Cap's Creation salad. Serves 6-8."
+    },
+    {
+     "n": "Cookie Tray",
+     "p": 28.79,
+     "d": "A tray of freshly baked cookies, a favorite for offices and events."
+    },
+    {
+     "n": "Cookie & Brookie Tray",
+     "p": 33.59,
+     "d": "A tray of cookies and our famous Brookie, the brownie-cookie combo, for sharing."
+    },
+    {
+     "n": "Catering Side of Stuffing",
+     "p": 4.79,
+     "d": "Catering side of stuffing."
+    },
+    {
+     "n": "Catering Side of Cranberry Sauce",
+     "p": 4.79,
+     "d": "Catering side of cranberry sauce."
+    },
+    {
+     "n": "Catering Side of Cole Slaw",
+     "p": 4.79,
+     "d": "Catering side of cole slaw."
+    },
+    {
+     "n": "Catering Side of Gravy",
+     "p": 7.2,
+     "d": "Catering side of gravy."
+    }
+   ]
+  },
+  {
+   "name": "Hot Catering",
+   "items": [
+    {
+     "n": "Classic Cheesesteak Party Tray",
+     "p": 92.39,
+     "d": "54 inches, limit 2. Made with steak and American cheese."
+    },
+    {
+     "n": "Capastrami Party Tray",
+     "p": 92.39,
+     "d": "54 inches, limit 2. Made with pastrami."
+    },
+    {
+     "n": "Cap's Meatball Bar",
+     "p": 179.99,
+     "d": "Build-your-own meatball sub bar. Feeds 14-16. 24-hour notice required."
+    }
+   ]
+  }
+ ]
+}
