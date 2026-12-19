@@ -42,7 +42,9 @@ function saveTokCache(){try{if(TOK&&window.caches)caches.open('axx-tok').then(fu
 saveTokCache();
 try{if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.addEventListener('message',function(ev){var d=ev.data||{};if(d.t==='axx-neworders'){poll();}});}}catch(e){}
 function sndKind(){try{return localStorage.getItem('axxsnd')||'classic';}catch(e){return 'classic';}}
-function toneAt(ac,t0,f,when,dur){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0.0001,t0+when);g.gain.exponentialRampToValueAtTime(0.35,t0+when+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+when+dur);o.start(t0+when);o.stop(t0+when+dur+0.05);}
+function sndVol(){try{return localStorage.getItem('axxvol')||'normal';}catch(e){return 'normal';}}
+var VOLMAP={low:0.12,normal:0.35,high:0.6,max:1};
+function toneAt(ac,t0,f,when,dur){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);var v=VOLMAP[sndVol()]||0.35;g.gain.setValueAtTime(0.0001,t0+when);g.gain.exponentialRampToValueAtTime(v,t0+when+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+when+dur);o.start(t0+when);o.stop(t0+when+dur+0.05);}
 function ding(){
  try{
   var k=sndKind();if(k==='silent')return;
@@ -55,6 +57,7 @@ function ding(){
  }catch(e){}
 }
 function pickSnd(k){try{localStorage.setItem('axxsnd',k);}catch(e){}unlockSnd();ding();render();}
+function pickVol(k){try{localStorage.setItem('axxvol',k);}catch(e){}unlockSnd();ding();render();}
 var unlockSnd=function(){try{var C=window.AudioContext||window.webkitAudioContext;if(C){var ac=ding.ac||(ding.ac=new C());if(ac.state==='suspended')ac.resume();}}catch(e){}document.removeEventListener('touchstart',unlockSnd);document.removeEventListener('click',unlockSnd);};
 try{document.addEventListener('touchstart',unlockSnd,{passive:true});document.addEventListener('click',unlockSnd);}catch(e){}
 function noteIfHidden(body){
@@ -209,6 +212,13 @@ var SK=[['classic','Classic ding'],['chime','Chime'],['double','Double beep'],['
 for(var si=0;si<SK.length;si++){
  var sel=SK[si][0]===sndKind();
  h+='<button class="btn small'+(sel?' acc':'')+'" style="width:auto;display:inline-block;padding:8px 12px;margin:4px 6px 0 0" data-k="'+SK[si][0]+'" onclick="pickSnd(this.dataset.k)">'+(sel?'\u2713 ':'')+SK[si][1]+'</button>';
+}
+h+='</div></div>';
+h+='<div style="margin-top:10px"><div class=sub>Volume</div><div>';
+var VK=[['low','Low'],['normal','Normal'],['high','High'],['max','Max']];
+for(var vi=0;vi<VK.length;vi++){
+ var vsel=VK[vi][0]===sndVol();
+ h+='<button class="btn small'+(vsel?' acc':'')+'" style="width:auto;display:inline-block;padding:8px 12px;margin:4px 6px 0 0" data-v="'+VK[vi][0]+'" onclick="pickVol(this.dataset.v)">'+(vsel?'\u2713 ':'')+VK[vi][1]+'</button>';
 }
 h+='</div></div>';
 h+=pushCard();
