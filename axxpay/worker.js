@@ -501,7 +501,25 @@ async function notifyDrivers(env){
   try{const s=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');if(s&&s.e&&String(s.e).indexOf('https://')===0)await sendPush(env,{e:s.e,k:k.name});}catch(e){}
  }
 }
-async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}}
+async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{const bw=async function(){try{await sweepDuty(env);}catch(e){}return notifyDrivers(env);};if(CTX&&CTX.waitUntil)CTX.waitUntil(bw().catch(function(){}));else bw().catch(function(){});}catch(e){}}
+async function sweepDuty(env){
+  if(!env.ACCOUNTS)return;
+  const now=Date.now();
+  const act={};
+  const ol=await env.ACCOUNTS.list({prefix:'off:'});
+  for(const k of ol.keys){try{const o=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');if(o&&o.st==='claimed'&&o.by)act[o.by]=1;}catch(e){}}
+  const dl=await env.ACCOUNTS.list({prefix:'drv:'});
+  for(const k of dl.keys){
+    try{
+      const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');
+      if(!d||d.status!=='approved'||!d.av)continue;
+      if(act[d.e])continue;
+      const ref=Math.max(Number(d.dutyOnMs)||0,Number(d.lastAccMs)||0);
+      if(!ref){d.dutyOnMs=now;await putDrv(env,d);continue;}
+      if(now-ref>900000){d.av=0;d.dutyOnMs=0;d.autoOffMs=now;await putDrv(env,d);}
+    }catch(e){}
+  }
+}
 async function offerView(o,d,hourly){
   let leg1=null;
   if(d&&d.lat!=null&&o.rlat!=null)leg1=hav3(d.lat,d.lng,o.rlat,o.rlng);
@@ -949,6 +967,7 @@ async function accountsApi(request,env,url){
     const d=await getDrv(env,u.e);
     if(!d||d.status!=='approved')return json({error:'Driver account not approved yet'},403);
     d.av=a.body.on?1:0;
+    if(a.body.on){d.dutyOnMs=Date.now();d.lastAccMs=0;}
     const la=Number(a.body.lat),lo=Number(a.body.lng);
     if(isFinite(la)&&isFinite(lo)){d.lat=la;d.lng=lo;d.locatMs=Date.now();}
     await putDrv(env,d);
@@ -972,13 +991,18 @@ async function accountsApi(request,env,url){
       if((o.denied||[]).indexOf(u.e)>=0)continue;
       offers.push(o);
     }
-    if(active)return json({ok:true,status:'approved',av:!!d.av,active:await offerView(active,d,hourly),offers:[]});
+    let autoOff=0;
+    if(d.av&&!active){
+      const pref=Math.max(Number(d.dutyOnMs)||0,Number(d.lastAccMs)||0);
+      if(pref&&Date.now()-pref>900000){d.av=0;d.dutyOnMs=0;d.autoOffMs=Date.now();autoOff=1;await putDrv(env,d);}
+    }
+    if(active)return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,active:await offerView(active,d,hourly),offers:[]});
     const views=[];
     for(const o of offers.slice(0,12)){
       try{views.push(await offerView(o,d,hourly));}catch(e){}
     }
     views.sort(function(x,y){return x.mins-y.mins;});
-    return json({ok:true,status:'approved',av:!!d.av,offers:views,active:null});
+    return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,offers:views,active:null});
   }
   if(path==='/api/driver-claim'){
     const oid=String(a.body.oid||'');
@@ -989,6 +1013,7 @@ async function accountsApi(request,env,url){
     if(a.body.accept){
       if(o.st!=='open'||(o.denied||[]).indexOf(u.e)>=0)return json({error:'That order was already taken'},409);
       o.st='claimed';o.by=u.e;o.claimedAtMs=Date.now();
+      d.lastAccMs=Date.now();await putDrv(env,d);
       await putOff(env,o);
       return json({ok:true,active:await offerView(o,{lat:d.lat,lng:d.lng},await drvHourly(env))});
     }
@@ -1028,7 +1053,7 @@ async function accountsApi(request,env,url){
     try{await env.ACCOUNTS.put('dst:'+oid,JSON.stringify({at:stamp(),by:u.e,payC:payC,photo:1}));}catch(e){}
     o.st='done';o.payC=payC;o.mins=mins;await putOff(env,o);
     const d=await getDrv(env,u.e);
-    if(d){d.runs=(d.runs||[]).slice(-199);d.runs.push({ms:Date.now(),t:stamp(),mins:mins,amt:payC/100,oid:oid});await putDrv(env,d);}
+    if(d){d.lastAccMs=Date.now();d.runs=(d.runs||[]).slice(-199);d.runs.push({ms:Date.now(),t:stamp(),mins:mins,amt:payC/100,oid:oid});await putDrv(env,d);}
     return json({ok:true,pay:payC/100});
   }
   if(path==='/api/push-sub'){
@@ -1094,6 +1119,7 @@ async function accountsApi(request,env,url){
   if(path==='/api/admin-overview'){
     if(!isAdmin(u))return json({error:'not found'},404);
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    try{await sweepDuty(env);}catch(e){}
     const out={apps:[],drivers:[],open:[],active:[],done:[],requests:{rest:[],wait:[],waitAll:[],restTotal:0,waitTotal:0}};
     const dl=await env.ACCOUNTS.list({prefix:'drv:'});
     for(const k of dl.keys){
