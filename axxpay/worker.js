@@ -610,12 +610,14 @@ async function accountsApi(request,env,url){
     const act=url.searchParams.get('act');
     if(act==='testsend'){const md={restaurant:'Fo diag',street:'',city:'colorado-springs',page:'diag/testsend',customer:'Fo test',phone:'7195550000',address:'test',notes:'diag',items:'1x diag item',miles:'5.2 mi',total:'$14.34',placed_at:stamp()};const r=await fetch('https://formsubmit.co/ajax/'+DISPATCH_INBOX,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'_subject':'Axx Express order — Fo diag','_template':'table','_captcha':'false','Restaurant':'diag test'})});const t=await r.text().catch(()=>'');return json({ok:r.ok,code:r.status,body:t.slice(0,300)});}
     if(act==='setbal'){const em=await env.ACCOUNTS.get('t:'+String(a.body.token||''));if(!em)return json({error:'bad token'},400);const u=await getUser(env,em);u.bal=Math.round((Number(a.body.bal)||0)*100)/100;await putUser(env,u);return json({ok:true,bal:u.bal});}
+    if(act==='uorders'){const uoem=String(a.body.email||'').toLowerCase().trim();const uo=await getUser(env,uoem);if(!uo)return json({ok:true,orders:[]});return json({ok:true,orders:(uo.orders||[]).map(function(x){return {id:x.id,restaurant:x.restaurant,total:x.total};})});}
+    if(act==='patchoff'){const po=await getOff(env,String(a.body.oid||''));if(!po)return json({error:'no order'},404);if(a.body.cemail)po.cemail=String(a.body.cemail).toLowerCase().trim();await putOff(env,po);return json({ok:true,off:po});}
     if(act==='mkgift'){const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code,a:Number(a.body.amount)||10,to_email:'',to_name:'',from_name:'dev',from_email:'dev@x',message:'',paid_at:stamp(),redeemed:null}));return json({ok:true,code});}
     if(act==='drvapps'){const l=await env.ACCOUNTS.list({prefix:'drv:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'',applied:d.appliedAt||'',compStatus:d.compStatus||'none'});}catch(e){}}return json({ok:true,apps:out});}
     if(act==='drvset'){const em=String(a.body.email||'').toLowerCase().trim();const st=String(a.body.status||'');if(!em||['approved','denied','pending'].indexOf(st)<0)return json({error:'bad'},400);const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);d.status=st;d.decidedAt=stamp();await putDrv(env,d);if(st==='approved'){const uu=await getUser(env,em);if(uu&&!uu.drv){uu.drv=1;await putUser(env,uu);}}return json({ok:true,email:em,status:st});}
     if(act==='drvcomp'){const em=String(a.body.email||'').toLowerCase().trim();const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);if(d.compStatus==='approved'&&d.compCode)return json({ok:true,code:d.compCode,email:em});const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:Number(d.compTier)||50,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));d.compStatus='approved';d.compCode=code;await putDrv(env,d);return json({ok:true,code:code,email:em,amount:Number(d.compTier)||50});}
     if(act==='setmailkey'){const k=String(a.body.k||'').trim();if(!k)return json({error:'no key'},400);await env.ACCOUNTS.put('cfg:mailkey',k);return json({ok:true});}
-    if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),cart:(a.body.cart||[]).map(function(x){return {q:x.q||1,n:String(x.n||'').slice(0,120),m:(x.m||[]).map(String).slice(0,8)};}).slice(0,30),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[]};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:((a.body.cart&&a.body.cart[0]&&a.body.cart[0].m)||[]).map(String)}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
+    if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),cart:(a.body.cart||[]).map(function(x){return {q:x.q||1,n:String(x.n||'').slice(0,120),m:(x.m||[]).map(String).slice(0,8)};}).slice(0,30),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[],cemail:String(a.body.to||'').toLowerCase().trim()};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:((a.body.cart&&a.body.cart[0]&&a.body.cart[0].m)||[]).map(String)}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
     if(act==='setplusprice'){const c=Math.round(Number(a.body.cents)||999);if(!(c>=99&&c<=9999))return json({error:'cents 99-9999'},400);await env.ACCOUNTS.put('cfg:plusprice',String(c));return json({ok:true,cents:c});}
     return json({error:'unknown act'},400);
   }
@@ -1027,7 +1029,7 @@ async function accountsApi(request,env,url){
       const o=await getOff(env,k.name.slice(4));if(!o)continue;
       if(o.st==='open'){
         const age=o.atMs?Math.round((Date.now()-o.atMs)/60000):null;
-        out.open.push({oid:o.oid,r:o.r,raddr:o.raddr,caddr:o.caddr,miles:o.miles,totalC:o.totalC,at:o.at,ageMin:age});
+        out.open.push({oid:o.oid,r:o.r,raddr:o.raddr,caddr:o.caddr,miles:o.miles,totalC:o.totalC,at:o.at,ageMin:age,cname:o.cname||'',cemail:o.cemail||''});
         if(age!=null&&age>=15&&!o.alerted){o.alerted=1;await putOff(env,o);try{await mailDispatch(env,{'_subject':'Axx Express order unclaimed '+age+' min - '+o.r,'_template':'table','_captcha':'false','Restaurant':o.r,'Pickup':o.raddr||'','Deliver to':o.caddr||'','Placed':o.at,'Age (min)':age});}catch(e){}}
       }else if(o.st==='claimed'){out.active.push({oid:o.oid,r:o.r,by:o.by,raddr:o.raddr,caddr:o.caddr,mins:Math.round((Date.now()-(o.claimedAtMs||Date.now()))/60000)});}
       else if(o.st==='done'){out.done.push({oid:o.oid,r:o.r,by:o.by,payC:o.payC||0,at:o.at,mins:o.mins||null});}
@@ -1052,6 +1054,24 @@ async function accountsApi(request,env,url){
       await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:tier,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));
       d.compStatus='approved';d.compCode=code;await putDrv(env,d);
       return json({ok:true,code:code,email:em,amount:tier});
+    }
+    if(op==='cancelorder'){
+      const coid=String(a.body.oid||'');const co=await getOff(env,coid);
+      if(!co)return json({error:'Order not found'},404);
+      if(co.st!=='open')return json({error:'Order is no longer waiting on a driver'},409);
+      co.st='cancelled';co.cancelledAt=stamp();co.cancelledBy=u.e;
+      let crefund=null;const cem=String(co.cemail||'').toLowerCase().trim();
+      if(cem&&env.ACCOUNTS){const cu=await getUser(env,cem);if(cu){const camt=Math.round(Number(co.totalC)||0)/100;if(camt>0){cu.bal=Math.round(((Number(cu.bal)||0)+camt)*100)/100;led(cu,camt,'Refund - order at '+(co.r||''));await putUser(env,cu);crefund=camt;}}}
+      await putOff(env,co);
+      return json({ok:true,oid:coid,refunded:crefund,email:cem||null});
+    }
+    if(op==='takeorder'){
+      const toid=String(a.body.oid||'');const to=await getOff(env,toid);
+      if(!to)return json({error:'Order not found'},404);
+      if(to.st!=='open')return json({error:'Order is no longer waiting on a driver'},409);
+      to.st='claimed';to.by=u.e;to.claimedAtMs=Date.now();to.takenBy='admin';
+      await putOff(env,to);
+      return json({ok:true,oid:toid,by:u.e});
     }
     return json({error:'unknown op'},400);
   }
@@ -1114,7 +1134,7 @@ async function fileOrder(env,sid){
   if(u.orders.length>20)u.orders=u.orders.slice(u.orders.length-20);
   await putUser(env,u);
   await env.ACCOUNTS.delete('p:'+sid);
-  try{await broadcastOrder(env,{oid:oidFO,brand:p.brand,r:p.restaurant,raddr:(p.street?p.street+', ':'')+p.city,caddr:p.caddr||'',cname:p.cname||'',cphone:p.cphone||'',cnotes:p.cnotes||'',cart:(p.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:(p.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}).join('; ').slice(0,980),miles:Number(p.miles)||0,rlat:p.rlat,rlng:p.rlng,clat:p.clat,clng:p.clng,totalC:Math.round(Number(p.total||0)*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
+  try{await broadcastOrder(env,{oid:oidFO,brand:p.brand,r:p.restaurant,raddr:(p.street?p.street+', ':'')+p.city,caddr:p.caddr||'',cname:p.cname||'',cphone:p.cphone||'',cnotes:p.cnotes||'',cart:(p.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:(p.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}).join('; ').slice(0,980),miles:Number(p.miles)||0,rlat:p.rlat,rlng:p.rlng,clat:p.clat,clng:p.clng,totalC:Math.round(Number(p.total||0)*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:p.email});}catch(e){}
 }
 
 /* ===== Wallet v3: balance, top-ups (+5% bonus), gift cards ===== */
@@ -1243,6 +1263,6 @@ async function placeFree(env,b,u){
   const cb=Math.round(total*cbRate*100)/100;
   if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
   await refReward(env,u);if(u.refPaid)await putUser(env,u);
-  try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(b.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null});}catch(e){}
+  try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(b.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:u.e});}catch(e){}
   return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
 }

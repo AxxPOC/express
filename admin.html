@@ -77,6 +77,15 @@ function widOrders(em){
   $('widorders').innerHTML=h;
  });
 }
+function takeOrd(oid){
+ api('/api/admin-act',{op:'takeorder',oid:oid}).then(function(j){if(j&&j.ok){load();}else alert((j&&j.error)||'Could not take the order');});
+}
+function cancelOrd(oid){
+ if(!confirm('Cancel this order and refund the customer the full total to their Axx wallet?'))return;
+ api('/api/admin-act',{op:'cancelorder',oid:oid}).then(function(j){
+  if(j&&j.ok){alert(j.refunded!=null?('Order cancelled. '+money(j.refunded*100)+' refunded to '+j.email+"'s Axx wallet."):'Order cancelled. No customer account on file for an automatic refund.');load();}else alert((j&&j.error)||'Could not cancel the order');
+ });
+}
 function render(){
  if(!DATA)return;
  var h='<div style="display:flex;justify-content:space-between;align-items:center"><h1>Axx Express Admin</h1><a href=# onclick=logout();return false>Sign out</a></div>';
@@ -84,7 +93,7 @@ function render(){
  var open=DATA.open||[];
  if(open.length){
   h+='<div class="card '+(open.some(function(o){return (o.ageMin||0)>=5;})?'hot':'')+'"><h2>Orders waiting for a driver ('+open.length+')</h2>';
-  open.forEach(function(o){h+='<div style="margin:6px 0"><b>'+esc(o.r)+'</b> <span class="pill '+(o.ageMin>=5?'bad':'')+'">'+(o.ageMin!=null?o.ageMin+' min waiting':'')+'</span><div class=sub>'+esc(o.raddr||'')+' \u2192 '+esc(o.caddr||'')+'</div><div class=mono>'+esc(o.oid)+' \u00b7 '+money(o.totalC/100)+'</div></div>';});
+  open.forEach(function(o){h+='<div style="margin:6px 0"><b>'+esc(o.r)+'</b> <span class="pill '+(o.ageMin>=5?'bad':'')+'">'+(o.ageMin!=null?o.ageMin+' min waiting':'')+'</span><div class=sub>'+esc(o.raddr||'')+' \u2192 '+esc(o.caddr||'')+'</div><div class=mono>'+esc(o.oid)+' \u00b7 '+money(o.totalC/100)+(o.cname?' \u00b7 for '+esc(o.cname):'')+'</div><div style="margin-top:6px"><button class="btn" style="width:auto;padding:8px 12px" onclick="takeOrd(\''+esc(o.oid)+'\')">Take order</button> <button class="btn deny" style="width:auto;padding:8px 12px;margin-left:6px" onclick="cancelOrd(\''+esc(o.oid)+'\')">Cancel + refund</button></div></div>';});
   h+='</div>';
  }
  var apps=DATA.apps||[];
