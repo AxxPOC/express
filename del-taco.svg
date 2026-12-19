@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Del Taco">
+  <rect width="200" height="200" rx="28" fill="#ffffff"/>
+  <g transform="translate(100,78)">
+    <g fill="#FFC72C">
+      <path d="M0,-58 L7,-40 L-7,-40 Z"/>
+      <path d="M28,-50 L28,-33 L17,-41 Z"/>
+      <path d="M50,-28 L33,-28 L41,-39 Z"/>
+      <path d="M58,0 L40,0 L40,-7 L58,-7 Z" transform="rotate(0)"/>
+      <path d="M50,28 L33,28 L41,17 Z"/>
+      <path d="M28,50 L28,33 L17,41 Z"/>
+      <path d="M0,58 L7,40 L-7,40 Z"/>
+      <path d="M-28,50 L-28,33 L-17,41 Z"/>
+      <path d="M-50,28 L-33,28 L-41,17 Z"/>
+      <path d="M-58,0 L-40,0 L-40,-7 Z"/>
+      <path d="M-50,-28 L-33,-28 L-41,-39 Z"/>
+      <path d="M-28,-50 L-28,-33 L-17,-41 Z"/>
+    </g>
+    <circle r="34" fill="#D62311"/>
+    <circle r="34" fill="none" stroke="#8f150b" stroke-width="3"/>
+  </g>
+  <text x="100" y="86" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="#ffffff" letter-spacing="1">DEL</text>
+  <text x="100" y="152" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#D62311" letter-spacing="1">TACO</text>
+</svg>

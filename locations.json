@@ -5476,5 +5476,35 @@
   "lng": -104.7191525,
   "cat": "food",
   "tier": "standard"
+ },
+ {
+  "brand": "del-taco",
+  "name": "Del Taco (Academy & Kelly Johnson)",
+  "street": "8020 N Academy Blvd",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80920",
+  "phone": "+1 719-476-0476",
+  "hours": "8:00 AM-12:00 AM, every day",
+  "slug": "academy-kelly-johnson",
+  "lat": 38.9475488,
+  "lng": -104.8032872,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "del-taco",
+  "name": "Del Taco (Palmer Park & Space Center)",
+  "street": "1645 Space Center Dr",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80915",
+  "phone": "+1 719-476-0429",
+  "hours": "8:00 AM-2:00 AM, every day",
+  "slug": "palmer-park-space-center",
+  "lat": 38.856563,
+  "lng": -104.722609,
+  "cat": "food",
+  "tier": "standard"
  }
 ]

@@ -1,0 +1,716 @@
+{
+ "brand": "del-taco",
+ "name": "Del Taco",
+ "cats": [
+  {
+   "name": "New Featured Items",
+   "items": [
+    {
+     "n": "Shredded Beef Birria Street Tacos Meal",
+     "p": 13.49,
+     "d": "Two Shredded Beef Birria Street Tacos, plus our famous crinkle cut fries and a refreshing beverage."
+    },
+    {
+     "n": "Shredded Beef Birria Grilled Combo Burrito Meal",
+     "p": 11.49,
+     "d": "Our Shredded Beef Birria Grilled Combo Burrito, plus our famous crinkle cut fries and a refreshing beverage."
+    },
+    {
+     "n": "Shredded Beef Birria Quesadilla Meal",
+     "p": 11.49,
+     "d": "Our Shredded Beef Birria Quesadilla, plus our famous crinkle cut fries and a refreshing beverage."
+    },
+    {
+     "n": "Shredded Beef Birria Ramen Meal",
+     "p": 11.51,
+     "d": "Our Shredded Beef Birria Ramen and a refreshing beverage."
+    },
+    {
+     "n": "Shredded Beef Birria Street Tacos + Consomé",
+     "p": 11.99,
+     "d": "These tacos start with fresh house-grated cheddar cheese, melted between two corn tortillas, filled with tender shredded beef birria, topped with onions and cilantro, served with consomé."
+    },
+    {
+     "n": "Shredded Beef Birria Grilled Combo Burrito + Consomé",
+     "p": 8.39,
+     "d": "Tender and savory shredded beef birria, slow-cooked beans made from scratch, and fresh house-grated cheddar cheese, served with consomé."
+    },
+    {
+     "n": "Shredded Beef Birria Quesadilla + Consomé",
+     "p": 9.59,
+     "d": "Savory shredded beef birria, fresh house-grated cheddar cheese and tangy green sauce folded in a flour tortilla, served with consomé."
+    },
+    {
+     "n": "Shredded Beef Birria Loaded Fries + Consomé",
+     "p": 9.11,
+     "d": "Our famous crinkle cut fries topped with tender and savory shredded beef birria, queso and more, served with consomé."
+    },
+    {
+     "n": "Shredded Beef Birria Ramen",
+     "p": 8.15,
+     "d": "A hearty serving of our signature beef broth consomé with fresh wavy ramen noodles, tender shredded beef birria and more."
+    },
+    {
+     "n": "Gansito Shake",
+     "p": 5.99,
+     "d": "A creamy vanilla shake hand-blended with a chocolatey Gansito snack cake."
+    },
+    {
+     "n": "New Flamin' Hot Roller Deal",
+     "p": 10.79,
+     "d": "A FLAMIN' HOT Beef Roller, Snack Taco, a bag of FLAMIN' HOT CHEETOS Crunchy Cheese Flavored Snacks and a refreshing beverage."
+    },
+    {
+     "n": "New Epic Flamin' Hot Queso Grilled Chicken Burrito Meal",
+     "p": 11.99,
+     "d": "Our new Epic FLAMIN' HOT Queso Grilled Chicken Burrito plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "New Flamin' Hot Queso Crispy Chicken Burrito Meal",
+     "p": 10.49,
+     "d": "Our new FLAMIN' HOT Queso Crispy Chicken Burrito plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "New Flamin' Hot Queso Beef Roller",
+     "p": 2.99,
+     "d": "Seasoned beef, new FLAMIN' HOT Queso, and fresh house-grated cheddar cheese rolled in a warm flour tortilla."
+    },
+    {
+     "n": "New Epic Flamin' Hot Queso Grilled Chicken Burrito",
+     "p": 9.59,
+     "d": "Loaded with freshly grilled, marinated chicken, Crinkle Cut Fries, new FLAMIN' HOT Queso, fresh house-grated cheddar cheese and more."
+    },
+    {
+     "n": "New Flamin' Hot Queso Crispy Chicken Burrito",
+     "p": 5.99,
+     "d": "Crispy chicken strips, our famous Crinkle Cut fries, new FLAMIN' HOT Queso, fresh house-grated cheddar cheese and creamy chipotle sauce in a warm flour tortilla."
+    },
+    {
+     "n": "New Flamin' Hot Queso Loaded Nachos",
+     "p": 7.19,
+     "d": "Loaded with choice of seasoned beef, freshly grilled, marinated chicken or slow-cooked beans made from scratch, new FLAMIN' HOT Queso, fresh house-grated cheddar cheese and more."
+    },
+    {
+     "n": "New Flamin' Hot Queso Loaded Fries",
+     "p": 8.99,
+     "d": "Crinkle Cut Fries topped with seasoned beef, new FLAMIN' HOT Queso, fresh house-grated cheddar cheese and more."
+    },
+    {
+     "n": "New Flamin' Hot Queso & Chips",
+     "p": 5.63,
+     "d": "Our signature creamy queso blanco seasoned with FLAMIN' HOT flavor served with a single serving bag of fresh, house-made tortilla chips."
+    },
+    {
+     "n": "New Flamin' Hot Cheetos Crunchy Cheese Flavored Snacks",
+     "p": 3.59,
+     "d": "A 2 oz bag of FLAMIN' HOT CHEETOS Crunchy Cheese Flavored Snacks."
+    },
+    {
+     "n": "All-American Burgertaco Meal",
+     "p": 10.99,
+     "d": "Our New All-American Burgertaco, plus our famous crinkle cut fries and a refreshing beverage."
+    },
+    {
+     "n": "All-American Burgertaco",
+     "p": 6.95,
+     "d": "The All-American Burgertaco! Two 100% beef patties grilled to order, topped with American cheese, ketchup, mustard, pickles and diced onions in two warm corn tortillas."
+    },
+    {
+     "n": "Caramel Cheesecake Bites",
+     "p": 4.79,
+     "d": "Piping hot bundles of sweet cheesecake and gooey caramel, enveloped in a crispy golden shell."
+    },
+    {
+     "n": "Dirty Del",
+     "p": 4.79,
+     "d": "Treat yourself to this sweet and creamy beverage featuring your choice of Dr Pepper, Coke or Coca-Cola Zero Sugar blended with vanilla soft serve."
+    },
+    {
+     "n": "2 Crispy Chicken Big Fat Tacos",
+     "p": 7.2,
+     "d": "2 Crispy Chicken Big Fat Tacos for a great price. Available for a limited time."
+    }
+   ]
+  },
+  {
+   "name": "Big Fat Tacos",
+   "items": [
+    {
+     "n": "Seasoned Beef Big Fat Taco",
+     "p": 3.95,
+     "d": "Seasoned beef topped with signature tangy Salsa Casera, fresh house-grated cheddar cheese, crisp shredded lettuce and mild sauce in a bigger, bigger-chewed flour tortilla."
+    },
+    {
+     "n": "Grilled Chicken Big Fat Taco",
+     "p": 3.83,
+     "d": "Freshly grilled marinated chicken topped with creamy chipotle sauce, fresh house-grated cheddar cheese, crisp shredded lettuce and pico de gallo in a bigger, warm flour tortilla."
+    },
+    {
+     "n": "Carne Asada Steak Big Fat Taco",
+     "p": 5.63,
+     "d": "Freshly grilled carne asada steak topped with savory secret sauce, fresh house-grated cheddar cheese, crisp shredded lettuce, pico de gallo and shaved onions in a bigger, warm flour tortilla."
+    },
+    {
+     "n": "Crispy Chicken Big Fat Taco",
+     "p": 3.83,
+     "d": "A crispy chicken strip topped with creamy chipotle sauce, fresh house-grated cheddar cheese, crisp shredded lettuce and pico de gallo in a bigger, warm flour tortilla."
+    },
+    {
+     "n": "Seasoned Beef Big Fat Tacos Meal",
+     "p": 10.49,
+     "d": "Two Seasoned Beef Big Fat Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Grilled Chicken Big Fat Tacos Meal",
+     "p": 10.49,
+     "d": "Two Grilled Chicken Big Fat Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Carne Asada Steak Big Fat Tacos Meal",
+     "p": 10.99,
+     "d": "Two Carne Asada Steak Big Fat Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Crispy Chicken Big Fat Tacos Meal",
+     "p": 10.49,
+     "d": "Two Crispy Chicken Big Fat Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    }
+   ]
+  },
+  {
+   "name": "Get A Lot Value Menu",
+   "items": [
+    {
+     "n": "Get A Lot Pack",
+     "p": 10.79,
+     "d": "2 Grilled Chicken Snackers, 2 Snack Tacos, 2 Value-sized Bean & Cheese Burritos and 2 Mini Churros."
+    },
+    {
+     "n": "Value Bean & Cheese Red Burrito",
+     "p": 1.55,
+     "d": "Snack-sized! Slow-cooked beans made from scratch, fresh house-grated cheddar cheese and tangy red sauce rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Value Bean & Cheese Green Burrito",
+     "p": 1.55,
+     "d": "Snack-sized! Slow-cooked beans made from scratch, fresh house-grated cheddar cheese and tangy green sauce rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Grilled Chicken Snacker",
+     "p": 2.39,
+     "d": "Snack-sized! Freshly grilled, marinated chicken and freshly grated cheddar cheese rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Mini Chocolate Shake",
+     "p": 2.4,
+     "d": "Rich and creamy hand-blended chocolate mini shake."
+    },
+    {
+     "n": "Mini Vanilla Shake",
+     "p": 2.4,
+     "d": "Rich and creamy hand-blended vanilla mini shake."
+    },
+    {
+     "n": "Mini Real Strawberry Shake",
+     "p": 2.4,
+     "d": "Rich and creamy hand-blended strawberry mini shake."
+    },
+    {
+     "n": "Original Chicken Cheddar Roller",
+     "p": 2.63,
+     "d": "Freshly grilled, marinated chicken, fresh house-grated cheddar cheese, and creamy ranch sauce rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Ranch Chicken Cheddar Roller",
+     "p": 2.63,
+     "d": "Freshly grilled, marinated chicken, fresh house-grated cheddar cheese, and creamy ranch sauce rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Chipotle Chicken Cheddar Roller",
+     "p": 2.63,
+     "d": "Freshly grilled, marinated chicken, fresh house-grated cheddar cheese, and creamy chipotle sauce rolled in a warm flour tortilla."
+    },
+    {
+     "n": "Snack Taco",
+     "p": 1.55,
+     "d": "Seasoned beef, crisp shredded lettuce, fresh house-grated cheddar cheese in a crunchy corn shell."
+    },
+    {
+     "n": "Snack Taco (soft)",
+     "p": 1.55,
+     "d": "Seasoned beef, crisp shredded lettuce, fresh house-grated cheddar cheese in a warm flour tortilla."
+    },
+    {
+     "n": "Ranch Crispy Chicken Taco",
+     "p": 2.63,
+     "d": "Crispy chicken strip, crisp shredded lettuce, fresh house-grated cheddar cheese and creamy ranch sauce in a warm flour tortilla."
+    },
+    {
+     "n": "Chipotle Crispy Chicken Taco",
+     "p": 2.63,
+     "d": "Crispy chicken strip, crisp shredded lettuce, fresh house-grated cheddar cheese and creamy chipotle sauce in a warm flour tortilla."
+    },
+    {
+     "n": "Grilled Chicken Street Taco",
+     "p": 2.75,
+     "d": "Freshly grilled, marinated chicken, topped with fresh diced onions, chopped cilantro and salsa roja in two mini corn tortillas."
+    },
+    {
+     "n": "3 Layer Queso Nachos",
+     "p": 3.59,
+     "d": "Fresh house-made tortilla chips topped with slow-cooked beans made from scratch, creamy queso blanco and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Mini Cheddar Quesadilla",
+     "p": 1.79,
+     "d": "Fresh house-grated cheddar cheese folded in a flour tortilla and flat-grilled to order."
+    },
+    {
+     "n": "Bean & Cheese Cup",
+     "p": 2.39,
+     "d": "A side of slow-cooked beans made from scratch, topped with house-grated cheddar cheese."
+    },
+    {
+     "n": "Mini Cinnamon Churros",
+     "p": 2.39,
+     "d": "2 pieces of this crispy traditional Mexican donut are sprinkled with cinnamon sugar."
+    }
+   ]
+  },
+  {
+   "name": "Meals",
+   "items": [
+    {
+     "n": "The Del Tacos Meal",
+     "p": 10.49,
+     "d": "Two of our delicious The Del Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Grilled Chicken Tacos Meal",
+     "p": 9.99,
+     "d": "Two Grilled Chicken Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Beer Battered Fish Tacos Meal",
+     "p": 11.49,
+     "d": "Two of our Beer Battered Fish Tacos, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Carne Asada Steak Street Tacos Meal",
+     "p": 9.99,
+     "d": "Two of our Carne Asada Steak Street Tacos plus Del Taco's famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Crispy Chicken Tacos Meal",
+     "p": 10.49,
+     "d": "Two Crispy Chicken Tacos (Ranch), plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Epic Grilled Chicken Fresh Guacamole Burrito Meal",
+     "p": 11.99,
+     "d": "Our Epic Fresh Guacamole Burrito with choice of Grilled Chicken or Carne Asada Steak, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Epic Carne Asada Steak Cali Bacon Burrito Meal",
+     "p": 12.99,
+     "d": "Our Epic Cali Bacon Burrito with choice of Grilled Chicken or Carne Asada Steak, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Epic Grilled Chicken Loaded Queso Burrito Meal",
+     "p": 11.99,
+     "d": "Our Epic Loaded Queso Burrito with choice of Grilled Chicken or Carne Asada Steak, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Epic Combo Beef & Bean Burrito Meal",
+     "p": 10.99,
+     "d": "Our Epic Combo Beef & Bean Burrito (formerly known as the Macho Combo Burrito), plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Del Combo Burrito Meal",
+     "p": 9.99,
+     "d": "Our Del Combo Burrito, plus our famous Crinkle Cut Fries, and a refreshing beverage."
+    },
+    {
+     "n": "Del Classic Chicken Burrito Meal",
+     "p": 10.49,
+     "d": "Our Del Classic Chicken Burrito, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Del Beef Burrito Meal",
+     "p": 9.99,
+     "d": "Our Del Beef Burrito, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "8 Layer Veggie Burrito Meal",
+     "p": 9.99,
+     "d": "Our 8 Layer Veggie Burrito, plus our famous Crinkle Cut Fries, and a refreshing beverage."
+    },
+    {
+     "n": "Double Del Cheeseburger Meal",
+     "p": 10.49,
+     "d": "Our mouthwatering Double Del Cheeseburger, plus our famous Crinkle Cut Fries and a refreshing beverage."
+    },
+    {
+     "n": "Chicken Cheddar Quesadilla Meal",
+     "p": 10.49,
+     "d": "Our Chicken Cheddar Quesadilla, plus our famous Crinkle Cut Fries, and a refreshing beverage."
+    },
+    {
+     "n": "3 Pc. Crispy Chicken & Fries Meal",
+     "p": 10.19,
+     "d": "Our 3 Pc. Crispy Chicken & Fries and a refreshing beverage."
+    }
+   ]
+  },
+  {
+   "name": "Tacos",
+   "items": [
+    {
+     "n": "The Del Taco",
+     "p": 2.75,
+     "d": "The Del Taco is inspired by the original and loaded with more of everything: seasoned beef, crisp shredded lettuce, fresh house-grated cheddar cheese, tomatoes and mild sauce in a crunchy corn shell."
+    },
+    {
+     "n": "The Del Taco (soft)",
+     "p": 2.75,
+     "d": "The Del Taco is inspired by the original and loaded with more of everything: seasoned beef, crisp shredded lettuce, fresh house-grated cheddar cheese, tomatoes and mild sauce in a warm flour tortilla."
+    },
+    {
+     "n": "Grilled Chicken Taco",
+     "p": 2.75,
+     "d": "Freshly grilled, marinated chicken, savory secret sauce, crisp shredded lettuce, fresh house-grated cheddar cheese and tomatoes in a warm flour tortilla."
+    },
+    {
+     "n": "Beer Battered Fish Taco",
+     "p": 3.95,
+     "d": "A crispy, beer-battered wild-caught Alaska Pollock fillet topped with creamy Baja sauce, crisp shredded lettuce, fresh house-grated cheddar cheese and pico de gallo in two warm corn tortillas."
+    },
+    {
+     "n": "Carne Asada Steak Street Taco",
+     "p": 3.95,
+     "d": "Freshly grilled carne asada steak, topped with diced onions, fresh cilantro and salsa verde in two mini corn tortillas."
+    }
+   ]
+  },
+  {
+   "name": "Epic Burritos",
+   "items": [
+    {
+     "n": "Epic Grilled Chicken Fresh Guacamole Burrito",
+     "p": 8.99,
+     "d": "Loaded with freshly grilled, marinated chicken, slow-cooked beans made from scratch, fresh house-made guacamole, sour cream, pico de gallo, crisp shredded lettuce and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Epic Carne Asada Steak Fresh Guacamole Burrito",
+     "p": 10.79,
+     "d": "Loaded with freshly grilled carne asada steak, slow-cooked beans made from scratch, fresh house-made guacamole, sour cream, pico de gallo, crisp shredded lettuce and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Epic Grilled Chicken Cali Bacon Burrito",
+     "p": 8.99,
+     "d": "Loaded with freshly grilled, marinated chicken, crinkle cut fries, fresh house-made guacamole, sour cream, crispy bacon, crisp shredded lettuce, pico de gallo and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Epic Carne Asada Steak Cali Bacon Burrito",
+     "p": 10.79,
+     "d": "Loaded with freshly grilled carne asada steak, crinkle cut fries, fresh house-made guacamole, sour cream, crispy bacon, crisp shredded lettuce, pico de gallo and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Epic Grilled Chicken Loaded Queso Burrito",
+     "p": 8.75,
+     "d": "Loaded with freshly grilled, marinated chicken, crinkle cut fries, signature creamy Queso Blanco, fresh house-grated cheddar cheese, crisp shredded lettuce, pico de gallo and creamy chipotle sauce."
+    },
+    {
+     "n": "Epic Carne Asada Steak Loaded Queso Burrito",
+     "p": 10.55,
+     "d": "Loaded with freshly grilled carne asada steak, crinkle cut fries, signature creamy Queso Blanco, fresh house-grated cheddar cheese, crisp shredded lettuce, pico de gallo and creamy chipotle sauce."
+    },
+    {
+     "n": "Epic Combo Beef & Bean Burrito",
+     "p": 8.27,
+     "d": "Formerly known as the Macho Combo Burrito, this classic fave burrito is loaded with seasoned beef, slow-cooked beans made from scratch, crisp shredded lettuce, fresh house-grated cheddar cheese, tomatoes, onions and mild sauce."
+    }
+   ]
+  },
+  {
+   "name": "Classic Burritos",
+   "items": [
+    {
+     "n": "Spicy Jack Bean, Rice, & Cheese Burrito",
+     "p": 3.11,
+     "d": "Slow-cooked beans made from scratch, layered with cilantro lime rice, shredded Spicy Jack cheese and tangy green sauce in a warm flour tortilla."
+    },
+    {
+     "n": "Del Classic Chicken Burrito",
+     "p": 5.87,
+     "d": "Now over 1/2lb, this burrito is loaded with freshly grilled, marinated chicken, slow-cooked beans made from scratch, fresh house-grated cheddar cheese, crisp shredded lettuce, tomatoes, sour cream, onions and mild sauce."
+    },
+    {
+     "n": "Del Beef Burrito",
+     "p": 5.63,
+     "d": "Now over 1/2lb, this burrito is loaded with seasoned beef, fresh house-grated cheddar cheese, crisp shredded lettuce, tomatoes, onions and mild sauce."
+    },
+    {
+     "n": "Del Combo Burrito",
+     "p": 5.63,
+     "d": "Now over 1/2lb, this burrito is loaded with seasoned beef, slow-cooked beans made from scratch, fresh house-grated cheddar cheese, crisp shredded lettuce, tomatoes and mild red or green sauce."
+    },
+    {
+     "n": "8 Layer Veggie Burrito",
+     "p": 5.51,
+     "d": "Now over 1/2lb, this burrito is loaded with slow-cooked beans made from scratch, cilantro lime rice, fresh house-made guacamole, sour cream, pico de gallo, crisp shredded lettuce, fresh house-grated cheddar cheese and tangy green sauce."
+    },
+    {
+     "n": "2 For Classic Burritos - Mix & Match",
+     "p": 8.4,
+     "d": "Your choice of 2 items: Del Classic Chicken Burrito, Del Beef Burrito, Del Combo Burrito or 8 Layer Veggie Burrito."
+    },
+    {
+     "n": "Half lb Bean & Cheese Red Burrito",
+     "p": 3.11,
+     "d": "Now over half a pound, this burrito is loaded with slow-cooked beans made from scratch, fresh house-grated cheddar cheese and tangy red sauce."
+    },
+    {
+     "n": "Half lb Bean & Cheese Green Burrito",
+     "p": 3.11,
+     "d": "Now over half a pound, this burrito is loaded with slow-cooked beans made from scratch, fresh house-grated cheddar cheese and tangy green sauce."
+    }
+   ]
+  },
+  {
+   "name": "Quesadillas, Nachos, & Salads",
+   "items": [
+    {
+     "n": "Spicy Jack Chicken Quesadilla",
+     "p": 6.83,
+     "d": "Freshly grilled, marinated chicken, shredded Spicy Jack cheese, and tangy green sauce folded in a flour tortilla and flat-grilled to order."
+    },
+    {
+     "n": "Spicy Jack Quesadilla",
+     "p": 5.63,
+     "d": "Shredded Spicy Jack cheese and tangy green sauce folded in a flour tortilla and flat-grilled to order."
+    },
+    {
+     "n": "Cheddar Quesadilla",
+     "p": 5.63,
+     "d": "Fresh house-grated cheddar cheese, and tangy green sauce folded in a flour tortilla and flat-grilled to order."
+    },
+    {
+     "n": "Chicken Cheddar Quesadilla",
+     "p": 6.83,
+     "d": "Freshly grilled, marinated chicken, fresh house-grated cheddar cheese, and tangy green sauce folded in a flour tortilla and flat-grilled to order."
+    },
+    {
+     "n": "Crunchtada Tostada",
+     "p": 2.63,
+     "d": "The original Crunchtada! A thick, crunchy corn shell layered with slow-cooked beans made from scratch, crisp shredded lettuce, fresh house-grated cheddar cheese, tomatoes and tangy green sauce."
+    },
+    {
+     "n": "Taco Salad With Fresh Guac",
+     "p": 8.99,
+     "d": "Choice of seasoned beef, freshly grilled marinated chicken, or freshly grilled carne asada steak with beans, fresh house-made guacamole, sour cream, pico de gallo, crisp shredded lettuce and fresh house-grated cheddar cheese in a crispy flour shell."
+    }
+   ]
+  },
+  {
+   "name": "Burgers, Chicken, & Fries",
+   "items": [
+    {
+     "n": "Bacon Double Del Cheeseburger",
+     "p": 7.55,
+     "d": "Two 100% beef patties grilled to order, crispy bacon, two slices of American cheese, fresh tomato, lettuce, pickles, onions and condiments on a toasted bun."
+    },
+    {
+     "n": "Double Del Cheeseburger",
+     "p": 6.95,
+     "d": "Two 100% beef patties grilled to order, two slices of American cheese, fresh tomato, lettuce, pickles, onions and condiments on a toasted bun."
+    },
+    {
+     "n": "Del Cheeseburger",
+     "p": 3.95,
+     "d": "A 100% beef patty grilled to order, American cheese, two fresh tomato slices, lettuce, pickles, onions and condiments on a toasted bun."
+    },
+    {
+     "n": "Chili Cheddar Fries",
+     "p": 6.47,
+     "d": "Crinkle Cut Fries topped with beefy chili and fresh house-grated cheddar cheese."
+    },
+    {
+     "n": "Deluxe Chili Cheddar Fries",
+     "p": 7.19,
+     "d": "A classic favorite! Crinkle Cut Fries topped with beefy chili, freshly grilled, marinated chicken or carne asada steak option available, sour cream, pico de gallo, crisp shredded lettuce and more."
+    },
+    {
+     "n": "Carne Asada Steak Fries",
+     "p": 7.91,
+     "d": "Crinkle Cut Fries topped with freshly grilled carne asada, fresh house-grated cheddar cheese, guacamole, sour cream and pico de gallo."
+    },
+    {
+     "n": "Queso Loaded Fries",
+     "p": 6.83,
+     "d": "Crinkle Cut Fries topped with seasoned beef, signature creamy Queso Blanco, fresh house-grated cheddar cheese and more."
+    },
+    {
+     "n": "3 Pc. Crispy Chicken & Fries",
+     "p": 7.19,
+     "d": "Three pieces of crispy chicken strips layered over Crinkle Cut Fries with your choice of dipping sauce."
+    },
+    {
+     "n": "Crinkle Cut Fries",
+     "p": 3.59,
+     "d": "They're famous for a reason! With all those golden, crispy curves they hold up to our famous chili, queso and more."
+    },
+    {
+     "n": "Chips & Queso",
+     "p": 3.59,
+     "d": "Creamy Queso Blanco served with a single serving bag of fresh, house-made tortilla chips."
+    },
+    {
+     "n": "Chips & Fresh House-made Guac",
+     "p": 3.95,
+     "d": "Fresh house-made guacamole made fresh daily with whole avocados, fresh onions, cilantro and lime, served with a single serving bag of fresh, house-made tortilla chips."
+    }
+   ]
+  },
+  {
+   "name": "Drinks",
+   "items": [
+    {
+     "n": "Coca-Cola",
+     "p": 2.99,
+     "d": "Coca-Cola fountain drink, your choice of size."
+    },
+    {
+     "n": "Diet Coke",
+     "p": 2.99,
+     "d": "Diet Coke fountain drink, your choice of size."
+    },
+    {
+     "n": "Cherry Coke",
+     "p": 2.99,
+     "d": "Cherry Coke fountain drink, your choice of size."
+    },
+    {
+     "n": "Coca-Cola Zero Sugar",
+     "p": 2.99,
+     "d": "Coca-Cola Zero Sugar fountain drink, your choice of size."
+    },
+    {
+     "n": "Sprite",
+     "p": 2.99,
+     "d": "Sprite fountain drink, your choice of size."
+    },
+    {
+     "n": "Dr Pepper",
+     "p": 2.99,
+     "d": "Dr Pepper fountain drink, your choice of size."
+    },
+    {
+     "n": "Barq's Root Beer",
+     "p": 2.99,
+     "d": "Barq's Root Beer fountain drink, your choice of size."
+    },
+    {
+     "n": "Minute Maid Zero Sugar Lemonade",
+     "p": 2.99,
+     "d": "Minute Maid Zero Sugar Lemonade fountain drink, your choice of size."
+    },
+    {
+     "n": "Hi-C Flashin' Fruit Punch",
+     "p": 2.99,
+     "d": "Hi-C Flashin' Fruit Punch fountain drink, your choice of size."
+    },
+    {
+     "n": "Fanta Orange",
+     "p": 2.99,
+     "d": "Fanta Orange fountain drink, your choice of size."
+    },
+    {
+     "n": "POWERADE Mountain Berry Blast",
+     "p": 2.99,
+     "d": "POWERADE Mountain Berry Blast fountain drink, your choice of size."
+    },
+    {
+     "n": "FUZE Raspberry Iced Tea",
+     "p": 2.99,
+     "d": "FUZE Raspberry Iced Tea fountain drink, your choice of size."
+    },
+    {
+     "n": "Gold Peak Real Brewed Tea (Unsweetened)",
+     "p": 2.99,
+     "d": "Gold Peak Real Brewed Tea (Unsweetened) fountain drink, your choice of size."
+    },
+    {
+     "n": "Iced Coffee",
+     "p": 3.29,
+     "d": "A sweet and creamy iced coffee drink, with freshly brewed coffee made from 100% single origin sustainable Arabica beans."
+    },
+    {
+     "n": "Hot Coffee",
+     "p": 2.87,
+     "d": "Made with 100% single origin sustainable Arabica beans, this medium roast coffee is freshly brewed."
+    },
+    {
+     "n": "Real Strawberry Lemonade",
+     "p": 3.29,
+     "d": "Enjoy a refreshing Strawberry Lemonade, made with Minute Maid Zero Sugar Lemonade and real strawberries."
+    },
+    {
+     "n": "Real Strawberry Sprite",
+     "p": 3.29,
+     "d": "Enjoy a refreshing Strawberry Sprite, made with Sprite and real strawberries."
+    },
+    {
+     "n": "Simply Orange",
+     "p": 3.59,
+     "d": "Enjoy a refreshing Simply Orange with every meal of the day."
+    },
+    {
+     "n": "Bottled Water",
+     "p": 2.75,
+     "d": "Enjoy a cold bottle of water. Bottled water brands may vary by location."
+    },
+    {
+     "n": "Vanilla Shake",
+     "p": 4.99,
+     "d": "Rich and creamy hand-blended vanilla shake."
+    },
+    {
+     "n": "Chocolate Shake",
+     "p": 4.99,
+     "d": "Rich and creamy hand-blended shake with sweet chocolate."
+    },
+    {
+     "n": "Real Strawberry Shake",
+     "p": 4.99,
+     "d": "Rich and creamy hand-blended shake with real strawberry."
+    },
+    {
+     "n": "Orange Cream Shake",
+     "p": 5.39,
+     "d": "Treat yourself to a thick, hand blended Orange & Cream shake made with vanilla soft serve and orange flavoring."
+    }
+   ]
+  },
+  {
+   "name": "Desserts & Shakes",
+   "items": [
+    {
+     "n": "Donut Bites",
+     "p": 2.39,
+     "d": "4 crispy donut bites sprinkled with cinnamon sugar. Perfect for breakfast or dessert!"
+    }
+   ]
+  },
+  {
+   "name": "Digital Exclusives",
+   "items": [
+    {
+     "n": "Fresh Deal",
+     "p": 8.39,
+     "d": "Value Bean & Cheese Burrito with your choice of red or green sauce, a Grilled Chicken Snacker and a Mini Churro."
+    }
+   ]
+  }
+ ]
+}
