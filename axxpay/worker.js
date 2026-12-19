@@ -94,7 +94,7 @@ async function createSession(request, env, url) {
     const em = await env.ACCOUNTS.get('t:' + String(body.acct));
     if (em) { acctEmail = em; acctUser = await getUser(env, em); }
   }
-  const T = orderTotals(body, p, acctUser && acctUser.plus);
+  const T = orderTotals(body, p, plusActive(acctUser));
   const priced = T.priced, base = T.base, leg1 = T.leg1, miles = T.miles, fee = T.fee, tax = T.tax, svc = T.svc, small = T.small;
   const total = T.total;
   if (miles >= 15) return json({ error: 'outside the 15-mile zone' }, 400);
@@ -125,7 +125,7 @@ async function createSession(request, env, url) {
     total: money(total / 100),
     placed_at: stamp(),
   };
-  if (acctUser && acctUser.plus) md.plus = 'Express+ member: half-off delivery fee, 8% service fee';
+  if (plusActive(acctUser)) md.plus = 'Express+ member: half-off delivery fee, 8% service fee';
   let remC = Math.round((applied + refdisc) * 100);
   const parts = [
     { name: (md.restaurant + ' — food total').slice(0, 120), desc: priced.lines.join('; ').slice(0, 400), amt: cents(priced.sub) },
@@ -395,10 +395,12 @@ async function plusSync(env,u){
   const nowS=Math.floor(Date.now()/1000);
   const active=su.status==='active'&&(!su.cancel_at_period_end||nowS<(su.current_period_end||0));
   let changed=false;
-  if(active){if(!u.plus){u.plus=1;changed=true;}if(su.current_period_end&&u.plusUntil!==su.current_period_end){u.plusUntil=su.current_period_end;changed=true;}}
-  else if(u.plus){u.plus=0;changed=true;}
+  const giftUntil=(u.plusGift&&u.plusUntil)?u.plusUntil:0;
+  if(active){if(!u.plus){u.plus=1;changed=true;}if(su.current_period_end&&u.plusUntil!==su.current_period_end&&!(giftUntil>su.current_period_end)){u.plusUntil=su.current_period_end;changed=true;}}
+  else if(u.plus&&!giftUntil){u.plus=0;changed=true;}
   if(changed)await putUser(env,u);
 }
+function plusActive(u){if(!u||!u.plus)return 0;if(u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now())return 0;return 1;}
 function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
 async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{const k=frKey(x,y);let v=await env.ACCOUNTS.get(k);if(v)return true;await new Promise(function(r){setTimeout(r,400);});v=await env.ACCOUNTS.get(k);return !!v;}catch(e){return false;}}
 async function linkFriends(env,a,b){
@@ -575,7 +577,7 @@ async function accountsApi(request,env,url){
   const a=await authUser(env,request,b);
   if(a.err)return json({error:a.err},401);
   const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);if(u.plus&&u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now()){u.plus=0;u.plusGift=0;u.plusGiftEnded=stamp();await putUser(env,u);}const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
   if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/addr'){
     const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
@@ -1092,6 +1094,36 @@ async function accountsApi(request,env,url){
       await putUser(env,fu);
       return json({ok:true,wid:fw,email:fu.e,name:fu.n||'',bal:fu.bal,added:famt});
     }
+    if(op==='giftplus'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const gw=String(a.body.wid||'').trim().toUpperCase();
+      if(!gw)return json({error:'missing wid'},400);
+      const gem=await env.ACCOUNTS.get('wid:'+gw);
+      if(!gem)return json({error:'No account found with that Wallet ID'},404);
+      const gu=await getUser(env,gem);
+      if(!gu)return json({error:'No account found with that Wallet ID'},404);
+      if(gu.plusSub&&!gu.plusCancel)return json({error:'That account already has an active paid Express+ membership'},409);
+      let gmo=Math.floor(Number(a.body.months)||1);if(!(gmo>=1))gmo=1;if(gmo>12)gmo=12;
+      const gnow=Math.floor(Date.now()/1000);
+      const gbase=(gu.plus&&gu.plusUntil&&gu.plusUntil>gnow)?gu.plusUntil:gnow;
+      gu.plus=1;if(!gu.plusSince)gu.plusSince=stamp();
+      gu.plusGift=1;gu.plusCancel=0;gu.plusUntil=gbase+gmo*30*86400;
+      await putUser(env,gu);
+      return json({ok:true,wid:gw,email:gu.e,name:gu.n||'',months:gmo,until:new Date(gu.plusUntil*1000).toISOString()});
+    }
+    if(op==='cancelgift'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const cw=String(a.body.wid||'').trim().toUpperCase();
+      if(!cw)return json({error:'missing wid'},400);
+      const cem=await env.ACCOUNTS.get('wid:'+cw);
+      if(!cem)return json({error:'No account found with that Wallet ID'},404);
+      const cu=await getUser(env,cem);
+      if(!cu)return json({error:'No account found with that Wallet ID'},404);
+      if(!cu.plusGift)return json({error:'No gift membership on that account'},400);
+      cu.plus=0;cu.plusGift=0;cu.plusGiftEnded=stamp();
+      await putUser(env,cu);
+      return json({ok:true,wid:cw,email:cu.e,name:cu.n||''});
+    }
     return json({error:'unknown op'},400);
   }
   if(path==='/api/admin-widlookup'){
@@ -1104,8 +1136,9 @@ async function accountsApi(request,env,url){
     if(!em)return json({ok:true,found:false});
     const c=await getUser(env,em);
     if(!c)return json({ok:true,found:false});
+    if(c.plus&&c.plusGift&&c.plusUntil&&(c.plusUntil*1000)<=Date.now()){c.plus=0;c.plusGift=0;c.plusGiftEnded=stamp();await putUser(env,c);}
     let wo_pfp='';try{wo_pfp=(await env.ACCOUNTS.get('pfp:'+(c.an||'')))||'';}catch(e){}
-    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',ph:c.ph||'',pfp:wo_pfp,bal:Number(c.bal)||0,plus:!!c.plus});
+    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',ph:c.ph||'',pfp:wo_pfp,bal:Number(c.bal)||0,plus:!!c.plus,plusGift:!!c.plusGift,plusUntil:c.plusUntil||0});
   }
   if(path==='/api/admin-orders'){
     if(!isAdmin(u))return json({error:'not found'},404);
