@@ -1,0 +1,1914 @@
+{
+ "brand": "cheba-hut",
+ "name": "Cheba Hut",
+ "cats": [
+  {
+   "name": "Greatest Hits",
+   "items": [
+    {
+     "n": "Kali Mist (Spicy Club)",
+     "p": 8.63,
+     "d": "Roasted turkey breast, bacon, chipotle mayo, jalapeno, avocado, pepper jack, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "White Widow (Chicken Bacon & Ranch)",
+     "p": 8.63,
+     "d": "Grilled chicken breast, bacon, ranch, shrooms, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Midwest Best (Club)",
+     "p": 8.39,
+     "d": "Roasted turkey breast, smoked ham, bacon, dijonnaise, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "La Canna (Italian)",
+     "p": 8.51,
+     "d": "Smoked ham, genoa salami, prosciutto, black olive, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "5-0 (ALL THE PIG, BABY!!)",
+     "p": 8.63,
+     "d": "Smoked ham, genoa salami, prosciutto, pepperoni, bacon, giardiniera pepper, cheddar, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sensi Kush (BLT)",
+     "p": 8.63,
+     "d": "Bacon, honey sriracha, mayo, avocado, provolone, lettuce, tomato, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Munchies",
+   "items": [
+    {
+     "n": "Chips & Drink",
+     "p": 5.39,
+     "d": "Chips with your choice of drink."
+    },
+    {
+     "n": "Chips",
+     "p": 2.39,
+     "d": "Regular, Jalapeno, BBQ, Salt & Vinegar, or Nacho Cheese Doritos."
+    },
+    {
+     "n": "Chocolate Chip Cookie & Drink",
+     "p": 7.16,
+     "d": "Chocolate Chip Cookie with your choice of drink."
+    },
+    {
+     "n": "Reese's Peanut Butter Cookie & Drink",
+     "p": 7.16,
+     "d": "Reese's Peanut Butter Cookie with your choice of drink."
+    },
+    {
+     "n": "Chocolate Chip Cookie",
+     "p": 3.59,
+     "d": "Sweet chocolate morsels folded into the perfect amount of cookie dough and baked to perfection."
+    },
+    {
+     "n": "Reese's Peanut Butter Cookie",
+     "p": 3.59,
+     "d": "Peanut butter cookie dough loaded with peanut butter chips and topped with chunks of Reese's Peanut Butter Cups."
+    },
+    {
+     "n": "Krispy & Drink",
+     "p": 7.78,
+     "d": "Krispy Bar with your choice of drink."
+    },
+    {
+     "n": "Krispy Bar",
+     "p": 4.19,
+     "d": "Just like momma made 'em, but with a variety of delicious cereals!"
+    },
+    {
+     "n": "Brownie & Drink",
+     "p": 7.16,
+     "d": "Fudgy brownie with your choice of drink."
+    },
+    {
+     "n": "Brownie",
+     "p": 3.59,
+     "d": "Fudgy brownie made with pure melted chocolate and topped with chocolate chips."
+    },
+    {
+     "n": "Goo Ball",
+     "p": 4.19,
+     "d": "Krispies, peanut butter, cocoa, honey, butter, marshmallows."
+    }
+   ]
+  },
+  {
+   "name": "Toasted Munchies",
+   "items": [
+    {
+     "n": "Pretzel Nugs",
+     "p": 7.19,
+     "d": "10 soft pretzels tossed in garlic butter & Parmesan, served with a side of honey mustard."
+    },
+    {
+     "n": "Garlic Cheese Bread",
+     "p": 7.19,
+     "d": "Signature garlic herb bread, garlic butter, cheddar, provolone & Shake. Served with marinara & ranch."
+    },
+    {
+     "n": "Not'Chos",
+     "p": 7.19,
+     "d": "Melted cheddar cheese, jalapenos, onion, black olives, Jamaican red hot sauce, & ranch on Nacho Cheese Doritos.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Single",
+         "p": 0.0
+        },
+        {
+         "n": "Double",
+         "p": 4.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Fire Cheese Bread",
+     "p": 8.39,
+     "d": "Signature garlic herb bread, garlic butter, cheddar, provolone, jalapeno, pepperoni & Shake. Served with jalapeno cream cheese & spicy ranch."
+    },
+    {
+     "n": "Bowl O' Balls",
+     "p": 7.19,
+     "d": "Meatballs with your choice of sauce (marinara bowl comes with green bell pepper & shrooms).",
+     "mods": [
+      {
+       "name": "Sauce",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Marinara",
+         "p": 0.0
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.0
+        },
+        {
+         "n": "BBQ",
+         "p": 0.0
+        },
+        {
+         "n": "Greek",
+         "p": 0.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chicken, Turkey & Tuna",
+   "items": [
+    {
+     "n": "Kali Mist (Spicy Club)",
+     "p": 8.63,
+     "d": "Roasted turkey breast, bacon, chipotle mayo, jalapeno, avocado, pepper jack, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "White Widow (Chicken Bacon & Ranch)",
+     "p": 8.63,
+     "d": "Grilled chicken breast, bacon, ranch, shrooms, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Midwest Best (Club)",
+     "p": 8.39,
+     "d": "Roasted turkey breast, smoked ham, bacon, dijonnaise, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "G-13 (Turkey & Roast Beef)",
+     "p": 8.75,
+     "d": "Roasted turkey breast, roast beef, bacon, chipotle mayo, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Jamaican Red (Buffalo Chicken)",
+     "p": 8.51,
+     "d": "Grilled chicken breast, hot sauce, jalapeno, green bell pepper, black olive, cheddar, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Kind (Turkey, Bacon & Shrooms)",
+     "p": 8.51,
+     "d": "Roasted turkey breast, bacon, shrooms, swiss, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Apollo 13 (Greek Chicken)",
+     "p": 8.51,
+     "d": "Grilled chicken breast, garlic butter, banana pepper, kalamata olive, feta, spring mix, tomato, onion, pickle, Shake & Greek dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Thai Stick (Teriyaki Chicken)",
+     "p": 8.39,
+     "d": "Grilled chicken breast, teriyaki, green bell pepper, pineapple, pepper jack, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pacific Blue (Tuna Melt)",
+     "p": 8.39,
+     "d": "Handcrafted tuna salad, cheddar, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Acapulco Gold (BBQ Chicken)",
+     "p": 8.39,
+     "d": "Grilled chicken breast, BBQ, swiss, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Beef & Pork",
+   "items": [
+    {
+     "n": "La Canna (Italian)",
+     "p": 8.51,
+     "d": "Smoked ham, genoa salami, prosciutto, black olive, provolone, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sensi Kush (BLT)",
+     "p": 8.63,
+     "d": "Bacon, honey sriracha, mayo, avocado, provolone, lettuce, tomato, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "5-0 (ALL THE PIG, BABY!!)",
+     "p": 8.63,
+     "d": "Smoked ham, genoa salami, prosciutto, pepperoni, bacon, giardiniera pepper, cheddar, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "AK-47 (French Dip)",
+     "p": 8.75,
+     "d": "Roast beef, onion, shrooms, double provolone, & Shake. Served with a side of Au Jus (regular shrooms standard)",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Bomb (Meatball)",
+     "p": 8.51,
+     "d": "Meatballs, marinara, green bell pepper, shrooms, double provolone & Shake",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Dank (Pizza Sub)",
+     "p": 8.39,
+     "d": "Genoa salami, pepperoni, marinara, double provolone & Shake",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "KGB (Roast Beef & Horseradish)",
+     "p": 8.75,
+     "d": "Roast beef, horseradish, green bell pepper, shrooms, swiss, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.28
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Pakalolo (Ham, Swiss & Pineapple)",
+     "p": 8.39,
+     "d": "Smoked ham, honey mustard, pineapple, swiss, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chronic (BBQ Roast Beef)",
+     "p": 8.63,
+     "d": "Roast beef, BBQ, jalapeno, onion, cheddar, lettuce, tomato, onion, pickle, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Veggie",
+   "items": [
+    {
+     "n": "Power Plant (Guacamole & Hummus)",
+     "p": 8.51,
+     "d": "Guacamole, hummus, feta, spring mix, tomato, onion, pickle, cucumber, shrooms, black olive, green bell pepper, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Griefo (Cream Cheese & Veggies)",
+     "p": 8.51,
+     "d": "Cream cheese, guacamole, pepper jack, spring mix, tomato, onion, pickle, cucumber, shrooms, black olive, green bell pepper, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Maui Wowie (Tropical Veggie)",
+     "p": 8.51,
+     "d": "Hummus, guacamole, honey mustard, green bell peppers, pineapple, swiss, spring mix, tomato, onion, pickle, cucumber, shrooms, black olives, Shake & House dressing",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.92
+        },
+        {
+         "n": "Blunt",
+         "p": 9.12
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Chiesel (TOASTED Cheese)",
+     "p": 8.39,
+     "d": "Cheddar, swiss, provolone, garlic butter, cream cheese & Shake",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 4.68
+        },
+        {
+         "n": "Blunt",
+         "p": 8.64
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Sticky Icky (PB&J)",
+     "p": 4.91,
+     "d": "Jelly, honey, and peanut butter",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 3.13
+        },
+        {
+         "n": "Blunt",
+         "p": 5.4
+        }
+       ]
+      },
+      {
+       "name": "Sauce",
+       "max": 1,
+       "opts": [
+        {
+         "n": "Dijon Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Yellow Mustard",
+         "p": 0.0
+        },
+        {
+         "n": "Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Spicy Ranch",
+         "p": 0.6
+        },
+        {
+         "n": "Teriyaki",
+         "p": 0.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Make Your Own",
+   "items": [
+    {
+     "n": "Make Your Own",
+     "p": 8.63,
+     "d": "Don't let us tell you what to do. Choose your favorite Cheba Hut ingredients to build your own masterpiece.",
+     "mods": [
+      {
+       "name": "Size",
+       "req": true,
+       "max": 1,
+       "opts": [
+        {
+         "n": "Nug",
+         "p": 0.0
+        },
+        {
+         "n": "Pinner",
+         "p": 5.65
+        },
+        {
+         "n": "Blunt",
+         "p": 9.6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Salads",
+   "items": [
+    {
+     "n": "Pacific Blue Salad",
+     "p": 15.59,
+     "d": "Tuna salad, spring mix, tomatoes, green bell peppers, onion, cucumber, pickle, cheddar, croutons & Shake. Served with honey mustard & house dressing."
+    },
+    {
+     "n": "White Widow Salad",
+     "p": 15.59,
+     "d": "Grilled chicken breast, spring mix, tomatoes, green bell peppers, onion, cucumber, pickle, shrooms, provolone, bacon, croutons & Shake. Served with signature ranch & house dressing."
+    },
+    {
+     "n": "Kali Twist Salad",
+     "p": 15.59,
+     "d": "Grilled chicken breast, spring mix, tomatoes, green bell peppers, onion, cucumber, pickle, jalapeno, pepper jack, bacon, avocado, croutons & Shake. Served with chipotle mayo & house dressing."
+    },
+    {
+     "n": "Apollo 13 Salad",
+     "p": 15.59,
+     "d": "Grilled chicken breast or side of hummus, spring mix, tomatoes, green bell peppers, onion, cucumber, pickle, banana peppers, kalamata olives, feta, croutons & Shake. Served with Greek dressing."
+    },
+    {
+     "n": "Side Salad",
+     "p": 5.39,
+     "d": "Field greens, tomatoes, onion, pickle, cukes, green peppers, croutons, & a parmesan shake."
+    }
+   ]
+  },
+  {
+   "name": "Cottonmouth Cures",
+   "items": [
+    {
+     "n": "Sodas",
+     "p": 3.59,
+     "d": "Canned sodas."
+    },
+    {
+     "n": "Kool Aid",
+     "p": 3.59,
+     "d": ""
+    },
+    {
+     "n": "Iced Tea",
+     "p": 3.59,
+     "d": ""
+    },
+    {
+     "n": "Red Bull",
+     "p": 5.39,
+     "d": ""
+    }
+   ]
+  },
+  {
+   "name": "Homegrown Sauces",
+   "items": [
+    {
+     "n": "Side of Au Jus",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of BBQ Sauce",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Chipotle Mayo",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Dijonnaise",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Garlic Butter",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Greek Dressing",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Honey Mustard",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Honey Sriracha",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Horseradish",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Hot Sauce",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of House Dressing",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Honey",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Grape Jelly",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Strawberry Jelly",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Marinara Sauce",
+     "p": 0.9,
+     "d": ""
+    },
+    {
+     "n": "Side of Mayo",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Side of Dijon Mustard",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Side of Yellow Mustard",
+     "p": 0.0,
+     "d": ""
+    },
+    {
+     "n": "Side of Ranch",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Spicy Ranch",
+     "p": 0.6,
+     "d": ""
+    },
+    {
+     "n": "Side of Teriyaki",
+     "p": 0.6,
+     "d": ""
+    }
+   ]
+  }
+ ]
+}

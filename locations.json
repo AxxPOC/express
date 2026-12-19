@@ -5971,5 +5971,50 @@
   "hours": "Mon-Thu 11:00 AM-10:00 PM, Fri-Sat 11:00 AM-11:00 PM, Sun 11:00 AM-10:00 PM",
   "cat": "food",
   "tier": "standard"
+ },
+ {
+  "brand": "cheba-hut",
+  "name": "Cheba Hut (Fillmore & Chestnut)",
+  "street": "3171 N Chestnut St",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80907",
+  "phone": "+1 719-354-4548",
+  "hours": "Mon-Wed 10:00 AM-12:00 AM, Thu 10:00 AM-3:30 PM, Fri-Sun 10:00 AM-12:00 AM",
+  "slug": "fillmore-chestnut",
+  "lat": 38.877677,
+  "lng": -104.836265,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "cheba-hut",
+  "name": "Cheba Hut (Interquest & Democracy)",
+  "street": "1856 Democracy Point",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80908",
+  "phone": "+1 719-900-1420",
+  "hours": "Mon-Wed 10:00 AM-12:00 AM, Thu 10:00 AM-3:30 PM, Fri-Sun 10:00 AM-12:00 AM",
+  "slug": "interquest-democracy",
+  "lat": 38.990149,
+  "lng": -104.795824,
+  "cat": "food",
+  "tier": "standard"
+ },
+ {
+  "brand": "cheba-hut",
+  "name": "Cheba Hut (Powers & Barnes)",
+  "street": "5697 Barnes Rd Ste 100",
+  "city": "colorado-springs",
+  "state": "co",
+  "zip": "80917",
+  "phone": "+1 719-999-5970",
+  "hours": "Mon-Wed 10:00 AM-12:00 AM, Thu 10:00 AM-3:30 PM, Fri-Sun 10:00 AM-12:00 AM",
+  "slug": "powers-barnes",
+  "lat": 38.891892,
+  "lng": -104.720927,
+  "cat": "food",
+  "tier": "standard"
  }
 ]
