@@ -126,6 +126,8 @@ function parseHours(str){
  return days;
 }
 var PARSED=LOCS.map(function(L){return parseHours(L.hours);});
+var LMAP=new Map();LOCS.forEach(function(L,i){LMAP.set(L,i);});
+var LASTIDX=[];
 function fmt(min){var h=Math.floor((min%1440)/60),m=min%60,ap=h<12?'AM':'PM';h=h%12;if(h===0)h=12;return h+':'+(m<10?'0':'')+m+' '+ap;}
 function statusFor(i,now){
  var days=PARSED[i],d=now.getDay(),t=now.getHours()*60+now.getMinutes();
@@ -188,9 +190,10 @@ function render(){
  var soonRows=rest.filter(function(r){return r.st.st==='soon';});
  var shutRows=rest.filter(function(r){return r.st.st==='closed';});
  var shown=pinOpen.concat(openRows).concat(soonRows).concat(shutRows).concat(pinShut);
+ LASTIDX=[];
  var out='';
  shown.forEach(function(r){
-  var L=r.L,st=r.st;
+  var L=r.L,st=r.st;LASTIDX.push(LMAP.get(L));
   var fid=L.noloc?('/'+L.slug):('/co/'+L.city+'/'+L.brand+'/'+L.slug);
   var prem=L.tier==='premium'?'<span class="chip prem" title="Premium location: 2% cash back on every order. Delivery costs more here since wait times are longer.">Premium</span>':(L.tier==='plus'?'<span class="chip plus" title="Plus location">Plus</span>':'');
   var heart='<button class="favbtn'+(window.AXA&&AXA.isFav&&AXA.isFav(fid)?' on':'')+'" data-fav="'+esc(fid)+'" data-fn="'+esc(L.name)+'" aria-label="Save to favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>';
@@ -232,6 +235,21 @@ if(!window.__favWired){window.__favWired=true;
  if(q){document.getElementById('none').innerHTML='<h1>No matches</h1><p>No locations match that search. Try a street name or restaurant.</p>';}
   document.getElementById('count').textContent=shown.length+' of '+LOCS.length+(SORT==='az'?' \u00b7 sorted A to Z':SORT==='za'?' \u00b7 sorted Z to A':(pos()?' \u00b7 sorted by distance'+(ADDR_LBL?' from '+ADDR_LBL:''):''));
 }
+function tickChips(){
+ if(!LASTIDX.length)return;
+ var cards=document.querySelectorAll('#list a.card');
+ for(var i=0;i<cards.length&&i<LASTIDX.length;i++){
+  var idx=LASTIDX[i];if(idx==null||idx<0)continue;
+  try{
+   var st=statusFor(idx,new Date());
+   var chip=cards[i].querySelector('.chiprow .chip');
+   if(!chip)continue;
+   chip.className=st.st==='open'?'chip open':st.st==='closing'?'chip soon':'chip shut';
+   chip.textContent=st.st==='open'?'Open':st.st==='closing'?'Closing Soon':st.st==='soon'?('Opens for orders '+(st.at||'')):('Closed'+(st.at?' \u00b7 opens '+st.at:''));
+  }catch(e){}
+ }
+}
+setInterval(tickChips,60000);
 function row(label,arr,sel,attr){
  var h='<div class="frow"><span class="flabel">'+label+'</span>';
  arr.forEach(function(c){h+='<button class="fbtn'+(sel===c[0]?' on':'')+'" data-f="'+c[0]+'" data-r="'+attr+'">'+c[1]+'</button>';});
