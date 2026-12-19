@@ -35,11 +35,56 @@ function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function money(c){return '$'+(Math.round(Number(c)*100)/100).toFixed(2);}
 function api(p,b){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({token:TOK},b||{}))}).then(function(r){return r.json();}).catch(function(){return {error:'Network hiccup, trying again'};});}
+
+var SEEN={},SEENI=false,VAPIDPUB='';
+function b64u2u8(s2){s2=String(s2).replace(/-/g,'+').replace(/_/g,'/');while(s2.length%4)s2+='=';var b=atob(s2),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function saveTokCache(){try{if(TOK&&window.caches)caches.open('axx-tok').then(function(c){c.put('/axx-token',new Response(TOK));});}catch(e){}}
+saveTokCache();
+try{if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');navigator.serviceWorker.addEventListener('message',function(ev){var d=ev.data||{};if(d.t==='axx-neworders'){poll();}});}}catch(e){}
+function ding(){
+ try{
+  var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  var ac=ding.ac||(ding.ac=new C());if(ac.state==='suspended')ac.resume();
+  var t0=ac.currentTime;
+  var tones=[[880,0],[1175,0.18]];
+  for(var i=0;i<tones.length;i++){
+   var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=tones[i][0];o.connect(g);g.connect(ac.destination);
+   g.gain.setValueAtTime(0.0001,t0+tones[i][1]);g.gain.exponentialRampToValueAtTime(0.35,t0+tones[i][1]+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+tones[i][1]+0.4);
+   o.start(t0+tones[i][1]);o.stop(t0+tones[i][1]+0.45);
+  }
+ }catch(e){}
+}
+function noteIfHidden(body){
+ try{if(document.visibilityState==='hidden'&&'Notification' in window&&Notification.permission==='granted'){new Notification('New Axx Express order',{body:body,icon:'/favicon.png',tag:'axx-offer'});}}catch(e){}
+}
+function ensurePush(){
+ try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
+  saveTokCache();
+  Notification.requestPermission().then(function(p){
+   if(p!=='granted')return;
+   navigator.serviceWorker.ready.then(function(reg){
+    reg.pushManager.getSubscription().then(function(s){
+     var sp=s?Promise.resolve(s):reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2u8(VAPIDPUB)});
+     sp.then(function(sub){
+      var j=sub.toJSON();var ks=j.keys||{};
+      if(j.endpoint&&ks.p256dh&&ks.auth)api('/api/driver-push-sub',{endpoint:j.endpoint,keys:{p256dh:String(ks.p256dh),auth:String(ks.auth)}});
+     }).catch(function(){});
+    }).catch(function(){});
+   });
+  }).catch(function(){});
+ }catch(e){}
+}
+
 function geo(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};cb(POS);},function(){cb(null);},{enableHighAccuracy:true,timeout:8000,maximumAge:30000});}
 function dirs(addr){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(addr);}
 function stopPoll(){if(POLLT){clearInterval(POLLT);POLLT=null;}}
 function startPoll(){stopPoll();POLLT=setInterval(poll,8000);poll();}
-function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){if(j&&j.status==='approved'){ME=ME||{};ME.av=!!j.av;ME.offers=j.offers||[];ME.active=j.active||null;render();}});});}
+function poll(){if(BUSY||!TOK)return;geo(function(pos){api('/api/driver-poll',{lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){if(j&&j.status==='approved'){ME=ME||{};ME.av=!!j.av;var off=j.offers||[];var fresh=false;
+ for(var i=0;i<off.length;i++){if(!SEEN[off[i].oid]){fresh=true;SEEN[off[i].oid]=1;}}
+ var ks=Object.keys(SEEN);if(ks.length>200){SEEN={};for(var i2=0;i2<off.length;i2++)SEEN[off[i2].oid]=1;}
+ if(SEENI&&fresh&&ME.av){ding();noteIfHidden('A new order is waiting near you');}
+ ME.offers=off;ME.active=j.active||null;render();SEENI=true;}});});}
 function boot(){
  if(!TOK){renderLogin();return;}
  api('/api/driver-me').then(function(j){
@@ -49,7 +94,7 @@ function boot(){
    try{if(TOKKEY)localStorage.removeItem(TOKKEY);localStorage.removeItem('axxdrv_tok');}catch(x){}
    TOK='';ME=null;renderLogin();return;}
   ME=j;render();
-  if(j.status==='approved')startPoll();
+  if(j.status==='approved'){startPoll();VAPIDPUB=j.pub||VAPIDPUB;ensurePush();}
  });
 }
 function renderLogin(){
@@ -62,11 +107,11 @@ function renderLogin(){
 function doLogin(){
  var e=$('le').value.trim(),p=$('lp').value;
  fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})}).then(function(r){return r.json();}).then(function(j){
-  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxdrv_tok',TOK);localStorage.setItem('axxtok',TOK);}catch(x){}TOKKEY='axxtok';boot();}
+  if(j&&j.token){TOK=j.token;try{localStorage.setItem('axxdrv_tok',TOK);localStorage.setItem('axxtok',TOK);}catch(x){}TOKKEY='axxtok';saveTokCache();boot();}
   else alert((j&&j.error)||'Sign-in failed');
  });
 }
-function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');localStorage.removeItem('axxtok');}catch(x){}renderLogin();}
+function logout(){TOK='';ME=null;stopPoll();try{localStorage.removeItem('axxdrv_tok');localStorage.removeItem('axxtok');}catch(x){}try{if(window.caches)caches.open('axx-tok').then(function(c){c.delete('/axx-token');});}catch(x){}renderLogin();}
 function render(){
  if(!ME)return;
  var h='<div style="display:flex;gap:8px;margin:4px 0 2px"><button class="btn small" style="width:auto" onclick=toggleHelp()>How to use</button><button class="btn small" style="width:auto" onclick=toggleMsg()>Message dispatch</button></div><div id=helpbox></div><div id=msgbox></div>';
@@ -169,7 +214,7 @@ function toggleAv(){
  var on=!ME.av;
  geo(function(pos){
   BUSY=true;api('/api/driver-avail',{on:on,lat:pos?pos.lat:null,lng:pos?pos.lng:null}).then(function(j){BUSY=false;
-   if(j&&j.ok){ME.av=on;if(on)startPoll();else{stopPoll();ME.offers=[];ME.active=null;}render();}
+   if(j&&j.ok){ME.av=on;if(on){startPoll();ensurePush();}else{stopPoll();ME.offers=[];ME.active=null;}render();}
    else alert((j&&j.error)||'Could not update');
   });
  });

@@ -346,8 +346,10 @@ async function v4credits(env,s){
     await env.ACCOUNTS.put('loy:'+sid,String(cr||0),{expirationTtl:604800});
   }
   }
+let CTX=null;
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    CTX=ctx||null;
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/' || url.pathname === '') return new Response('axx express pay api', { headers: CORS });
@@ -465,7 +467,37 @@ async function putOff(env,o){try{await env.ACCOUNTS.put('off:'+o.oid,JSON.string
 async function drvHourly(env){try{const c=await env.ACCOUNTS.get('cfg:drvpay');if(c){const j=JSON.parse(c);if(Number(j.hourly)>0)return Number(j.hourly);}}catch(e){}return DRV_HOURLY;}
 function weekStartMs(){var t=Date.now()-7*3600000;var d=new Date(t);var day=(d.getUTCDay()+6)%7;var base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day);return base-7*3600000;}
 function weekMins(d){var s=0,r=(d&&d.runs)||[],w=weekStartMs();for(var i=0;i<r.length;i++){if((r[i].ms||0)>=w)s+=Number(r[i].mins)||0;}return s;}
-async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}}
+const VAPID_D='BB4ReRrg5N-pZXxzTFZ94OaynlNUJsUBDWJkxzupYEc',VAPID_X='2Q7XKUKt4TxTWbWEwkaSDzTEE3-MNyYy_xP_JCkvIto',VAPID_Y='Wi_KqnrXr6Fts_1gELDfVJTuMP1t-nI6E2qpzi9e8kA',VAPID_PUB='BNkO1ylCreE8U1m1hMJGkg80xBN_jDcmMv8T_yQpLyLaWi_KqnrXr6Fts_1gELDfVJTuMP1t-nI6E2qpzi9e8kA';
+function str2b64u(s){const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function ab2b64u(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+let VAPID_JWT={};
+async function vapidJwt(aud){
+ if(VAPID_JWT[aud]&&VAPID_JWT[aud].exp>Date.now()/1000+60)return VAPID_JWT[aud].t;
+ const bh=str2b64u(JSON.stringify({typ:'JWT',alg:'ES256'}));
+ const bp=str2b64u(JSON.stringify({aud:aud,exp:Math.floor(Date.now()/1000)+43200,sub:'mailto:dispatch@axxpoc.com'}));
+ const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:VAPID_X,y:VAPID_Y,d:VAPID_D},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(bh+'.'+bp));
+ const t=bh+'.'+bp+'.'+ab2b64u(sig);
+ VAPID_JWT[aud]={t:t,exp:Math.floor(Date.now()/1000)+43200};
+ return t;
+}
+async function sendPush(env,sub){
+ try{
+  const u=new URL(sub.e);
+  const jwt=await vapidJwt(u.origin);
+  const r=await fetch(sub.e,{method:'POST',headers:{Authorization:'vapid t='+jwt+', k='+VAPID_PUB,TTL:'60'}});
+  if((r.status===410||r.status===404)&&sub.k){try{await env.ACCOUNTS.delete(sub.k);}catch(e){}}
+  return r.status;
+ }catch(e){return 0;}
+}
+async function notifyDrivers(env){
+ if(!env.ACCOUNTS)return;
+ const l=await env.ACCOUNTS.list({prefix:'psub:'});
+ for(const k of l.keys){
+  try{const s=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');if(s&&s.e&&String(s.e).indexOf('https://')===0)await sendPush(env,{e:s.e,k:k.name});}catch(e){}
+ }
+}
+async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}}
 async function offerView(o,d,hourly){
   let leg1=null;
   if(d&&d.lat!=null&&o.rlat!=null)leg1=hav3(d.lat,d.lng,o.rlat,o.rlng);
@@ -832,7 +864,7 @@ async function accountsApi(request,env,url){
     }
     const earned=(d.earned||[]).reduce(function(s,x){return s+(Number(x.amt)||0);},0);
     const wm=weekMins(d);
-    return json({ok:true,status:d.status,av:!!d.av,lat:d.lat||null,lng:d.lng||null,active:active?(await offerView(active,d,await drvHourly(env))):null,earned:Math.round(earned*100)/100,runs:(d.earned||[]).length,weekHrs:Math.round(wm/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compCode:d.compCode||null});
+    return json({ok:true,status:d.status,av:!!d.av,pub:VAPID_PUB,lat:d.lat||null,lng:d.lng||null,active:active?(await offerView(active,d,await drvHourly(env))):null,earned:Math.round(earned*100)/100,runs:(d.earned||[]).length,weekHrs:Math.round(wm/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compCode:d.compCode||null});
   }
   if(path==='/api/driver-avail'){
     const d=await getDrv(env,u.e);
@@ -907,6 +939,16 @@ async function accountsApi(request,env,url){
     const d=await getDrv(env,u.e);
     if(d){d.runs=(d.runs||[]).slice(-199);d.runs.push({ms:Date.now(),t:stamp(),mins:mins,amt:payC/100,oid:oid});await putDrv(env,d);}
     return json({ok:true,pay:payC/100});
+  }
+  if(path==='/api/driver-push-sub'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const dp_d=await getDrv(env,u.e);
+    if(!dp_d||dp_d.status!=='approved')return json({error:'Driver account not approved'},403);
+    if(a.body.remove){try{await env.ACCOUNTS.delete('psub:'+u.e);}catch(e){}return json({ok:true});}
+    const dp_ep=String(a.body.endpoint||'');const dp_ks=a.body.keys||{};
+    if(dp_ep.indexOf('https://')!==0||!dp_ks.p256dh||!dp_ks.auth)return json({error:'bad subscription'},400);
+    await env.ACCOUNTS.put('psub:'+u.e,JSON.stringify({e:dp_ep.slice(0,500),p:String(dp_ks.p256dh).slice(0,200),a:String(dp_ks.auth).slice(0,100),at:stamp()}));
+    return json({ok:true});
   }
   if(path==='/api/driver-comp-apply'){
     const d=await getDrv(env,u.e);
