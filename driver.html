@@ -57,23 +57,44 @@ function ding(){
 function noteIfHidden(body){
  try{if(document.visibilityState==='hidden'&&'Notification' in window&&Notification.permission==='granted'){new Notification('New Axx Express order',{body:body,icon:'/favicon.png',tag:'axx-offer'});}}catch(e){}
 }
+function subPush(){
+ try{
+  navigator.serviceWorker.ready.then(function(reg){
+   reg.pushManager.getSubscription().then(function(s){
+    var sp=s?Promise.resolve(s):reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2u8(VAPIDPUB)});
+    sp.then(function(sub){
+     var j=sub.toJSON();var ks=j.keys||{};
+     if(j.endpoint&&ks.p256dh&&ks.auth)api('/api/driver-push-sub',{endpoint:j.endpoint,keys:{p256dh:String(ks.p256dh),auth:String(ks.auth)}});
+    }).catch(function(){});
+   }).catch(function(){});
+  });
+ }catch(e){}
+}
 function ensurePush(){
  try{
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return;
   saveTokCache();
-  Notification.requestPermission().then(function(p){
-   if(p!=='granted')return;
-   navigator.serviceWorker.ready.then(function(reg){
-    reg.pushManager.getSubscription().then(function(s){
-     var sp=s?Promise.resolve(s):reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2u8(VAPIDPUB)});
-     sp.then(function(sub){
-      var j=sub.toJSON();var ks=j.keys||{};
-      if(j.endpoint&&ks.p256dh&&ks.auth)api('/api/driver-push-sub',{endpoint:j.endpoint,keys:{p256dh:String(ks.p256dh),auth:String(ks.auth)}});
-     }).catch(function(){});
-    }).catch(function(){});
-   });
-  }).catch(function(){});
+  if(Notification.permission==='granted'){subPush();return;}
+  if(Notification.permission!=='default')return;
+  Notification.requestPermission().then(function(p){if(p==='granted')subPush();}).catch(function(){});
  }catch(e){}
+}
+var PUSHARMED=false;
+function autoAskPush(){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='default')return;
+  ensurePush();
+  if(PUSHARMED)return;PUSHARMED=true;
+  document.addEventListener('pointerdown',function(){if(Notification.permission==='default')ensurePush();},{once:true});
+ }catch(e){}
+}
+function pushCard(){
+ try{
+  if(!('Notification' in window))return '';
+  if(Notification.permission==='granted')return '';
+  if(Notification.permission==='denied')return '<div class=card style="margin-top:10px"><div class=sub>Order alerts</div><div class=sub style="margin-top:6px">Notifications are blocked in your browser settings. Turn them on there to get new-order alerts.</div></div>';
+  return '<div class=card style="margin-top:10px"><div class=sub>Order alerts</div><button class="btn acc" style="width:auto;padding:10px 16px;margin-top:8px" onclick=ensurePush()>Turn on notifications</button><div class=sub style="margin-top:6px">Get pinged the moment a new order drops near you.</div></div>';
+ }catch(e){return ''}
 }
 
 function geo(cb){if(!navigator.geolocation){cb(null);return;}navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};cb(POS);},function(){cb(null);},{enableHighAccuracy:true,timeout:8000,maximumAge:30000});}
@@ -95,7 +116,7 @@ function boot(){
    try{if(TOKKEY)localStorage.removeItem(TOKKEY);localStorage.removeItem('axxdrv_tok');}catch(x){}
    TOK='';ME=null;renderLogin();return;}
   ME=j;render();
-  if(j.status==='approved'){startPoll();VAPIDPUB=j.pub||VAPIDPUB;ensurePush();}
+  if(j.status==='approved'){startPoll();VAPIDPUB=j.pub||VAPIDPUB;autoAskPush();}
  });
 }
 function renderLogin(){
@@ -180,6 +201,7 @@ function dash(){
  +'<div class=row style="margin-top:10px"><div><div class=sub>Earned</div><div class=big>'+money(ME.earned||0)+'</div></div>'
  +'<div><div class=sub>Runs</div><div class=big>'+(ME.runs||0)+'</div></div>'
  +'<div><div class=sub>This week</div><div class=big>'+(ME.weekHrs||0)+'<span style="font-size:13px;color:var(--sub)"> hrs</span></div></div></div></div>';
+ h+=pushCard();
  if(ME.active)h+=activeCard(ME.active);
  else if(ME.av){
   if((ME.offers||[]).length){h+='<h2>New orders near you</h2>';for(var i=0;i<ME.offers.length;i++)h+=offerCard(ME.offers[i]);}

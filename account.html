@@ -57,6 +57,19 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function money(n){n=Number(n)||0;return '$'+n.toFixed(2);}
 var view='signin';try{if(localStorage.getItem('axxref'))view='signup';}catch(e){}
 function api(p,b){return window.AXA?AXA.api(p,b):Promise.resolve({ok:false,j:{}});}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');}catch(e){}
+var VAPIDPUB='BNkO1ylCreE8U1m1hMJGkg80xBN_jDcmMv8T_yQpLyLaWi_KqnrXr6Fts_1gELDfVJTuMP1t-nI6E2qpzi9e8kA';
+function b64u2u8(s2){s2=String(s2).replace(/-/g,'+').replace(/_/g,'/');while(s2.length%4)s2+='=';var b=atob(s2),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function pushState(){try{if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return 'na';return Notification.permission;}catch(e){return 'na';}}
+function subPushCust(){return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){var sp=s?Promise.resolve(s):reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u2u8(VAPIDPUB)});return sp.then(function(sub){var j=sub.toJSON();var ks=j.keys||{};if(!(j.endpoint&&ks.p256dh&&ks.auth))throw new Error('sub');return api('/api/push-sub',{endpoint:j.endpoint,keys:{p256dh:String(ks.p256dh),auth:String(ks.auth)}}).then(function(r){if(r.ok&&r.j&&r.j.ok)return true;throw new Error('save');});});});});}
+function pushRowHtml(){var st=pushState();if(st==='na')return '<p class="muted" style="margin:0">Push notifications aren\'t supported in this browser.</p>';if(st==='granted')return '<p style="margin:0 0 8px">Order alerts are on.</p><button class="ghost" id="pushoff">Turn off</button>';if(st==='denied')return '<p class="muted" style="margin:0">Your browser blocked notifications for this site. Turn them on in the browser\'s site settings to get order alerts.</p>';return '<p class="muted" style="margin:0 0 8px">Get order updates and alerts on this device.</p><button class="reob" id="pushon">Turn on order alerts</button>';}
+function bindPushRow(){
+ var on=document.getElementById('pushon');
+ if(on)on.onclick=function(){on.disabled=true;Notification.requestPermission().then(function(p){if(p!=='granted'){drawPushRow();return;}subPushCust().then(function(){drawPushRow();},function(){drawPushRow();});});};
+ var off=document.getElementById('pushoff');
+ if(off)off.onclick=function(){off.disabled=true;api('/api/push-sub',{remove:true}).then(function(){try{navigator.serviceWorker.ready.then(function(reg){reg.pushManager.getSubscription().then(function(s){if(s)s.unsubscribe().catch(function(){});});});}catch(e){}drawPushRow();});};
+}
+function drawPushRow(){var el=document.getElementById('pushrow');if(el){el.innerHTML=pushRowHtml();bindPushRow();}}
 var avf=document.createElement('input');avf.type='file';avf.accept='image/*';avf.style.display='none';document.body.appendChild(avf);avf.onchange=function(){
  var fl=this.files&&this.files[0];if(!fl)return;var img=new Image();var ur=URL.createObjectURL(fl);
  img.onload=function(){var c=document.createElement('canvas');var side=Math.min(img.width,img.height);c.width=128;c.height=128;var cx=c.getContext('2d');cx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,128,128);URL.revokeObjectURL(ur);
@@ -93,6 +106,7 @@ function draw(){
 h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs||[])+'</div></section>';
  h+='<section class="psec"><h2>Friends</h2><div id="frbox"><p class="muted">Loading&#8230;</p></div></section>';
  h+='<section class="psec"><h2>Drive with us</h2><p class="muted">Want to deliver for Axx Express? Applications take about two minutes.</p><a class="reob" href="/driver.html" style="display:inline-block;text-decoration:none;margin-top:0">Apply to drive</a></section>';
+ h+='<section class="psec"><h2>App settings</h2><div id="pushrow">'+pushRowHtml()+'</div></section>';
  var ors=(me.orders||[]).slice().reverse();
  h+='<section class="psec"><h2>Order history</h2><div id="orlist">';
  if(!ors.length)h+='<p class="muted">Orders you place while signed in show up here with one-tap reorder.</p>';
@@ -107,6 +121,7 @@ h+='<section class="psec"><h2>Favorites</h2><div id="favlist">'+favHtml(me.favs|
  var pj=document.getElementById('plusjoin');if(pj)pj.onclick=function(){pj.disabled=true;api('/api/plus-subscribe',{}).then(function(r){pj.disabled=false;if(r.ok&&r.j&&r.j.url){window.location.href=r.j.url;}else if(r.j&&r.j.error){alert(r.j.error);}else{alert('Could not start checkout');}}).catch(function(){pj.disabled=false;});};
  var pc=document.getElementById('pluscancel');if(pc)pc.onclick=function(){if(!confirm('Cancel Express+? You keep your benefits through the end of the paid month and it will not renew.'))return;pc.disabled=true;api('/api/plus-cancel',{}).then(function(r){pc.disabled=false;if(r.ok&&r.j&&r.j.ok){AXA.refresh().then(draw);}else if(r.j&&r.j.error){alert(r.j.error);}}).catch(function(){pc.disabled=false;});};
  var ob=document.getElementById('outb');if(ob)ob.onclick=function(){api('/api/signout').then(function(){}).catch(function(){}).finally(function(){AXA.tok=null;AXA.me=null;AXA.save();draw();});};
+ bindPushRow();
  var i,els;
  els=app.querySelectorAll('[data-unfav]');for(i=0;i<els.length;i++)(function(b){b.onclick=function(){AXA.setFav(b.getAttribute('data-unfav'),false).then(function(){draw();});};})(els[i]);
  els=app.querySelectorAll('[data-del]');for(i=0;i<els.length;i++)(function(b){b.onclick=function(){api('/api/addr-del',{id:b.getAttribute('data-del')}).then(function(res){if(res.ok&&res.j&&res.j.ok){AXA.me.addresses=res.j.addresses;AXA.save();draw();}});};})(els[i]);

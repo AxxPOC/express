@@ -952,6 +952,14 @@ async function accountsApi(request,env,url){
     if(d){d.runs=(d.runs||[]).slice(-199);d.runs.push({ms:Date.now(),t:stamp(),mins:mins,amt:payC/100,oid:oid});await putDrv(env,d);}
     return json({ok:true,pay:payC/100});
   }
+  if(path==='/api/push-sub'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    if(a.body.remove){try{await env.ACCOUNTS.delete('csub:'+u.e);}catch(e){}return json({ok:true});}
+    const cs_ep=String(a.body.endpoint||'');const cs_ks=a.body.keys||{};
+    if(cs_ep.indexOf('https://')!==0||!cs_ks.p256dh||!cs_ks.auth)return json({error:'bad subscription'},400);
+    await env.ACCOUNTS.put('csub:'+u.e,JSON.stringify({e:cs_ep.slice(0,500),p:String(cs_ks.p256dh).slice(0,200),a:String(cs_ks.auth).slice(0,100),at:stamp()}));
+    return json({ok:true});
+  }
   if(path==='/api/driver-push-sub'){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const dp_d=await getDrv(env,u.e);
