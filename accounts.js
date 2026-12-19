@@ -83,7 +83,6 @@ function build(view,msg){
     if(view==='signup'){
       h+='<div class="axx-f"><label>Name (optional)</label><input id="axx-nm" autocomplete="name" placeholder="Your name"></div>';
       h+='<div class="axx-f"><label>Phone (optional)</label><input id="axx-ph" type="tel" autocomplete="tel" placeholder="(719) 555-0123"></div>';
-      h+='<div class="axx-f"><label>Username (optional)</label><input id="axx-un" autocomplete="off" maxlength="20" placeholder="Shows on your map reports"></div><div class="axx-sub" id="axx-unstat" style="margin:-4px 0 0"></div>';
     }
     h+='<div class="axx-err" id="axx-err">'+(msg?esc(msg):'')+'</div>';
     h+='<button class="axx-go" id="axx-go">'+(view==='signup'?'Create account':'Sign in')+'</button>';
@@ -117,14 +116,12 @@ function build(view,msg){
     go.disabled=true;go.textContent='One moment\u2026';
     var call=view==='signup'?'/api/signup':'/api/login';
     var body={email:em,password:pw};
-    if(view==='signup'){body.name=(sh.querySelector('#axx-nm')||{}).value||'';body.phone=(sh.querySelector('#axx-ph')||{}).value||'';var unEl=sh.querySelector('#axx-un');if(unEl&&unEl.value.trim())body.username=unEl.value.trim();}
+    if(view==='signup'){body.name=(sh.querySelector('#axx-nm')||{}).value||'';body.phone=(sh.querySelector('#axx-ph')||{}).value||'';}
     api(call,body).then(function(res){
       if(res.ok&&res.j&&res.j.ok){AXA.tok=res.j.token;AXA.me=res.j;save();build('acct');fire();}
       else{go.disabled=false;go.textContent=view==='signup'?'Create account':'Sign in';err((res.j&&res.j.error)||'Something went wrong. Try again.');}
     }).catch(function(){go.disabled=false;go.textContent=view==='signup'?'Create account':'Sign in';err('Connection problem. Try again.');});
   };
-  var unEl=sh.querySelector('#axx-un');
-  if(unEl){var ubt=null;unEl.addEventListener('input',function(){clearTimeout(ubt);var v=unEl.value.trim(),st=sh.querySelector('#axx-unstat');if(!v){st.textContent='';return;}ubt=setTimeout(function(){api('/api/uncheck',{un:v}).then(function(res){if(!(res.ok&&res.j))return;if(res.j.ok&&res.j.available){st.textContent='@'+v+' is available';st.style.color='#b6ff2e';}else{st.textContent=(res.j&&res.j.reason)?res.j.reason:('@'+v+' is taken');st.style.color='#ff8a8a';}});},450);});}
   var ad=sh.querySelector('#axx-adda');
   if(ad)ad.onclick=function(){addrForm();};
   var outs=sh.querySelector('#axx-out');
