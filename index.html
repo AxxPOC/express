@@ -365,7 +365,7 @@ document.getElementById('howclose').onclick=function(){document.getElementById('
 <script>
 fetch('verses.json?v=1').then(function(r){return r.json()}).then(function(v){var keys=Object.keys(v);if(!keys.length)return;var d=new Date();var start=new Date(d.getFullYear(),0,0);var doy=Math.floor((d-start)/864e5);var ref=keys[doy%keys.length];document.getElementById('vtext').textContent=v[ref];document.getElementById('vref').textContent=ref+' (NLT)';document.getElementById('verse').hidden=false;}).catch(function(){});
 </script>
-<script>document.write('<scr'+"ipt src=\"/accounts.js?v=3&t="+Date.now()+"\"><\\/scr"+'ipt>');</script>
+<script>document.write('<scr'+'ipt src="/accounts.js?v=3&t='+Date.now()+'"></scr'+'ipt>');</script>
 <script src="/request.js?v=2" defer></script>
 <script src="/settings.js?v=1" defer></script>
 </body>
