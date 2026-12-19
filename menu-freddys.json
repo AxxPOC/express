@@ -92,12 +92,14 @@
         {
           "n": "Grilled Chicken Bowl Combo",
           "p": 19.37,
-          "d": "Chopped romaine lettuce topped with a grilled chicken breast, chopped bacon, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing. Served with your choice of side & a drink."
+          "d": "Chopped romaine lettuce topped with a grilled chicken breast, chopped bacon, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing. Served with your choice of side & a drink.",
+          "img": "https://olo-images-live.imgix.net/86/8653e46bbc1847a6bcb72cd27b05219c.png?auto=format%2Ccompress%26q=60%26cs=tinysrgb%26w=1800%26h=999%26fit=crop%26fm=png32%26s=537514106c238e472ca5f4429f611fa5"
         },
         {
           "n": "Veggie Burger Bowl Combo",
           "p": 19.37,
-          "d": "Chopped romaine lettuce topped with a black bean veggie burger patty, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing. Served with your choice of side & a drink."
+          "d": "Chopped romaine lettuce topped with a black bean veggie burger patty, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing. Served with your choice of side & a drink.",
+          "img": "https://olo-images-live.imgix.net/f4/f45e48c4320a457a886af83de1ce1583.png?auto=format%2Ccompress%26q=60%26cs=tinysrgb%26w=1800%26h=999%26fit=crop%26fm=png32%26s=025b57a6669eb871cf0bd319cd672c35"
         },
         {
           "n": "Crispy Chicken Club Sandwich Combo",
@@ -287,7 +289,8 @@
         {
           "n": "Veggie Burger Bowl",
           "p": 14.7,
-          "d": "Chopped romaine lettuce topped with a black bean veggie burger patty, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing."
+          "d": "Chopped romaine lettuce topped with a black bean veggie burger patty, diced onions and tomatoes, and shredded Monterey Jack and cheddar cheese.  Served with your choice of dressing.",
+          "img": "https://olo-images-live.imgix.net/f4/f45e48c4320a457a886af83de1ce1583.png?auto=format%2Ccompress%26q=60%26cs=tinysrgb%26w=1800%26h=999%26fit=crop%26fm=png32%26s=025b57a6669eb871cf0bd319cd672c35"
         },
         {
           "n": "Steakburger Bowl",
@@ -470,7 +473,8 @@
         {
           "n": "Senior Grilled Chicken Sandwich Meal",
           "p": 11.08,
-          "d": "A grilled chicken breast served on a toasted bun with mayonnaise, lettuce, and tomato.  Includes a small side and a small drink."
+          "d": "A grilled chicken breast served on a toasted bun with mayonnaise, lettuce, and tomato.  Includes a small side and a small drink.",
+          "img": "https://olo-images-live.imgix.net/34/347710696d41471096ecc37469612db5.png?auto=format%2Ccompress%26q=60%26cs=tinysrgb%26w=1800%26h=999%26fit=crop%26fm=png32%26s=dfc0db73790c38bb34c536e2d0f7cf79"
         },
         {
           "n": "Senior Crispy Chicken Sandwich Meal",
@@ -487,7 +491,8 @@
         {
           "n": "Senior Hot Dog Meal",
           "p": 10.13,
-          "d": "A Vienna Beef all-beef hot dog with your choice of condiments.  Includes a small side and a small drink."
+          "d": "A Vienna Beef all-beef hot dog with your choice of condiments.  Includes a small side and a small drink.",
+          "img": "https://olo-images-live.imgix.net/d9/d96e9366093b4d45ace3cfca21350d57.png?auto=format%2Ccompress%26q=60%26cs=tinysrgb%26w=1800%26h=999%26fit=crop%26fm=png32%26s=a7bfd9f6b666f8b7df72867c3b5e8608"
         }
       ]
     },
