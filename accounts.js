@@ -11,8 +11,10 @@ function save(){try{if(AXA.tok)LS.setItem('axxtok',AXA.tok);else LS.removeItem('
 function fire(){try{document.dispatchEvent(new CustomEvent('axx:auth'));}catch(e){}}
 function api(path,body){
   body=body||{};if(AXA.tok)body.token=AXA.tok;
-  return fetch(PAY_API+path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:r.ok,j:{}};});});
+  var ac=(typeof AbortController!=='undefined')?new AbortController():null;
+  var tid=ac?setTimeout(function(){try{ac.abort();}catch(e){}},20000):null;
+  return fetch(PAY_API+path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined})
+    .then(function(r){if(tid)clearTimeout(tid);return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:r.ok,j:{}};});},function(){if(tid)clearTimeout(tid);return{ok:false,j:{error:'connection problem'}};});
 }
 function refresh(){
   if(!AXA.tok)return Promise.resolve();
