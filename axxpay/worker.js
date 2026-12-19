@@ -887,18 +887,18 @@ async function statAdd(env,field,page){
     await putToken(env,email,tok);
     return json({ok:true,token:tok,...pubUser(u)});
   }
-  const a=await authUser(env,request,b);
-  if(a.err)return json({error:a.err},401);
-  const u=a.u;
-  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);if(u.plus&&u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now()){u.plus=0;u.plusGift=0;u.plusGiftEnded=stamp();await putUser(env,u);}const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
-  if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/uncheck'){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const uname=String(b.un||'').trim().toLowerCase();
     if(!validUn(uname))return json({ok:true,available:false,reason:'Username must be 3-20 letters, numbers or underscores'});
     const taken=await env.ACCOUNTS.get('un:'+uname);
-    return json({ok:true,available:!taken||taken===u.e});
+    return json({ok:true,available:!taken});
   }
+  const a=await authUser(env,request,b);
+  if(a.err)return json({error:a.err},401);
+  const u=a.u;
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);if(u.plus&&u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now()){u.plus=0;u.plusGift=0;u.plusGiftEnded=stamp();await putUser(env,u);}const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
+  if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
   if(path==='/api/un'){
     if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
     const uname=String(b.un||'').trim().toLowerCase();
