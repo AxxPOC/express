@@ -784,7 +784,7 @@ async function cadApi(request, env, url) {
       if (!uu) return cj({ error: 'unit not found' }, 404);
       const un = String(b.name || '').trim().slice(0, 40);
       if (un.length >= 2) uu.name = un;
-      if (['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor'].indexOf(b.type) >= 0) uu.type = b.type;
+      if (['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0) uu.type = b.type;
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
@@ -792,7 +792,7 @@ async function cadApi(request, env, url) {
       const nm = String(b.name || '').trim().slice(0, 40);
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
       const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
-      st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
+      st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
