@@ -410,6 +410,22 @@ async function cadState(env, ag) {
   return st;
 }
 async function cadSave(env, st, ag) { st.ts = Date.now(); try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
+
+async function cadEnsureAdminPerson(env, acct, ag) {
+  if (!acct || (acct.roles || []).indexOf('admin') < 0) return null;
+  try {
+    const st = await cadState(env, ag);
+    st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+    let p = st.personnel.filter(function (x) { return x.e === acct.e; })[0];
+    if (!p) {
+      st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
+      p = { id: 'P' + st.seq.p, n: acct.n || 'Admin', ph: '', e: acct.e, roles: (acct.roles || []).slice(0), lu: 1, created: Date.now() };
+      st.personnel.push(p);
+      await cadSave(env, st, ag);
+    }
+    return p;
+  } catch (e) { return null; }
+}
 const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
 const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'roadside', 'towing', 'security', 'pi', 'service', 'other'];
 function cadPrio(v) { const s = String(v == null ? '' : v); if (['1', '2', '3', '4'].indexOf(s) >= 0) return s; if (s === 'high') return '2'; if (s === 'low') return '4'; return '3'; }
@@ -441,6 +457,8 @@ async function cadApi(request, env, url) {
     await cadPut(env, rec);
     await env.ACCOUNTS.put('ct:' + tok, email);
     await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, created: new Date().toISOString() }));
+    const pp0 = await cadEnsureAdminPerson(env, { e: email, n: nm, roles: ['dispatch', 'admin'] }, ag);
+    if (pp0) { rec.p = pp0.id; await cadPut(env, rec); }
     return cj({ ok: true, token: tok, name: nm, email: email, roles: rec.roles, agency: ag, agencyName: an });
   }
   if (path === '/api/cad/login') {
@@ -454,6 +472,7 @@ async function cadApi(request, env, url) {
     await cadPut(env, a);
     await env.ACCOUNTS.put('ct:' + tok, email);
     let agn = ''; try { const agRaw = await env.ACCOUNTS.get('cad:ag:' + cadAg(a)); if (agRaw) agn = JSON.parse(agRaw).name || ''; } catch (e) {}
+    if ((a.roles || []).indexOf('admin') >= 0) { const pp1 = await cadEnsureAdminPerson(env, a, cadAg(a)); if (pp1 && a.p !== pp1.id) { a.p = pp1.id; await cadPut(env, a); } }
     return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [], agency: cadAg(a), agencyName: agn || cadAg(a) });
   }
   if (path === '/api/cad/drvpos') {
