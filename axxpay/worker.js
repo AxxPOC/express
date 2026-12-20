@@ -1,4 +1,4 @@
-/* worker build marker: blips POST r4 server-side clear + cad state blips */
+/* worker build marker r5: admin person profile catch-up on state reads */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -496,6 +496,7 @@ async function cadApi(request, env, url) {
   const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
   const isAdminRole = (acct.roles || []).indexOf('admin') >= 0;
   const agency = cadAg(acct);
+  if ((acct.roles || []).indexOf('admin') >= 0 && !acct.p) { try { const pp2 = await cadEnsureAdminPerson(env, acct, agency); if (pp2) { acct.p = pp2.id; await cadPut(env, acct); } } catch (e2) {}
   if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
