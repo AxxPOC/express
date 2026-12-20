@@ -1,4 +1,4 @@
-/* worker build marker: blips POST r4 server-side clear + cad state blips */
+/* worker build marker r5: admin person profile catch-up on state reads */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -353,7 +353,114 @@ async function v4credits(env,s){
   }
   }
 let CTX=null;
+/* ===== CDOT/511 feed import: auto-blips + road-conditions overlay (r6) ===== */
+var CDOT_API = 'https://api-511x-co.carsprogram.org/events';
+var CDOT_CLASSES = ['roadReports', 'wazeReports', 'roadClosures', 'roadWork', 'winterDriving'];
+var CDOT_BOX = { latMin: 38.35, latMax: 39.35, lngMin: -105.35, lngMax: -104.25 };
+function cdotPts(g) {
+  try {
+    var t = g.type, c = g.coordinates || [];
+    if (t === 'Point') return [c];
+    if (t === 'MultiPoint') return c.slice();
+    if (t === 'MultiLineString') { var a = []; for (var i = 0; i < c.length; i++) a = a.concat(c[i]); return a; }
+    if (t === 'LineString') return c.slice();
+  } catch (e) {}
+  return [];
+}
+function cdotInBox(pts) {
+  for (var i = 0; i < pts.length; i++) { var p = pts[i]; if (p && p.length >= 2 && p[1] >= CDOT_BOX.latMin && p[1] <= CDOT_BOX.latMax && p[0] >= CDOT_BOX.lngMin && p[0] <= CDOT_BOX.lngMax) return true; }
+  return false;
+}
+function cdotStrip(s) { try { return String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } }
+function cdotType(p) {
+  var s = ((p.title || '') + ' ' + (p.tooltip || '') + ' ' + (p.icon || '')).toLowerCase();
+  if (/crash|accident/.test(s)) return 'accident';
+  if (/police|law enforcement/.test(s)) return 'police';
+  if (/disable|strand|stall|breakdown|flat tire/.test(s)) return 'disabled_vehicle';
+  if (/object|debris|animal/.test(s)) return 'road_object';
+  if (/closed|closure/.test(s)) return 'lane_closure';
+  if (/construction|roadwork|maintenance|lane closed|shoulder closed|bridge/.test(s)) return 'construction';
+  return 'hazard';
+}
+function cdotStatus(p) { try { var s = JSON.stringify(p).toLowerCase(); return /clos|shut|block/.test(s) ? 'closed' : 'impacted'; } catch (e) { return 'impacted'; } }
+function cdotBuild(cls, j) {
+  var out = { blips: [], lines: [] };
+  if (!j || !Array.isArray(j.features)) return out;
+  for (var i = 0; i < j.features.length; i++) {
+    var f = j.features[i], p = f.properties || {}, g = f.geometry || {};
+    var pts = cdotPts(g);
+    if (!pts.length) continue;
+    if (cls === 'winterDriving' || /LineString$/.test(g.type || '')) {
+      if (cdotInBox(pts) && out.lines.length < 80) {
+        var np = Object.assign({}, p); np.status = cdotStatus(p);
+        out.lines.push({ type: 'Feature', geometry: g, properties: np });
+      }
+      continue;
+    }
+    if (!cdotInBox(pts) || out.blips.length >= 60) continue;
+    var st = (p.startTime && p.startTime.time) ? Number(p.startTime.time) : 0;
+    var title = cdotStrip(p.title);
+    var note = ((title ? title + '. ' : '') + cdotStrip(p.description)).slice(0, 160);
+    out.blips.push({ id: ('cdot:' + String(p.id || '')).slice(0, 40), type: cdotType(p), lat: Math.round(pts[0][1] * 1e5) / 1e5, lng: Math.round(pts[0][0] * 1e5) / 1e5, note: note, ts: st, by: String(p.id || '').indexOf('WazeAlerts') === 0 ? 'CDOT (Waze)' : 'CDOT' });
+  }
+  return out;
+}
+async function cdotRefresh(env) {
+  if (!env || !env.ACCOUNTS) return;
+  var meta = null;
+  try { meta = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { meta = null; }
+  if (!meta || typeof meta !== 'object') meta = { h: {}, ts: 0, blips: [], lines: [], per: {} };
+  if (!meta.h) meta.h = {};
+  if (!meta.per) meta.per = {};
+  var hashes = {};
+  for (var i = 0; i < CDOT_CLASSES.length; i++) {
+    var cls = CDOT_CLASSES[i];
+    try {
+      var hr = await fetch(CDOT_API + '/hash?eventClassifications=' + cls);
+      if (hr.ok) { var hj = null; try { hj = await hr.json(); } catch (e2) {} if (hj && hj.hash) hashes[cls] = String(hj.hash).slice(0, 80); }
+    } catch (e3) {}
+  }
+  var stale = Date.now() - (meta.ts || 0) > 600000;
+  var dirty = false;
+  for (var k = 0; k < CDOT_CLASSES.length; k++) {
+    var cls2 = CDOT_CLASSES[k];
+    if (hashes[cls2] && hashes[cls2] !== meta.h[cls2]) {
+      try {
+        var fr = await fetch(CDOT_API + '/map-features?eventClassifications=' + cls2);
+        if (fr.ok) {
+          var fj = null; try { fj = await fr.json(); } catch (e4) {}
+          if (fj) { meta.per[cls2] = cdotBuild(cls2, fj); meta.h[cls2] = hashes[cls2]; dirty = true; }
+        }
+      } catch (e5) {}
+    }
+  }
+  if (dirty || stale || !meta.blips) {
+    var bl = [], ln = [];
+    for (var m = 0; m < CDOT_CLASSES.length; m++) {
+      var per = meta.per[CDOT_CLASSES[m]];
+      if (!per) continue;
+      bl = bl.concat(per.blips || []); ln = ln.concat(per.lines || []);
+    }
+    meta.blips = bl; meta.lines = ln;
+    meta.ts = Date.now();
+    try { await env.ACCOUNTS.put('map:cdot', JSON.stringify(meta)); } catch (e6) {}
+  }
+}
+async function cdotBlips(env, ctx) {
+  try {
+    var cm = null;
+    try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
+    if (cm && Array.isArray(cm.blips)) {
+      if (!cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+      return cm.blips;
+    }
+  } catch (e3) {}
+  try { ctx.waitUntil(cdotRefresh(env)); } catch (e4) {}
+  return [];
+}
+
 export default {
+  async scheduled(event, env, ctx) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e) {} },
   async fetch(request, env, ctx) {
     CTX=ctx||null;
     const url = new URL(request.url);
@@ -410,6 +517,22 @@ async function cadState(env, ag) {
   return st;
 }
 async function cadSave(env, st, ag) { st.ts = Date.now(); try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
+
+async function cadEnsureAdminPerson(env, acct, ag) {
+  if (!acct || (acct.roles || []).indexOf('admin') < 0) return null;
+  try {
+    const st = await cadState(env, ag);
+    st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+    let p = st.personnel.filter(function (x) { return x.e === acct.e; })[0];
+    if (!p) {
+      st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
+      p = { id: 'P' + st.seq.p, n: acct.n || 'Admin', ph: '', e: acct.e, roles: (acct.roles || []).slice(0), lu: 1, created: Date.now() };
+      st.personnel.push(p);
+      await cadSave(env, st, ag);
+    }
+    return p;
+  } catch (e) { return null; }
+}
 const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
 const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'roadside', 'towing', 'security', 'pi', 'service', 'other'];
 function cadPrio(v) { const s = String(v == null ? '' : v); if (['1', '2', '3', '4'].indexOf(s) >= 0) return s; if (s === 'high') return '2'; if (s === 'low') return '4'; return '3'; }
@@ -422,6 +545,12 @@ async function cadApi(request, env, url) {
   const cj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, ch) }); };
   const path = url.pathname;
   if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+  if (path === '/api/roadconditions' && request.method === 'GET') {
+    let cm = null;
+    try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
+    if (!cm || !cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+    return cj({ ok: true, type: 'FeatureCollection', features: (cm && cm.lines) || [], ts: (cm && cm.ts) || 0 });
+  }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
@@ -441,6 +570,8 @@ async function cadApi(request, env, url) {
     await cadPut(env, rec);
     await env.ACCOUNTS.put('ct:' + tok, email);
     await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, created: new Date().toISOString() }));
+    const pp0 = await cadEnsureAdminPerson(env, { e: email, n: nm, roles: ['dispatch', 'admin'] }, ag);
+    if (pp0) { rec.p = pp0.id; await cadPut(env, rec); }
     return cj({ ok: true, token: tok, name: nm, email: email, roles: rec.roles, agency: ag, agencyName: an });
   }
   if (path === '/api/cad/login') {
@@ -454,6 +585,7 @@ async function cadApi(request, env, url) {
     await cadPut(env, a);
     await env.ACCOUNTS.put('ct:' + tok, email);
     let agn = ''; try { const agRaw = await env.ACCOUNTS.get('cad:ag:' + cadAg(a)); if (agRaw) agn = JSON.parse(agRaw).name || ''; } catch (e) {}
+    if ((a.roles || []).indexOf('admin') >= 0) { const pp1 = await cadEnsureAdminPerson(env, a, cadAg(a)); if (pp1 && a.p !== pp1.id) { a.p = pp1.id; await cadPut(env, a); } }
     return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [], agency: cadAg(a), agencyName: agn || cadAg(a) });
   }
   if (path === '/api/cad/drvpos') {
@@ -477,12 +609,13 @@ async function cadApi(request, env, url) {
   const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
   const isAdminRole = (acct.roles || []).indexOf('admin') >= 0;
   const agency = cadAg(acct);
+  if ((acct.roles || []).indexOf('admin') >= 0 && !acct.p) { try { const pp2 = await cadEnsureAdminPerson(env, acct, agency); if (pp2) { acct.p = pp2.id; await cadPut(env, acct); } } catch (e2) {} }
   if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
     let pblob = { blips: [] };
     try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
+    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, ctx)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/pos') {
@@ -541,6 +674,63 @@ async function cadApi(request, env, url) {
       await env.ACCOUNTS.delete('cad:' + em);
       return cj({ ok: true, state: st });
     }
+    if (kind === 'pnew') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const nm = String(b.name || '').trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'Name is required' }, 400);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      if (st.personnel.length >= 200) return cj({ error: 'Personnel list is full' }, 400);
+      const roles = (Array.isArray(b.roles) ? b.roles : []).filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; });
+      st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
+      const p = { id: 'P' + st.seq.p, n: nm, cs: String(b.cs || '').trim().slice(0, 24), ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
+      st.personnel.push(p);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'pupd') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      const nm = String(b.name == null ? p.n : b.name).trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'Name is required' }, 400);
+      const em = String(b.e == null ? p.e : b.e).trim().toLowerCase().slice(0, 80);
+      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return cj({ error: 'Enter a valid email' }, 400);
+      if (p.lu && em !== p.e) return cj({ error: 'This person already signs in with ' + p.e + '; delete the login before changing the email' }, 400);
+      const roles = Array.isArray(b.roles) ? b.roles.filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; }) : (p.roles || []);
+      p.n = nm; p.cs = String(b.cs == null ? p.cs : b.cs).trim().slice(0, 24); p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles;
+      if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) { a2.n = nm; if (roles.length) a2.roles = roles; await cadPut(env, a2); } } catch (e2) {} }
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'pdel') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) await env.ACCOUNTS.delete('cad:' + p.e); } catch (e2) {} }
+      (st.units || []).forEach(function (u2) { if (u2.p) u2.p = u2.p.filter(function (y) { return y !== p.id; }); });
+      st.personnel = st.personnel.filter(function (x) { return x.id !== p.id; });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'plogin') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      if (p.lu) return cj({ error: 'This person already has a login' }, 409);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.e || '')) return cj({ error: 'Add an email to this person first' }, 400);
+      const pw = String(b.pw || '');
+      if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+      if (await cadAcct(env, p.e)) return cj({ error: 'That email already has a CAD account' }, 409);
+      const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+      const rec = { e: p.e, n: p.n, hash: await hashPassword(pw, salt), salt: salt, roles: (p.roles && p.roles.length) ? p.roles : ['responder'], agency: agency, created: new Date().toISOString(), tokens: {}, p: p.id };
+      await cadPut(env, rec);
+      p.lu = 1;
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
     if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'newcall') {
       let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
@@ -548,6 +738,7 @@ async function cadApi(request, env, url) {
       if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
       st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
       const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(b.prio), addr: String(b.addr || '').slice(0, 200), notes: String(b.notes || '').slice(0, 600), cf: String(b.cf || '').trim().slice(0, 40), cl: String(b.cl || '').trim().slice(0, 40), cp: String(b.cp || '').trim().slice(0, 30), ce: String(b.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      if (isFinite(parseFloat(b.lat)) && isFinite(parseFloat(b.lng))) { c.lat = Math.round(parseFloat(b.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(b.lng) * 1e5) / 1e5; }
       st.calls.push(c);
       await cadSave(env, st, agency);
       return cj({ ok: true, call: c, state: st });
@@ -596,13 +787,32 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'delunit') {
-      st.units = st.units.filter(function(x) { return x.id !== String(b.unitId || ''); });
+      const did = String(b.unitId || '');
+      (st.personnel || []).forEach(function (x) { if (x.u === did) delete x.u; });
+      st.units = st.units.filter(function(x) { return x.id !== did; });
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'linkunit') {
       const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'punit') {
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!u2) return cj({ error: 'unit not found' }, 404);
+      const p = st.personnel.filter(function (x) { return x.id === String(b.personId || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      (st.units || []).forEach(function (u3) { if (u3.p) u3.p = u3.p.filter(function (y) { return y !== p.id; }); });
+      if (b.remove) { delete p.u; }
+      else {
+        u2.p = (u2.p || []).filter(function (y) { return y !== p.id; });
+        if (u2.p.length >= 2) return cj({ error: 'A unit holds up to 2 personnel' }, 400);
+        u2.p.push(p.id); p.u = u2.id;
+      }
+      u2.seen = Date.now();
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'dispatch') {
@@ -647,8 +857,9 @@ async function mapApi(request, env, url) {
     blob.blips = blob.blips || [];
     const clr = pb.clr ? { at: Date.now(), by: String(pb.by || 'public').slice(0, 24) } : null;
     const rec = { id: String(pb.id || 'p' + Date.now() + Math.floor(Math.random() * 999)).slice(0, 40), type: String(pb.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(pb.note || '').slice(0, 160), ts: Number(pb.ts) || Date.now(), by: String(pb.by || 'public').slice(0, 24) };
+    if (pb.call !== undefined) rec.call = String(pb.call).trim().slice(0, 24);
     const ex = blob.blips.filter(function (x) { return x.id === rec.id; })[0];
-    if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; } }
+    if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; if (rec.call !== undefined) ex.call = rec.call; } }
     else if (!clr) blob.blips.push(rec);
     blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
     blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
@@ -660,7 +871,8 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
     try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).slice(0, 150), ts: blob.ts || 0 });
+    const cbl = await cdotBlips(env, ctx);
+    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).concat(cbl).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 150), ts: blob.ts || 0 });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   const a = await authUser(env, request, b);

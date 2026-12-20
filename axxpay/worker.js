@@ -353,7 +353,114 @@ async function v4credits(env,s){
   }
   }
 let CTX=null;
+/* ===== CDOT/511 feed import: auto-blips + road-conditions overlay (r6) ===== */
+var CDOT_API = 'https://api-511x-co.carsprogram.org/events';
+var CDOT_CLASSES = ['roadReports', 'wazeReports', 'roadClosures', 'roadWork', 'winterDriving'];
+var CDOT_BOX = { latMin: 38.35, latMax: 39.35, lngMin: -105.35, lngMax: -104.25 };
+function cdotPts(g) {
+  try {
+    var t = g.type, c = g.coordinates || [];
+    if (t === 'Point') return [c];
+    if (t === 'MultiPoint') return c.slice();
+    if (t === 'MultiLineString') { var a = []; for (var i = 0; i < c.length; i++) a = a.concat(c[i]); return a; }
+    if (t === 'LineString') return c.slice();
+  } catch (e) {}
+  return [];
+}
+function cdotInBox(pts) {
+  for (var i = 0; i < pts.length; i++) { var p = pts[i]; if (p && p.length >= 2 && p[1] >= CDOT_BOX.latMin && p[1] <= CDOT_BOX.latMax && p[0] >= CDOT_BOX.lngMin && p[0] <= CDOT_BOX.lngMax) return true; }
+  return false;
+}
+function cdotStrip(s) { try { return String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } }
+function cdotType(p) {
+  var s = ((p.title || '') + ' ' + (p.tooltip || '') + ' ' + (p.icon || '')).toLowerCase();
+  if (/crash|accident/.test(s)) return 'accident';
+  if (/police|law enforcement/.test(s)) return 'police';
+  if (/disable|strand|stall|breakdown|flat tire/.test(s)) return 'disabled_vehicle';
+  if (/object|debris|animal/.test(s)) return 'road_object';
+  if (/closed|closure/.test(s)) return 'lane_closure';
+  if (/construction|roadwork|maintenance|lane closed|shoulder closed|bridge/.test(s)) return 'construction';
+  return 'hazard';
+}
+function cdotStatus(p) { try { var s = JSON.stringify(p).toLowerCase(); return /clos|shut|block/.test(s) ? 'closed' : 'impacted'; } catch (e) { return 'impacted'; } }
+function cdotBuild(cls, j) {
+  var out = { blips: [], lines: [] };
+  if (!j || !Array.isArray(j.features)) return out;
+  for (var i = 0; i < j.features.length; i++) {
+    var f = j.features[i], p = f.properties || {}, g = f.geometry || {};
+    var pts = cdotPts(g);
+    if (!pts.length) continue;
+    if (cls === 'winterDriving' || /LineString$/.test(g.type || '')) {
+      if (cdotInBox(pts) && out.lines.length < 80) {
+        var np = Object.assign({}, p); np.status = cdotStatus(p);
+        out.lines.push({ type: 'Feature', geometry: g, properties: np });
+      }
+      continue;
+    }
+    if (!cdotInBox(pts) || out.blips.length >= 60) continue;
+    var st = (p.startTime && p.startTime.time) ? Number(p.startTime.time) : 0;
+    var title = cdotStrip(p.title);
+    var note = ((title ? title + '. ' : '') + cdotStrip(p.description)).slice(0, 160);
+    out.blips.push({ id: ('cdot:' + String(p.id || '')).slice(0, 40), type: cdotType(p), lat: Math.round(pts[0][1] * 1e5) / 1e5, lng: Math.round(pts[0][0] * 1e5) / 1e5, note: note, ts: st, by: String(p.id || '').indexOf('WazeAlerts') === 0 ? 'CDOT (Waze)' : 'CDOT' });
+  }
+  return out;
+}
+async function cdotRefresh(env) {
+  if (!env || !env.ACCOUNTS) return;
+  var meta = null;
+  try { meta = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { meta = null; }
+  if (!meta || typeof meta !== 'object') meta = { h: {}, ts: 0, blips: [], lines: [], per: {} };
+  if (!meta.h) meta.h = {};
+  if (!meta.per) meta.per = {};
+  var hashes = {};
+  for (var i = 0; i < CDOT_CLASSES.length; i++) {
+    var cls = CDOT_CLASSES[i];
+    try {
+      var hr = await fetch(CDOT_API + '/hash?eventClassifications=' + cls);
+      if (hr.ok) { var hj = null; try { hj = await hr.json(); } catch (e2) {} if (hj && hj.hash) hashes[cls] = String(hj.hash).slice(0, 80); }
+    } catch (e3) {}
+  }
+  var stale = Date.now() - (meta.ts || 0) > 600000;
+  var dirty = false;
+  for (var k = 0; k < CDOT_CLASSES.length; k++) {
+    var cls2 = CDOT_CLASSES[k];
+    if (hashes[cls2] && hashes[cls2] !== meta.h[cls2]) {
+      try {
+        var fr = await fetch(CDOT_API + '/map-features?eventClassifications=' + cls2);
+        if (fr.ok) {
+          var fj = null; try { fj = await fr.json(); } catch (e4) {}
+          if (fj) { meta.per[cls2] = cdotBuild(cls2, fj); meta.h[cls2] = hashes[cls2]; dirty = true; }
+        }
+      } catch (e5) {}
+    }
+  }
+  if (dirty || stale || !meta.blips) {
+    var bl = [], ln = [];
+    for (var m = 0; m < CDOT_CLASSES.length; m++) {
+      var per = meta.per[CDOT_CLASSES[m]];
+      if (!per) continue;
+      bl = bl.concat(per.blips || []); ln = ln.concat(per.lines || []);
+    }
+    meta.blips = bl; meta.lines = ln;
+    meta.ts = Date.now();
+    try { await env.ACCOUNTS.put('map:cdot', JSON.stringify(meta)); } catch (e6) {}
+  }
+}
+async function cdotBlips(env, ctx) {
+  try {
+    var cm = null;
+    try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
+    if (cm && Array.isArray(cm.blips)) {
+      if (!cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+      return cm.blips;
+    }
+  } catch (e3) {}
+  try { ctx.waitUntil(cdotRefresh(env)); } catch (e4) {}
+  return [];
+}
+
 export default {
+  async scheduled(event, env, ctx) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e) {} },
   async fetch(request, env, ctx) {
     CTX=ctx||null;
     const url = new URL(request.url);
@@ -438,6 +545,12 @@ async function cadApi(request, env, url) {
   const cj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, ch) }); };
   const path = url.pathname;
   if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+  if (path === '/api/roadconditions' && request.method === 'GET') {
+    let cm = null;
+    try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
+    if (!cm || !cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+    return cj({ ok: true, type: 'FeatureCollection', features: (cm && cm.lines) || [], ts: (cm && cm.ts) || 0 });
+  }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
@@ -502,7 +615,7 @@ async function cadApi(request, env, url) {
     const st = await cadState(env, agency);
     let pblob = { blips: [] };
     try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
+    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, ctx)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/pos') {
@@ -758,7 +871,8 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
     try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).slice(0, 150), ts: blob.ts || 0 });
+    const cbl = await cdotBlips(env, ctx);
+    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).concat(cbl).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 150), ts: blob.ts || 0 });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   const a = await authUser(env, request, b);
