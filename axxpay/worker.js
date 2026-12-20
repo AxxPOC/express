@@ -868,6 +868,13 @@ async function cadApi(request, env, url) {
       await cadSave(env, st, agency);
       return cj({ ok: true, call: c, state: st });
     }
+    if (kind === 'reopen') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      c.status = 'open'; delete c.closedAt; delete c.closedBy;
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
     if (kind === 'closecall') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
