@@ -389,6 +389,7 @@ export default {
 };
 
 /* ===== AxxPOC CAD API (cad.axxpoc.com / mdt.axxpoc.com) ===== */
+const CAD_LEGACY_AG = 'axx';
 async function cadAcct(env, email) { const raw = await env.ACCOUNTS.get('cad:' + email); return raw ? JSON.parse(raw) : null; }
 async function cadPut(env, a) { await env.ACCOUNTS.put('cad:' + a.e, JSON.stringify(a)); }
 async function cadAuth(env, tok) {
@@ -397,17 +398,23 @@ async function cadAuth(env, tok) {
   if (!email) return null;
   return await cadAcct(env, email);
 }
-async function cadState(env) {
+function cadAg(a) { return (a && a.agency) ? String(a.agency) : CAD_LEGACY_AG; }
+function cadStKey(ag) { return ag === CAD_LEGACY_AG ? 'cad:state' : 'cad:state:' + ag; }
+async function cadState(env, ag) {
   let st = null;
-  try { st = JSON.parse(await env.ACCOUNTS.get('cad:state') || 'null'); } catch (e) {}
+  try { st = JSON.parse(await env.ACCOUNTS.get(cadStKey(ag)) || 'null'); } catch (e) {}
   if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
-  st.units = Array.isArray(st.units) ? st.units.slice(0, 80) : [];
-  st.calls = Array.isArray(st.calls) ? st.calls.slice(-120) : [];
+  st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
+  st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
   return st;
 }
-async function cadSave(env, st) { st.ts = Date.now(); try { await env.ACCOUNTS.put('cad:state', JSON.stringify(st)); } catch (e) {} }
+async function cadSave(env, st, ag) { st.ts = Date.now(); try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
 const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
-const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'service', 'other'];
+const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'roadside', 'towing', 'security', 'pi', 'service', 'other'];
+function cadPrio(v) { const s = String(v == null ? '' : v); if (['1', '2', '3', '4'].indexOf(s) >= 0) return s; if (s === 'high') return '2'; if (s === 'low') return '4'; return '3'; }
+async function cadUnitRef(env, email) { try { const raw = await env.ACCOUNTS.get('cad:um:' + email); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function cadSetUnitRef(env, email, ag, id) { try { await env.ACCOUNTS.put('cad:um:' + email, JSON.stringify({ ag: ag, id: id })); } catch (e) {} }
+
 async function cadApi(request, env, url) {
   const mo = request.headers.get('origin') || '';
   const ch = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://cad.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
@@ -415,6 +422,26 @@ async function cadApi(request, env, url) {
   const path = url.pathname;
   if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
   let b; try { b = await request.json(); } catch (e) { b = {}; }
+  if (path === '/api/cad/signup') {
+    const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+    const an = String(b.agencyName || '').trim().slice(0, 60) || ag;
+    const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || ''), nm = String(b.name || '').trim().slice(0, 40);
+    if (!ag || ag.length < 2) return cj({ error: 'Agency name is required' }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return cj({ error: 'Enter a valid email' }, 400);
+    if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+    if (!nm) return cj({ error: 'Your name is required' }, 400);
+    if (await env.ACCOUNTS.get('cad:ag:' + ag)) return cj({ error: 'That agency is already registered' }, 409);
+    if (await cadAcct(env, email)) return cj({ error: 'That email already has a CAD account' }, 409);
+    const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await hashPassword(pw, salt);
+    const tok = newToken();
+    const rec = { e: email, n: nm, hash: hash, salt: salt, roles: ['dispatch', 'admin'], agency: ag, created: new Date().toISOString(), tokens: {} };
+    rec.tokens[tok] = new Date().toISOString();
+    await cadPut(env, rec);
+    await env.ACCOUNTS.put('ct:' + tok, email);
+    await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, created: new Date().toISOString() }));
+    return cj({ ok: true, token: tok, name: nm, email: email, roles: rec.roles, agency: ag, agencyName: an });
+  }
   if (path === '/api/cad/login') {
     const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
     const a = await cadAcct(env, email);
@@ -425,41 +452,46 @@ async function cadApi(request, env, url) {
     a.tokens = a.tokens || {}; a.tokens[tok] = new Date().toISOString();
     await cadPut(env, a);
     await env.ACCOUNTS.put('ct:' + tok, email);
-    return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [] });
+    let agn = ''; try { const agRaw = await env.ACCOUNTS.get('cad:ag:' + cadAg(a)); if (agRaw) agn = JSON.parse(agRaw).name || ''; } catch (e) {}
+    return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [], agency: cadAg(a), agencyName: agn || cadAg(a) });
   }
   if (path === '/api/cad/drvpos') {
     const au = await authUser(env, request, b);
     if (au.err) return cj({ error: au.err }, 401);
     const dem = au.u.e;
-    const st0 = await cadState(env);
-    const du = st0.units.filter(function(x) { return x.email === dem; })[0];
+    const ref = await cadUnitRef(env, dem);
+    let st0 = null, du = null, rag = CAD_LEGACY_AG;
+    if (ref && ref.ag && ref.id) { st0 = await cadState(env, ref.ag); du = st0.units.filter(function(x) { return x.id === ref.id; })[0]; if (du) rag = ref.ag; }
+    if (!du) { st0 = await cadState(env, CAD_LEGACY_AG); du = st0.units.filter(function(x) { return x.email === dem; })[0]; }
     if (!du) return cj({ error: 'no unit linked to this account' }, 404);
     const dlat = Number(b.lat), dlng = Number(b.lng);
     if (isFinite(dlat) && isFinite(dlng)) { du.lat = Math.round(dlat * 1e5) / 1e5; du.lng = Math.round(dlng * 1e5) / 1e5; du.seen = Date.now(); }
     const dstn = String(b.st || '');
     if (dstn && UNIT_STATUSES.indexOf(dstn) >= 0) du.st = dstn;
-    await cadSave(env, st0);
+    await cadSave(env, st0, rag);
     return cj({ ok: true });
   }
   const acct = await cadAuth(env, String(b.token || ''));
   if (!acct) return cj({ error: 'not signed in' }, 401);
   const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
-  if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [] });
+  const isAdminRole = (acct.roles || []).indexOf('admin') >= 0;
+  const agency = cadAg(acct);
+  if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
-    const st = await cadState(env);
-    return cj({ ok: true, state: st, me: { name: acct.n, roles: acct.roles } });
+    const st = await cadState(env, agency);
+    return cj({ ok: true, state: st, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/pos') {
-    const st = await cadState(env);
+    const st = await cadState(env, agency);
     const unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
     if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
     const lat = Number(b.lat), lng = Number(b.lng);
-    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st); }
+    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency); }
     return cj({ ok: true });
   }
   if (path === '/api/cad/action') {
     const kind = String(b.kind || '');
-    const st = await cadState(env);
+    const st = await cadState(env, agency);
     if (kind === 'unitstatus') {
       const unit = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (!unit) return cj({ error: 'unit not found' }, 404);
@@ -474,7 +506,35 @@ async function cadApi(request, env, url) {
         });
         unit.calls = [];
       }
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'newuser') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || ''), nm = String(b.name || '').trim().slice(0, 40);
+      const role = String(b.role || 'dispatch');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return cj({ error: 'Enter a valid email' }, 400);
+      if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+      if (!nm) return cj({ error: 'Name is required' }, 400);
+      if (['dispatch', 'responder'].indexOf(role) < 0) return cj({ error: 'bad role' }, 400);
+      if (await cadAcct(env, email)) return cj({ error: 'That email already has a CAD account' }, 409);
+      const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+      const rec = { e: email, n: nm, hash: await hashPassword(pw, salt), salt: salt, roles: role === 'responder' ? ['responder'] : ['dispatch'], agency: agency, created: new Date().toISOString(), tokens: {} };
+      await cadPut(env, rec);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'listusers') {
+      const out = [];
+      try { const l = await env.ACCOUNTS.list({ prefix: 'cad:' }); for (const k of l.keys) { if (k.name.indexOf('@') >= 0) { try { const d = JSON.parse(await env.ACCOUNTS.get(k.name) || '{}'); if (cadAg(d) === agency) out.push({ email: d.e, name: d.n || '', roles: d.roles || [] }); } catch (e) {} } } } catch (e) {}
+      return cj({ ok: true, users: out });
+    }
+    if (kind === 'deluser') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const em = String(b.email || '').trim().toLowerCase();
+      const a2 = await cadAcct(env, em);
+      if (!a2 || cadAg(a2) !== agency) return cj({ error: 'not found' }, 404);
+      if ((a2.roles || []).indexOf('admin') >= 0) return cj({ error: 'cannot remove an admin' }, 400);
+      await env.ACCOUNTS.delete('cad:' + em);
       return cj({ ok: true, state: st });
     }
     if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
@@ -482,9 +542,9 @@ async function cadApi(request, env, url) {
       const type = String(b.type || 'other');
       if (CALL_TYPES.indexOf(type) < 0) return cj({ error: 'bad type' }, 400);
       st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
-      const c = { id: 'C-' + st.seq.call, type: type, addr: String(b.addr || '').slice(0, 160), notes: String(b.notes || '').slice(0, 400), prio: ['low', 'med', 'high'].indexOf(b.prio) >= 0 ? b.prio : 'med', status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(b.prio), addr: String(b.addr || '').slice(0, 200), notes: String(b.notes || '').slice(0, 600), cf: String(b.cf || '').trim().slice(0, 40), cl: String(b.cl || '').trim().slice(0, 40), cp: String(b.cp || '').trim().slice(0, 30), ce: String(b.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
       st.calls.push(c);
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
       return cj({ ok: true, call: c, state: st });
     }
     if (kind === 'closecall') {
@@ -495,7 +555,7 @@ async function cadApi(request, env, url) {
         const u2 = st.units.filter(function(x) { return x.id === uid; })[0];
         if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && u2.st === 'onscene') u2.st = 'available'; }
       });
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'assign') {
@@ -509,7 +569,7 @@ async function cadApi(request, env, url) {
       if (u2.calls.indexOf(c.id) < 0) u2.calls.push(c.id);
       if (u2.st === 'available' || u2.st === 'offduty') u2.st = 'enroute';
       u2.seen = Date.now();
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'unassign') {
@@ -518,7 +578,7 @@ async function cadApi(request, env, url) {
       if (c && u2) {
         c.assigned = (c.assigned || []).filter(function(y) { return y !== u2.id; });
         u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; });
-        await cadSave(env, st);
+        await cadSave(env, st, agency);
       }
       return cj({ ok: true, state: st });
     }
@@ -527,22 +587,22 @@ async function cadApi(request, env, url) {
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
       const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
       st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'delunit') {
       st.units = st.units.filter(function(x) { return x.id !== String(b.unitId || ''); });
-      await cadSave(env, st);
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'linkunit') {
       const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
-      if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); await cadSave(env, st); }
+      if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
       return cj({ ok: true, state: st });
     }
     if (kind === 'note') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
-      if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st); return cj({ ok: true, state: st }); }
+      if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
       return cj({ error: 'call not found' }, 404);
     }
     return cj({ error: 'unknown action' }, 400);
