@@ -1,4 +1,30 @@
 /* Axx Express driver service worker: instant new-order push */
+/* network-first fetch handler: home-screen app always gets the latest page + scripts */
+self.addEventListener('fetch',function(ev){
+ var req=ev.request;
+ try{
+  if(req.method!=='GET')return;
+  var url=new URL(req.url);
+  if(url.origin!==location.origin)return;
+  ev.respondWith(
+   fetch(req).then(function(res){
+    try{
+     if(res&&res.ok&&req.mode==='navigate'){
+      var cl=res.clone();
+      caches.open('axx-pages-v2').then(function(c){c.put(req,cl);});
+     }
+    }catch(e){}
+    return res;
+   }).catch(function(){
+    if(req.mode==='navigate'){
+     return caches.match(req).then(function(hit){return hit||caches.match('/index.html');});
+    }
+    return caches.match(req).then(function(hit){return hit||Response.error();});
+   })
+  );
+ }catch(e){}
+});
+
 var API='https://axx-express-pay.jacobuslucasbrandt.workers.dev';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
