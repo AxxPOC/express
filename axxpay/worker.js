@@ -731,7 +731,7 @@ async function cadApi(request, env, url) {
   }
   if (path === '/api/cad/rev') {
     const st2 = await cadState(env, agency);
-    return cj({ ok: true, rev: parseInt(st2.rev || 0, 10) || 0, wv: 20 });
+    return cj({ ok: true, rev: parseInt(st2.rev || 0, 10) || 0, wv: 22 });
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
