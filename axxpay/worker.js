@@ -538,9 +538,10 @@ export class CadDO {
   constructor(state, env) { this.state = state; this.env = env; this.mem = new Map(); }
   async fetch(req) {
     let b = {}; try { b = await req.json(); } catch (e) { return new Response(JSON.stringify({ error: 'bad request' }), { status: 400 }); }
+    const isSave = b.op === 'save' || (new URL(req.url).pathname === '/save');
     const k = String(b.k || '');
     if (!k) return new Response(JSON.stringify({ error: 'no key' }), { status: 400 });
-    if (b.op === 'save') {
+    if (isSave) {
       this.mem.set(k, b.v);
       if (b.rk) this.mem.set(b.rk, String(b.v && b.v.rev || 0));
       try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {}
@@ -621,7 +622,7 @@ async function cadState(env, ag) {
 async function cadSave(env, st, ag, keep) {
   st.ts = Date.now(); if (!keep) { st.rev = (st.rev || 0) + 1; }
   try {
-    await cadStub(env, ag).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ k: cadStKey(ag), v: st, rk: keep ? '' : ('cad:rev:' + ag) }) });
+    await cadStub(env, ag).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: cadStKey(ag), v: st, rk: keep ? '' : ('cad:rev:' + ag) }) });
   } catch (e) {
     try { if (!keep) await env.ACCOUNTS.put('cad:rev:' + ag, String(st.rev)); } catch (e2) {}
     try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e2) {}
