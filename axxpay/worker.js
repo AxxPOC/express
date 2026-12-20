@@ -1145,7 +1145,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(!isAdminRole)return cj({error:'admin role required'},403);
     const rk=String(b.rkind||''),eid=String(b.eid||''),rk2=String(b.rkey||'');
     if(['subject','vehicle','address'].indexOf(rk)<0||!eid||!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2))return cj({error:'bad request'},400);
-    const rec=await recGet(env,rk2);if(!rec)return cj({error:'record not found'},404);
+    const rec=await recGet(rk2);if(!rec)return cj({error:'record not found'},404);
     const ent=rec.entries.filter(function(x){return x.id===eid;})[0];
     if(!ent)return cj({error:'entry not found'},404);
     if(ent.ag!==agency)return cj({error:'another agency saved this entry'},403);
