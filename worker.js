@@ -1,0 +1,1909 @@
+/* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
+   POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
+   GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
+const SITE = 'https://express.axxpoc.com';
+const W3KEY = 'bc0a3f87-df25-4a97-9532-0fd807411ddf';
+const CC = 'jacobuslucasbrandt@fo.wajo.ai';
+const CORS = {
+  'Access-Control-Allow-Origin': SITE,
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Max-Age': '86400',
+};
+const cents = (n) => Math.round(Number(n) * 100);
+const money = (n) => '$' + (Math.round(Number(n) * 100) / 100).toFixed(2);
+const CORS_SITES = ['https://express.axxpoc.com', 'https://map.axxpoc.com', 'https://axxpoc.com', 'https://www.axxpoc.com'];
+let CORSO = SITE;
+const corsHeaders = () => { const h = Object.assign({}, CORS); h['Access-Control-Allow-Origin'] = CORSO; return h; };
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...corsHeaders() } });
+
+function stamp() {
+  try { return new Date().toLocaleString('en-US', { timeZone: 'America/Denver' }) + ' MT'; }
+  catch (e) { return new Date().toISOString() + ' UTC'; }
+}
+
+async function menuFor(brand, p) {
+  brand = String(brand || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  if (!brand) throw { code: 400, msg: 'missing brand' };
+  const r = await fetch(SITE + '/menu-' + brand + '.json?t=' + Date.now(), { cf: { cacheTtl: 60 } });
+  if (!r.ok) throw { code: 400, msg: 'menu not found for ' + brand };
+  const mj = await r.json();
+  const items = {}, opts = {};
+  for (const c of mj.cats || []) for (const it of c.items || []) {
+    if (!items[it.n]) items[it.n] = it;
+    for (const g of it.mods || []) for (const o of g.opts || []) {
+      const k = it.n + '|' + o.n;
+      if (opts[k] === undefined) opts[k] = o.p;
+    }
+  }
+  p.menu = items; p.opts = opts;
+}
+
+function priceItems(body, p) {
+  const lines = [];
+  let sub = 0;
+  const list = Array.isArray(body.items) ? body.items : [];
+  if (!list.length) throw { code: 400, msg: 'empty cart' };
+  for (const it of list) {
+    const qty = Math.floor(Number(it.qty));
+    if (!(qty >= 1 && qty <= 50)) throw { code: 400, msg: 'bad qty for ' + (it.n || 'item') };
+    const mi = p.menu[it.n];
+    if (!mi) throw { code: 400, msg: 'item not on menu: ' + it.n };
+    let unit = Number(mi.p) || 0;
+    const picked = [];
+    for (const g of it.mods || []) {
+      const sel = Array.isArray(g.opts) ? g.opts : (g.sel || []);
+      for (const o of sel) {
+        const on = (typeof o === 'string') ? o : o.n;
+        const op = p.opts[mi.n + '|' + on];
+        if (op === undefined) throw { code: 400, msg: 'modifier not on menu: ' + on };
+        if (op > 0) picked.push(on + ' +' + money(op)); else picked.push(on);
+        unit += Number(op) || 0;
+      }
+    }
+    unit = Math.round(unit * 100) / 100;
+    sub += unit * qty;
+    lines.push(qty + 'x ' + mi.n + (picked.length ? ' (' + picked.join(', ') + ')' : '') + ' — ' + money(unit * qty));
+  }
+  sub = Math.round(sub * 100) / 100;
+  return { sub, lines };
+}
+
+function orderTotals(body, p, member) {
+  const priced = priceItems(body, p);
+  const base = Math.min(Math.max(Number(body.base) || 3.99, 0), 60);
+  const leg1 = Math.min(Math.max(Number(body.leg1) || 0, 0), 30);
+  const miles = Math.min(Math.max(Number(body.miles) || 0, 0), 15);
+  const baseFee = member ? Math.floor(base * 50) / 100 : base;
+  const fee = Math.round((baseFee + 1.00 * miles) * 100) / 100;
+  const tax = priced.sub > 0 ? Math.round(priced.sub * 0.082 * 100) / 100 : 0;
+  const svc = priced.sub > 0 ? Math.round(priced.sub * (member ? 0.08 : 0.10) * 100) / 100 : 0;
+  const small = priced.sub > 0 && priced.sub < 15 ? 5.00 : 0;
+  const total = Math.round((priced.sub + tax + fee + svc + small) * 100);
+  return { priced, base, leg1, miles, fee, tax, svc, small, total, member: !!member };
+}
+
+async function createSession(request, env, url) {
+  const key = env.STRIPE_SECRET_KEY || '';
+  if (!key) return json({ error: 'Stripe key not set yet' }, 503);
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+  const p = {};
+  await menuFor(body.brand, p);
+  const cu = body.customer || {};
+  let acctEmail = null, acctUser = null;
+  if (body.acct && env.ACCOUNTS) {
+    const em = await env.ACCOUNTS.get('t:' + String(body.acct));
+    if (em) { acctEmail = em; acctUser = await getUser(env, em); }
+  }
+  const T = orderTotals(body, p, plusActive(acctUser));
+  const priced = T.priced, base = T.base, leg1 = T.leg1, miles = T.miles, fee = T.fee, tax = T.tax, svc = T.svc, small = T.small;
+  const total = T.total;
+  if (miles >= 15) return json({ error: 'outside the 15-mile zone' }, 400);
+  if (total < 100) return json({ error: 'order total too low' }, 400);
+  if (!cu.name || !cu.phone || !cu.address || !cu.city || !cu.zip)
+    return json({ error: 'missing customer details' }, 400);
+  let refdisc = 0;
+  let applied = 0;
+  if (acctUser && Number(body.useBal) > 0) {
+    applied = Math.min(Number(body.useBal) || 0, Number(acctUser.bal) || 0, (total - Math.round(refdisc * 100) - 50) / 100);
+    if (!(applied > 0)) applied = 0;
+    applied = Math.round(applied * 100) / 100;
+  }
+  const addr = cu.address + (cu.apt ? ', Apt ' + cu.apt : '') + ', ' + cu.city + ', CO ' + cu.zip;
+  const itemsTxt = priced.lines.join('; ');
+  const md = {
+    restaurant: String(body.restaurant || body.brand).slice(0, 100),
+    street: String(body.street || '').slice(0, 100),
+    city: String(body.city || '').slice(0, 60),
+    page: String(body.brand || '') + '/' + String(body.slug || ''),
+    customer: String(cu.name).slice(0, 100),
+    phone: String(cu.phone).slice(0, 30),
+    address: addr.slice(0, 400),
+    notes: String(cu.notes || '(none)').slice(0, 400),
+    items: itemsTxt.slice(0, 480),
+    items2: itemsTxt.slice(480, 980),
+    miles: miles.toFixed(1) + ' mi' + (Number(body.leg1) > 0 ? ' + ' + Number(body.leg1).toFixed(1) + ' mi to the restaurant' : ''),
+    total: money(total / 100),
+    placed_at: stamp(),
+  };
+  if (plusActive(acctUser)) md.plus = 'Express+ member: half-off delivery fee, 8% service fee';
+  let remC = Math.round((applied + refdisc) * 100);
+  const parts = [
+    { name: (md.restaurant + ' — food total').slice(0, 120), desc: priced.lines.join('; ').slice(0, 400), amt: cents(priced.sub) },
+    { name: 'Sales tax (est. 8.2%)', amt: cents(tax) },
+    { name: 'Delivery fee', amt: cents(fee) },
+    { name: 'Service fee (10%)', amt: cents(svc) },
+    { name: 'Small order fee', amt: cents(small) },
+  ];
+  for (let i = parts.length - 1; i >= 0 && remC > 0; i--) {
+    const cut = Math.min(remC, parts[i].amt);
+    parts[i].amt -= cut; remC -= cut;
+  }
+  const form = new URLSearchParams();
+  form.set('mode', 'payment');
+  form.set('success_url', SITE + '/order-paid.html?session_id={CHECKOUT_SESSION_ID}');
+  form.set('cancel_url', SITE + (body.cancel || ('/co/' + encodeURIComponent(body.city || '') + '/' + encodeURIComponent(body.brand || '') + '/' + encodeURIComponent(body.slug || ''))) + '?canceled=1');
+  let li = 0;
+  for (const part of parts) {
+    if (part.amt <= 0) continue;
+    form.set('line_items[' + li + '][quantity]', '1');
+    form.set('line_items[' + li + '][price_data][currency]', 'usd');
+    form.set('line_items[' + li + '][price_data][unit_amount]', String(part.amt));
+    form.set('line_items[' + li + '][price_data][product_data][name]', part.name);
+    if (part.desc) form.set('line_items[' + li + '][price_data][product_data][description]', part.desc);
+    li++;
+  }
+  if (applied > 0) md.applied = money(applied);
+  for (const k in md) form.set('metadata[' + k + ']', md[k]);
+  const sr = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form.toString(),
+  });
+  const sj = await sr.json();
+  if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
+  if (acctEmail) { try { await savePending(env, sj.id, body, acctEmail, total / 100, applied); } catch (e) {} }
+  return json({ id: sj.id, url: sj.url, total: (total - Math.round(applied * 100)) / 100 });
+}
+
+async function mailDispatch(env, fields) {
+  const subject = fields._subject || 'Axx Express';
+  let fk = '';
+  try { fk = String((await env.ACCOUNTS.get('cfg:mailkey')) || ''); } catch (e) {}
+  if (fk) {
+    try {
+      const parts = [];
+      for (const k in fields) { if (k.indexOf('_') !== 0 && fields[k]) parts.push(k + ': ' + String(fields[k])); }
+      const em = { from: 'Axx Express <onboarding@resend.dev>', to: [DISPATCH_INBOX], subject: subject, text: parts.join('\n') };
+      if (fields._reply_to) em.reply_to = fields._reply_to;
+      const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + fk }, body: JSON.stringify(em) });
+      if (rr.ok) return true;
+    } catch (e) {}
+  }
+  try {
+    const fs2 = Object.assign({}, fields);
+    delete fs2._subject;
+    fs2._subject = subject;
+    const wr = await fetch('https://formsubmit.co/ajax/' + DISPATCH_INBOX, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(fs2) });
+    const wj = await wr.json().catch(() => ({}));
+    return wr.ok && (wj.success === 'true' || wj.success === true);
+  } catch (e) { return false; }
+}
+async function sendOrder(env, s, payStatus) {
+  if (((s.metadata || {}).page || '').indexOf('__test') >= 0) return true;
+  const md = s.metadata || {};
+  const fields = {
+    'Payment status': (payStatus || 'PAID at checkout via Stripe — driver can be dispatched now') + ' (ref ' + s.id + ')',
+    'Restaurant': md.restaurant + (md.street ? ' — ' + md.street : '') + (md.city ? ', ' + md.city.replace(/-/g, ' ') + ', CO' : '') + (md.page ? ' (page: ' + md.page + ')' : ''),
+    'Customer name': md.customer || '(missing)',
+    'Customer phone': md.phone || '(missing)',
+    'Delivery address': md.address || '(missing)',
+    'Delivery notes': md.notes || '(none)',
+    'Delivery distance': md.miles || '(unknown)',
+    'Items': ((md.items || '') + (md.items2 || '')).replace(/; /g, '\n'),
+    'TOTAL': md.total || '',
+    'Membership': md.plus || '(none)',
+    'Placed at': md.placed_at || stamp(),
+  };
+  const fs = Object.assign({ '_subject': 'Axx Express order — ' + (md.restaurant || ''), '_template': 'table', '_captcha': 'false' }, fields);
+  return await mailDispatch(env, fs);
+}
+
+async function confirm(url, env) {
+  if (!env.STRIPE_SECRET_KEY) return json({ error: 'Stripe key not set yet' }, 503);
+  const sid = url.searchParams.get('session_id') || '';
+  if (!/^cs_(test|live)_/.test(sid)) return json({ error: 'bad session id' }, 400);
+  const s = await fetch('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sid), {
+    headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
+  }).then(r => r.json());
+  if (s.error) return json({ error: s.error.message }, 502);
+  const paid = s.payment_status === 'paid';
+  const md = s.metadata || {};
+  const out = { paid, id: s.id, kind: md.kind || 'order', total: s.amount_total / 100, restaurant: md.restaurant, customer: md.customer };
+  if (!paid) return json(out);
+  if (md.kind === 'topup') return await confirmTopup(env, s, out);
+  if (md.kind === 'giftcard') return await confirmGift(env, s, out);
+  if (md.kind === 'plus') return await confirmPlus(env, s, out);
+  return await confirmOrder(env, s, out);
+}
+
+async function confirmTopup(env, s, out) {
+  const md = s.metadata || {};
+  const amount = Number(md.amount) || 0;
+  if (!amount || !env.ACCOUNTS || !md.email) return json({ ...out, error: 'top-up record missing' }, 400);
+  const done = await env.ACCOUNTS.get('tu:' + s.id);
+  if (done) { const u = await getUser(env, md.email); return json({ ...out, credited: Number(done), bal: u ? (Number(u.bal) || 0) : 0, emailed: 'already' }); }
+  const credit = Math.round(amount * 1.05 * 100) / 100;
+  const u = await getUser(env, md.email);
+  if (!u) return json({ ...out, error: 'account not found' }, 400);
+  u.bal = Math.round(((Number(u.bal) || 0) + credit) * 100) / 100;
+  led(u, credit, 'Top-up ' + money(amount) + ' + 5% bonus');
+  await putUser(env, u);
+  await env.ACCOUNTS.put('tu:' + s.id, String(credit));
+  return json({ ...out, credited: credit, bal: u.bal });
+}
+
+async function confirmGift(env, s, out) {
+  const md = s.metadata || {};
+  const amount = Number(md.amount) || 0;
+  if (!amount || !env.ACCOUNTS || !md.code) return json({ ...out, error: 'gift card record missing' }, 400);
+  const existing = await env.ACCOUNTS.get('gc:' + md.code);
+  if (existing) return json({ ...out, code: md.code, emailed: 'already' });
+  const rec = { code: md.code, a: amount, to_email: md.to_email || '', to_name: md.to_name || '', from_name: md.from_name || '', from_email: md.from_email || '', message: md.message || '', paid_at: stamp(), redeemed: null };
+  await env.ACCOUNTS.put('gc:' + md.code, JSON.stringify(rec));
+  const fields = {
+    'Item': 'GIFT CARD PURCHASED — the gift email to the recipient still needs to go out',
+    'Gift code': md.code,
+    'Amount': money(amount),
+    'To': (md.to_name || '') + ' <' + (md.to_email || '') + '>',
+    'From': (md.from_name || '') + ' <' + (md.from_email || '') + '>',
+    'Message': md.message || '(none)',
+    'Paid at': rec.paid_at,
+    'Stripe session': s.id,
+  };
+  const fs = Object.assign({ '_subject': 'Axx Express gift card purchased — ' + money(amount) + ' for ' + (md.to_email || '?'), '_template': 'table', '_captcha': 'false' }, fields);
+  let emailed = false;
+  try { emailed = (await mailDispatch(env, fs)) ? true : false; } catch (e) {}
+  return json({ ...out, code: md.code, emailed: emailed ? 'yes' : 'pending' });
+}
+
+async function confirmPlus(env, s, out) {
+  if (!env.ACCOUNTS || !env.STRIPE_SECRET_KEY) return json({ ...out, error: 'storage not ready' }, 503);
+  const md = s.metadata || {};
+  if (!s.subscription) return json({ ...out, error: 'no subscription on session' }, 400);
+  const u = await getUser(env, md.email || '');
+  if (!u) return json({ ...out, error: 'account not found' }, 400);
+  if (!u.plusSince) u.plusSince = stamp();
+  u.plus = 1; u.plusSub = s.subscription; u.plusCancel = 0;
+  let until = '';
+  try {
+    const su = await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(s.subscription), { headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY } }).then(r => r.json());
+    if (su && su.current_period_end) { u.plusUntil = su.current_period_end; until = new Date(su.current_period_end * 1000).toISOString(); }
+  } catch (e) {}
+  await putUser(env, u);
+  return json({ ...out, plus: 1, since: u.plusSince, until: until });
+}
+async function confirmOrder(env, s, out) {
+  const pi = s.payment_intent;
+  if (pi) {
+    const pj = await fetch('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(pi), {
+      headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
+    }).then(r => r.json());
+    if (pj.metadata && pj.metadata.order_emailed === '1') return json({ ...out, emailed: 'already' });
+  }
+  const ok = await sendOrder(env, s);
+  try { await v4credits(env, s); } catch (e) {}
+  try { await fileOrder(env, s.id); } catch (e) {}
+  if (ok && pi) await fetch('https://api.stripe.com/v1/payment_intents/' + encodeURIComponent(pi), {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'metadata[order_emailed]=1',
+  });
+  return json({ ...out, emailed: ok ? 'yes' : 'failed' });
+}
+/* ===== Accounts v4: account numbers, cash back, referrals, friends, sends, split ===== */
+function isPremium(brand,rest){const l=(String(brand||'')+' '+String(rest||'')).toLowerCase();return l.indexOf('texas roadhouse')>=0||l.indexOf('texas-roadhouse')>=0||l.indexOf('axxgrocery')>=0||l.indexOf('axx grocery')>=0;}
+async function ensureAn(env,u){
+  if(u.an||!env.ACCOUNTS)return;
+  const u2=await getUser(env,u.e);
+  if(u2&&u2.an){u.an=u2.an;return;}
+  for(let i=0;i<25;i++){
+    const num=String(Math.floor(100000+Math.random()*900000));
+    const ex=await env.ACCOUNTS.get('an:'+num);
+    if(ex)continue;
+    u.an=num;
+    try{await env.ACCOUNTS.put('an:'+num,u.e);}catch(e){u.an='';continue;}
+    await putUser(env,u);
+    return;
+  }
+}
+async function ensureWid(env,u){
+  if(u.wid||!env.ACCOUNTS)return;
+  const u2=await getUser(env,u.e);
+  if(u2&&u2.wid){u.wid=u2.wid;return;}
+  const A='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  for(let i=0;i<25;i++){
+    let c='WX-';
+    for(let k=0;k<8;k++){c+=A[Math.floor(Math.random()*A.length)];if(k===3)c+='-';}
+    if(await env.ACCOUNTS.get('wid:'+c))continue;
+    u.wid=c;
+    try{await env.ACCOUNTS.put('wid:'+c,u.e);}catch(e){u.wid='';continue;}
+    await putUser(env,u);
+    return;
+  }
+}
+async function v4credits(env,s){
+  if(!env.ACCOUNTS)return;
+  const sid=s.id,md=s.metadata||{};
+  const raw=await env.ACCOUNTS.get('p:'+sid);
+  let p=null;try{p=raw?JSON.parse(raw):null;}catch(e){p=null;}
+  if(p&&!(await env.ACCOUNTS.get('loy:'+sid))){
+    const bu=await getUser(env,p.email);
+    const mp=!!(bu&&bu.plus);
+    const rate=isPremium(p.brand,p.restaurant)?(mp?0.03:0.02):(mp?0.02:0.01);
+    const cr=Math.round(Number(p.total||0)*rate*100)/100;
+    if(cr>0&&bu){
+      bu.bal=Math.round(((Number(bu.bal)||0)+cr)*100)/100;led(bu,cr,'Cash back — '+(p.restaurant||'')+' ('+Math.round(rate*100)+'%)');
+    }
+    if(bu){bu.spend=Math.round(((Number(bu.spend)||0)+Number(p.total||0))*100)/100;await refReward(env,bu);await putUser(env,bu);}
+    await env.ACCOUNTS.put('loy:'+sid,String(cr||0),{expirationTtl:604800});
+  }
+  }
+let CTX=null;
+export default {
+  async fetch(request, env, ctx) {
+    CTX=ctx||null;
+    const url = new URL(request.url);
+    { const _ro = request.headers.get('Origin') || ''; CORSO = CORS_SITES.indexOf(_ro) >= 0 ? _ro : SITE; }
+    if (request.method === 'OPTIONS') {
+      const _o = request.headers.get('origin') || '';
+      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+      const _h = Object.assign({}, CORS, { 'Access-Control-Allow-Origin': _allow.indexOf(_o) >= 0 ? _o : SITE, 'Vary': 'Origin' });
+      return new Response(null, { status: 204, headers: _h });
+    }
+    if (url.pathname === '/' || url.pathname === '') return new Response('axx express pay api', { headers: CORS });
+    if (url.pathname === '/create-session' && request.method === 'POST') {
+      try { return await createSession(request, env, url); }
+      catch (e) { return json({ error: (e && e.msg) || 'could not build the order' }, (e && e.code) || 500); }
+    }
+    if (url.pathname.indexOf('/api/cad/') === 0) {
+      try { return await cadApi(request, env, url); }
+      catch (e) { return json({ error: 'cad error' }, 500); }
+    }
+    if (url.pathname.indexOf('/api/map/') === 0) {
+      try { return await mapApi(request, env, url); }
+      catch (e) { return json({ error: 'map error' }, 500); }
+    }
+    if (url.pathname.indexOf('/api/') === 0) {
+      try { return await accountsApi(request, env, url); }
+      catch (e) { return json({ error: 'account error' }, 500); }
+    }
+    if (url.pathname === '/confirm') {
+      try { return await confirm(url, env); }
+      catch (e) { return json({ error: 'confirm failed' }, 500); }
+    }
+    return json({ error: 'not found' }, 404);
+  },
+};
+
+/* ===== AxxPOC CAD API (cad.axxpoc.com / mdt.axxpoc.com) ===== */
+const CAD_LEGACY_AG = 'axx';
+async function cadAcct(env, email) { const raw = await env.ACCOUNTS.get('cad:' + email); return raw ? JSON.parse(raw) : null; }
+async function cadPut(env, a) { await env.ACCOUNTS.put('cad:' + a.e, JSON.stringify(a)); }
+async function cadAuth(env, tok) {
+  if (!tok || !env.ACCOUNTS) return null;
+  const email = await env.ACCOUNTS.get('ct:' + tok);
+  if (!email) return null;
+  return await cadAcct(env, email);
+}
+function cadAg(a) { return (a && a.agency) ? String(a.agency) : CAD_LEGACY_AG; }
+function cadStKey(ag) { return ag === CAD_LEGACY_AG ? 'cad:state' : 'cad:state:' + ag; }
+async function cadState(env, ag) {
+  let st = null;
+  try { st = JSON.parse(await env.ACCOUNTS.get(cadStKey(ag)) || 'null'); } catch (e) {}
+  if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
+  st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
+  st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
+  return st;
+}
+async function cadSave(env, st, ag) { st.ts = Date.now(); try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
+const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
+const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'roadside', 'towing', 'security', 'pi', 'service', 'other'];
+function cadPrio(v) { const s = String(v == null ? '' : v); if (['1', '2', '3', '4'].indexOf(s) >= 0) return s; if (s === 'high') return '2'; if (s === 'low') return '4'; return '3'; }
+async function cadUnitRef(env, email) { try { const raw = await env.ACCOUNTS.get('cad:um:' + email); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function cadSetUnitRef(env, email, ag, id) { try { await env.ACCOUNTS.put('cad:um:' + email, JSON.stringify({ ag: ag, id: id })); } catch (e) {} }
+
+async function cadApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  const ch = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://cad.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+  const cj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, ch) }); };
+  const path = url.pathname;
+  if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+  let b; try { b = await request.json(); } catch (e) { b = {}; }
+  if (path === '/api/cad/signup') {
+    const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+    const an = String(b.agencyName || '').trim().slice(0, 60) || ag;
+    const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || ''), nm = String(b.name || '').trim().slice(0, 40);
+    if (!ag || ag.length < 2) return cj({ error: 'Agency name is required' }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return cj({ error: 'Enter a valid email' }, 400);
+    if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+    if (!nm) return cj({ error: 'Your name is required' }, 400);
+    if (await env.ACCOUNTS.get('cad:ag:' + ag)) return cj({ error: 'That agency is already registered' }, 409);
+    if (await cadAcct(env, email)) return cj({ error: 'That email already has a CAD account' }, 409);
+    const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await hashPassword(pw, salt);
+    const tok = newToken();
+    const rec = { e: email, n: nm, hash: hash, salt: salt, roles: ['dispatch', 'admin'], agency: ag, created: new Date().toISOString(), tokens: {} };
+    rec.tokens[tok] = new Date().toISOString();
+    await cadPut(env, rec);
+    await env.ACCOUNTS.put('ct:' + tok, email);
+    await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, created: new Date().toISOString() }));
+    return cj({ ok: true, token: tok, name: nm, email: email, roles: rec.roles, agency: ag, agencyName: an });
+  }
+  if (path === '/api/cad/login') {
+    const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
+    const a = await cadAcct(env, email);
+    if (!a) return cj({ error: 'No CAD account with that email' }, 404);
+    const hash = await hashPassword(pw, a.salt);
+    if (hash !== a.hash) return cj({ error: 'Wrong password' }, 401);
+    const tok = newToken();
+    a.tokens = a.tokens || {}; a.tokens[tok] = new Date().toISOString();
+    await cadPut(env, a);
+    await env.ACCOUNTS.put('ct:' + tok, email);
+    let agn = ''; try { const agRaw = await env.ACCOUNTS.get('cad:ag:' + cadAg(a)); if (agRaw) agn = JSON.parse(agRaw).name || ''; } catch (e) {}
+    return cj({ ok: true, token: tok, name: a.n, email: a.e, roles: a.roles || [], agency: cadAg(a), agencyName: agn || cadAg(a) });
+  }
+  if (path === '/api/cad/drvpos') {
+    const au = await authUser(env, request, b);
+    if (au.err) return cj({ error: au.err }, 401);
+    const dem = au.u.e;
+    const ref = await cadUnitRef(env, dem);
+    let st0 = null, du = null, rag = CAD_LEGACY_AG;
+    if (ref && ref.ag && ref.id) { st0 = await cadState(env, ref.ag); du = st0.units.filter(function(x) { return x.id === ref.id; })[0]; if (du) rag = ref.ag; }
+    if (!du) { st0 = await cadState(env, CAD_LEGACY_AG); du = st0.units.filter(function(x) { return x.email === dem; })[0]; }
+    if (!du) return cj({ error: 'no unit linked to this account' }, 404);
+    const dlat = Number(b.lat), dlng = Number(b.lng);
+    if (isFinite(dlat) && isFinite(dlng)) { du.lat = Math.round(dlat * 1e5) / 1e5; du.lng = Math.round(dlng * 1e5) / 1e5; du.seen = Date.now(); }
+    const dstn = String(b.st || '');
+    if (dstn && UNIT_STATUSES.indexOf(dstn) >= 0) du.st = dstn;
+    await cadSave(env, st0, rag);
+    return cj({ ok: true });
+  }
+  const acct = await cadAuth(env, String(b.token || ''));
+  if (!acct) return cj({ error: 'not signed in' }, 401);
+  const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
+  const isAdminRole = (acct.roles || []).indexOf('admin') >= 0;
+  const agency = cadAg(acct);
+  if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
+  if (path === '/api/cad/state') {
+    const st = await cadState(env, agency);
+    return cj({ ok: true, state: st, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
+  }
+  if (path === '/api/cad/pos') {
+    const st = await cadState(env, agency);
+    const unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
+    if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
+    const lat = Number(b.lat), lng = Number(b.lng);
+    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency); }
+    return cj({ ok: true });
+  }
+  if (path === '/api/cad/action') {
+    const kind = String(b.kind || '');
+    const st = await cadState(env, agency);
+    if (kind === 'unitstatus') {
+      const unit = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!unit) return cj({ error: 'unit not found' }, 404);
+      if (!isDispatch && unit.email !== acct.e) return cj({ error: 'only dispatch can change other units' }, 403);
+      const stn = String(b.st || '');
+      if (UNIT_STATUSES.indexOf(stn) < 0) return cj({ error: 'bad status' }, 400);
+      unit.st = stn; unit.seen = Date.now();
+      if (stn !== 'enroute' && stn !== 'onscene') {
+        (unit.calls || []).forEach(function(cid) {
+          const c = st.calls.filter(function(x) { return x.id === cid; })[0];
+          if (c) { c.assigned = (c.assigned || []).filter(function(y) { return y !== unit.id; }); }
+        });
+        unit.calls = [];
+      }
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'newuser') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || ''), nm = String(b.name || '').trim().slice(0, 40);
+      const role = String(b.role || 'dispatch');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return cj({ error: 'Enter a valid email' }, 400);
+      if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+      if (!nm) return cj({ error: 'Name is required' }, 400);
+      if (['dispatch', 'responder'].indexOf(role) < 0) return cj({ error: 'bad role' }, 400);
+      if (await cadAcct(env, email)) return cj({ error: 'That email already has a CAD account' }, 409);
+      const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+      const rec = { e: email, n: nm, hash: await hashPassword(pw, salt), salt: salt, roles: role === 'responder' ? ['responder'] : ['dispatch'], agency: agency, created: new Date().toISOString(), tokens: {} };
+      await cadPut(env, rec);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'listusers') {
+      const out = [];
+      try { const l = await env.ACCOUNTS.list({ prefix: 'cad:' }); for (const k of l.keys) { if (k.name.indexOf('@') >= 0) { try { const d = JSON.parse(await env.ACCOUNTS.get(k.name) || '{}'); if (cadAg(d) === agency) out.push({ email: d.e, name: d.n || '', roles: d.roles || [] }); } catch (e) {} } } } catch (e) {}
+      return cj({ ok: true, users: out });
+    }
+    if (kind === 'deluser') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const em = String(b.email || '').trim().toLowerCase();
+      const a2 = await cadAcct(env, em);
+      if (!a2 || cadAg(a2) !== agency) return cj({ error: 'not found' }, 404);
+      if ((a2.roles || []).indexOf('admin') >= 0) return cj({ error: 'cannot remove an admin' }, 400);
+      await env.ACCOUNTS.delete('cad:' + em);
+      return cj({ ok: true, state: st });
+    }
+    if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+    if (kind === 'newcall') {
+      let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
+      const lt = type.toLowerCase();
+      if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
+      st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
+      const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(b.prio), addr: String(b.addr || '').slice(0, 200), notes: String(b.notes || '').slice(0, 600), cf: String(b.cf || '').trim().slice(0, 40), cl: String(b.cl || '').trim().slice(0, 40), cp: String(b.cp || '').trim().slice(0, 30), ce: String(b.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      st.calls.push(c);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, call: c, state: st });
+    }
+    if (kind === 'closecall') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      c.status = 'closed'; c.closedAt = Date.now(); c.closedBy = acct.n;
+      (c.assigned || []).forEach(function(uid) {
+        const u2 = st.units.filter(function(x) { return x.id === uid; })[0];
+        if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && u2.st === 'onscene') u2.st = 'available'; }
+      });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'assign') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!c || !u2) return cj({ error: 'call or unit not found' }, 404);
+      if (c.status !== 'open') return cj({ error: 'call is closed' }, 409);
+      c.assigned = c.assigned || [];
+      if (c.assigned.indexOf(u2.id) < 0) c.assigned.push(u2.id);
+      u2.calls = u2.calls || [];
+      if (u2.calls.indexOf(c.id) < 0) u2.calls.push(c.id);
+      if (u2.st === 'available' || u2.st === 'offduty') u2.st = 'enroute';
+      u2.seen = Date.now();
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'unassign') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (c && u2) {
+        c.assigned = (c.assigned || []).filter(function(y) { return y !== u2.id; });
+        u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; });
+        await cadSave(env, st, agency);
+      }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'addunit') {
+      const nm = String(b.name || '').trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
+      const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
+      st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'delunit') {
+      st.units = st.units.filter(function(x) { return x.id !== String(b.unitId || ''); });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'linkunit') {
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'note') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
+      return cj({ error: 'call not found' }, 404);
+    }
+    return cj({ error: 'unknown action' }, 400);
+  }
+  return cj({ error: 'not found' }, 404);
+}
+
+/* ===== AxxPOC Map API (map.axxpoc.com) ===== */
+const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+async function mapApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  const mh = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://map.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+  const mj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, mh) }); };
+  const path = url.pathname;
+  if (!env.ACCOUNTS) return mj({ error: 'storage not ready' }, 503);
+  if (path === '/api/map/blips' && request.method === 'POST') {
+    let pb; try { pb = await request.json(); } catch (e) { pb = {}; }
+    const lat = Number(pb.lat), lng = Number(pb.lng);
+    if (!(lat >= 36.8 && lat <= 41.2 && lng < -102 && lng > -109.2)) return mj({ ok: false, error: 'out of area' }, 400);
+    let blob; try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) { blob = { blips: [] }; }
+    blob.blips = blob.blips || [];
+    const rec = { id: String(pb.id || 'p' + Date.now() + Math.floor(Math.random() * 999)).slice(0, 40), type: String(pb.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(pb.note || '').slice(0, 160), ts: Number(pb.ts) || Date.now(), by: String(pb.by || 'public').slice(0, 24) };
+    const ex = blob.blips.filter(function (x) { return x.id === rec.id; })[0];
+    if (ex) { if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; } }
+    else blob.blips.push(rec);
+    blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
+    blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
+    if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
+    blob.ts = Date.now();
+    try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
+    return mj({ ok: true, blips: blob.blips.filter(function (x) { return !x.clr; }) });
+  }
+  if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
+    let blob = { blips: [] };
+    try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
+    return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).slice(0, 150), ts: blob.ts || 0 });
+  }
+  let b; try { b = await request.json(); } catch (e) { b = {}; }
+  const a = await authUser(env, request, b);
+  if (a.err) return mj({ error: a.err }, 401);
+  const u = a.u;
+  if (path === '/api/map/sync') {
+    const reports = Array.isArray(b.reports) ? b.reports.slice(0, 120) : null;
+    const cleared = (b.cleared && typeof b.cleared === 'object' && !Array.isArray(b.cleared)) ? b.cleared : {};
+    const waypoints = Array.isArray(b.waypoints) ? b.waypoints.slice(0, 30) : null;
+    if (reports || waypoints) {
+      const mine = { reports: reports || [], cleared: cleared, waypoints: waypoints || [], ts: Date.now() };
+      try { await env.ACCOUNTS.put('mp:' + u.e, JSON.stringify(mine)); } catch (e) {}
+    }
+    let blob; try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) { blob = { blips: [] }; }
+    blob.blips = blob.blips || [];
+    let changed = false;
+    if (reports) {
+      reports.forEach(function(r) {
+        if (!r || !r.id || r.feed) return;
+        const lat = Number(r.lat), lng = Number(r.lng);
+        if (!(lat >= 36.8 && lat <= 41.2 && lng < -102 && lng > -109.2)) return;
+        const ex = blob.blips.filter(function(x) { return x.id === r.id; })[0];
+        if (r.status === 'cleared') { if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; } return; }
+        if (r.status !== 'active') return;
+        const rec = { id: String(r.id).slice(0, 40), type: String(r.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(r.note || '').slice(0, 160), ts: Number(r.ts) || Date.now(), by: String(u.n || u.e.split('@')[0]).slice(0, 24) };
+        if (ex) {
+          if (ex.clr && ex.clr.at > rec.ts) return;
+          if (ex.clr) delete ex.clr;
+          ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; changed = true;
+        }
+        else { blob.blips.push(rec); changed = true; }
+      });
+    }
+    Object.keys(cleared).forEach(function(cid) {
+      const ex = blob.blips.filter(function(x) { return x.id === cid; })[0];
+      if (ex && !ex.clr) { ex.clr = { at: Date.now(), by: u.e }; changed = true; }
+    });
+    if (changed) {
+      const now = Date.now();
+      blob.blips = blob.blips.filter(function(x) { return !(x.clr && now - x.clr.at > 259200000); });
+      blob.blips.sort(function(p, q) { return (q.ts || 0) - (p.ts || 0); });
+      if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
+      blob.ts = now;
+      try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
+    }
+    return mj({ ok: true, saved: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }) });
+  }
+  if (path === '/api/map/load') {
+    let mine = {}; try { mine = JSON.parse(await env.ACCOUNTS.get('mp:' + u.e) || '{}'); } catch (e) {}
+    return mj({ ok: true, reports: mine.reports || [], cleared: mine.cleared || {}, waypoints: mine.waypoints || [] });
+  }
+  return mj({ error: 'not found' }, 404);
+}
+
+/* ===== Accounts v1 (KV-backed: email signup/login, saved addresses, order history) ===== */
+const enc = new TextEncoder();
+function b64url(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function newToken(){var a=new Uint8Array(32);crypto.getRandomValues(a);return b64url(a);}
+function newId(){var a=new Uint8Array(8);crypto.getRandomValues(a);return b64url(a);}
+async function hashPassword(pw,saltHex){
+  const salt=hexToBytes(saltHex);
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:100000},key,256);
+  return bytesToHex(new Uint8Array(bits));
+}
+function bytesToHex(b){var s='';for(var i=0;i<b.length;i++)s+=('0'+b[i].toString(16)).slice(-2);return s;}
+function hexToBytes(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||''));}
+function validUn(x){return /^[a-zA-Z0-9_]{3,20}$/.test(String(x||''));}
+async function getUser(env,email){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('u:'+email);return raw?JSON.parse(raw):null;}
+async function putUser(env,u){await env.ACCOUNTS.put('u:'+u.e,JSON.stringify(u));}
+function putToken(env,email,tok){return env.ACCOUNTS.put('t:'+tok,email);}
+function pubUser(u){return {email:u.e,un:u.un||'',name:u.n||'',phone:u.ph||'',an:u.an||'',wid:u.wid||'',addresses:u.addrs||[],orders:u.orders||[],favs:u.favs||[],bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse(),refc:u.refc||'',refby:u.refby||'',plus:!!u.plus,plusSince:u.plusSince||'',plusUntil:u.plusUntil||0,friends:(u.friends||[]).map(function(f){return {an:f.an,n:f.n};}),sin:(u.sin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fin:(u.fin||[]).map(function(f){return {an:f.an,n:f.n,amt:f.amt||0,note:f.note||''};}),fout:(u.fout||[]).map(function(f){return {an:f.an,n:f.n};}),spout:(u.spout||[]).slice().reverse(),refs:(u.reflist||[]).map(function(r){return {e:r.e,at:r.at,paid:!!r.paid};})};}
+async function plusSync(env,u){
+  if(!u.plusSub||!env.STRIPE_SECRET_KEY)return;
+  let su=null;
+  try{su=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(u.plusSub),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());}catch(e){return;}
+  if(!su||!su.id)return;
+  const nowS=Math.floor(Date.now()/1000);
+  const active=su.status==='active'&&(!su.cancel_at_period_end||nowS<(su.current_period_end||0));
+  let changed=false;
+  const giftUntil=(u.plusGift&&u.plusUntil)?u.plusUntil:0;
+  if(active){if(!u.plus){u.plus=1;changed=true;}if(su.current_period_end&&u.plusUntil!==su.current_period_end&&!(giftUntil>su.current_period_end)){u.plusUntil=su.current_period_end;changed=true;}}
+  else if(u.plus&&!giftUntil){u.plus=0;changed=true;}
+  if(changed)await putUser(env,u);
+}
+function plusActive(u){if(!u||!u.plus)return 0;if(u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now())return 0;return 1;}
+function frKey(x,y){const p=String(x),q=String(y);return p<q?('fr:'+p+'_'+q):('fr:'+q+'_'+p);}
+async function isFriend(env,x,y){if(!env.ACCOUNTS)return false;try{const k=frKey(x,y);let v=await env.ACCOUNTS.get(k);if(v)return true;await new Promise(function(r){setTimeout(r,400);});v=await env.ACCOUNTS.get(k);return !!v;}catch(e){return false;}}
+async function linkFriends(env,a,b){
+  if(!env.ACCOUNTS)return false;
+  if(!a.an)await ensureAn(env,a);
+  if(!b.an)await ensureAn(env,b);
+  if(!a.an||!b.an||a.an===b.an)return false;
+  const lo=a.an<b.an?a.an:b.an,hi=a.an<b.an?b.an:a.an;
+  const na=(lo===a.an)?(b.n||'friend'):(a.n||'friend');
+  const nb=(hi===a.an)?(b.n||'friend'):(a.n||'friend');
+  try{await env.ACCOUNTS.put('fr:'+lo+'_'+hi,JSON.stringify({n:na,at:stamp()}));}catch(e){}
+  try{await env.ACCOUNTS.put('fr:'+hi+'_'+lo,JSON.stringify({n:nb,at:stamp()}));}catch(e){}
+  a.friends=(a.friends||[]).filter(function(f){return f&&f.an!==b.an;});a.friends.push({an:b.an,n:b.n||'friend'});
+  b.friends=(b.friends||[]).filter(function(f){return f&&f.an!==a.an;});b.friends.push({an:a.an,n:a.n||'friend'});
+  return true;
+}
+async function friendViews(env,u){
+  const an=u.an||'';
+  const out={friends:(u.friends||[]).slice(),fin:(u.fin||[]).slice(),fout:(u.fout||[]).slice(),sin:(u.sin||[]).slice()};
+  if(!an||!env.ACCOUNTS)return out;
+  const have={},hq={},ho={},hs={};
+  out.friends.forEach(function(f){have[f.an]=1;});
+  out.fin.forEach(function(f){hq[f.an]=1;});
+  out.fout.forEach(function(f){ho[f.an]=1;});
+  out.sin.forEach(function(f){hs[f.an]=1;});
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'fr:'+an+'_'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',3);if(i<0)continue;
+      const me=nm.slice(3,i),other=nm.slice(i+1);
+      if(me!==an||have[other])continue;
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      out.friends.push({an:other,n:v.n||'friend'});have[other]=1;
+    }
+  }catch(e){}
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'frq:'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',4);if(i<0)continue;
+      const to=nm.slice(4,i),from=nm.slice(i+1);
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      if(to===an&&!hq[from]){out.fin.push({an:from,n:v.n||'friend',at:v.at});hq[from]=1;}
+      if(from===an&&!ho[to]){out.fout.push({an:to,n:v.n||'friend',at:v.at});ho[to]=1;}
+    }
+  }catch(e){}
+  try{
+    const l=await env.ACCOUNTS.list({prefix:'srq:'});
+    for(const k of l.keys){
+      const nm=k.name;const i=nm.indexOf('_',4);if(i<0)continue;
+      const to=nm.slice(4,i),from=nm.slice(i+1);
+      let v={};try{v=JSON.parse(await env.ACCOUNTS.get(nm)||'{}');}catch(e){}
+      if(to===an&&!hs[from]){out.sin.push({an:from,n:v.n||'friend',from:v.from||'',amt:v.amt,note:v.note||'',at:v.at,kind:v.kind||'',rest:v.rest||'',totalC:v.totalC||0,mineC:v.mineC||0,theirsC:v.theirsC||0});hs[from]=1;}
+    }
+  }catch(e){}
+  try{ if(env.ACCOUNTS&&out.friends.length){ const pfs=await Promise.all(out.friends.map(function(f){return env.ACCOUNTS.get('pfp:'+f.an).catch(function(){return null;});})); out.friends.forEach(function(f,i){f.pf=pfs[i]||'';}); } }catch(e){}
+  return out;
+}
+/* ===== Drivers v1: 1099 applications, availability, order offers, delivery, comp cards ===== */
+const DRV_HOURLY=20;
+const DISPATCH_INBOX='dispatch.axxguard@gmail.com';
+function hav3(la1,lo1,la2,lo2){var R=3958.8,rd=Math.PI/180;var a1=Math.sin((la2-la1)*rd/2);var a2=Math.sin((lo2-lo1)*rd/2);var c=a1*a1+Math.cos(la1*rd)*Math.cos(la2*rd)*a2*a2;return 2*R*Math.asin(Math.sqrt(c));}
+async function getDrv(env,em){if(!env.ACCOUNTS||!em)return null;try{const r=await env.ACCOUNTS.get('drv:'+em);return r?JSON.parse(r):null;}catch(e){return null;}}
+async function putDrv(env,d){try{await env.ACCOUNTS.put('drv:'+d.e,JSON.stringify(d));}catch(e){}}
+async function getOff(env,oid){if(!env.ACCOUNTS||!oid)return null;try{const r=await env.ACCOUNTS.get('off:'+oid);return r?JSON.parse(r):null;}catch(e){return null;}}
+async function putOff(env,o){try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}}
+async function drvHourly(env){try{const c=await env.ACCOUNTS.get('cfg:drvpay');if(c){const j=JSON.parse(c);if(Number(j.hourly)>0)return Number(j.hourly);}}catch(e){}return DRV_HOURLY;}
+function weekStartMs(){var t=Date.now()-7*3600000;var d=new Date(t);var day=(d.getUTCDay()+6)%7;var base=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day);return base-7*3600000;}
+function weekMins(d){var s=0,r=(d&&d.runs)||[],w=weekStartMs();for(var i=0;i<r.length;i++){if((r[i].ms||0)>=w)s+=Number(r[i].mins)||0;}return s;}
+const VAPID_D='BB4ReRrg5N-pZXxzTFZ94OaynlNUJsUBDWJkxzupYEc',VAPID_X='2Q7XKUKt4TxTWbWEwkaSDzTEE3-MNyYy_xP_JCkvIto',VAPID_Y='Wi_KqnrXr6Fts_1gELDfVJTuMP1t-nI6E2qpzi9e8kA',VAPID_PUB='BNkO1ylCreE8U1m1hMJGkg80xBN_jDcmMv8T_yQpLyLaWi_KqnrXr6Fts_1gELDfVJTuMP1t-nI6E2qpzi9e8kA';
+function str2b64u(s){const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function ab2b64u(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+let VAPID_JWT={};
+async function vapidJwt(aud){
+ if(VAPID_JWT[aud]&&VAPID_JWT[aud].exp>Date.now()/1000+60)return VAPID_JWT[aud].t;
+ const bh=str2b64u(JSON.stringify({typ:'JWT',alg:'ES256'}));
+ const bp=str2b64u(JSON.stringify({aud:aud,exp:Math.floor(Date.now()/1000)+43200,sub:'mailto:dispatch@axxpoc.com'}));
+ const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:VAPID_X,y:VAPID_Y,d:VAPID_D},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+ const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(bh+'.'+bp));
+ const t=bh+'.'+bp+'.'+ab2b64u(sig);
+ VAPID_JWT[aud]={t:t,exp:Math.floor(Date.now()/1000)+43200};
+ return t;
+}
+async function sendPush(env,sub){
+ try{
+  const u=new URL(sub.e);
+  const jwt=await vapidJwt(u.origin);
+  const r=await fetch(sub.e,{method:'POST',headers:{Authorization:'vapid t='+jwt+', k='+VAPID_PUB,TTL:'60'}});
+  if((r.status===410||r.status===404)&&sub.k){try{await env.ACCOUNTS.delete(sub.k);}catch(e){}}
+  return r.status;
+ }catch(e){return 0;}
+}
+async function notifyDrivers(env){
+ if(!env.ACCOUNTS)return;
+ const l=await env.ACCOUNTS.list({prefix:'psub:'});
+ for(const k of l.keys){
+  try{const s=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');if(s&&s.e&&String(s.e).indexOf('https://')===0)await sendPush(env,{e:s.e,k:k.name});}catch(e){}
+ }
+}
+async function broadcastOrder(env,o){if(!env.ACCOUNTS||!o||!o.oid)return;try{await statAdd(env,'or');}catch(e){}try{await env.ACCOUNTS.put('off:'+o.oid,JSON.stringify(o));}catch(e){}try{const bw=async function(){try{await sweepDuty(env);}catch(e){}return notifyDrivers(env);};if(CTX&&CTX.waitUntil)CTX.waitUntil(bw().catch(function(){}));else bw().catch(function(){});}catch(e){}}
+async function sweepDuty(env){
+  if(!env.ACCOUNTS)return;
+  const now=Date.now();
+  const act={};
+  const ol=await env.ACCOUNTS.list({prefix:'off:'});
+  for(const k of ol.keys){try{const o=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');if(o&&o.st==='claimed'&&o.by)act[o.by]=1;}catch(e){}}
+  const dl=await env.ACCOUNTS.list({prefix:'drv:'});
+  for(const k of dl.keys){
+    try{
+      const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');
+      if(!d||d.status!=='approved'||!d.av)continue;
+      if(act[d.e])continue;
+      const ref=Math.max(Number(d.dutyOnMs)||0,Number(d.lastAccMs)||0);
+      if(!ref){d.dutyOnMs=now;await putDrv(env,d);continue;}
+      if(now-ref>900000){d.av=0;d.dutyOnMs=0;d.autoOffMs=now;await putDrv(env,d);}
+    }catch(e){}
+  }
+}
+async function offerView(o,d,hourly){
+  let leg1=null;
+  if(d&&d.lat!=null&&o.rlat!=null)leg1=hav3(d.lat,d.lng,o.rlat,o.rlng);
+  const miles=Math.min(Math.max(Number(o.miles)||0,0),30);
+  const road=leg1!=null?(leg1*1.25+miles):miles;
+  const mins=Math.max(15,Math.round(road/25*60+(isPremium(o.brand,o.r)?20:10)+4));
+  const payC=Math.round(mins/60*hourly*100);
+  return {oid:o.oid,r:o.r||'',raddr:o.raddr||'',caddr:o.caddr||'',cname:o.cname||'',cphone:o.cphone||'',cnotes:o.cnotes||'',items:String(o.items||'').slice(0,400),cart:(o.cart||[]).slice(0,30),arrivedMs:o.arrivedMs||null,placedMs:o.placedMs||null,pickedMs:o.pickedMs||null,totalC:o.totalC||0,miles:Math.round((leg1!=null?leg1+miles:miles)*10)/10,mins:mins,payC:payC,at:o.at||''};
+}
+async function trimTokens(env,u){
+  const keys=Object.keys(u.tokens);
+  if(keys.length>10){
+    keys.sort(function(x,y){return String(u.tokens[x])<String(u.tokens[y])?-1:String(u.tokens[x])>String(u.tokens[y])?1:0;});
+    for(const k of keys.slice(0,keys.length-10)){delete u.tokens[k];try{await env.ACCOUNTS.delete('t:'+k);}catch(e){}}
+  }
+  try{await putUser(env,u);}catch(e){}
+}
+function isAdmin(u){return ['jacobuslucasbrandt@gmail.com','ytwolf32@gmail.com'].indexOf(String(u&&u.e||'').toLowerCase())>=0;}
+async function authUser(env,request,b){
+  if(!b||typeof b!=='object'){try{b=await request.json();}catch(e){b={};}}
+  const tok=String(b.token||'');
+  if(!tok||!env.ACCOUNTS)return {err:'not signed in'};
+  const email=await env.ACCOUNTS.get('t:'+tok);
+  if(!email)return {err:'not signed in'};
+  const u=await getUser(env,email);
+  if(!u)return {err:'not signed in'};
+  if(!u.tokens)u.tokens={};
+  if(!u.tokens[tok]){
+    u.tokens[tok]=new Date().toISOString();
+    await trimTokens(env,u);
+  }
+  return {u,body:b};
+}
+async function accountsApi(request,env,url){
+  const path=url.pathname;
+  let b;try{b=await request.json();}catch(e){b={};}
+async function statAdd(env,field,page){
+  if(!env.ACCOUNTS)return;
+  try{
+    const day=new Date().toISOString().slice(0,10);
+    const k='stat:'+day;
+    let s={};try{s=JSON.parse(await env.ACCOUNTS.get(k)||'{}')||{};}catch(e){}
+    if(field==='pv'){s.pv=s.pv||{};s.pv[page]=(s.pv[page]||0)+1;}
+    else{s[field]=(s[field]||0)+1;}
+    await env.ACCOUNTS.put(k,JSON.stringify(s));
+  }catch(e){}
+}
+  if(path==='/api/track'){
+    if(!env.ACCOUNTS)return json({ok:true});
+    let pg=String((b&&b.p)||'').slice(0,80).replace(/^https?:\/\/[^\/]+/,'').split('?')[0];
+    if(pg===''||pg==='/')pg='home';
+    else{pg=pg.replace(/\/+$/,'');const seg=pg.split('/').filter(Boolean);pg=(seg.length?seg[seg.length-1]:'home').slice(0,48)||'home';}
+    try{await statAdd(env,'pv',pg);}catch(e){}
+    return json({ok:true});
+  }
+  if(path==='/api/request'){
+    if(!env.ACCOUNTS)return json({error:'not ready'},503);
+    const kind=String(b.kind||'restaurant');
+    if(kind!=='restaurant'&&kind!=='waitlist')return json({error:'bad kind'},400);
+    const email=String(b.email||'').trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return json({error:'Enter a valid email'},400);
+    const rname=String(b.name||'').trim().slice(0,120);
+    const addr=String(b.address||'').trim().slice(0,200);
+    const rzip=String(b.zip||'').trim().slice(0,12);
+    const note=String(b.note||'').trim().slice(0,400);
+    if(kind==='restaurant'&&rname.length<2)return json({error:'Tell us the restaurant name'},400);
+    if(kind==='waitlist'&&addr.length<8)return json({error:'Enter your delivery address'},400);
+    let rip='x';try{rip=request.headers.get('cf-connecting-ip')||'x';}catch(e){}
+    const rlk='rl:req:'+rip;
+    try{if(await env.ACCOUNTS.get(rlk))return json({error:'rate'},429);}catch(e){}
+    try{await env.ACCOUNTS.put(rlk,'1',{expirationTtl:45});}catch(e){}
+    const rrec={kind:kind,email:email,name:rname,address:addr,zip:rzip,note:note,ip:rip,ts:stamp(),status:'new'};
+    const rid='req:'+Date.now().toString(36)+':'+Math.random().toString(36).slice(2,8);
+    try{await env.ACCOUNTS.put(rid,JSON.stringify(rrec));}catch(e){}
+    const rfields=kind==='restaurant'?{'_subject':'New restaurant request: '+rname,'Restaurant':rname,'From':email,'Notes':note||'(none)','Source':'request button, express.axxpoc.com','_reply_to':email}:{'_subject':'New waitlist signup: '+addr,'Delivery address':addr+(rzip?' ('+rzip+')':''),'From':email,'Notes':note||'(none)','Source':'waitlist button, express.axxpoc.com','_reply_to':email};
+    let mailed=0;try{mailed=await mailDispatch(env,rfields)?1:0;}catch(e){}
+    return json({ok:true,mailed:mailed});
+  }
+  if(path==='/api/signup'){
+    const email=String(b.email||'').trim().toLowerCase(),pw=String(b.password||''),name=String(b.name||'').trim().slice(0,80),phone=String(b.phone||'').trim().slice(0,30);
+    if(!validEmail(email))return json({error:'Enter a valid email address'},400);
+    if(pw.length<6)return json({error:'Password must be at least 6 characters'},400);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const ex=await getUser(env,email);
+    if(ex)return json({error:'An account with that email already exists. Sign in instead.'},409);
+    const uname=String(b.username||'').trim().toLowerCase();
+    if(uname&&!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname==='anonymous'||uname==='guest')return json({error:'That username is not available'},400);
+    if(uname){const unEx=await env.ACCOUNTS.get('un:'+uname);if(unEx&&unEx!==email)return json({error:'That username is taken'},409);}
+    const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+    const hash=await hashPassword(pw,salt);
+    const tok=newToken();
+    const u={e:email,n:name,ph:phone,un:uname,hash,salt,created:new Date().toISOString(),addrs:[],orders:[],tokens:{}};
+    if(b.ref&&env.ACCOUNTS){const rc=normalizeCode(b.ref);if(rc){const rE=await env.ACCOUNTS.get('rc:'+rc);if(rE&&rE!==email){const rr0=await getUser(env,rE);if(rr0)u.refby=rE;}}}
+    u.tokens[tok]=new Date().toISOString();
+    await putUser(env,u);
+    await putToken(env,email,tok);
+    if(uname)await env.ACCOUNTS.put('un:'+uname,email);
+    if(u.refby){
+      try{
+        u.bal=Math.round(((Number(u.bal)||0)+5)*100)/100;led(u,5,'Referral welcome credit');
+        const rr=await getUser(env,u.refby);
+        if(rr){rr.reflist=(rr.reflist||[]).filter(function(x){return x&&x.e!==u.e;});rr.reflist.push({e:u.e,at:stamp(),paid:0});if(rr.reflist.length>50)rr.reflist=rr.reflist.slice(-50);await linkFriends(env,u,rr);await putUser(env,rr);}
+      }catch(e){}
+      await putUser(env,u);
+    }
+    try{await statAdd(env,'su');}catch(e){}
+    return json({ok:true,token:tok,...pubUser(u)});
+  }
+  if(path==='/api/login'){
+    const email=String(b.email||'').trim().toLowerCase(),pw=String(b.password||'');
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const u=await getUser(env,email);
+    if(!u)return json({error:'No account with that email. Create one below.'},404);
+    const hash=await hashPassword(pw,u.salt);
+    if(hash!==u.hash)return json({error:'Wrong password. Try again.'},401);
+    const tok=newToken();
+    u.tokens=u.tokens||{};u.tokens[tok]=new Date().toISOString();
+    await trimTokens(env,u);
+    await putToken(env,email,tok);
+    return json({ok:true,token:tok,...pubUser(u)});
+  }
+  if(path==='/api/uncheck'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const uname=String(b.un||'').trim().toLowerCase();
+    if(!validUn(uname))return json({ok:true,available:false,reason:'Username must be 3-20 letters, numbers or underscores'});
+    if(uname==='anonymous'||uname==='guest')return json({ok:true,available:false,reason:'That username is not available'});
+    const taken=await env.ACCOUNTS.get('un:'+uname);
+    return json({ok:true,available:!taken});
+  }
+  const a=await authUser(env,request,b);
+  if(a.err)return json({error:a.err},401);
+  const u=a.u;
+  if(path==='/api/me'){if(!u.an)await ensureAn(env,u);await ensureWid(env,u);await plusSync(env,u);if(u.plus&&u.plusGift&&u.plusUntil&&(u.plusUntil*1000)<=Date.now()){u.plus=0;u.plusGift=0;u.plusGiftEnded=stamp();await putUser(env,u);}const v=await friendViews(env,u);const p=pubUser(u);try{p.pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}p.friends=v.friends;p.fin=v.fin;p.fout=v.fout;p.sin=v.sin;p.admin=isAdmin(u);return json({ok:true,...p});}
+  if(path==='/api/signout'){const tok=String(a.body.token);delete u.tokens[tok];await env.ACCOUNTS.delete('t:'+tok);await putUser(env,u);return json({ok:true});}
+  if(path==='/api/un'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const uname=String(b.un||'').trim().toLowerCase();
+    if(!validUn(uname))return json({error:'Username must be 3-20 letters, numbers or underscores'},400);
+    if(uname==='anonymous'||uname==='guest')return json({error:'That username is not available'},400);
+    if(uname!==(u.un||'').toLowerCase()){
+      const taken=await env.ACCOUNTS.get('un:'+uname);
+      if(taken&&taken!==u.e)return json({error:'That username is taken'},409);
+      if(u.un)await env.ACCOUNTS.delete('un:'+String(u.un).toLowerCase());
+      u.un=uname;await putUser(env,u);
+      await env.ACCOUNTS.put('un:'+uname,u.e);
+    }
+    return json({ok:true,un:u.un});
+  }
+  if(path==='/api/addr'){
+    const x=a.body.a||{};const st=String(x.street||'').trim().slice(0,120),apt=String(x.apt||'').trim().slice(0,40),city=String(x.city||'').trim().slice(0,60),zip=String(x.zip||'').trim().slice(0,10),label=String(x.label||'').trim().slice(0,40),notes=String(x.notes||'').trim().slice(0,400);
+    if(st.length<6||!/^\d{5}$/.test(zip))return json({error:'Enter a street address and ZIP'},400);
+    u.addrs=u.addrs||[];
+    if(u.addrs.length>=10)return json({error:'Address list is full (10)'},400);
+    const entry={id:newId(),label,street:st,apt,city,zip,notes};
+    u.addrs.push(entry);await putUser(env,u);
+    return json({ok:true,addresses:u.addrs});
+  }
+  if(path==='/api/addr-del'){
+    const id=String(a.body.id||'');
+    u.addrs=(u.addrs||[]).filter(function(x){return x.id!==id;});
+    await putUser(env,u);
+    return json({ok:true,addresses:u.addrs});
+  }
+  if(path==='/api/orders'){
+    return json({ok:true,orders:(u.orders||[]).slice().reverse()});
+  }
+  if(path==='/api/fav'){
+    const id=String(a.body.id||'').slice(0,200),nm=String(a.body.name||'').trim().slice(0,120),on=a.body.on;
+    if(!id)return json({error:'missing id'},400);
+    u.favs=u.favs||[];
+    u.favs=u.favs.filter(function(x){return x&&x.id!==id;});
+    if(on!==false)u.favs.push({id:id,name:nm});
+    if(u.favs.length>60)u.favs=u.favs.slice(-60);
+    await putUser(env,u);
+    return json({ok:true,favs:u.favs});
+  }
+  if(path==='/api/dev'){
+    if(url.searchParams.get('k')!==DEVK)return json({error:'no'},403);
+    const act=url.searchParams.get('act');
+    if(act==='testsend'){const md={restaurant:'Fo diag',street:'',city:'colorado-springs',page:'diag/testsend',customer:'Fo test',phone:'7195550000',address:'test',notes:'diag',items:'1x diag item',miles:'5.2 mi',total:'$14.34',placed_at:stamp()};const r=await fetch('https://formsubmit.co/ajax/'+DISPATCH_INBOX,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'_subject':'Axx Express order — Fo diag','_template':'table','_captcha':'false','Restaurant':'diag test'})});const t=await r.text().catch(()=>'');return json({ok:r.ok,code:r.status,body:t.slice(0,300)});}
+    if(act==='setbal'){const em=await env.ACCOUNTS.get('t:'+String(a.body.token||''));if(!em)return json({error:'bad token'},400);const u=await getUser(env,em);u.bal=Math.round((Number(a.body.bal)||0)*100)/100;await putUser(env,u);return json({ok:true,bal:u.bal});}
+    if(act==='uorders'){const uoem=String(a.body.email||'').toLowerCase().trim();const uo=await getUser(env,uoem);if(!uo)return json({ok:true,orders:[]});return json({ok:true,orders:(uo.orders||[]).map(function(x){return {id:x.id,restaurant:x.restaurant,total:x.total};})});}
+    if(act==='patchoff'){const po=await getOff(env,String(a.body.oid||''));if(!po)return json({error:'no order'},404);if(a.body.cemail)po.cemail=String(a.body.cemail).toLowerCase().trim();await putOff(env,po);return json({ok:true,off:po});}
+    if(act==='mkgift'){const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code,a:Number(a.body.amount)||10,to_email:'',to_name:'',from_name:'dev',from_email:'dev@x',message:'',paid_at:stamp(),redeemed:null}));return json({ok:true,code});}
+    if(act==='drvapps'){const l=await env.ACCOUNTS.list({prefix:'drv:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'',applied:d.appliedAt||'',compStatus:d.compStatus||'none'});}catch(e){}}return json({ok:true,apps:out});}
+    if(act==='drvset'){const em=String(a.body.email||'').toLowerCase().trim();const st=String(a.body.status||'');if(!em||['approved','denied','pending'].indexOf(st)<0)return json({error:'bad'},400);const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);d.status=st;d.decidedAt=stamp();await putDrv(env,d);if(st==='approved'){const uu=await getUser(env,em);if(uu&&!uu.drv){uu.drv=1;await putUser(env,uu);}}return json({ok:true,email:em,status:st});}
+    if(act==='drvcomp'){const em=String(a.body.email||'').toLowerCase().trim();const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);if(d.compStatus==='approved'&&d.compCode)return json({ok:true,code:d.compCode,email:em});const code=newCode();await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:Number(d.compTier)||50,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));d.compStatus='approved';d.compCode=code;await putDrv(env,d);return json({ok:true,code:code,email:em,amount:Number(d.compTier)||50});}
+    if(act==='setmailkey'){const k=String(a.body.k||'').trim();if(!k)return json({error:'no key'},400);await env.ACCOUNTS.put('cfg:mailkey',k);return json({ok:true});}
+    if(act==='mkoff'){const oid='o'+Date.now().toString(36);const rec={oid:oid,st:'open',at:stamp(),atMs:Date.now(),r:'Sonic (Academy & El Morro)',raddr:'2302 S Academy Blvd, Colorado Springs',caddr:String(a.body.caddr||'5025 Edison Ave, Colorado Springs, CO 80911'),cname:String(a.body.cname||'Test Cust'),cphone:String(a.body.cphone||'719-555-0222'),cnotes:String(a.body.cnotes||'leave on porch'),items:String(a.body.items||'1x Smoked Gouda and Bacon SONIC Smasher'),cart:(a.body.cart||[]).map(function(x){return {q:x.q||1,n:String(x.n||'').slice(0,120),m:(x.m||[]).map(String).slice(0,8)};}).slice(0,30),totalC:Math.round((Number(a.body.total)||25.88)*100),miles:Number(a.body.miles)||5.2,denied:[],cemail:String(a.body.to||'').toLowerCase().trim()};await env.ACCOUNTS.put('off:'+oid,JSON.stringify(rec),{expirationTtl:3600});try{if(CTX&&CTX.waitUntil)CTX.waitUntil(notifyDrivers(env).catch(function(){}));else notifyDrivers(env).catch(function(){});}catch(e){}const em=String(a.body.to||'');if(em){const t=await getUser(env,em);if(t){t.orders=t.orders||[];t.orders.push({id:oid,date:stamp(),brand:'sonic',slug:'academy-elmorro',restaurant:rec.r,street:'2302 S Academy Blvd',city:'colorado-springs',items:[{n:'Smoked Gouda and Bacon SONIC Smasher',qty:1,mods:((a.body.cart&&a.body.cart[0]&&a.body.cart[0].m)||[]).map(String)}],total:0,url:'/co/colorado-springs/sonic/academy-elmorro'});if(t.orders.length>20)t.orders=t.orders.slice(-20);await putUser(env,t);}}return json({ok:true,oid:oid});}
+    if(act==='setplusprice'){const c=Math.round(Number(a.body.cents)||999);if(!(c>=99&&c<=9999))return json({error:'cents 99-9999'},400);await env.ACCOUNTS.put('cfg:plusprice',String(c));return json({ok:true,cents:c});}
+    if(act==='mailtest'){const out={};let fk='';try{fk=String((await env.ACCOUNTS.get('cfg:mailkey'))||'');}catch(e){}out.haveKey=!!fk;if(fk){try{const rr=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({from:'Axx Express <onboarding@resend.dev>',to:[DISPATCH_INBOX],subject:'Axx Express mail test (ignore)',text:'Diagnostic test email from the Axx Express worker.'})});out.resendStatus=rr.status;out.resendBody=(await rr.text().catch(()=>'')).slice(0,300);}catch(e){out.resendErr=String(e&&e.message||e);}}return json(out);}
+    if(act==='reqlist'){const l=await env.ACCOUNTS.list({prefix:'req:'});const out=[];for(const k of l.keys){let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}if(r&&r.kind)out.push(r);}return json({ok:true,count:out.length,items:out});}
+    if(act==='cadacct'){const em=String(a.body.email||'').toLowerCase().trim();if(!validEmail(em))return json({error:'bad email'},400);const nm=String(a.body.name||'').trim().slice(0,40);const pw=String(a.body.pw||'');if(pw.length<8)return json({error:'pw 8+'},400);const roles=String(a.body.roles||'dispatch').split(',').map(function(x){return x.trim();}).filter(function(x){return ['dispatch','responder','driver'].indexOf(x)>=0;});if(!roles.length)return json({error:'bad roles'},400);const ex=await cadAcct(env,em);const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));const hash=await hashPassword(pw,salt);const rec=ex||{e:em,created:new Date().toISOString(),tokens:{}};rec.n=nm||rec.n||'';rec.hash=hash;rec.salt=salt;rec.roles=roles;await cadPut(env,rec);return json({ok:true,email:em,roles:roles,created:!ex});}
+    if(act==='cadlist'){const l=await env.ACCOUNTS.list({prefix:'cad:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',roles:d.roles||[],created:d.created||''});}catch(e){}}return json({ok:true,accounts:out});}
+    return json({error:'unknown act'},400);
+  }
+  if(path==='/api/plus-subscribe'){
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    let pc=999;try{const c=await env.ACCOUNTS.get('cfg:plusprice');if(c)pc=Number(c)||999;}catch(e){}
+    const form=new URLSearchParams();
+    form.set('mode','subscription');
+    form.set('customer_email',u.e);
+    form.set('line_items[0][quantity]','1');
+    form.set('line_items[0][price_data][currency]','usd');
+    form.set('line_items[0][price_data][unit_amount]',String(pc));
+    form.set('line_items[0][price_data][recurring][interval]','month');
+    form.set('line_items[0][price_data][product_data][name]','Axx Express+ membership');
+    form.set('line_items[0][price_data][product_data][description]','1% extra cash back, 8% service fee instead of 10%, half-off delivery fee. Auto-renews monthly, cancel anytime.');
+    form.set('metadata[kind]','plus');
+    form.set('metadata[email]',u.e);
+    form.set('success_url',SITE+'/account.html?plus=1&session_id={CHECKOUT_SESSION_ID}');
+    form.set('cancel_url',SITE+'/account.html');
+    const sr=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:form.toString()});
+    const sj=await sr.json();
+    if(!sr.ok)return json({error:sj.error&&sj.error.message?sj.error.message:'stripe error'},502);
+    return json({ok:true,url:sj.url});
+  }
+  if(path==='/api/plus-cancel'){
+    if(!u.plusSub)return json({error:'no membership on file'},400);
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    const sr=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(u.plusSub),{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'cancel_at_period_end=true'}).then(r=>r.json());
+    if(sr.error)return json({error:sr.error.message},502);
+    let until='';if(sr.current_period_end){u.plusUntil=sr.current_period_end;until=new Date(sr.current_period_end*1000).toISOString();}
+    u.plusCancel=1;await putUser(env,u);
+    return json({ok:true,until:until});
+  }
+  if(path==='/api/plus-confirm'){
+    const sid=String(a.body.session_id||'');
+    if(!/^cs_(test|live)_/.test(sid))return json({error:'bad session id'},400);
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+    const s=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(sid),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());
+    if(s.error)return json({error:s.error.message},502);
+    if(s.payment_status!=='paid')return json({ok:true,paid:false});
+    const md=s.metadata||{};
+    if(md.kind!=='plus'||(md.email&&md.email!==u.e))return json({error:'not a membership session'},400);
+    if(!s.subscription)return json({error:'no subscription'},400);
+    if(!u.plusSince)u.plusSince=stamp();
+    u.plus=1;u.plusSub=s.subscription;u.plusCancel=0;
+    let until='';try{const su=await fetch('https://api.stripe.com/v1/subscriptions/'+encodeURIComponent(s.subscription),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(r=>r.json());if(su&&su.current_period_end){u.plusUntil=su.current_period_end;until=new Date(su.current_period_end*1000).toISOString();}}catch(e){}
+    await putUser(env,u);
+    return json({ok:true,plus:1,since:u.plusSince,until:until});
+  }
+  if(path==='/api/balance'){return json({ok:true,bal:Number(u.bal)||0,ledger:(u.ledger||[]).slice().reverse()});}
+  if(path==='/api/topup'){return await startTopup(env,a.body,u);}
+  if(path==='/api/giftcard'){return await startGift(env,a.body,u);}
+  if(path==='/api/gc-redeem'){return await redeemGift(env,a.body,u);}
+  if(path==='/api/place-free'){return await placeFree(env,a.body,u);}
+  if(path==='/api/myref'){
+    if(!u.refc){
+      for(let i=0;i<25;i++){const c=newCode();const ex=await env.ACCOUNTS.get('rc:'+c);if(ex)continue;u.refc=c;await env.ACCOUNTS.put('rc:'+c,u.e);break;}
+      if(u.refc)await putUser(env,u);
+    }
+    if(!u.an)await ensureAn(env,u);
+    return json({ok:true,code:u.refc||'',an:u.an||'',refby:u.refby||'',norders:(u.orders||[]).length});
+  }
+  if(path==='/api/friends'){
+    if(!u.an)await ensureAn(env,u);
+    const v=await friendViews(env,u);
+    const fout=[];
+    for(const f of v.fout){if(!(await isFriend(env,u.an,f.an)))fout.push({an:f.an,n:f.n});}
+    if(fout.length!==v.fout.length){u.fout=fout;await putUser(env,u);}
+    let pfp='';try{pfp=(await env.ACCOUNTS.get('pfp:'+u.an))||'';}catch(e){}return json({ok:true,an:u.an,friends:v.friends,fin:v.fin,fout:fout,pfp:pfp,frp:u.frp||{},bal:Number(u.bal)||0});
+  }
+  if(path==='/api/friend-name'){
+    const want=String(a.body.an||'').trim();
+    const nn=String(a.body.n||'').trim().slice(0,40);
+    const f=(u.friends||[]).find(function(x){return x.an===want;});
+    if(!f)return json({error:'Not in your friends list'},404);
+    f.n=nn||'Friend';
+    await putUser(env,u);
+    return json({ok:true,n:f.n});
+  }
+  if(path==='/api/pfp'||path==='/api/friend-photo'){
+    if(!u.an)await ensureAn(env,u);
+    const p=String(a.body.p||'');
+    if(p){
+      if(p.indexOf('data:image/')!==0||p.length>30000)return json({error:'Photo too large, try a smaller picture'},413);
+      try{await env.ACCOUNTS.put('pfp:'+u.an,p);}catch(e){}
+    } else {
+      try{await env.ACCOUNTS.delete('pfp:'+u.an);}catch(e){}
+    }
+    return json({ok:true,pfp:p||''});
+  }
+  if(path==='/api/friend-req'){
+    if(!u.an)await ensureAn(env,u);
+    const want=String(a.body.an||'').trim();
+    if(!/^\d{6}$/.test(want))return json({error:'Enter a 6-digit account number'},400);
+    if(want===u.an)return json({error:'That is your own account number'},400);
+    if((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want))return json({error:'You are already friends'},400);
+    const em=await env.ACCOUNTS.get('an:'+want);
+    const t=em?await getUser(env,em):null;
+    if(!t)return json({error:'No account with that number'},404);
+    if(await env.ACCOUNTS.get('frq:'+want+'_'+u.an)||(t.fin||[]).some(function(f){return f.an===u.an;}))return json({error:'Request already pending'},400);
+    try{await env.ACCOUNTS.put('frq:'+want+'_'+u.an,JSON.stringify({n:u.n||'friend',at:stamp()}));}catch(e){}
+    u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});u.fout.push({an:want,n:t.n||'friend',at:stamp()});
+    if(u.fout.length>20)u.fout=u.fout.slice(-20);
+    await putUser(env,u);
+    if(t.an===want){t.fin=(t.fin||[]).filter(function(f){return f.an!==u.an;});t.fin.push({an:u.an,n:u.n||'friend',from:u.e,at:stamp()});
+      if(t.fin.length>20)t.fin=t.fin.slice(-20);
+      await putUser(env,t);}
+    return json({ok:true});
+  }
+  if(path==='/api/friend-resp'){
+    const want=String(a.body.an||'').trim();
+    const fk=u.an?('frq:'+u.an+'_'+want):null;
+    const frqRaw=fk?await env.ACCOUNTS.get(fk):null;
+    const rq=(u.fin||[]).find(function(f){return f.an===want&&f.amt===undefined;});
+    if(!frqRaw&&!rq)return json({error:'No friend request from that account'},404);
+    let rinfo={};try{rinfo=JSON.parse(frqRaw||'{}');}catch(e){}
+    const fromEmail=(rq&&rq.from)?rq.from:(await env.ACCOUNTS.get('an:'+want));
+    if(a.body.accept){
+      if(u.an){
+        const lo=u.an<want?u.an:want, hi=u.an<want?want:u.an;
+        const now=stamp();
+        try{await env.ACCOUNTS.put('fr:'+lo+'_'+hi,JSON.stringify({n:(lo===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
+        try{await env.ACCOUNTS.put('fr:'+hi+'_'+lo,JSON.stringify({n:(hi===u.an)?(rinfo.n||'friend'):(u.n||'friend'),at:now}));}catch(e){}
+        u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});u.friends.push({an:want,n:rinfo.n||(rq&&rq.n)||'friend'});
+      u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});
+      }
+      if(fromEmail){let t=await getUser(env,fromEmail);
+        if(t&&(!t.an||t.an!==want))t=await getUser(env,fromEmail);
+        if(t&&t.an===want){t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.friends.push({an:u.an,n:u.n||'friend'});t.fout=(t.fout||[]).filter(function(f){return f.an!==want;});await putUser(env,t);}}
+    }
+    if(fk)try{await env.ACCOUNTS.delete(fk);}catch(e){}
+    u.fin=(u.fin||[]).filter(function(f){return !(f.an===want&&f.amt===undefined);});
+    await putUser(env,u);
+    return json({ok:true});
+  }
+  if(path==='/api/friend-del'){
+    const want=String(a.body.an||'').trim();
+    if(u.an){
+      try{await env.ACCOUNTS.delete(frKey(u.an,want));}catch(e){}
+      try{await env.ACCOUNTS.delete('frq:'+want+'_'+u.an);}catch(e){}
+      try{await env.ACCOUNTS.delete('frq:'+u.an+'_'+want);}catch(e){}
+    }
+    u.friends=(u.friends||[]).filter(function(f){return f.an!==want;});
+    u.fout=(u.fout||[]).filter(function(f){return f.an!==want;});
+    await putUser(env,u);
+    const em=await env.ACCOUNTS.get('an:'+want);
+    const t=em?await getUser(env,em):null;
+    if(t&&t.an===want){t.friends=(t.friends||[]).filter(function(f){return f.an!==u.an;});t.fout=(t.fout||[]).filter(function(f){return f.an!==u.an;});await putUser(env,t);}
+    return json({ok:true});
+  }
+  if(path==='/api/send-bal'){
+    const want=String(a.body.an||'').trim();
+    const amt=Math.round(Number(a.body.amt)*100)/100;
+    const note=String(a.body.note||'').trim().slice(0,120);
+    if(!/^\d{6}$/.test(want))return json({error:'Pick a friend to send to'},400);
+    if(!(amt>=1&&amt<=500))return json({error:'Send between $1 and $500'},400);
+    if(!((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want)))return json({error:'You can only send to friends'},400);
+    if(amt>(Number(u.bal)||0)+1e-9)return json({error:'Not enough balance'},402);
+    const em=await env.ACCOUNTS.get('an:'+want);
+    let t=em?await getUser(env,em):null;
+    if(!t)return json({error:'Friend account not found'},404);
+    if(!t.an||t.an!==want){const t2=await getUser(env,em);if(t2&&t2.an===want)t=t2;}
+    u.bal=Math.round(((Number(u.bal)||0)-amt)*100)/100;led(u,-amt,'Sent to '+(t.n||'friend')+' #'+want+(note?' — '+note:''));
+    await putUser(env,u);
+    t.bal=Math.round(((Number(t.bal)||0)+amt)*100)/100;led(t,amt,'From '+(u.n||'friend')+' #'+(u.an||'')+(note?' — '+note:''));
+    await putUser(env,t);
+    return json({ok:true,bal:u.bal});
+  }
+  if(path==='/api/split-req'){
+    const want=String(a.body.an||'').trim();
+    if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
+    if(!((u.friends||[]).some(function(f){return f.an===want;})||await isFriend(env,u.an,want)))return json({error:'Split the bill works with friends only'},400);
+    if(!u.an)await ensureAn(env,u);
+    const em=await env.ACCOUNTS.get('an:'+want);
+    const t=em?await getUser(env,em):null;
+    if(!t)return json({error:'Friend account not found'},404);
+    if(a.body.kind==='order'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const b=a.body||{};
+      const p={};let T;
+      try{await menuFor(b.brand,p);T=orderTotals(b,p,!!(u&&u.plus));}catch(e){return json({error:(e&&e.msg)||'could not price the order'},(e&&e.code)||400);}
+      if(T.miles>=15)return json({error:'outside the 15-mile zone'},400);
+      const totalC=Math.round(T.total);
+      if(totalC<100)return json({error:'order total too low'},400);
+      const cu=b.customer||{};
+      if(!cu.name||!cu.phone||!cu.address||!cu.city||!cu.zip)return json({error:'missing customer details'},400);
+      const items=(b.items||[]).map(function(it){return {n:String(it.n||'').slice(0,120),qty:Number(it.qty)||1,mods:(it.mods||[]).map(String).slice(0,8)};}).slice(0,30);
+      if(!items.length)return json({error:'your order is empty'},400);
+      const theirsC=Math.round(Number(b.theirs)*100);
+      if(!(theirsC>=1&&theirsC<totalC))return json({error:'Choose how much your friend pays'},400);
+      const mineC=totalC-theirsC;
+      if(mineC<1)return json({error:'Your share comes to less than $0.01'},400);
+      if(!((Number(u.bal)||0)+1e-9>=mineC/100))return json({error:'Your balance is short for your share \u2014 add funds first',bal:Number(u.bal)||0},402);
+      if(!((Number(t.bal)||0)+1e-9>=theirsC/100))return json({error:(t.n||'Your friend')+'\'s balance is short for their share'},400);
+      const rec={amt:theirsC/100,note:'',n:u.n||'friend',from:u.e,at:stamp(),kind:'order',rest:String(b.restaurant||b.brand||'').slice(0,100),totalC:totalC,mineC:mineC,theirsC:theirsC,plines:(T.priced&&T.priced.lines)||[],ord:{orderKey:String(b.orderKey||'sp'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(0,80),brand:String(b.brand||''),slug:String(b.slug||''),restaurant:String(b.restaurant||''),street:String(b.street||''),city:String(b.city||''),base:Number(b.base)||0,miles:Number(b.miles)||0,leg1:Number(b.leg1)||0,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,customer:cu,items:items}};
+      try{await env.ACCOUNTS.put('srq:'+want+'_'+u.an,JSON.stringify(rec),{expirationTtl:86400});}catch(e){}
+      const olds=(u.spout||[]).filter(function(s){return s&&s.k==='order'&&s.st==='pending'&&s.an!==want;});
+      for(const s2 of olds){try{await env.ACCOUNTS.delete('srq:'+s2.an+'_'+u.an);}catch(e){}}
+      u.spout=[{k:'order',an:want,n:t.n||'friend',at:stamp(),st:'pending',rest:rec.rest,mine:mineC/100,theirs:theirsC/100,total:totalC/100}].concat((u.spout||[]).filter(function(s){return s&&s.k==='order'&&s.st!=='pending';}).slice(0,9));
+      await putUser(env,u);
+      return json({ok:true,mine:mineC/100,theirs:theirsC/100,total:totalC/100});
+    }
+    const amt=Math.round(Number(a.body.amt)*100)/100;
+    const note=String(a.body.note||'').trim().slice(0,120);
+    if(!(amt>=1&&amt<=500))return json({error:'Request between $1 and $500'},400);
+    try{await env.ACCOUNTS.put('srq:'+want+'_'+u.an,JSON.stringify({amt:amt,note:note,n:u.n||'friend',from:u.e,at:stamp()}));}catch(e){}
+    if(t.an===want){t.sin=(t.sin||[]).filter(function(f){return f.an!==u.an;});t.sin.push({an:u.an,n:u.n||'friend',from:u.e,amt:amt,note:note,at:stamp()});
+      if(t.sin.length>20)t.sin=t.sin.slice(-20);
+      await putUser(env,t);}
+    return json({ok:true});
+  }
+  if(path==='/api/split-resp'){
+    const want=String(a.body.an||'').trim();
+    const sk=u.an?('srq:'+u.an+'_'+want):null;
+    const skRaw=sk?await env.ACCOUNTS.get(sk):null;
+    const rq=(u.sin||[]).find(function(f){return f.an===want&&f.amt>0;});
+    if(!skRaw&&!rq)return json({error:'No split request from that account'},404);
+    let rinfo={};try{rinfo=JSON.parse(skRaw||'{}');}catch(e){}
+    if(rinfo&&rinfo.kind==='order'){
+      if(!a.body.accept){
+        if(sk)try{await env.ACCOUNTS.delete(sk);}catch(e){}
+        const t2=await getUser(env,rinfo.from);
+        if(t2){t2.spout=(t2.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===u.an&&s.st==='pending')?Object.assign({},s,{st:'declined',at:stamp()}):s;});await putUser(env,t2);}
+        return json({ok:true,declined:true});
+      }
+      const pr=await placeSplitOrder(env,rinfo,u);
+      if(pr.ok)return json({ok:true,bal:Number(u.bal)||0,already:!!pr.already});
+      return json({error:pr.error||'Could not place the split order',bal:Number(u.bal)||0},pr.code||400);
+    }
+    const amt=Math.round(Number(skRaw?rinfo.amt:(rq&&rq.amt))*100)/100;
+    const note=(skRaw?rinfo.note:(rq&&rq.note))||'';
+    const fname=(skRaw?rinfo.n:(rq&&rq.n))||'friend';
+    const fromEmail=skRaw?rinfo.from:(rq&&rq.from);
+    if(a.body.accept){
+      if(!(amt>=1&&amt<=(Number(u.bal)||0)+1e-9))return json({error:'Not enough balance to cover the split',bal:Number(u.bal)||0},402);
+      if(fromEmail){let t=await getUser(env,fromEmail);
+        if(t&&(!t.an||t.an!==want))t=await getUser(env,fromEmail);
+        u.bal=Math.round(((Number(u.bal)||0)-amt)*100)/100;led(u,-amt,'Split — '+fname+' #'+want+(note?' — '+note:''));
+        if(t){t.bal=Math.round(((Number(t.bal)||0)+amt)*100)/100;led(t,amt,'Split from '+(u.n||'friend')+' #'+(u.an||'')+(note?' — '+note:''));await putUser(env,t);}
+      }
+    }
+    if(sk)try{await env.ACCOUNTS.delete(sk);}catch(e){}
+    u.sin=(u.sin||[]).filter(function(f){return !(f.an===want&&f.amt>0);});
+    await putUser(env,u);
+    return json({ok:true,bal:Number(u.bal)||0});
+  }
+  if(path==='/api/split-cancel'){
+    const want=String(a.body.an||'').trim();
+    if(!/^\d{6}$/.test(want))return json({error:'Pick a friend'},400);
+    const sk2='srq:'+u.an+'_'+want;
+    const raw2=await env.ACCOUNTS.get(sk2);
+    if(!raw2)return json({error:'No pending split request for that friend'},404);
+    try{await env.ACCOUNTS.delete(sk2);}catch(e){}
+    u.spout=(u.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===want&&s.st==='pending')?Object.assign({},s,{st:'cancelled',at:stamp()}):s;});
+    await putUser(env,u);
+    return json({ok:true});
+  }
+  if(path==='/api/driver-apply'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const ph=String(a.body.phone||'').trim().slice(0,30);
+    const veh=String(a.body.vehicle||'').trim().slice(0,80);
+    const ar=String(a.body.areas||'Colorado Springs, CO').trim().slice(0,200);
+    const lic=String(a.body.lic||'');
+    const prof=String(a.body.prof||'');
+    if(!ph)return json({error:'Enter a phone number'},400);
+    if(!veh)return json({error:'Tell us about your vehicle'},400);
+    if(lic.indexOf('data:image/')!==0||lic.length>700000)return json({error:'Add a clear photo of your driver\u2019s license'},400);
+    if(prof.indexOf('data:image/')!==0||prof.length>70000)return json({error:'Add a profile photo of yourself'},400);
+    let d=await getDrv(env,u.e);
+    const wasNew=!d;
+    if(!d)d={e:u.e,n:u.n||'',applied:stamp()};
+    d.n=u.n||d.n||'';d.ph=ph;d.veh=veh;d.areas=ar;
+    if(d.status!=='approved'&&d.status!=='denied')d.status='pending';
+    d.appliedAt=stamp();d.lic=1;d.prof=1;
+    try{await env.ACCOUNTS.put('dlic:'+u.e,lic);}catch(e){}
+    try{await env.ACCOUNTS.put('dprof:'+u.e,prof);}catch(e){}
+    await putDrv(env,d);
+    if(wasNew||d.status==='pending'){
+      try{await mailDispatch(env,{'_subject':'New Axx Express driver application - '+(d.n||u.e),'_template':'table','_captcha':'false','Name':d.n||u.e,'Email':u.e,'Phone':ph,'Vehicle':veh,'Areas':ar,'Account':'#'+(u.an||''),'ID photos':'License and profile photo on file','Applied':stamp()});}catch(e){}
+    }
+    return json({ok:true,status:d.status});
+  }
+  if(path==='/api/driver-me'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const d=await getDrv(env,u.e);
+    if(!d)return json({ok:true,status:'none',name:u.n||'',phone:u.ph||''});
+    let active=null;
+    if(d.status==='approved'){
+      const l=await env.ACCOUNTS.list({prefix:'off:'});
+      for(const k of l.keys){
+        const o=await getOff(env,k.name.slice(4));
+        if(o&&o.st==='claimed'&&o.by===u.e){active=o;break;}
+      }
+    }
+    const earned=(d.earned||[]).reduce(function(s,x){return s+(Number(x.amt)||0);},0);
+    const wm=weekMins(d);
+    return json({ok:true,status:d.status,av:!!d.av,pub:VAPID_PUB,lat:d.lat||null,lng:d.lng||null,active:active?(await offerView(active,d,await drvHourly(env))):null,earned:Math.round(earned*100)/100,runs:(d.earned||[]).length,weekHrs:Math.round(wm/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compCode:d.compCode||null});
+  }
+  if(path==='/api/driver-avail'){
+    const d=await getDrv(env,u.e);
+    if(!d||d.status!=='approved')return json({error:'Driver account not approved yet'},403);
+    d.av=a.body.on?1:0;
+    if(a.body.on){d.dutyOnMs=Date.now();d.lastAccMs=0;d.kicked=0;}
+    const la=Number(a.body.lat),lo=Number(a.body.lng);
+    if(isFinite(la)&&isFinite(lo)){d.lat=la;d.lng=lo;d.locatMs=Date.now();}
+    await putDrv(env,d);
+    return json({ok:true,av:!!d.av});
+  }
+  if(path==='/api/driver-poll'){
+    const d=await getDrv(env,u.e);
+    if(!d||d.status!=='approved')return json({ok:true,status:(d&&d.status)||'none'});
+    const la=Number(a.body.lat),lo=Number(a.body.lng);
+    if(isFinite(la)&&isFinite(lo)){
+      if(d.lat!==la||d.lng!==lo||!d.locatMs||Date.now()-d.locatMs>120000){d.lat=la;d.lng=lo;d.locatMs=Date.now();await putDrv(env,d);}
+    }
+    const hourly=await drvHourly(env);
+    const l=await env.ACCOUNTS.list({prefix:'off:'});
+    let active=null;const offers=[];
+    for(const k of l.keys){
+      const o=await getOff(env,k.name.slice(4));
+      if(!o)continue;
+      if(o.st==='claimed'&&o.by===u.e){active=o;continue;}
+      if(o.st!=='open')continue;
+      if((o.denied||[]).indexOf(u.e)>=0)continue;
+      offers.push(o);
+    }
+    let autoOff=0;
+    if(d.av&&!active){
+      const pref=Math.max(Number(d.dutyOnMs)||0,Number(d.lastAccMs)||0);
+      if(pref&&Date.now()-pref>900000){d.av=0;d.dutyOnMs=0;d.autoOffMs=Date.now();autoOff=1;await putDrv(env,d);}
+    }
+    if(active)return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,kicked:(d.kicked?1:0),active:await offerView(active,d,hourly),offers:[]});
+    const views=[];
+    for(const o of offers.slice(0,12)){
+      try{views.push(await offerView(o,d,hourly));}catch(e){}
+    }
+    views.sort(function(x,y){return x.mins-y.mins;});
+    return json({ok:true,status:'approved',av:!!d.av,autoOff:autoOff,kicked:(d.kicked?1:0),offers:views,active:null});
+  }
+  if(path==='/api/driver-claim'){
+    const oid=String(a.body.oid||'');
+    const o=await getOff(env,oid);
+    if(!o)return json({error:'That order is no longer available'},404);
+    const d=await getDrv(env,u.e);
+    if(!d||d.status!=='approved')return json({error:'Driver account not approved'},403);
+    if(a.body.accept){
+      if(o.st!=='open'||(o.denied||[]).indexOf(u.e)>=0)return json({error:'That order was already taken'},409);
+      o.st='claimed';o.by=u.e;o.claimedAtMs=Date.now();
+      d.lastAccMs=Date.now();await putDrv(env,d);
+      await putOff(env,o);
+      return json({ok:true,active:await offerView(o,{lat:d.lat,lng:d.lng},await drvHourly(env))});
+    }
+    o.denied=(o.denied||[]).slice(-19);o.denied.push(u.e);
+    await putOff(env,o);
+    return json({ok:true});
+  }
+  if(path==='/api/driver-picked'){
+    const o=await getOff(env,String(a.body.oid||''));
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    o.pickedMs=Date.now();await putOff(env,o);return json({ok:true});
+  }
+  if(path==='/api/driver-arrived'){
+    const o=await getOff(env,String(a.body.oid||''));
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    if(!o.arrivedMs){o.arrivedMs=Date.now();await putOff(env,o);}
+    return json({ok:true});
+  }
+  if(path==='/api/driver-placed'){
+    const o=await getOff(env,String(a.body.oid||''));
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    if(!o.placedMs){o.placedMs=Date.now();await putOff(env,o);}
+    return json({ok:true});
+  }
+  if(path==='/api/driver-delivered'){
+    const oid=String(a.body.oid||'');
+    const o=await getOff(env,oid);
+    if(!o||o.by!==u.e)return json({error:'Order not found'},404);
+    if(o.st!=='claimed')return json({error:'Order already finished'},409);
+    let photo=String(a.body.photo||'');
+    const m=photo.match(/^data:image\/(jpeg|jpg|png);base64,(.+)$/);if(m)photo=m[2];
+    if(!photo||photo.length<100)return json({error:'Take a photo of the delivered order first'},400);
+    if(photo.length>2000000)photo=photo.slice(0,2000000);
+    const mins=Math.max(1,Math.round((Date.now()-(o.claimedAtMs||Date.now()))/60000));
+    const payC=Math.round(mins/60*(await drvHourly(env))*100);
+    try{await env.ACCOUNTS.put('dph:'+oid,photo);}catch(e){}
+    try{await env.ACCOUNTS.put('dst:'+oid,JSON.stringify({at:stamp(),by:u.e,payC:payC,photo:1}));}catch(e){}
+    o.st='done';o.payC=payC;o.mins=mins;await putOff(env,o);
+    const d=await getDrv(env,u.e);
+    if(d){d.lastAccMs=Date.now();d.runs=(d.runs||[]).slice(-199);d.runs.push({ms:Date.now(),t:stamp(),mins:mins,amt:payC/100,oid:oid});await putDrv(env,d);}
+    return json({ok:true,pay:payC/100});
+  }
+  if(path==='/api/push-sub'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    if(a.body.remove){try{await env.ACCOUNTS.delete('csub:'+u.e);}catch(e){}return json({ok:true});}
+    const cs_ep=String(a.body.endpoint||'');const cs_ks=a.body.keys||{};
+    if(cs_ep.indexOf('https://')!==0||!cs_ks.p256dh||!cs_ks.auth)return json({error:'bad subscription'},400);
+    await env.ACCOUNTS.put('csub:'+u.e,JSON.stringify({e:cs_ep.slice(0,500),p:String(cs_ks.p256dh).slice(0,200),a:String(cs_ks.auth).slice(0,100),at:stamp()}));
+    return json({ok:true});
+  }
+  if(path==='/api/driver-push-sub'){
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const dp_d=await getDrv(env,u.e);
+    if(!dp_d||dp_d.status!=='approved')return json({error:'Driver account not approved'},403);
+    if(a.body.remove){try{await env.ACCOUNTS.delete('psub:'+u.e);}catch(e){}return json({ok:true});}
+    const dp_ep=String(a.body.endpoint||'');const dp_ks=a.body.keys||{};
+    if(dp_ep.indexOf('https://')!==0||!dp_ks.p256dh||!dp_ks.auth)return json({error:'bad subscription'},400);
+    await env.ACCOUNTS.put('psub:'+u.e,JSON.stringify({e:dp_ep.slice(0,500),p:String(dp_ks.p256dh).slice(0,200),a:String(dp_ks.auth).slice(0,100),at:stamp()}));
+    return json({ok:true});
+  }
+  if(path==='/api/driver-comp-apply'){
+    const d=await getDrv(env,u.e);
+    if(!d||d.status!=='approved')return json({error:'Driver account not approved'},403);
+    const mins=weekMins(d);const hrs=Math.floor(mins/60);
+    if(hrs<15)return json({error:'Comp cards start at 15 weekly active hours'},400);
+    if(d.compStatus==='applied')return json({error:'Comp card request already sent'},409);
+    const tier=hrs>=31?75:50;
+    const method=String(a.body.method||'balance')==='card'?'card':'balance';
+    let legal=String(a.body.legalName||'').trim().slice(0,120);
+    let addr=String(a.body.address||'').trim().slice(0,300);
+    if(method==='card'&&(!legal||!addr))return json({error:'Legal name and delivery address are required for a physical card'},400);
+    d.compStatus='applied';d.compTier=tier;d.compMethod=method;d.compLegal=legal;d.compAddr=addr;d.compAppliedAt=stamp();
+    await putDrv(env,d);
+    const fields={'_subject':'Axx Express comp card request - '+(d.n||u.e),'_template':'table','_captcha':'false','Driver':d.n||u.e,'Email':u.e,'Account':'#'+(u.an||''),'Weekly active hours':hrs+' hr '+(mins%60)+' min','Tier':'$'+tier,'Payout':method==='card'?'Physical card by mail':'Balance credit','Requested':stamp()};
+    if(method==='card'){fields['Legal name']=legal;fields['Delivery address']=addr;fields['Card terms']='This week only, no rollover. Gas or wear-and-tear purchases only.';}
+    try{await mailDispatch(env,fields);}catch(e){}
+    return json({ok:true,status:'applied',tier:tier,method:method});
+  }
+  if(path==='/api/order-status'){
+    const ids=(Array.isArray(a.body.oids)?a.body.oids:[String(a.body.oid||'')]).map(String).slice(0,10).filter(Boolean);
+    const mine={};(u.orders||[]).forEach(function(x){if(x&&ids.indexOf(String(x.id))>=0)mine[String(x.id)]=1;});
+    const out={};
+    for(const oid of ids){
+      if(!mine[oid])continue;
+      let o=null,ds=null;
+      try{const r=await env.ACCOUNTS.get('off:'+oid);o=r?JSON.parse(r):null;}catch(e){}
+      try{const r=await env.ACCOUNTS.get('dst:'+oid);ds=r?JSON.parse(r):null;}catch(e){}
+      out[oid]={st:ds?'delivered':((o&&o.st==='claimed')?'on the way':(o?'finding a driver':'')),deliveredAt:ds?ds.at:null,photo:(ds&&ds.photo)?1:0};
+    }
+    return json({ok:true,status:out});
+  }
+  if(path==='/api/driver-photo'){
+    const oid=String(a.body.oid||'');
+    if(!oid)return json({error:'not found'},404);
+    let ok=false;
+    if((u.orders||[]).some(function(x){return x&&String(x.id)===oid;}))ok=true;
+    if(!ok){const o=await getOff(env,oid);if(o&&o.by===u.e)ok=true;}
+    if(!ok)return json({error:'not found'},404);
+    const img=await env.ACCOUNTS.get('dph:'+oid);
+    if(!img)return json({error:'not found'},404);
+    return json({ok:true,photo:'data:image/jpeg;base64,'+img});
+  }
+  if(path==='/api/admin-overview'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    try{await sweepDuty(env);}catch(e){}
+    const out={apps:[],drivers:[],open:[],active:[],done:[],requests:{rest:[],wait:[],waitAll:[],restTotal:0,waitTotal:0}};
+    const dl=await env.ACCOUNTS.list({prefix:'drv:'});
+    for(const k of dl.keys){
+      const d=await getDrv(env,k.name.slice(4));if(!d)continue;
+      const rec={email:d.e,name:d.n||'',phone:d.ph||'',vehicle:d.veh||'',areas:d.areas||'',status:d.status||'pending',av:!!d.av,applied:d.appliedAt||'',lastSeen:d.locatMs?Math.round((Date.now()-d.locatMs)/60000)+'m ago':'',earned:Math.round((d.earned||[]).reduce(function(s,x){return s+(Number(x.amt)||0);},0)*100)/100,weekHrs:Math.round(weekMins(d)/6)/10,compStatus:d.compStatus||'none',compTier:d.compTier||null,compMethod:d.compMethod||'',compApplied:d.compAppliedAt||'',lic:d.lic?1:0,prof:d.prof?1:0};
+      (d.status==='approved'?out.drivers:out.apps).push(rec);
+    }
+    const ol=await env.ACCOUNTS.list({prefix:'off:'});
+    for(const k of ol.keys){
+      const o=await getOff(env,k.name.slice(4));if(!o)continue;
+      if(o.st==='open'){
+        const age=o.atMs?Math.round((Date.now()-o.atMs)/60000):null;
+        out.open.push({oid:o.oid,r:o.r,raddr:o.raddr,caddr:o.caddr,miles:o.miles,totalC:o.totalC,at:o.at,ageMin:age,cname:o.cname||'',cemail:o.cemail||''});
+        if(age!=null&&age>=15&&!o.alerted){o.alerted=1;await putOff(env,o);try{await mailDispatch(env,{'_subject':'Axx Express order unclaimed '+age+' min - '+o.r,'_template':'table','_captcha':'false','Restaurant':o.r,'Pickup':o.raddr||'','Deliver to':o.caddr||'','Placed':o.at,'Age (min)':age});}catch(e){}}
+      }else if(o.st==='claimed'){out.active.push({oid:o.oid,r:o.r,by:o.by,raddr:o.raddr,caddr:o.caddr,mins:Math.round((Date.now()-(o.claimedAtMs||Date.now()))/60000)});}
+      else if(o.st==='done'){out.done.push({oid:o.oid,r:o.r,by:o.by,payC:o.payC||0,at:o.at,mins:o.mins||null});}
+    }
+    out.done.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});out.done=out.done.slice(0,20);
+    out.done.forEach(function(x){const dr=out.drivers.filter(function(d){return d.email===x.by;})[0];if(dr)x.byName=dr.name;});
+    try{
+      const rl=await env.ACCOUNTS.list({prefix:'req:'});
+      const rest=[],byZip={};
+      for(const k of rl.keys){
+        let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}
+        if(!r||!r.kind)continue;
+        if(r.kind==='restaurant'){rest.push({id:k.name,name:r.name||'',email:r.email||'',note:r.note||'',ip:r.ip||'',ts:r.ts||''});}
+        else{
+          let z=(String(r.zip||'').match(/\d{5}/)||[])[0]||'';
+          if(!z)z=(String(r.address||'').match(/\b\d{5}\b/)||[])[0]||'';
+          if(!z)z='other';
+          const g=byZip[z]||(byZip[z]={zip:z,count:0,last:'',emails:[]});
+          g.count++;if(!g.last)g.last=r.ts||'';if(r.email&&g.emails.indexOf(r.email)<0&&g.emails.length<8)g.emails.push(r.email);
+          out.requests.waitAll.push({id:k.name,email:r.email||'',address:r.address||'',zip:z,ip:r.ip||'',ts:r.ts||''});
+        }
+      }
+      out.requests.wait=Object.keys(byZip).map(function(z){return byZip[z];}).sort(function(a,b){return b.count-a.count;});
+      out.requests.waitTotal=out.requests.wait.reduce(function(s,g){return s+g.count;},0);
+      out.requests.restTotal=rest.length;out.requests.rest=rest.slice(-40).reverse();out.requests.waitAll=out.requests.waitAll.slice(-100).reverse();
+    }catch(e){}
+    return json({ok:true,drivers:out.drivers,apps:out.apps,open:out.open,active:out.active,done:out.done,requests:out.requests});
+  }
+  if(path==='/api/admin-stats'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'not ready'},503);
+    const now=Date.now();const days=[];let tpv=0,tsu=0,tor=0;const agg={};
+    for(let i=13;i>=0;i--){
+      const d=new Date(now-i*86400000).toISOString().slice(0,10);
+      let s={};try{s=JSON.parse(await env.ACCOUNTS.get('stat:'+d)||'{}')||{};}catch(e){}
+      const by=s.pv||{};let pvc=0;for(const pk in by)pvc+=by[pk];
+      days.push({d:d,pv:pvc,su:s.su||0,or:s.or||0});
+      tpv+=pvc;tsu+=(s.su||0);tor+=(s.or||0);
+      for(const pk in by)agg[pk]=(agg[pk]||0)+by[pk];
+    }
+    const top=Object.keys(agg).map(function(k){return {p:k,n:agg[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
+    return json({ok:true,days:days,totals:{pv:tpv,su:tsu,or:tor},top:top});
+  }
+  if(path==='/api/admin-act'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    const op=String(a.body.op||'');const em=String(a.body.email||'').toLowerCase().trim();
+    if(['approve','deny','pend'].indexOf(op)>=0){
+      const d=await getDrv(env,em);if(!d)return json({error:'no application'},404);
+      d.status=op==='approve'?'approved':(op==='deny'?'denied':'pending');d.decidedAt=stamp();await putDrv(env,d);
+      if(op==='approve'){const uu=await getUser(env,em);if(uu&&!uu.drv){uu.drv=1;await putUser(env,uu);}}
+      return json({ok:true,email:em,status:d.status});
+    }
+    if(op==='comp'){
+      const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);
+      if(d.compStatus==='approved'&&d.compCode)return json({ok:true,code:d.compCode,email:em});
+      const tier=Number(d.compTier)||50;const code=newCode();
+      await env.ACCOUNTS.put('gc:'+code,JSON.stringify({code:code,a:tier,to_email:em,to_name:d.n||'',from_name:'Axx Express',from_email:'dispatch@axxpoc.com',message:'Driver comp card - thank you for the miles',paid_at:stamp(),redeemed:null}));
+      d.compStatus='approved';d.compCode=code;await putDrv(env,d);
+      return json({ok:true,code:code,email:em,amount:tier});
+    }
+    if(op==='kick'){
+      const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);
+      if(d.status!=='approved')return json({error:'Only approved drivers can be kicked'},409);
+      d.av=0;d.dutyOnMs=0;d.kicked=1;d.autoOffMs=Date.now();await putDrv(env,d);
+      return json({ok:true,email:em,av:0});
+    }
+    if(op==='fire'){
+      const d=await getDrv(env,em);if(!d)return json({error:'no driver'},404);
+      if(d.status!=='approved')return json({error:'Only approved drivers can be fired'},409);
+      const al=await env.ACCOUNTS.list({prefix:'off:'});
+      for(const k of al.keys){
+        const ao=await getOff(env,k.name.slice(4));
+        if(ao&&ao.st==='claimed'&&ao.by===em)return json({error:'Driver has a delivery in progress - wait for it to finish or cancel the order first'},409);
+      }
+      d.status='fired';d.av=0;d.dutyOnMs=0;d.kicked=0;await putDrv(env,d);
+      const uu=await getUser(env,em);
+      if(uu){uu.drv=0;await putUser(env,uu);}
+      return json({ok:true,email:em,status:'fired'});
+    }
+    if(op==='cancelorder'){
+      const coid=String(a.body.oid||'');const co=await getOff(env,coid);
+      if(!co)return json({error:'Order not found'},404);
+      if(co.st!=='open')return json({error:'Order is no longer waiting on a driver'},409);
+      const fullAmt=Math.round(Number(co.totalC)||0)/100;
+      let ramt=fullAmt;const praw=String(a.body.amount==null?'':a.body.amount).trim();
+      if(praw!==''){const pa=Number(praw.replace(/[$,]/g,''));if(!isFinite(pa)||pa<=0||pa>fullAmt+0.005)return json({error:'Refund amount must be more than 0 and at most the order total ($'+fullAmt.toFixed(2)+')'},400);ramt=Math.round(pa*100)/100;}
+      co.st='cancelled';co.cancelledAt=stamp();co.cancelledBy=u.e;co.refundAmt=ramt;
+      let crefund=null;const cem=String(co.cemail||'').toLowerCase().trim();
+      if(cem&&env.ACCOUNTS){const cu=await getUser(env,cem);if(cu){if(ramt>0){cu.bal=Math.round(((Number(cu.bal)||0)+ramt)*100)/100;led(cu,ramt,'Refund - order at '+(co.r||''));await putUser(env,cu);crefund=ramt;}}}
+      await putOff(env,co);
+      return json({ok:true,oid:coid,refunded:crefund,refundAmt:ramt,email:cem||null});
+    }
+    if(op==='takeorder'){
+      const toid=String(a.body.oid||'');const to=await getOff(env,toid);
+      if(!to)return json({error:'Order not found'},404);
+      if(to.st!=='open')return json({error:'Order is no longer waiting on a driver'},409);
+      to.st='claimed';to.by=u.e;to.claimedAtMs=Date.now();to.takenBy='admin';
+      await putOff(env,to);
+      return json({ok:true,oid:toid,by:u.e});
+    }
+    if(op==='addfunds'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const fw=String(a.body.wid||'').trim().toUpperCase();
+      if(!fw)return json({error:'missing wid'},400);
+      const fem=await env.ACCOUNTS.get('wid:'+fw);
+      if(!fem)return json({error:'No account found with that Wallet ID'},404);
+      const fu=await getUser(env,fem);
+      if(!fu)return json({error:'No account found with that Wallet ID'},404);
+      const famt=Math.round((Number(String(a.body.amount==null?'':a.body.amount).replace(/[$,]/g,''))||0)*100)/100;
+      if(!isFinite(famt)||famt<=0)return json({error:'Enter an amount greater than 0'},400);
+      if(famt>100000)return json({error:'Amount too large'},400);
+      fu.bal=Math.round(((Number(fu.bal)||0)+famt)*100)/100;
+      led(fu,famt,'Admin add funds');
+      await putUser(env,fu);
+      return json({ok:true,wid:fw,email:fu.e,name:fu.n||'',bal:fu.bal,added:famt});
+    }
+    if(op==='giftplus'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const gw=String(a.body.wid||'').trim().toUpperCase();
+      if(!gw)return json({error:'missing wid'},400);
+      const gem=await env.ACCOUNTS.get('wid:'+gw);
+      if(!gem)return json({error:'No account found with that Wallet ID'},404);
+      const gu=await getUser(env,gem);
+      if(!gu)return json({error:'No account found with that Wallet ID'},404);
+      if(gu.plusSub&&!gu.plusCancel)return json({error:'That account already has an active paid Express+ membership'},409);
+      let gmo=Math.floor(Number(a.body.months)||1);if(!(gmo>=1))gmo=1;if(gmo>12)gmo=12;
+      const gnow=Math.floor(Date.now()/1000);
+      const gbase=(gu.plus&&gu.plusUntil&&gu.plusUntil>gnow)?gu.plusUntil:gnow;
+      gu.plus=1;if(!gu.plusSince)gu.plusSince=stamp();
+      gu.plusGift=1;gu.plusCancel=0;gu.plusUntil=gbase+gmo*30*86400;
+      await putUser(env,gu);
+      return json({ok:true,wid:gw,email:gu.e,name:gu.n||'',months:gmo,until:new Date(gu.plusUntil*1000).toISOString()});
+    }
+    if(op==='cancelgift'){
+      if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+      const cw=String(a.body.wid||'').trim().toUpperCase();
+      if(!cw)return json({error:'missing wid'},400);
+      const cem=await env.ACCOUNTS.get('wid:'+cw);
+      if(!cem)return json({error:'No account found with that Wallet ID'},404);
+      const cu=await getUser(env,cem);
+      if(!cu)return json({error:'No account found with that Wallet ID'},404);
+      if(!cu.plusGift)return json({error:'No gift membership on that account'},400);
+      cu.plus=0;cu.plusGift=0;cu.plusGiftEnded=stamp();
+      await putUser(env,cu);
+      return json({ok:true,wid:cw,email:cu.e,name:cu.n||''});
+    }
+    if(op==='reqdel'){
+      const rid=String(a.body.id||'');
+      if(!/^req:[a-z0-9]+:[a-z0-9]+$/.test(rid))return json({error:'bad id'},400);
+      let rr=null;try{rr=JSON.parse(await env.ACCOUNTS.get(rid)||'null');}catch(e){}
+      if(!rr||!rr.kind)return json({error:'Request not found'},404);
+      await env.ACCOUNTS.delete(rid);
+      return json({ok:true,id:rid,kind:rr.kind});
+    }
+    return json({error:'unknown op'},400);
+  }
+  if(path==='/api/admin-widlookup'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const w=String(a.body.wid||'').trim().toUpperCase();
+    if(!w)return json({error:'missing wid'},400);
+    let em=await env.ACCOUNTS.get('wid:'+w);
+    if(!em&&/^[#0-9 ]+$/.test(String(a.body.wid||'').trim())) em=await env.ACCOUNTS.get('an:'+String(a.body.wid||'').trim().replace(/[^0-9]/g,''));
+    if(!em)return json({ok:true,found:false});
+    const c=await getUser(env,em);
+    if(!c)return json({ok:true,found:false});
+    if(c.plus&&c.plusGift&&c.plusUntil&&(c.plusUntil*1000)<=Date.now()){c.plus=0;c.plusGift=0;c.plusGiftEnded=stamp();await putUser(env,c);}
+    let wo_pfp='';try{wo_pfp=(await env.ACCOUNTS.get('pfp:'+(c.an||'')))||'';}catch(e){}
+    return json({ok:true,found:true,email:c.e,name:c.n||'',an:c.an||'',ph:c.ph||'',pfp:wo_pfp,bal:Number(c.bal)||0,plus:!!c.plus,plusGift:!!c.plusGift,plusUntil:c.plusUntil||0});
+  }
+  if(path==='/api/admin-orders'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+    const wo_em=String(a.body.email||'').toLowerCase().trim();
+    if(!wo_em)return json({error:'missing email'},400);
+    const wo_c=await getUser(env,wo_em);
+    if(!wo_c)return json({ok:true,orders:[]});
+    const wo_orders=(wo_c.orders||[]).slice().reverse().map(function(o){return {id:o.id||'',date:o.date||'',restaurant:o.restaurant||'',street:o.street||'',city:o.city||'',items:(o.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}),url:o.url||''};});
+    return json({ok:true,orders:wo_orders});
+  }
+  if(path==='/api/admin-dphoto'){
+    if(!isAdmin(u))return json({error:'not found'},404);
+    const em=String(a.body.email||'').toLowerCase().trim();
+    const ty=String(a.body.type||'lic');
+    if(!em||(ty!=='lic'&&ty!=='prof'))return json({error:'bad request'},400);
+    let img=null;try{img=await env.ACCOUNTS.get((ty==='lic'?'dlic:':'dprof:')+em);}catch(e){}
+    return json({ok:true,photo:img||''});
+  }
+  if(path==='/api/driver-help'){
+    const msg=String(a.body.text||'').trim().slice(0,2000);
+    if(!msg)return json({error:'Write your message first'},400);
+    try{await mailDispatch(env,{'_subject':'Axx Express driver message - '+(u.n||u.e),'_template':'table','_captcha':'false','Driver':u.n||u.e,'Email':u.e,'Message':msg,'Sent':stamp()});}catch(e){return json({error:'Could not send, try again'},502);}
+    return json({ok:true});
+  }
+  return json({error:'not found'},404);
+}
+async function savePending(env,sid,body,email,total,applied){
+  if(!env.ACCOUNTS||!sid||!email)return;
+  const items=(body.items||[]).map(function(it){return {n:it.n,qty:it.qty,mods:it.mods||[]};});
+  const cu=body.customer||{};
+  const p={email:email,brand:body.brand||'',slug:body.slug||'',restaurant:body.restaurant||body.brand||'',street:body.street||'',city:body.city||'',url:'/co/'+String(body.city||'co')+'/'+String(body.brand||'')+'/'+String(body.slug||''),items:items,total:total,applied:applied||0,placed:stamp(),cname:String(cu.name||'').slice(0,100),cphone:String(cu.phone||'').slice(0,30),caddr:((cu.address||'')+(cu.apt?', Apt '+cu.apt:'')+', '+String(cu.city||'')+' CO '+String(cu.zip||'')).replace(/^, /,'').slice(0,400),cnotes:String(cu.notes||'').slice(0,400),miles:Math.min(Math.max(Number(body.miles)||0,0),30),rlat:isFinite(Number(body.rlat))?Number(body.rlat):null,rlng:isFinite(Number(body.rlng))?Number(body.rlng):null,clat:isFinite(Number(body.clat))?Number(body.clat):null,clng:isFinite(Number(body.clng))?Number(body.clng):null};
+  try{await env.ACCOUNTS.put('p:'+sid,JSON.stringify(p),{expirationTtl:86400});}catch(e){}
+}
+async function fileOrder(env,sid){
+  if(!env.ACCOUNTS||!sid)return;
+  const raw=await env.ACCOUNTS.get('p:'+sid);
+  if(!raw)return;
+  let p;try{p=JSON.parse(raw);}catch(e){return;}
+  const u=await getUser(env,p.email);
+  if(!u)return;
+  u.orders=u.orders||[];
+  const oidFO=newId();
+  u.orders.push({id:oidFO,date:stamp(),brand:p.brand,slug:p.slug,restaurant:p.restaurant,street:p.street,city:p.city,items:p.items,total:0,url:p.url});
+  if(p.applied>0){u.bal=Math.round(((Number(u.bal)||0)-Number(p.applied))*100)/100;led(u,-Number(p.applied),'Order at '+(p.restaurant||''));}
+  if(u.orders.length>20)u.orders=u.orders.slice(u.orders.length-20);
+  await putUser(env,u);
+  await env.ACCOUNTS.delete('p:'+sid);
+  try{await broadcastOrder(env,{oid:oidFO,brand:p.brand,r:p.restaurant,raddr:(p.street?p.street+', ':'')+p.city,caddr:p.caddr||'',cname:p.cname||'',cphone:p.cphone||'',cnotes:p.cnotes||'',cart:(p.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:(p.items||[]).map(function(x){return (x.qty||1)+'x '+x.n;}).join('; ').slice(0,980),miles:Number(p.miles)||0,rlat:p.rlat,rlng:p.rlng,clat:p.clat,clng:p.clng,totalC:Math.round(Number(p.total||0)*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:p.email});}catch(e){}
+}
+
+/* ===== Wallet v3: balance, top-ups (+5% bonus), gift cards ===== */
+const DEVK='ca144ae3211bd4f8c7db41c90e1a7d5e47970894';
+function led(u,d,n){u.ledger=u.ledger||[];u.ledger.push({t:stamp(),d:Math.round(d*100)/100,n:String(n||'').slice(0,80)});if(u.ledger.length>30)u.ledger=u.ledger.slice(-30);}
+async function refReward(env,u){
+  try{
+    if(!u.refby||u.refPaid)return;
+    if(!((Number(u.spend)||0)>=15))return;
+    u.refPaid=1;
+    const r=await getUser(env,u.refby);
+    if(r){r.bal=Math.round(((Number(r.bal)||0)+5)*100)/100;r.reflist=(r.reflist||[]).map(function(x){return (x&&x.e===u.e)?{e:x.e,at:x.at,paid:1}:x;});led(r,5,'Referral reward - a friend hit $15');await putUser(env,r);led(u,5,'Referral reward paid to your friend');}
+  }catch(e){}
+}
+
+function newCode(){var chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=chars[a[i]%32];return 'AXX-'+s.slice(0,4)+'-'+s.slice(4);}
+function normalizeCode(c){var x=String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(x.length===11&&x.slice(0,3)==='AXX')return 'AXX-'+x.slice(3,7)+'-'+x.slice(7);return null;}
+async function startTopup(env,b,u){
+  if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+  const amt=Math.round(Number(b.amount)*100)/100;
+  if(!(amt>=5&&amt<=500))return json({error:'Top-ups run from $5 to $500'},400);
+  const form=new URLSearchParams();
+  form.set('mode','payment');
+  form.set('success_url',SITE+'/wallet-paid.html?session_id={CHECKOUT_SESSION_ID}');
+  form.set('cancel_url',SITE+'/account.html?canceled=1');
+  form.set('line_items[0][quantity]','1');
+  form.set('line_items[0][price_data][currency]','usd');
+  form.set('line_items[0][price_data][unit_amount]',String(cents(amt)));
+  form.set('line_items[0][price_data][product_data][name]','Axx Express balance top-up');
+  form.set('line_items[0][price_data][product_data][description]','Adds '+money(Math.round(amt*1.05*100)/100)+' in account credit (5% bonus included)');
+  form.set('metadata[kind]','topup');
+  form.set('metadata[email]',u.e);
+  form.set('metadata[amount]',String(amt));
+  const sr=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:form.toString()});
+  const sj=await sr.json();
+  if(!sr.ok)return json({error:sj.error&&sj.error.message?sj.error.message:'stripe error'},502);
+  return json({ok:true,url:sj.url});
+}
+async function startGift(env,b,u){
+  if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
+  const amt=Math.round(Number(b.amount)*100)/100;
+  if(!(amt>=5&&amt<=500))return json({error:'Gift cards run from $5 to $500'},400);
+  const to=String(b.to_email||'').trim().toLowerCase();
+  if(!validEmail(to))return json({error:"Enter the recipient's email address"},400);
+  const toName=String(b.to_name||'').trim().slice(0,80);
+  const fromName=String(b.from_name||u.n||'').trim().slice(0,80);
+  const msg=String(b.message||'').trim().slice(0,300);
+  const code=newCode();
+  const form=new URLSearchParams();
+  form.set('mode','payment');
+  form.set('success_url',SITE+'/wallet-paid.html?session_id={CHECKOUT_SESSION_ID}');
+  form.set('cancel_url',SITE+'/account.html?canceled=1');
+  form.set('line_items[0][quantity]','1');
+  form.set('line_items[0][price_data][currency]','usd');
+  form.set('line_items[0][price_data][unit_amount]',String(cents(amt)));
+  form.set('line_items[0][price_data][product_data][name]','Axx Express gift card');
+  form.set('line_items[0][price_data][product_data][description]',toName?('Gift for '+toName):'Gift card');
+  form.set('metadata[kind]','giftcard');
+  form.set('metadata[from_email]',u.e);
+  form.set('metadata[from_name]',fromName);
+  form.set('metadata[to_email]',to);
+  form.set('metadata[to_name]',toName);
+  form.set('metadata[message]',msg);
+  form.set('metadata[amount]',String(amt));
+  form.set('metadata[code]',code);
+  const sr=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:form.toString()});
+  const sj=await sr.json();
+  if(!sr.ok)return json({error:sj.error&&sj.error.message?sj.error.message:'stripe error'},502);
+  return json({ok:true,url:sj.url,code:code});
+}
+async function redeemGift(env,b,u){
+  if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+  const norm=normalizeCode(String(b.code||''));
+  if(!norm)return json({error:'Enter a gift code'},400);
+  const raw=await env.ACCOUNTS.get('gc:'+norm);
+  if(!raw)return json({error:"That code wasn't found. Check it and try again."},404);
+  let rec;try{rec=JSON.parse(raw);}catch(e){return json({error:'bad code record'},500);}
+  if(rec.redeemed)return json({error:'That code was already used.'},409);
+  u.bal=Math.round(((Number(u.bal)||0)+Number(rec.a))*100)/100;
+  led(u,Number(rec.a),'Gift card '+norm+' redeemed');
+  rec.redeemed={by:u.e,at:stamp()};
+  await putUser(env,u);
+  await env.ACCOUNTS.put('gc:'+norm,JSON.stringify(rec));
+  return json({ok:true,bal:u.bal,amount:Number(rec.a)});
+}
+async function placeSplitOrder(env,rinfo,friendU){
+  if(!env.ACCOUNTS)return {ok:false,error:'accounts storage not ready'};
+  const o=rinfo.ord||{};
+  const totalC=Math.round(Number(rinfo.totalC)||0),mineC=Math.round(Number(rinfo.mineC)||0),theirsC=Math.round(Number(rinfo.theirsC)||0);
+  if(!o.orderKey||!(totalC>0)||!(mineC>0)||!(theirsC>0))return {ok:false,error:'That split request is incomplete'};
+  const sender=await getUser(env,rinfo.from);
+  if(!sender)return {ok:false,error:'Could not find the account that sent the request'};
+  if(!((Number(sender.bal)||0)+1e-9>=mineC/100))return {ok:false,error:(sender.n||'They')+'\'s balance is short for their share now',code:402};
+  if(!((Number(friendU.bal)||0)+1e-9>=theirsC/100))return {ok:false,error:'Not enough balance to cover the split',bal:Number(friendU.bal)||0,code:402};
+  const dup=await env.ACCOUNTS.get('of:'+o.orderKey);
+  if(dup){try{await env.ACCOUNTS.delete('srq:'+friendU.an+'_'+(sender.an||''));}catch(e){}
+    sender.spout=(sender.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===friendU.an&&s.st==='pending')?Object.assign({},s,{st:'placed',at:stamp()}):s;});
+    await putUser(env,sender);
+    return {ok:true,already:true};}
+  const cu=o.customer||{};
+  const total=totalC/100,mine=mineC/100,theirs=theirsC/100;
+  const md={restaurant:String(o.restaurant||o.brand||'').slice(0,100),
+    street:String(o.street||'').slice(0,100),
+    city:String(o.city||'').slice(0,60),
+    page:String(o.brand||'')+'/'+String(o.slug||''),
+    customer:String(cu.name||'').slice(0,100),
+    phone:String(cu.phone||'').slice(0,30),
+    address:(String(cu.address||'')+(cu.apt?', Apt '+cu.apt:'')+', '+cu.city+', CO '+cu.zip).slice(0,400),
+    notes:String(cu.notes||'(none)').slice(0,400),
+    items:((rinfo.plines||[]).join('; ')).slice(0,980),
+    miles:(Number(o.miles)||0).toFixed(1)+' mi'+(Number(o.leg1)>0?' + '+Number(o.leg1).toFixed(1)+' mi to the restaurant':''),
+    total:money(total),
+    placed_at:stamp(),
+    split:'sender '+(sender.n||'friend')+' $'+mine.toFixed(2)+' \u00b7 '+(friendU.n||'friend')+' #'+(friendU.an||'')+' $'+theirs.toFixed(2)};
+  friendU.bal=Math.round(((Number(friendU.bal)||0)-theirs)*100)/100;
+  led(friendU,-theirs,'Split order at '+(rinfo.rest||md.restaurant)+' with '+(sender.n||'friend')+' #'+(sender.an||''));
+  sender.bal=Math.round(((Number(sender.bal)||0)-mine)*100)/100;
+  led(sender,-mine,'Order at '+md.restaurant+' (split with '+(friendU.n||'friend')+' #'+(friendU.an||'')+')');
+  sender.spend=Math.round(((Number(sender.spend)||0)+mine)*100)/100;
+  sender.orders=sender.orders||[];
+  const oidS=newId();
+  sender.orders.push({id:oidS,date:stamp(),brand:String(o.brand||''),slug:String(o.slug||''),restaurant:md.restaurant,street:md.street||'',city:String(o.city||''),items:(o.items||[]).map(function(it){return {n:it.n,qty:it.qty,mods:it.mods||[]};}),total:0,url:'/co/'+String(o.city||'')+'/'+String(o.brand||'')+'/'+String(o.slug||'')});
+  if(sender.orders.length>20)sender.orders=sender.orders.slice(sender.orders.length-20);
+  await putUser(env,sender);
+  await env.ACCOUNTS.put('of:'+o.orderKey,JSON.stringify({at:stamp(),email:sender.e,total:total,split:friendU.an}),{expirationTtl:86400});
+  let ok=null;try{ok=await sendOrder(env,{id:'bal_'+o.orderKey,metadata:md},'PAID with account balance (split: '+(sender.n||'friend')+' $'+mine.toFixed(2)+' + '+(friendU.n||'friend')+' $'+theirs.toFixed(2)+')');}catch(e){ok=null;}
+  const cbRate=isPremium(o.brand,md.restaurant)?(sender&&sender.plus?0.03:0.02):(sender&&sender.plus?0.02:0.01);
+  const cb=Math.round(mine*cbRate*100)/100;
+  if(cb>0){sender.bal=Math.round((sender.bal+cb)*100)/100;led(sender,cb,'Cash back \u2014 '+md.restaurant+' ('+Math.round(cbRate*100)+'%)');}
+  await refReward(env,sender);
+  sender.spout=(sender.spout||[]).map(function(s){return (s&&s.k==='order'&&s.an===friendU.an&&s.st==='pending')?Object.assign({},s,{st:'placed',at:stamp()}):s;});
+  await putUser(env,sender);
+  await putUser(env,friendU);
+  try{await env.ACCOUNTS.delete('srq:'+friendU.an+'_'+(sender.an||''));}catch(e){}
+  try{await broadcastOrder(env,{oid:oidS,brand:String(o.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(o.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:Number(o.miles)||0,rlat:isFinite(Number(o.rlat))?Number(o.rlat):null,rlng:isFinite(Number(o.rlng))?Number(o.rlng):null,clat:isFinite(Number(o.clat))?Number(o.clat):null,clng:isFinite(Number(o.clng))?Number(o.clng):null,totalC:totalC,at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:sender.e});}catch(e){}
+  return {ok:true};
+}
+async function placeFree(env,b,u){
+  if(!env.ACCOUNTS)return json({error:'accounts storage not ready'},503);
+  const orderKey=String(b.orderKey||'');
+  if(!orderKey||orderKey.length>80)return json({error:'missing order key'},400);
+  const dup=await env.ACCOUNTS.get('of:'+orderKey);
+  if(dup)return json({ok:true,dup:true});
+  const p={};let T;
+  try{await menuFor(b.brand,p);T=orderTotals(b,p,!!(u&&u.plus));}catch(e){return json({error:(e&&e.msg)||'could not price the order'},(e&&e.code)||400);}
+  if(T.miles>=15)return json({error:'outside the 15-mile zone'},400);
+  const total=T.total/100;
+  if(total<1)return json({error:'order total too low'},400);
+  const cu=b.customer||{};
+  if(!cu.name||!cu.phone||!cu.address||!cu.city||!cu.zip)return json({error:'missing customer details'},400);
+  const bal=Number(u.bal)||0;
+  if(bal+1e-9<total)return json({error:'balance is short for this order',bal:bal,total:total},402);
+  const md={
+    restaurant:String(b.restaurant||b.brand).slice(0,100),
+    street:String(b.street||'').slice(0,100),
+    city:String(b.city||'').slice(0,60),
+    page:String(b.brand||'')+'/'+String(b.slug||''),
+    customer:String(cu.name).slice(0,100),
+    phone:String(cu.phone).slice(0,30),
+    address:(cu.address+(cu.apt?', Apt '+cu.apt:'')+', '+cu.city+', CO '+cu.zip).slice(0,400),
+    notes:String(cu.notes||'(none)').slice(0,400),
+    items:T.priced.lines.join('; ').slice(0,980),
+    miles:T.miles.toFixed(1)+' mi'+(Number(b.leg1)>0?' + '+Number(b.leg1).toFixed(1)+' mi to the restaurant':''),
+    total:money(total),
+    placed_at:stamp(),
+  };
+  u.bal=Math.round((bal-total)*100)/100;
+  led(u,-total,'Order at '+(md.restaurant||''));
+  u.spend=Math.round(((Number(u.spend)||0)+total)*100)/100;
+  u.orders=u.orders||[];
+  const oidPF=newId();
+  u.orders.push({id:oidPF,date:stamp(),brand:String(b.brand||''),slug:String(b.slug||''),restaurant:md.restaurant,street:md.street||'',city:String(b.city||''),items:(b.items||[]).map(function(it){return {n:it.n,qty:it.qty,mods:it.mods||[]};}),total:0,url:'/co/'+String(b.city||'co')+'/'+String(b.brand||'')+'/'+String(b.slug||'')});
+  if(u.orders.length>20)u.orders=u.orders.slice(u.orders.length-20);
+  await putUser(env,u);
+  await env.ACCOUNTS.put('of:'+orderKey,JSON.stringify({at:stamp(),email:u.e,total:total}),{expirationTtl:86400});
+  const ok=await sendOrder(env,{id:'bal_'+orderKey,metadata:md},'PAID with account balance');
+  const cbRate=isPremium(b.brand,md.restaurant)?(u&&u.plus?0.03:0.02):(u&&u.plus?0.02:0.01);
+  const cb=Math.round(total*cbRate*100)/100;
+  if(cb>0){u.bal=Math.round((u.bal+cb)*100)/100;led(u,cb,'Cash back — '+(md.restaurant||'')+' ('+Math.round(cbRate*100)+'%)');await putUser(env,u);}
+  await refReward(env,u);if(u.refPaid)await putUser(env,u);
+  try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(b.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:u.e});}catch(e){}
+  return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
+}
