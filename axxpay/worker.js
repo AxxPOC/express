@@ -1027,7 +1027,7 @@ async function cadApi(request, env, url) {
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize } });
     }
-    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
+    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
     return cj({ error: 'unknown action' }, 400);
   }
   return cj({ error: 'not found' }, 404);
@@ -1070,14 +1070,14 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(rk==='subject'){
       const n=recNormName(b.n);if(n.length<2||n.length>60)return cj({error:'Name is required (2-60 characters)'},400);
       const dob=recNormDob(b.dob).slice(0,10),dl=recNormId(b.dl).slice(0,25),desc=String(b.desc||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
-      e={id:eid,k:'subject',n:n,dob:dob,dl:dl,st:st,desc:desc,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      e={id:eid,k:'subject',n:n,dob:dob,dl:dl,st:st,desc:desc,adrn:String(b.adrn||'').trim().slice(0,120),adk:(/^rec:address:[0-9a-f]{6,40}$/.test(String(b.adk||'').trim())?String(b.adk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hn:await recHmac(env,'n:'+n),hd:dob?await recHmac(env,'d:'+dob):'',hl:dl?await recHmac(env,'l:'+dl):'',hs:await recHmac(env,'s:'+((n.split(' ').pop()||'').slice(0,40)))};
       idn='s:'+hmacs.hn;
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       if(plate.length<2&&vin.length<6)return cj({error:'Enter a plate or a VIN'},400);
       const mk=String(b.mk||'').trim().slice(0,30),md=String(b.md||'').trim().slice(0,30),cl=String(b.cl||'').trim().slice(0,24),note=String(b.note||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
-      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,st:st,note:note,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,st:st,note:note,ownn:String(b.ownn||'').trim().slice(0,120),ownk:(/^rec:subject:[0-9a-f]{6,40}$/.test(String(b.ownk||'').trim())?String(b.ownk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hp:plate?await recHmac(env,'p:'+plate):'',hv:vin?await recHmac(env,'v:'+vin):''};
       idn='v:'+(plate?'p:'+hmacs.hp:'v:'+hmacs.hv);
     }else{
@@ -1156,6 +1156,18 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(rec.entries.length){if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);}
     else{await recPut(rk2,{t:rec.t,entries:[]});const idx=await idxGet('recidx:'+rk);await idxPut('recidx:'+rk,idx.filter(function(x){return x.k!==rk2;}));}
     return cj({ok:true});
+  }
+  if(kind==='recattach'){
+    const rk2=String(b.rkey||''),eid=String(b.eid||'');
+    if(!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2)||!eid)return cj({error:'bad request'},400);
+    const rec=await recGet(rk2);if(!rec)return cj({error:'record not found'},404);
+    const ent=rec.entries.filter(function(x){return x.id===eid;})[0];
+    if(!ent)return cj({error:'entry not found'},404);
+    const cid=String(b.callId||'');if(!/^[A-Za-z0-9-]{1,24}$/.test(cid))return cj({error:'bad call id'},400);
+    const ck='reccall:'+agency+':'+cid;
+    let cl2=await idxGet(ck);
+    if(!cl2.filter(function(x){return x.k===rk2&&x.e===eid;}).length){cl2.push({k:rk2,e:eid});await env.ACCOUNTS.put(ck,JSON.stringify(cl2.slice(-80)));}
+    return cj({ok:true,entry:ent});
   }
   return cj({error:'unknown action'},400);
 }
