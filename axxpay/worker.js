@@ -1145,14 +1145,14 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const wl=dl?await recHmac(env,'l:'+dl):'',wd=(dob&&dob!==recNormName(b.dob))?await recHmac(env,'d:'+dob):'';
       const wn=nm?await recHmac(env,'n:'+nm):'',ws=nm?await recHmac(env,'s:'+nm.split(' ').pop()):'';
       want=idx.filter(function(x){return (wl&&x.hl===wl)||(wd&&x.hd===wd)||(wn&&x.hn===wn)||(!wl&&!wd&&ws&&x.hs===ws);}).map(function(x){return x.k;});
-      if(!want.length&&nm){const words=nm.split(' ');want=await recScan(idx,'subject',function(es){const n2=recNormName(es[0].n);return words.every(function(w){return n2.indexOf(w)>=0;});});}
+      if(!want.length){const words=nm.split(' ').filter(Boolean);want=await recScan(idx,'subject',function(es){const x0=es[0];const n2=recNormName(x0.n);if(words.length&&words.every(function(w){return n2.indexOf(w)>=0;}))return true;if(dob&&(x0.dob||'')===dob)return true;if(dl&&(x0.dl||'')===dl)return true;return false;});}
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       const wp=plate?await recHmac(env,'p:'+plate):'',wv2=vin?await recHmac(env,'v:'+vin):'';
       const mkm=recNormName(b.mk),mdm=recNormName(b.md);
       if(!wp&&!wv2&&!mkm&&!mdm)return cj({error:'Enter a plate, a VIN, a make or a model'},400);
       want=idx.filter(function(x){return (wp&&x.hp===wp)||(wv2&&x.hv===wv2);}).map(function(x){return x.k;});
-      if(!want.length&&(mkm||mdm)){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ');want=await recScan(idx,'vehicle',function(es){const hay=(recNormName(es[0].mk)+' '+recNormName(es[0].md));return words.every(function(w){return hay.indexOf(w)>=0;});});}
+      if(!want.length){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ').filter(Boolean);want=await recScan(idx,'vehicle',function(es){const x0=es[0];if(wp&&String(x0.plate||'')===plate)return true;if(wv2&&String(x0.vin||'')===vin)return true;if(words.length){const hay=(recNormName(x0.mk)+' '+recNormName(x0.md));if(words.every(function(w){return hay.indexOf(w)>=0;}))return true;}return false;});}
     }else{
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
