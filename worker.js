@@ -1,4 +1,4 @@
-/* worker build marker r10: worldwide WZDx imports + traffic/closure work */
+/* worker build marker r11: DOT blips clearable by anyone after 24 hours */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -485,6 +485,11 @@ async function cdotBlips(env, CTX) {
     try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
     if (cm && Array.isArray(cm.blips)) {
       if (!cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+      try {
+        const mbj = JSON.parse(await env.ACCOUNTS.get('map:blips') || 'null');
+        const dis = mbj && mbj.dot_clear ? mbj.dot_clear : null;
+        if (dis) { const outf = cm.blips.filter(function (x) { return !dis[x.id]; }); if (outf.length !== cm.blips.length) return outf; }
+      } catch (e9) {}
       return cm.blips;
     }
   } catch (e3) {}
@@ -895,8 +900,17 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && request.method === 'POST') {
     let pb; try { pb = await request.json(); } catch (e) { pb = {}; }
     if (String(pb.id || '').indexOf('cdot:') === 0 || String(pb.type || '') === 'road_closed') {
-      let au = null; try { au = await authUser(env, request, pb); } catch (e) { au = { err: 'not allowed' }; }
-      if (!au || au.err) return mj({ ok: false, error: 'closed roads and imports are dispatch only' }, 403);
+      let au = null; try { au = await authUser(env, request, pb); } catch (e) { au = null; }
+      if (au && au.err) au = null;
+      let ok = !!au;
+      if (!ok && String(pb.id || '').indexOf('cdot:') === 0 && pb.clr) {
+        try {
+          const cmg = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null');
+          const hit = cmg && Array.isArray(cmg.blips) ? cmg.blips.filter(function (x) { return x.id === String(pb.id).slice(0, 48); })[0] : null;
+          if (hit && Date.now() - (hit.ts || 0) >= 86400000) ok = true;
+        } catch (e9) {}
+      }
+      if (!ok) return mj({ ok: false, error: 'DOT reports are dispatch-only for the first 24 hours' }, 403);
     }
     const lat = Number(pb.lat), lng = Number(pb.lng);
     if (!(lat >= -85 && lat <= 85 && lng >= -180 && lng <= 180)) return mj({ ok: false, error: 'out of area' }, 400);
@@ -908,7 +922,9 @@ async function mapApi(request, env, url) {
     const ex = blob.blips.filter(function (x) { return x.id === rec.id; })[0];
     if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; if (rec.call !== undefined) ex.call = rec.call; } }
     else if (!clr) blob.blips.push(rec);
+    if (clr && String(rec.id).indexOf('cdot:') === 0 && !ex) { blob.dot_clear = blob.dot_clear || {}; blob.dot_clear[String(rec.id).slice(0, 48)] = { at: Date.now(), by: rec.by }; }
     blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
+    if (blob.dot_clear) { const dcut = Date.now() - 259200000; for (const dk in blob.dot_clear) { if (blob.dot_clear[dk].at < dcut) delete blob.dot_clear[dk]; } }
     blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
     if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
     blob.ts = Date.now();
