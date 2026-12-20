@@ -605,6 +605,22 @@ async function cadApi(request, env, url) {
       if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
       return cj({ ok: true, state: st });
     }
+    if (kind === 'dispatch') {
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!u2) return cj({ error: 'unit not found' }, 404);
+      const lat = Number(b.lat), lng = Number(b.lng);
+      if (!(isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180)) return cj({ error: 'bad location' }, 400);
+      u2.dest = { lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, at: Date.now(), by: acct.n };
+      if (u2.st === 'available' || u2.st === 'offduty') u2.st = 'enroute';
+      u2.seen = Date.now();
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'undispatch') {
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (u2) { delete u2.dest; u2.seen = Date.now(); await cadSave(env, st, agency); }
+      return cj({ ok: true, state: st });
+    }
     if (kind === 'note') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
