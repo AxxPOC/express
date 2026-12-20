@@ -735,11 +735,17 @@ async function cadApi(request, env, url) {
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
-    const unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
-    if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
+    let unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
     const lat = Number(b.lat), lng = Number(b.lng);
+    if (!unit && (acct.roles || []).indexOf('responder') >= 0) {
+      const seqs = (st.units || []).map(function(u) { const m = /^U(\d+)-/.exec(String(u.id || '')); return m ? +m[1] : 0; });
+      const next = (seqs.length ? Math.max.apply(null, seqs) : 0) + 1;
+      unit = { id: 'U' + next + '-' + (next * 2 + 37), name: acct.n, type: 'unit', st: 'available', email: acct.e, calls: [] };
+      st.units.push(unit);
+    }
+    if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
     if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency, 1); }
-    return cj({ ok: true });
+    return cj({ ok: true, unit: { id: unit.id, name: unit.name } });
   }
   if (path === '/api/cad/att') {
     const cid = String((b.callId || '') + ''), aid = String((b.attId || '') + '');
