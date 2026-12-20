@@ -1052,7 +1052,7 @@ async function cadApi(request, env, url) {
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize } });
     }
-    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
+    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
     return cj({ error: 'unknown action' }, 400);
   }
   return cj({ error: 'not found' }, 404);
@@ -1093,16 +1093,20 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const eid='E'+now.toString(36)+Math.floor(Math.random()*1296).toString(36);
     let e=null,hmacs=null,idn='';
     if(rk==='subject'){
-      const n=recNormName(b.n);if(n.length<2||n.length>60)return cj({error:'Name is required (2-60 characters)'},400);
+      const fn0=recNormName(b.fn).slice(0,30),mn0=recNormName(b.mn).slice(0,30),ln0=recNormName(b.ln).slice(0,30);
+      const n=(fn0||mn0||ln0)?recNormName([fn0,mn0,ln0].filter(Boolean).join(' ')):recNormName(b.n);
+      const ht=String(b.ht||'').trim().slice(0,20),sx=String(b.sx||'').trim().slice(0,20),ey=String(b.ey||'').trim().slice(0,20),hr=String(b.hr||'').trim().slice(0,20),dm=String(b.dm||'').trim().slice(0,300);
+      if(n.length<2||n.length>60)return cj({error:'Name is required (2-60 characters)'},400);
       const dob=recNormDob(b.dob).slice(0,10),dl=recNormId(b.dl).slice(0,25),desc=String(b.desc||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
-      e={id:eid,k:'subject',n:n,dob:dob,dl:dl,st:st,desc:desc,adrn:String(b.adrn||'').trim().slice(0,120),adk:(/^rec:address:[0-9a-f]{6,40}$/.test(String(b.adk||'').trim())?String(b.adk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      e={id:eid,k:'subject',n:n,fn:fn0,mn:mn0,ln:ln0,ph:'',ht:ht,sx:sx,ey:ey,hr:hr,dm:dm,dob:dob,dl:dl,st:st,desc:desc,adrn:String(b.adrn||'').trim().slice(0,120),adk:(/^rec:address:[0-9a-f]{6,40}$/.test(String(b.adk||'').trim())?String(b.adk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hn:await recHmac(env,'n:'+n),hd:dob?await recHmac(env,'d:'+dob):'',hl:dl?await recHmac(env,'l:'+dl):'',hs:await recHmac(env,'s:'+((n.split(' ').pop()||'').slice(0,40)))};
       idn='s:'+hmacs.hn;
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       if(plate.length<2&&vin.length<6)return cj({error:'Enter a plate or a VIN'},400);
       const mk=String(b.mk||'').trim().slice(0,30),md=String(b.md||'').trim().slice(0,30),cl=String(b.cl||'').trim().slice(0,24),note=String(b.note||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
-      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,st:st,note:note,ownn:String(b.ownn||'').trim().slice(0,120),ownk:(/^rec:subject:[0-9a-f]{6,40}$/.test(String(b.ownk||'').trim())?String(b.ownk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      const yr=String(b.yr||'').trim().slice(0,20),dm=String(b.dm||'').trim().slice(0,300);
+      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,yr:yr,dm:dm,ph:'',st:st,note:note,ownn:String(b.ownn||'').trim().slice(0,120),ownk:(/^rec:subject:[0-9a-f]{6,40}$/.test(String(b.ownk||'').trim())?String(b.ownk).trim():''),ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hp:plate?await recHmac(env,'p:'+plate):'',hv:vin?await recHmac(env,'v:'+vin):''};
       idn='v:'+(plate?'p:'+hmacs.hp:'v:'+hmacs.hv);
     }else{
@@ -1114,6 +1118,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }
     const rk2='rec:'+rk+':'+(await recHmac(env,idn)).slice(0,32);
     const rec=(await recGet(rk2))||{t:rk,entries:[]};
+    if(e.call)e.calls=[e.call];
     rec.entries.push(e);rec.entries=rec.entries.slice(-50);
     if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);
     const idxk='recidx:'+rk;
@@ -1126,6 +1131,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       let cl2=await idxGet(ck);
       if(!cl2.filter(function(x){return x.k===rk2&&x.e===eid;}).length){cl2.push({k:rk2,e:eid});await env.ACCOUNTS.put(ck,JSON.stringify(cl2.slice(-80)));}
     }
+    try{const tk=(rk==='subject')?e.adk:(rk==='vehicle')?e.ownk:'';if(tk){const tr=await recGet(tk);if(tr&&tr.entries&&tr.entries.length){const te=tr.entries[tr.entries.length-1];const ak2='recassoc:'+agency;const al=await idxGet(ak2);const lbl=(rk==='vehicle')?'owner':'';if(!al.filter(function(x){return (x.k1===rk2&&x.e1===eid&&x.k2===tk&&x.e2===te.id)||(x.k2===rk2&&x.e2===eid&&x.k1===tk&&x.e1===te.id);}).length){al.push({id:'L'+now.toString(36)+Math.floor(Math.random()*1296).toString(36),k1:rk2,e1:eid,k2:tk,e2:te.id,label:lbl,by:acct.n,at:now});await env.ACCOUNTS.put(ak2,JSON.stringify(al.slice(-400)));}}}}catch(ea){}
     return cj({ok:true,entry:e});
   }
   const recScan=async function(idx,rk2,test){const out=[];for(let i=0;i<idx.length&&out.length<40;i++){const rec=await recGet(idx[i].k);if(!rec||rec.t!==rk2)continue;const es=rec.entries.slice().reverse();if(!es.length)continue;if(test(es))out.push(idx[i].k);}return out;};
@@ -1143,8 +1149,10 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       const wp=plate?await recHmac(env,'p:'+plate):'',wv2=vin?await recHmac(env,'v:'+vin):'';
-      if(!wp&&!wv2)return cj({error:'Enter a plate or a VIN'},400);
+      const mkm=recNormName(b.mk),mdm=recNormName(b.md);
+      if(!wp&&!wv2&&!mkm&&!mdm)return cj({error:'Enter a plate, a VIN, a make or a model'},400);
       want=idx.filter(function(x){return (wp&&x.hp===wp)||(wv2&&x.hv===wv2);}).map(function(x){return x.k;});
+      if(!want.length&&(mkm||mdm)){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ');want=await recScan(idx,'vehicle',function(es){const hay=(recNormName(es[0].mk)+' '+recNormName(es[0].md));return words.every(function(w){return hay.indexOf(w)>=0;});});}
     }else{
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
@@ -1173,7 +1181,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     return cj({ok:true,recs:out});
   }
   if(kind==='recdel'){
-    if(!isAdminRole)return cj({error:'admin role required'},403);
+    return cj({error:'Deleting records is disabled. Records can be edited instead.'},403);
     const rk=String(b.rkind||''),eid=String(b.eid||''),rk2=String(b.rkey||'');
     if(['subject','vehicle','address'].indexOf(rk)<0||!eid||!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2))return cj({error:'bad request'},400);
     const rec=await recGet(rk2);if(!rec)return cj({error:'record not found'},404);
@@ -1195,7 +1203,127 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const ck='reccall:'+agency+':'+cid;
     let cl2=await idxGet(ck);
     if(!cl2.filter(function(x){return x.k===rk2&&x.e===eid;}).length){cl2.push({k:rk2,e:eid});await env.ACCOUNTS.put(ck,JSON.stringify(cl2.slice(-80)));}
+    if((ent.calls||[]).indexOf(cid)<0){ent.calls=(ent.calls||[]).concat([cid]).slice(-50);await recPut(rk2,rec);}
     return cj({ok:true,entry:ent});
+  }
+  if(kind==='recget'){
+    const rk2=String(b.rkey||'');
+    if(!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2))return cj({error:'bad request'},400);
+    const rec=await recGet(rk2);if(!rec)return cj({error:'record not found'},404);
+    return cj({ok:true,t:rec.t,entries:rec.entries.slice().reverse()});
+  }
+  if(kind==='recupd'){
+    const canEd=isAdminRole||((acct.roles||[]).indexOf('dispatch')>=0);
+    if(!canEd)return cj({error:'dispatcher or admin role required'},403);
+    const rk=String(b.rkind||''),eid=String(b.eid||''),rk2=String(b.rkey||'');
+    if(['subject','vehicle','address'].indexOf(rk)<0||!eid||!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2))return cj({error:'bad request'},400);
+    const rec=await recGet(rk2);if(!rec||rec.t!==rk)return cj({error:'record not found'},404);
+    const ent=rec.entries.filter(function(x){return x.id===eid;})[0];
+    if(!ent)return cj({error:'entry not found'},404);
+    if(ent.ag!==agency)return cj({error:'another agency saved this entry'},403);
+    const idx=await idxGet('recidx:'+rk);const ih=idx.filter(function(x){return x.k===rk2;})[0];
+    let ch=false;
+    if(rk==='subject'){
+      if(b.fn!=null||b.mn!=null||b.ln!=null){
+        const p=(ent.n||'').split(' ');
+        const cfn=ent.fn||(p[0]||''),cmn=ent.mn||(p.length>2?p.slice(1,-1).join(' '):''),cln=ent.ln||(p.length>1?p[p.length-1]:'');
+        const fn2=recNormName(b.fn!=null?b.fn:cfn).slice(0,30),mn2=recNormName(b.mn!=null?b.mn:cmn).slice(0,30),ln2=recNormName(b.ln!=null?b.ln:cln).slice(0,30);
+        const n2=recNormName([fn2,mn2,ln2].filter(Boolean).join(' '));
+        if(n2.length<2||n2.length>60)return cj({error:'Name is required (2-60 characters)'},400);
+        if(n2!==ent.n){ent.fn=fn2;ent.mn=mn2;ent.ln=ln2;ent.n=n2;ch=true;if(ih){ih.hn=await recHmac(env,'n:'+n2);ih.hs=await recHmac(env,'s:'+((n2.split(' ').pop()||'').slice(0,40)));}}
+      }
+      if(b.dob!=null){const dob=recNormDob(b.dob).slice(0,10);if(dob!==ent.dob){ent.dob=dob;ch=true;if(ih&&dob)ih.hd=await recHmac(env,'d:'+dob);}}
+      if(b.dl!=null){const dl=recNormId(b.dl).slice(0,25);if(dl!==ent.dl){ent.dl=dl;ch=true;if(ih&&dl)ih.hl=await recHmac(env,'l:'+dl);}}
+      if(b.st!=null){const st=recNormId(b.st).slice(0,20);if(st!==ent.st){ent.st=st;ch=true;}}
+      if(b.ht!=null){const v2=String(b.ht).trim().slice(0,20);if(v2!==ent.ht){ent.ht=v2;ch=true;}}
+      if(b.sx!=null){const v2=String(b.sx).trim().slice(0,20);if(v2!==ent.sx){ent.sx=v2;ch=true;}}
+      if(b.ey!=null){const v2=String(b.ey).trim().slice(0,20);if(v2!==ent.ey){ent.ey=v2;ch=true;}}
+      if(b.hr!=null){const v2=String(b.hr).trim().slice(0,20);if(v2!==ent.hr){ent.hr=v2;ch=true;}}
+      if(b.dm!=null){const v2=String(b.dm).trim().slice(0,300);if(v2!==ent.dm){ent.dm=v2;ch=true;}}
+      if(b.desc!=null){const d2=String(b.desc).trim().slice(0,400);if(d2!==ent.desc){ent.desc=d2;ch=true;}}
+      if(b.adrn!=null){const a2=String(b.adrn).trim().slice(0,120);if(a2!==ent.adrn){ent.adrn=a2;ch=true;}}
+      if(b.adk!=null){const ak4=(/^rec:address:[0-9a-f]{6,40}$/.test(String(b.adk).trim())?String(b.adk).trim():'');if(ak4!==ent.adk){ent.adk=ak4;ch=true;}}
+    }else if(rk==='vehicle'){
+      if(b.plate!=null){const pl=recNormId(b.plate).slice(0,12);if(pl!==ent.plate){ent.plate=pl;ch=true;if(ih&&pl)ih.hp=await recHmac(env,'p:'+pl);}}
+      if(b.vin!=null){const vn=recNormId(b.vin).slice(0,24);if(vn!==ent.vin){ent.vin=vn;ch=true;if(ih&&vn)ih.hv=await recHmac(env,'v:'+vn);}}
+      if(!ent.plate&&!ent.vin)return cj({error:'Enter a plate or a VIN'},400);
+      [['mk',30],['md',30],['cl',24],['st',20],['yr',20],['dm',300]].forEach(function(f2){if(b[f2[0]]!=null){const v2=String(b[f2[0]]).trim().slice(0,f2[1]);if(v2!==ent[f2[0]]){ent[f2[0]]=v2;ch=true;}}});
+      if(b.note!=null){const nt=String(b.note).trim().slice(0,400);if(nt!==ent.note){ent.note=nt;ch=true;}}
+      if(b.ownn!=null){const o2=String(b.ownn).trim().slice(0,120);if(o2!==ent.ownn){ent.ownn=o2;ch=true;}}
+      if(b.ownk!=null){const ok4=(/^rec:subject:[0-9a-f]{6,40}$/.test(String(b.ownk).trim())?String(b.ownk).trim():'');if(ok4!==ent.ownk){ent.ownk=ok4;ch=true;}}
+    }else{
+      if(b.addr!=null){const a2=recNormName(b.addr);if(a2.length<5)return cj({error:'Address is required'},400);if(a2!==ent.addr){ent.addr=a2;ch=true;if(ih)ih.ha=await recHmac(env,'a:'+recNormAddr(a2));}}
+      if(b.st!=null){const st=recNormId(b.st).slice(0,20);if(st!==ent.st){ent.st=st;ch=true;}}
+      if(b.note!=null){const nt=String(b.note).trim().slice(0,400);if(nt!==ent.note){ent.note=nt;ch=true;}}
+    }
+    if(!ch)return cj({ok:true,entry:ent,unchanged:true});
+    ent.up=Date.now();ent.upby=acct.n;
+    if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);
+    if(ih)await idxPut('recidx:'+rk,idx);
+    return cj({ok:true,entry:ent});
+  }
+  if(kind==='reclink'){
+    const canEd=isAdminRole||((acct.roles||[]).indexOf('dispatch')>=0);
+    if(!canEd)return cj({error:'dispatcher or admin role required'},403);
+    const k1=String(b.k1||''),k2=String(b.k2||''),e1=String(b.e1||''),e2=String(b.e2||'');
+    const rx=/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/;
+    if(!rx.test(k1)||!rx.test(k2)||!e1||!e2||(k1===k2&&e1===e2))return cj({error:'bad request'},400);
+    const r1=await recGet(k1),r2=await recGet(k2);
+    if(!r1||!r1.entries.filter(function(x){return x.id===e1;}).length)return cj({error:'first record not found'},404);
+    if(!r2||!r2.entries.filter(function(x){return x.id===e2;}).length)return cj({error:'second record not found'},404);
+    const ak5='recassoc:'+agency;const al=await idxGet(ak5);
+    const lbl=String(b.label||'').trim().slice(0,40);
+    const dup=al.filter(function(x){return (x.k1===k1&&x.e1===e1&&x.k2===k2&&x.e2===e2)||(x.k1===k2&&x.e1===e2&&x.k2===k1&&x.e2===e1);})[0];
+    if(dup)return cj({ok:true,link:dup,already:true});
+    const L={id:'L'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),k1:k1,e1:e1,k2:k2,e2:e2,label:lbl,by:acct.n,at:Date.now()};
+    al.push(L);await env.ACCOUNTS.put(ak5,JSON.stringify(al.slice(-400)));
+    return cj({ok:true,link:L});
+  }
+  if(kind==='recunlink'){
+    if(!isAdminRole)return cj({error:'admin role required'},403);
+    const lid=String(b.lid||'');const ak5='recassoc:'+agency;const al=await idxGet(ak5);
+    const nl=al.filter(function(x){return x.id!==lid;});
+    if(nl.length===al.length)return cj({error:'link not found'},404);
+    await env.ACCOUNTS.put(ak5,JSON.stringify(nl.slice(-400)));
+    return cj({ok:true});
+  }
+  if(kind==='recassocs'){
+    const rk2=String(b.rkey||'');
+    if(!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2))return cj({error:'bad request'},400);
+    const al=await idxGet('recassoc:'+agency);
+    const out=[];
+    for(let i=al.length-1;i>=0&&out.length<40;i--){
+      const L=al[i];const m1=(L.k1===rk2),m2=(L.k2===rk2);
+      if(!m1&&!m2)continue;
+      const ot=m1?{k:L.k2,e:L.e2}:{k:L.k1,e:L.e1};
+      const rr=await recGet(ot.k);if(!rr)continue;
+      let re_=null;if(ot.e)re_=rr.entries.filter(function(x){return x.id===ot.e;})[0];
+      if(!re_)re_=rr.entries[rr.entries.length-1];
+      if(!re_)continue;
+      out.push({id:L.id,label:String(L.label||''),by:L.by,at:L.at,other:{key:ot.k,eid:re_.id,t:rr.t,entry:re_}});
+    }
+    return cj({ok:true,links:out});
+  }
+  if(kind==='recph'){
+    const canEd=isAdminRole||((acct.roles||[]).indexOf('dispatch')>=0);
+    if(!canEd)return cj({error:'dispatcher or admin role required'},403);
+    const rk2=String(b.rkey||''),eid=String(b.eid||'');
+    if(!/^rec:(subject|vehicle|address):[0-9a-f]{6,40}$/.test(rk2)||!eid)return cj({error:'bad request'},400);
+    const rec=await recGet(rk2);if(!rec)return cj({error:'record not found'},404);
+    const ent=rec.entries.filter(function(x){return x.id===eid;})[0];
+    if(!ent)return cj({error:'entry not found'},404);
+    if(ent.ag!==agency)return cj({error:'another agency saved this entry'},403);
+    let data=String(b.data||'');
+    if(data.indexOf('base64,')>=0)data=data.slice(data.indexOf('base64,')+7);
+    if(!data||!/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0,80)))return cj({error:'bad photo data'},400);
+    if(data.length>2800000)return cj({error:'Photo is too large'},413);
+    const mime=String(b.mime||'image/jpeg').slice(0,60);
+    const at3=Date.now();
+    const aid='A'+at3.toString(36)+Math.floor(Math.random()*46656).toString(36);
+    try{await env.ACCOUNTS.put('cadatt:'+agency+':rec:'+aid,JSON.stringify({k:'photo',mime:mime,data:data,by:acct.n,at:at3,size:Math.floor(data.length*3/4)}));}catch(e3){return cj({error:'could not store photo'},500);}
+    ent.ph=aid;ent.up=at3;ent.upby=acct.n;
+    if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);
+    return cj({ok:true,ph:aid,entry:ent});
   }
   return cj({error:'unknown action'},400);
 }
