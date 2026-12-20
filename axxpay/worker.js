@@ -776,7 +776,8 @@ async function cadApi(request, env, url) {
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
-    if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+    const isResp = (acct.roles || []).indexOf('responder') >= 0;
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt'))) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'newcall') {
       let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
       const lt = type.toLowerCase();
