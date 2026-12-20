@@ -1,4 +1,4 @@
-/* worker build marker r5: admin person profile catch-up on state reads */
+/* worker build marker r6: unit edit (uupd) */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -776,6 +776,16 @@ async function cadApi(request, env, url) {
         u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; });
         await cadSave(env, st, agency);
       }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'uupd') {
+      if (!isDispatch && !isAdminRole) return cj({ error: 'dispatch role required' }, 403);
+      const uu = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!uu) return cj({ error: 'unit not found' }, 404);
+      const un = String(b.name || '').trim().slice(0, 40);
+      if (un.length >= 2) uu.name = un;
+      if (['medic', 'engine', 'patrol', 'delivery', 'responder'].indexOf(b.type) >= 0) uu.type = b.type;
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'addunit') {
