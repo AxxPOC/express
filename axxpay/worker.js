@@ -1125,7 +1125,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }
     const out=[];
     for(let i=0;i<want.length&&out.length<40;i++){
-      const rec=await recGet(env,want[i]);if(!rec)continue;
+      const rec=await recGet(want[i]);if(!rec)continue;
       out.push({key:want[i],t:rec.t,entries:rec.entries.slice().reverse().slice(0,25)});
     }
     return cj({ok:true,hits:out});
@@ -1135,7 +1135,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const cl2=await idxGet('reccall:'+agency+':'+cid);
     const out=[];
     for(let i=0;i<cl2.length&&out.length<60;i++){
-      const rec=await recGet(env,cl2[i].k);if(!rec)continue;
+      const rec=await recGet(cl2[i].k);if(!rec)continue;
       const es=rec.entries.filter(function(x){return x.id===cl2[i].e;});
       if(es.length)out.push({key:cl2[i].k,t:rec.t,entry:es[0],entries:rec.entries.slice().reverse().slice(0,25)});
     }
