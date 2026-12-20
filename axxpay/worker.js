@@ -1103,6 +1103,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }
     return cj({ok:true,entry:e});
   }
+  const recScan=async function(rk2,test){const out=[];for(let i=0;i<idx.length&&out.length<40;i++){const rec=await recGet(idx[i].k);if(!rec||rec.t!==rk2)continue;const es=rec.entries.slice().reverse();if(!es.length)continue;if(test(es))out.push(idx[i].k);}return out;};
   if(kind==='recsearch'){
     const rk=String(b.rkind||'');
     if(['subject','vehicle','address'].indexOf(rk)<0)return cj({error:'bad record kind'},400);
@@ -1113,6 +1114,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const wl=dl?await recHmac(env,'l:'+dl):'',wd=(dob&&dob!==recNormName(b.dob))?await recHmac(env,'d:'+dob):'';
       const wn=nm?await recHmac(env,'n:'+nm):'',ws=nm?await recHmac(env,'s:'+nm.split(' ').pop()):'';
       want=idx.filter(function(x){return (wl&&x.hl===wl)||(wd&&x.hd===wd)||(wn&&x.hn===wn)||(!wl&&!wd&&ws&&x.hs===ws);}).map(function(x){return x.k;});
+      if(!want.length&&nm){const words=nm.split(' ');want=await recScan('subject',function(es){const n2=recNormName(es[0].n);return words.every(function(w){return n2.indexOf(w)>=0;});});}
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       const wp=plate?await recHmac(env,'p:'+plate):'',wv2=vin?await recHmac(env,'v:'+vin):'';
@@ -1122,6 +1124,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
       want=idx.filter(function(x){return x.ha===wa;}).map(function(x){return x.k;});
+      if(!want.length){const words=recNormAddr(addr).split(' ');want=await recScan('address',function(es){const a2=recNormAddr(es[0].addr);return words.every(function(w){return a2.indexOf(w)>=0;});});}
     }
     const stq=recNormId(b.st).slice(0,20);
     const out=[];
