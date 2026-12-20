@@ -534,6 +534,27 @@ async function cdotBlips(env, CTX) {
   return [];
 }
 
+export class CadDO {
+  constructor(state, env) { this.state = state; this.env = env; this.mem = new Map(); }
+  async fetch(req) {
+    let b = {}; try { b = await req.json(); } catch (e) { return new Response(JSON.stringify({ error: 'bad request' }), { status: 400 }); }
+    const k = String(b.k || '');
+    if (!k) return new Response(JSON.stringify({ error: 'no key' }), { status: 400 });
+    if (b.op === 'save') {
+      this.mem.set(k, b.v);
+      try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {}
+      if (b.rk) { try { await this.env.ACCOUNTS.put(b.rk, String(b.v && b.v.rev || 0)); } catch (e) {} }
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
+    }
+    if (!this.mem.has(k)) {
+      let v = null;
+      try { v = JSON.parse(await this.env.ACCOUNTS.get(k) || 'null'); } catch (e) { v = null; }
+      this.mem.set(k, v);
+    }
+    return new Response(JSON.stringify(this.mem.get(k) === undefined ? null : this.mem.get(k)), { headers: { 'content-type': 'application/json' } });
+  }
+}
+
 export default {
   async scheduled(event, env, ctx) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e) {} },
   async fetch(request, env, ctx) {
@@ -583,15 +604,28 @@ async function cadAuth(env, tok) {
 }
 function cadAg(a) { return (a && a.agency) ? String(a.agency) : CAD_LEGACY_AG; }
 function cadStKey(ag) { return ag === CAD_LEGACY_AG ? 'cad:state' : 'cad:state:' + ag; }
+function cadStub(env, ag) { return env.CADDO.get(env.CADDO.idFromName('cad:' + ag)); }
 async function cadState(env, ag) {
   let st = null;
-  try { st = JSON.parse(await env.ACCOUNTS.get(cadStKey(ag)) || 'null'); } catch (e) {}
+  try {
+    const r = await cadStub(env, ag).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: cadStKey(ag) }) });
+    if (r.ok) st = await r.json();
+  } catch (e) { st = null; }
+  if (st === null) { try { st = JSON.parse(await env.ACCOUNTS.get(cadStKey(ag)) || 'null'); } catch (e) { st = null; } }
   if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
   st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
   st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
   return st;
 }
-async function cadSave(env, st, ag, keep) { st.ts = Date.now(); if (!keep) { st.rev = (st.rev || 0) + 1; try { await env.ACCOUNTS.put('cad:rev:' + ag, String(st.rev)); } catch (e) {} } try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
+async function cadSave(env, st, ag, keep) {
+  st.ts = Date.now(); if (!keep) { st.rev = (st.rev || 0) + 1; }
+  try {
+    await cadStub(env, ag).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ k: cadStKey(ag), v: st, rk: keep ? '' : ('cad:rev:' + ag) }) });
+  } catch (e) {
+    try { if (!keep) await env.ACCOUNTS.put('cad:rev:' + ag, String(st.rev)); } catch (e2) {}
+    try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e2) {}
+  }
+}
 
 async function cadEnsureAdminPerson(env, acct, ag) {
   if (!acct || (acct.roles || []).indexOf('admin') < 0) return null;
@@ -694,7 +728,12 @@ async function cadApi(request, env, url) {
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/rev') {
-    let rv = null; try { rv = await env.ACCOUNTS.get('cad:rev:' + agency); } catch (e) {}
+    let rv = null;
+    try {
+      const r = await cadStub(env, agency).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: 'cad:rev:' + agency }) });
+      if (r.ok) { const t = await r.text(); rv = t === 'null' ? null : String(t).replace(/^"|"$/g, ''); }
+    } catch (e) { rv = null; }
+    if (rv === null) { try { rv = await env.ACCOUNTS.get('cad:rev:' + agency); } catch (e) {} }
     return cj({ ok: true, rev: parseInt(rv || '0', 10) || 0 });
   }
   if (path === '/api/cad/pos') {
