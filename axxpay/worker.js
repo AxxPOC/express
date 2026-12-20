@@ -541,6 +541,63 @@ async function cadApi(request, env, url) {
       await env.ACCOUNTS.delete('cad:' + em);
       return cj({ ok: true, state: st });
     }
+    if (kind === 'pnew') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const nm = String(b.name || '').trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'Name is required' }, 400);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      if (st.personnel.length >= 200) return cj({ error: 'Personnel list is full' }, 400);
+      const roles = (Array.isArray(b.roles) ? b.roles : []).filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; });
+      st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
+      const p = { id: 'P' + st.seq.p, n: nm, ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
+      st.personnel.push(p);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'pupd') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      const nm = String(b.name == null ? p.n : b.name).trim().slice(0, 40);
+      if (nm.length < 2) return cj({ error: 'Name is required' }, 400);
+      const em = String(b.e == null ? p.e : b.e).trim().toLowerCase().slice(0, 80);
+      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return cj({ error: 'Enter a valid email' }, 400);
+      if (p.lu && em !== p.e) return cj({ error: 'This person already signs in with ' + p.e + '; delete the login before changing the email' }, 400);
+      const roles = Array.isArray(b.roles) ? b.roles.filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; }) : (p.roles || []);
+      p.n = nm; p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles;
+      if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) { a2.n = nm; if (roles.length) a2.roles = roles; await cadPut(env, a2); } } catch (e2) {} }
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'pdel') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) await env.ACCOUNTS.delete('cad:' + p.e); } catch (e2) {} }
+      (st.units || []).forEach(function (u2) { if (u2.p) u2.p = u2.p.filter(function (y) { return y !== p.id; }); });
+      st.personnel = st.personnel.filter(function (x) { return x.id !== p.id; });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'plogin') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const p = st.personnel.filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      if (p.lu) return cj({ error: 'This person already has a login' }, 409);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.e || '')) return cj({ error: 'Add an email to this person first' }, 400);
+      const pw = String(b.pw || '');
+      if (pw.length < 8) return cj({ error: 'Password needs at least 8 characters' }, 400);
+      if (await cadAcct(env, p.e)) return cj({ error: 'That email already has a CAD account' }, 409);
+      const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+      const rec = { e: p.e, n: p.n, hash: await hashPassword(pw, salt), salt: salt, roles: (p.roles && p.roles.length) ? p.roles : ['responder'], agency: agency, created: new Date().toISOString(), tokens: {}, p: p.id };
+      await cadPut(env, rec);
+      p.lu = 1;
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
     if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'newcall') {
       let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
@@ -597,13 +654,32 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'delunit') {
-      st.units = st.units.filter(function(x) { return x.id !== String(b.unitId || ''); });
+      const did = String(b.unitId || '');
+      (st.personnel || []).forEach(function (x) { if (x.u === did) delete x.u; });
+      st.units = st.units.filter(function(x) { return x.id !== did; });
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'linkunit') {
       const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'punit') {
+      st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+      const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!u2) return cj({ error: 'unit not found' }, 404);
+      const p = st.personnel.filter(function (x) { return x.id === String(b.personId || ''); })[0];
+      if (!p) return cj({ error: 'person not found' }, 404);
+      (st.units || []).forEach(function (u3) { if (u3.p) u3.p = u3.p.filter(function (y) { return y !== p.id; }); });
+      if (b.remove) { delete p.u; }
+      else {
+        u2.p = (u2.p || []).filter(function (y) { return y !== p.id; });
+        if (u2.p.length >= 2) return cj({ error: 'A unit holds up to 2 personnel' }, 400);
+        u2.p.push(p.id); p.u = u2.id;
+      }
+      u2.seen = Date.now();
+      await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
     if (kind === 'dispatch') {
