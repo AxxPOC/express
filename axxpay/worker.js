@@ -607,6 +607,10 @@ async function cadAuth(env, tok) {
 function cadAg(a) { return (a && a.agency) ? String(a.agency) : CAD_LEGACY_AG; }
 function cadStKey(ag) { return ag === CAD_LEGACY_AG ? 'cad:state' : 'cad:state:' + ag; }
 function cadStub(env, ag) { return env.CADDO.get(env.CADDO.idFromName('cad:' + ag)); }
+function cadUnitCsPrefix(type){var m={'medic':'Medic','ambulance':'Medic','engine':'Engine','fire truck':'Fire','patrol':'Patrol','police':'Patrol','sheriff':'Patrol','delivery':'Delivery','responder':'Responder','unit':'Responder','supervisor':'Supervisor','tow truck':'Tow','community response unit':'CRU','community service unit':'CSU','swat':'SWAT','roadside service vehicle':'RSV'};return m[type]||'Responder';}
+function cadUnitNextCs(units,type){var p=cadUnitCsPrefix(type),mx=0;(units||[]).forEach(function(u){var m=new RegExp('^'+p+'-(\\d+)$').exec(String(u.cs||''));if(m)mx=Math.max(mx,parseInt(m[1],10));});return p+'-'+(mx+1);}
+function cadUnitStaffed(st,u){if((u.p||[]).length)return true;var em=String(u.email||'');if(!em)return false;return (st.personnel||[]).some(function(p){return p.e===em;});}
+async function cadUnitBackfillCs(env,st,agency){var dirty=false;for(const u of st.units){if(u.cs)continue;var an='';if(u.email){try{var a2=await cadAcct(env,u.email);an=(a2&&a2.n)||'';}catch(e2){}}u.cs=(an&&u.name===an)?cadUnitNextCs(st.units,u.type):(String(u.name||'').trim()||cadUnitNextCs(st.units,u.type)).slice(0,40);dirty=true;}if(dirty)await cadSave(env,st,agency,1);return dirty;}
 async function cadState(env, ag) {
   let st = null;
   try {
@@ -724,6 +728,7 @@ async function cadApi(request, env, url) {
   if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
+    await cadUnitBackfillCs(env, st, agency);
     let pblob = { blips: [] };
     try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
     const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, CTX)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
@@ -735,17 +740,23 @@ async function cadApi(request, env, url) {
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
-    let unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
+    await cadUnitBackfillCs(env, st, agency);
+    st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+    const meP = st.personnel.filter(function(p) { return p.e === acct.e; })[0] || null;
+    let unit = null;
+    if (meP && meP.u) unit = st.units.filter(function(x) { return x.id === meP.u; })[0] || null;
+    if (!unit) unit = st.units.filter(function(x) { return x.email === acct.e; })[0] || null;
     const lat = Number(b.lat), lng = Number(b.lng);
     if (!unit && (acct.roles || []).indexOf('responder') >= 0) {
       const seqs = (st.units || []).map(function(u) { const m = /^U(\d+)-/.exec(String(u.id || '')); return m ? +m[1] : 0; });
       const next = (seqs.length ? Math.max.apply(null, seqs) : 0) + 1;
-      unit = { id: 'U' + next + '-' + (next * 2 + 37), name: acct.n, type: 'unit', st: 'available', email: acct.e, calls: [] };
+      unit = { id: 'U' + next + '-' + (next * 2 + 37), name: acct.n, cs: cadUnitNextCs(st.units, 'unit'), type: 'unit', st: 'available', email: acct.e, calls: [], p: [] };
       st.units.push(unit);
+      if (meP) { unit.p = [meP.id]; meP.u = unit.id; }
     }
     if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
     if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency, 1); }
-    return cj({ ok: true, unit: { id: unit.id, name: unit.name } });
+    return cj({ ok: true, unit: { id: unit.id, name: unit.name, cs: unit.cs } });
   }
   if (path === '/api/cad/att') {
     const cid = String((b.callId || '') + ''), aid = String((b.attId || '') + '');
@@ -924,6 +935,7 @@ async function cadApi(request, env, url) {
       const un = String(b.name || '').trim().slice(0, 40);
       if (un.length >= 2) uu.name = un;
       if (['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0) uu.type = b.type;
+      if (b.cs !== undefined) { const ucs = String(b.cs || '').trim().slice(0, 40); if (ucs) uu.cs = ucs; else delete uu.cs; }
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
@@ -931,7 +943,7 @@ async function cadApi(request, env, url) {
       const nm = String(b.name || '').trim().slice(0, 40);
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
       const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
-      st.units.push({ id: id, name: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], lat: null, lng: null, seen: 0 });
+      st.units.push({ id: id, name: nm, cs: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], p: [], lat: null, lng: null, seen: 0 });
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }

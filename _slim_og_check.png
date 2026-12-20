@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Google Consent Mode v2 defaults (must come before GTM so tags respect consent) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'denied'
+      });
+    </script>
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KCHLQZNX');</script>
+    <!-- End Google Tag Manager -->
+
+     <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- <link rel="manifest" href="/site.webmanifest" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+
+    <!-- Mobile / Theming -->
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="msapplication-TileColor" content="#FFFFFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Slim Chickens" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Indexing -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+    <meta http-equiv="Content-Language" content="en-US" />
+    <meta name="apple-itunes-app" content="app-id=1244055810, app-argument=https://www.slimchickens.com/">
+
+    <!-- Title -->
+    <title>Slim Chickens | Tenders, Wings, Sandwiches &amp; House Sauces</title>
+
+    <!-- SEO Description -->
+    <meta 
+      name="description"
+      content="Slim Chickens serves fresh, hand-breaded chicken tenders, perfectly fried wings, craft sandwiches, salads, house sauces, and more. Order online for pickup, delivery, or drive-thru."
+    />
+
+    <!-- Keywords -->
+    <meta
+      name="keywords"
+      content="Slim Chickens, chicken tenders, wings, chicken restaurant, chicken near me, fast casual chicken, order chicken online, chicken delivery, best chicken tenders"
+    />
+
+    <!-- Canonical -->
+    <link rel="alternate" hreflang="en" href="https://www.slimchickens.com/?lng=en" />
+    <link rel="alternate" hreflang="es" href="https://www.slimchickens.com/?lng=es" />
+    <link rel="alternate" hreflang="x-default" href="https://www.slimchickens.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_US" />
+    <meta property="og:title" content="Slim Chickens | Tenders, Wings, Sandwiches &amp; House Sauces" />
+    <meta property="og:description" content="Slim Chickens serves fresh chicken tenders, wings, sandwiches, salads, and house sauces." />
+    <meta property="og:url" content="https://www.slimchickens.com/" />
+    <meta property="og:site_name" content="Slim Chickens" />
+    <meta property="og:image" content="https://www.slimchickens.com/src/assets/images/og.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Slim Chickens | Tenders, Wings, Sandwiches & House Sauces" />
+    <meta name="twitter:description" content="Fresh chicken tenders, wings, craft sandwiches, salads, and house sauces." />
+    <meta name="twitter:image" content="https://www.slimchickens.com/src/assets/images/og.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Slim Chickens",
+      "image": "https://www.slimchickens.com/src/assets/images/og.png",
+      "url": "https://www.slimchickens.com/",
+      "logo": "https://www.slimchickens.com/favicon.svg",
+      "servesCuisine": ["Chicken", "American", "Fast Casual"],
+      "priceRange": "$",
+      "sameAs": [
+        "https://www.facebook.com/slimchickens",
+        "https://www.instagram.com/slimchickens",
+        "https://twitter.com/slimchickens",
+        "https://www.youtube.com/@slimchickens",
+        "https://www.tiktok.com/@slimchickens"
+      ]
+    }
+    </script>
+
+    <!-- Transcend CMP -->
+    <script
+      data-cfasync="false"
+      src="https://transcend-cdn.com/cm/cc020909-2320-45c9-ab09-0487fa555a54/airgap.js"
+    ></script>
+
+    <!-- Apple Sign-In -->
+    <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js" onload="window.appleIdScriptLoaded = true;"></script>
+
+    <!-- Prerendered crawler content (scripts/prerender-seo.mjs) is hidden when JS runs; React replaces it on mount. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js .seo-static{display:none}</style>
+    <script type="module" crossorigin src="/assets/index-D0PxxqaA.js"></script>
+    <link rel="stylesheet" crossorigin href="/css/index-B_WlDkOk.css">
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KCHLQZNX"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"><!--seo-static--><div class="seo-static"><nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li><li><a href="/menu/">Menu</a></li><li><a href="/menu/tender-wing-meals/">Tender &amp; Wing Meals</a></li><li><a href="/menu/featuring-dr-pepper-blasted-meals/">Featuring Dr Pepper® Blasted Meals</a></li><li><a href="/menu/tender-bites/">Tender Bites</a></li><li><a href="/menu/craft-sandwiches-and-wraps/">Craft Sandwiches and Wraps</a></li><li><a href="/menu/tender-mac-bowls/">Tender Mac Bowls</a></li><li><a href="/menu/chicken-waffles/">Chicken &amp; Waffles</a></li><li><a href="/menu/salads/">Salads</a></li><li><a href="/menu/slims-sweets/">Slim&#39;s Sweets</a></li><li><a href="/menu/hand-spun-milkshakes/">Hand-Spun Milkshakes</a></li><li><a href="/menu/kids-meals/">Kids Meals</a></li><li><a href="/menu/family-meals/">Family Meals</a></li><li><a href="/menu/party-trays/">Party Trays</a></li><li><a href="/menu/drinks/">Drinks</a></li><li><a href="/menu/delta-sides-add-ons/">Delta Sides &amp; Add-ons</a></li><li><a href="/menu/house-sauces/">House Sauces</a></li><li><a href="/menu/catering/">Catering</a></li>
+<li><a href="/catering/">Catering</a></li><li><a href="/rewards/">Rewards</a></li><li><a href="/about/">About Us</a></li>
+<li><a href="/jobs/">Careers &amp; Employment</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/locations/">Locations</a></li><li><a href="/nutritional-and-allergen-info/">Nutrition &amp; Allergens</a></li></ul></nav></div><!--/seo-static--></div>
+  </body>
+</html>

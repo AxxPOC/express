@@ -1,0 +1,869 @@
+<div id="divItemMain">
+    <div id="divItemPlaceholder">
+        <input type="hidden" value="i1" name="prefix" id="i1" />
+        <input type="hidden" value="0" name="ItemType" id="ItemType" />
+<div class="item-col1">
+        <div class="image-container">
+            <img id="item-img" src="https://blackjackpizza.hungerrush.com/site/MenuItemImage/cheesepizza.jpg" alt="" onload="checkImageDimension()" />
+        </div>
+    <div>
+        <h3>Custom Pizza</h3>
+        <div class="calrange"></div>
+        <p>
+            Create your own pizza! Start with cheese and add the toppings of your choice!
+            <span id="spanSchPlaceholder"></span>
+        </p>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function checkImageDimension() {
+        const minWidth = 150;
+        const minHeight = 150;
+        const img = document.getElementById("item-img");
+
+        if (img) {
+            // Ensure the image is fully loaded before checking its dimensions
+            img.onload = function () {
+                if (img.width < minWidth && img.height < minHeight) {
+                    $(".image-container").hide();
+                }
+            };
+
+            // If the image is already loaded, trigger the onload function manually
+            if (img.complete) {
+                img.onload();
+            }
+        }
+    }
+</script>            <div class="menuItemOptions">
+                <div id="itemOptions" data-header="Customize Custom Pizza" data-itemname="CheesePizza">
+                        <div id="i1_step_sizes" name="i1_step_sizes" Class='ui-state-highlight ui-corner-all noBackImage itm_sz_holder'>
+    <h4 role="heading" aria-level="2" Class='ui-widget-header ui-corner-topitm_sz_hdr'>
+        Please select a Crust and Size
+    </h4>
+    <div id="divnoHalfMsg" class="ui-state-highlight noHalfMsg"></div>
+    <span class="field-validation-valid ui-helper-hidden" data-valmsg-for="i1_size" data-valmsg-replace="true" data-elem="i1_step_sizes"></span>
+
+    <div id="i1_sizes" class="sizesWrapper" data-availhalfitems="CheesePizza__Custom Pizza__i1_mod_m18|Good Deal__Good Deal__i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m22,i1_mod_m19,i1_mod_m24|Fullhouse__Full House__i1_mod_m18,i1_mod_m22,i1_mod_m14,i1_mod_m24,i1_mod_m4|Natural__Natural__i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m19,i1_mod_m5|Jackpot__Jackpot__i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m22,i1_mod_m14,i1_mod_m19,i1_mod_m24,i1_mod_m5,i1_mod_m4,i1_mod_m12|Mediterranean Ckn__Mediterranean Chicken__i1_mod_m18,i1_mod_m11,i1_mod_m20,i1_mod_m7,i1_mod_m5,i1_mod_m12,i1_mod_m26,i1_mod_m10|Sante Fe__Sante Fe Chicken__i1_mod_m18,i1_mod_m20,i1_mod_m7,i1_mod_m5,i1_mod_m26,i1_mod_m6|Western BBQ Chicken__Western BBQ Chicken__i1_mod_m18,i1_mod_m20,i1_mod_m7,i1_mod_m2,i1_mod_m6|Hawaiian__Hawaiian__i1_mod_m18,i1_mod_m14,i1_mod_m23|Chicken Bacon Ranch__Chicken Bacon Ranch__i1_mod_m18,i1_mod_m7,i1_mod_m2|Garlic Buffalo Chicken__Garlic Buffalo Chicken__i1_mod_m18,i1_mod_m20,i1_mod_m7|Honey Sriracha Chicken__Honey Sriracha Chicken__i1_mod_m20,i1_mod_m7,i1_mod_m2|Mikes Hot Honey__Mikes Hot Honey __i1_mod_m18,i1_mod_m22,i1_mod_m10|California__California__i1_mod_m25,i1_mod_m18,i1_mod_m26,i1_mod_m10,i1_mod_m1|Bacon cheeseburger__Bacon cheeseburger __i1_mod_m18,i1_mod_m4,i1_mod_m2,i1_mod_m6" data-menugroupname="Pizza">
+        <input id="i1_hassize" name="i1_hassize" type="hidden" value="True" /><div aria-labelledby="i1_style_st0_lbl" class="styleHeader" data-allowsugg="False" data-displayname="Detroit Stuffed Crust" data-style="Stuffed Crust" id="i1_style_st0" role="group"><label class="boxSizing styleLabel" for="i1_style_st0_lbl" id="i1_style_st0_lbl">Detroit Stuffed Crust</label><div><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="small" data-styleprice="2.5000" data-val="true" data-val-requiredif="Please select a size" data-val-requiredif-dependentproperty="i1_hassize" data-val-requiredif-dependentvalue="True" data-val-requiredif-operator="EqualTo" id="i1_size_st0_sz1" name="i1_size" tabindex="0" type="radio" value="Stuffed Crust_Small" /><label for="i1_size_st0_sz1">Small<br/><span class="SzPrice">$13.49</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="large" data-styleprice="3.5000" id="i1_size_st0_sz3" name="i1_size" tabindex="0" type="radio" value="Stuffed Crust_Large" /><label for="i1_size_st0_sz3">Large<br/><span class="SzPrice">$18.49</span></label></div></div><div aria-labelledby="i1_style_st1_lbl" class="styleHeader" data-allowsugg="False" data-displayname="Hand Toss" data-style="HandTossed" id="i1_style_st1" role="group"><label class="boxSizing styleLabel" for="i1_style_st1_lbl" id="i1_style_st1_lbl">Hand Toss</label><div><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="True" data-nohalfitems="" data-nomods="" data-size="indv" data-styleprice="0" id="i1_size_st1_sz0" name="i1_size" tabindex="0" type="radio" value="HandTossed_Indv" /><label for="i1_size_st1_sz0">Indv<br/><span class="SzPrice">$4.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="small" data-styleprice="0" id="i1_size_st1_sz1" name="i1_size" tabindex="0" type="radio" value="HandTossed_Small" /><label for="i1_size_st1_sz1">Small<br/><span class="SzPrice">$10.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="medium" data-styleprice="0" id="i1_size_st1_sz2" name="i1_size" tabindex="0" type="radio" value="HandTossed_Medium" /><label for="i1_size_st1_sz2">Medium<br/><span class="SzPrice">$12.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="large" data-styleprice="0" id="i1_size_st1_sz3" name="i1_size" tabindex="0" type="radio" value="HandTossed_Large" /><label for="i1_size_st1_sz3">Large<br/><span class="SzPrice">$14.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="xlarge" data-styleprice="0" id="i1_size_st1_sz4" name="i1_size" tabindex="0" type="radio" value="HandTossed_X Large" /><label for="i1_size_st1_sz4">X Large<br/><span class="SzPrice">$17.99</span></label></div></div><div aria-labelledby="i1_style_st2_lbl" class="styleHeader" data-allowsugg="False" data-displayname="Thin" data-style="Thin" id="i1_style_st2" role="group"><label class="boxSizing styleLabel" for="i1_style_st2_lbl" id="i1_style_st2_lbl">Thin</label><div><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="True" data-nohalfitems="" data-nomods="" data-size="indv" data-styleprice="0" id="i1_size_st2_sz0" name="i1_size" tabindex="0" type="radio" value="Thin_Indv" /><label for="i1_size_st2_sz0">Indv<br/><span class="SzPrice">$4.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="small" data-styleprice="0" id="i1_size_st2_sz1" name="i1_size" tabindex="0" type="radio" value="Thin_Small" /><label for="i1_size_st2_sz1">Small<br/><span class="SzPrice">$10.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="medium" data-styleprice="0" id="i1_size_st2_sz2" name="i1_size" tabindex="0" type="radio" value="Thin_Medium" /><label for="i1_size_st2_sz2">Medium<br/><span class="SzPrice">$12.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="large" data-styleprice="0" id="i1_size_st2_sz3" name="i1_size" tabindex="0" type="radio" value="Thin_Large" /><label for="i1_size_st2_sz3">Large<br/><span class="SzPrice">$14.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="xlarge" data-styleprice="0" id="i1_size_st2_sz4" name="i1_size" tabindex="0" type="radio" value="Thin_X Large" /><label for="i1_size_st2_sz4">X Large<br/><span class="SzPrice">$17.99</span></label></div></div><div aria-labelledby="i1_style_st3_lbl" class="styleHeader" data-allowsugg="False" data-displayname="pan" data-style="pan" id="i1_style_st3" role="group"><label class="boxSizing styleLabel" for="i1_style_st3_lbl" id="i1_style_st3_lbl">pan</label><div><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="small" data-styleprice="0" id="i1_size_st3_sz1" name="i1_size" tabindex="0" type="radio" value="pan_Small" /><label for="i1_size_st3_sz1">Small<br/><span class="SzPrice">$10.99</span></label><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="large" data-styleprice="0" id="i1_size_st3_sz3" name="i1_size" tabindex="0" type="radio" value="pan_Large" /><label for="i1_size_st3_sz3">Large<br/><span class="SzPrice">$14.99</span></label></div></div><div aria-labelledby="i1_style_st4_lbl" class="styleHeader" data-allowsugg="False" data-displayname="glutenfree cauliflower" data-style="Cauliflower" id="i1_style_st4" role="group"><label class="boxSizing styleLabel" for="i1_style_st4_lbl" id="i1_style_st4_lbl">glutenfree cauliflower</label><div><input data-cal="0" data-cal-plural="" data-cal-singular="" data-cal-unitcnt="1" data-nohalf="False" data-nohalfitems="" data-nomods="" data-size="medium" data-styleprice="3.0000" id="i1_size_st4_sz2" name="i1_size" tabindex="0" type="radio" value="Cauliflower_Medium" /><label for="i1_size_st4_sz2">Medium<br/><span class="SzPrice">$15.99</span></label></div></div>
+    </div>
+</div>  
+                    
+    <div id="i1_step_half" Class='ui-state-highlight ui-corner-all noBackImage itm_half_holder'>
+        <h4 role="heading" aria-level="2" Class='ui-widget-header ui-corner-topitm_half_hdr'>
+            Speciality Pizza
+        </h4>
+        <span class="padding"><strong>(Optional) </strong>If you like, You may customize by selecting another item for the second half</span>
+        <div>
+            <div class="halfView">
+                <h4 aria-level="3">
+                    <span class="mods mods-h1-active">Custom Pizza</span> <span>First Half</span>
+                </h4>
+                <span>Custom Pizza</span>
+            </div>
+            <div class="halfView">
+                <h4 role="none">
+                    <span class="mods mods-h2-active">Custom Pizza</span> <span>Second Half</span>
+                </h4>
+                <select id="i1_h2" name="i1_h2" aria-label="i1_h2">
+                                  <option value="CheesePizza" data-mods="i1_mod_m18" selected="selected" >--Select One (Optional)--</option>
+                                  <option value="Good Deal" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m22,i1_mod_m19,i1_mod_m24"  >Good Deal</option>
+                                  <option value="Fullhouse" data-mods="i1_mod_m18,i1_mod_m22,i1_mod_m14,i1_mod_m24,i1_mod_m4"  >Full House</option>
+                                  <option value="Natural" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m19,i1_mod_m5"  >Natural</option>
+                                  <option value="Jackpot" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m13,i1_mod_m22,i1_mod_m14,i1_mod_m19,i1_mod_m24,i1_mod_m5,i1_mod_m4,i1_mod_m12"  >Jackpot</option>
+                                  <option value="Mediterranean Ckn" data-mods="i1_mod_m18,i1_mod_m11,i1_mod_m20,i1_mod_m7,i1_mod_m5,i1_mod_m12,i1_mod_m26,i1_mod_m10"  >Mediterranean Chicken</option>
+                                  <option value="Sante Fe" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m7,i1_mod_m5,i1_mod_m26,i1_mod_m6"  >Sante Fe Chicken</option>
+                                  <option value="Western BBQ Chicken" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m7,i1_mod_m2,i1_mod_m6"  >Western BBQ Chicken</option>
+                                  <option value="Hawaiian" data-mods="i1_mod_m18,i1_mod_m14,i1_mod_m23"  >Hawaiian</option>
+                                  <option value="Chicken Bacon Ranch" data-mods="i1_mod_m18,i1_mod_m7,i1_mod_m2"  >Chicken Bacon Ranch</option>
+                                  <option value="Garlic Buffalo Chicken" data-mods="i1_mod_m18,i1_mod_m20,i1_mod_m7"  >Garlic Buffalo Chicken</option>
+                                  <option value="Honey Sriracha Chicken" data-mods="i1_mod_m20,i1_mod_m7,i1_mod_m2"  >Honey Sriracha Chicken</option>
+                                  <option value="Mikes Hot Honey" data-mods="i1_mod_m18,i1_mod_m22,i1_mod_m10"  >Mikes Hot Honey </option>
+                                  <option value="California" data-mods="i1_mod_m25,i1_mod_m18,i1_mod_m26,i1_mod_m10,i1_mod_m1"  >California</option>
+                                  <option value="Bacon cheeseburger" data-mods="i1_mod_m18,i1_mod_m4,i1_mod_m2,i1_mod_m6"  >Bacon cheeseburger </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+                                <div id="i1_step_prefs" name="i1_step_prefs" Class='ui-state-highlight ui-corner-all noBackImage itm_prefs_holder'>
+                <h4 role="heading" aria-level="2" Class='ui-widget-header ui-corner-topitm_prefs_hdr'>
+                    Preferences
+                </h4>
+                <div>
+
+<div>   
+    <h4 role="none"><span>Choose Your Sauce!</span><span class="modBracket prefBracket" id="i1_pref_p0_b"></span></h4><select aria-label="i1_pref_p0" class="prefmods" data-val="true" data-val-required="Choose Your Sauce!" id="i1_pref_p0" name="i1_pref_p0" style="width:156px;"><option value="">--Select--</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="Marinara" value="Marinara">Marinara</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="No Sauce" value="NoSauce">No Sauce</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="GarlicandOliveOil" value="GarlicandOliveOil">GarlicandOliveOil</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="505GreenChili" value="505GreenChili">505GreenChili</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="BBQ Sauce" value="BBQSauce">BBQ Sauce</option><option data-allowgrphalf="True" data-grp="" data-itm="" data-prefname="Ranch sauce" value="Ranch sauce">Ranch sauce</option></select>
+ </div>
+
+                        <span class="field-validation-valid ui-helper-hidden" data-valmsg-for="i1_pref_p0" data-valmsg-replace="true" data-elem="i1_step_prefs" ></span>
+                </div>              
+            </div>
+
+                    
+        <div id="i1_step_mCat_0" name="i1_step_mCat_0" class='ui-state-highlight ui-corner-all noBackImage i1 itm_mods_holder' >
+            <h4 id="i1_step_mCat_0_hdr" role="heading" aria-level="2" class='ui-widget-header ui-corner-top itm_mods_hdr ui-helper-clearfix'>
+                Choose Your Toppings!
+            </h4>
+            <div id="i1_step_mCat_0_img" class="imagePlaceholder" aria-hidden="true">&#8203;</div>
+                            <div class="ModsWrapper">
+     <div id="i1_mod_m25">
+    <div>
+        <input id="i1_mod_m25_c" name="i1_mod_m25" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Spinach"  />
+        <label for="i1_mod_m25_c">
+            <span class="modName">Spinach</span>
+            <span id="i1_mod_m25_b" class="modBracket"></span>
+            <span id="i1_mod_m25_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m25_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m25_1" name="i1_mod_m25_name" data-half="1"  />
+            <label for="i1_mod_m25_1" aria-label="Left half Spinach">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m25_2" name="i1_mod_m25_name" data-half="2"  />
+            <label for="i1_mod_m25_2" aria-label="Whole Spinach">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m25_3" name="i1_mod_m25_name" data-half="3"  />
+            <label for="i1_mod_m25_3" aria-label="Right half Spinach">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m25_s" title="i1_mod_m25_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+                </div>
+                <div class="ModsWrapper">
+                </div>
+        </div>
+        <div id="i1_step_mCat_10" name="i1_step_mCat_10" class='ui-state-highlight ui-corner-all noBackImage i1 itm_mods_holder' >
+            <h4 id="i1_step_mCat_10_hdr" role="heading" aria-level="2" class='ui-widget-header ui-corner-top itm_mods_hdr ui-helper-clearfix'>
+                Choose Your Toppings!
+            </h4>
+            <div id="i1_step_mCat_10_img" class="imagePlaceholder" aria-hidden="true">&#8203;</div>
+                            <div class="ModsWrapper">
+     <div id="i1_mod_m18">
+    <div>
+        <input id="i1_mod_m18_c" name="i1_mod_m18" type="checkbox" checked="checked" value="21" data-nohalf="False"  data-ispresel="True" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Mozzarella"  />
+        <label for="i1_mod_m18_c">
+            <span class="modName">Mozzarella</span>
+            <span id="i1_mod_m18_b" class="modBracket"></span>
+            <span id="i1_mod_m18_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m18_wrapper" class="ModsDiv" style="display:block;">
+            <input type="radio" id="i1_mod_m18_1" name="i1_mod_m18_name" data-half="1"  />
+            <label for="i1_mod_m18_1" aria-label="Left half Mozzarella">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m18_2" name="i1_mod_m18_name" data-half="2" checked="checked" value="21" />
+            <label for="i1_mod_m18_2" aria-label="Whole Mozzarella">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m18_3" name="i1_mod_m18_name" data-half="3"  />
+            <label for="i1_mod_m18_3" aria-label="Right half Mozzarella">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m18_s" title="i1_mod_m18_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m20">
+    <div>
+        <input id="i1_mod_m20_c" name="i1_mod_m20" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Red Onions"  />
+        <label for="i1_mod_m20_c">
+            <span class="modName">Red Onions</span>
+            <span id="i1_mod_m20_b" class="modBracket"></span>
+            <span id="i1_mod_m20_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m20_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m20_1" name="i1_mod_m20_name" data-half="1"  />
+            <label for="i1_mod_m20_1" aria-label="Left half Red Onions">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m20_2" name="i1_mod_m20_name" data-half="2"  />
+            <label for="i1_mod_m20_2" aria-label="Whole Red Onions">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m20_3" name="i1_mod_m20_name" data-half="3"  />
+            <label for="i1_mod_m20_3" aria-label="Right half Red Onions">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m20_s" title="i1_mod_m20_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m22">
+    <div>
+        <input id="i1_mod_m22_c" name="i1_mod_m22" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Pepperoni"  />
+        <label for="i1_mod_m22_c">
+            <span class="modName">Pepperoni</span>
+            <span id="i1_mod_m22_b" class="modBracket"></span>
+            <span id="i1_mod_m22_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m22_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m22_1" name="i1_mod_m22_name" data-half="1"  />
+            <label for="i1_mod_m22_1" aria-label="Left half Pepperoni">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m22_2" name="i1_mod_m22_name" data-half="2"  />
+            <label for="i1_mod_m22_2" aria-label="Whole Pepperoni">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m22_3" name="i1_mod_m22_name" data-half="3"  />
+            <label for="i1_mod_m22_3" aria-label="Right half Pepperoni">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m22_s" title="i1_mod_m22_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m19">
+    <div>
+        <input id="i1_mod_m19_c" name="i1_mod_m19" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Mushrooms"  />
+        <label for="i1_mod_m19_c">
+            <span class="modName">Mushrooms</span>
+            <span id="i1_mod_m19_b" class="modBracket"></span>
+            <span id="i1_mod_m19_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m19_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m19_1" name="i1_mod_m19_name" data-half="1"  />
+            <label for="i1_mod_m19_1" aria-label="Left half Mushrooms">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m19_2" name="i1_mod_m19_name" data-half="2"  />
+            <label for="i1_mod_m19_2" aria-label="Whole Mushrooms">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m19_3" name="i1_mod_m19_name" data-half="3"  />
+            <label for="i1_mod_m19_3" aria-label="Right half Mushrooms">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m19_s" title="i1_mod_m19_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m24">
+    <div>
+        <input id="i1_mod_m24_c" name="i1_mod_m24" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Sausage"  />
+        <label for="i1_mod_m24_c">
+            <span class="modName">Sausage</span>
+            <span id="i1_mod_m24_b" class="modBracket"></span>
+            <span id="i1_mod_m24_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m24_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m24_1" name="i1_mod_m24_name" data-half="1"  />
+            <label for="i1_mod_m24_1" aria-label="Left half Sausage">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m24_2" name="i1_mod_m24_name" data-half="2"  />
+            <label for="i1_mod_m24_2" aria-label="Whole Sausage">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m24_3" name="i1_mod_m24_name" data-half="3"  />
+            <label for="i1_mod_m24_3" aria-label="Right half Sausage">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m24_s" title="i1_mod_m24_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m4">
+    <div>
+        <input id="i1_mod_m4_c" name="i1_mod_m4" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Beef"  />
+        <label for="i1_mod_m4_c">
+            <span class="modName">Beef</span>
+            <span id="i1_mod_m4_b" class="modBracket"></span>
+            <span id="i1_mod_m4_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m4_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m4_1" name="i1_mod_m4_name" data-half="1"  />
+            <label for="i1_mod_m4_1" aria-label="Left half Beef">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m4_2" name="i1_mod_m4_name" data-half="2"  />
+            <label for="i1_mod_m4_2" aria-label="Whole Beef">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m4_3" name="i1_mod_m4_name" data-half="3"  />
+            <label for="i1_mod_m4_3" aria-label="Right half Beef">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m4_s" title="i1_mod_m4_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m12">
+    <div>
+        <input id="i1_mod_m12_c" name="i1_mod_m12" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Green Olives"  />
+        <label for="i1_mod_m12_c">
+            <span class="modName">Green Olives</span>
+            <span id="i1_mod_m12_b" class="modBracket"></span>
+            <span id="i1_mod_m12_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m12_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m12_1" name="i1_mod_m12_name" data-half="1"  />
+            <label for="i1_mod_m12_1" aria-label="Left half Green Olives">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m12_2" name="i1_mod_m12_name" data-half="2"  />
+            <label for="i1_mod_m12_2" aria-label="Whole Green Olives">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m12_3" name="i1_mod_m12_name" data-half="3"  />
+            <label for="i1_mod_m12_3" aria-label="Right half Green Olives">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m12_s" title="i1_mod_m12_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m26">
+    <div>
+        <input id="i1_mod_m26_c" name="i1_mod_m26" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Tomatoes"  />
+        <label for="i1_mod_m26_c">
+            <span class="modName">Tomatoes</span>
+            <span id="i1_mod_m26_b" class="modBracket"></span>
+            <span id="i1_mod_m26_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m26_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m26_1" name="i1_mod_m26_name" data-half="1"  />
+            <label for="i1_mod_m26_1" aria-label="Left half Tomatoes">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m26_2" name="i1_mod_m26_name" data-half="2"  />
+            <label for="i1_mod_m26_2" aria-label="Whole Tomatoes">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m26_3" name="i1_mod_m26_name" data-half="3"  />
+            <label for="i1_mod_m26_3" aria-label="Right half Tomatoes">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m26_s" title="i1_mod_m26_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m6">
+    <div>
+        <input id="i1_mod_m6_c" name="i1_mod_m6" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Cheddar"  />
+        <label for="i1_mod_m6_c">
+            <span class="modName">Cheddar</span>
+            <span id="i1_mod_m6_b" class="modBracket"></span>
+            <span id="i1_mod_m6_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m6_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m6_1" name="i1_mod_m6_name" data-half="1"  />
+            <label for="i1_mod_m6_1" aria-label="Left half Cheddar">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m6_2" name="i1_mod_m6_name" data-half="2"  />
+            <label for="i1_mod_m6_2" aria-label="Whole Cheddar">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m6_3" name="i1_mod_m6_name" data-half="3"  />
+            <label for="i1_mod_m6_3" aria-label="Right half Cheddar">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m6_s" title="i1_mod_m6_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m16">
+    <div>
+        <input id="i1_mod_m16_c" name="i1_mod_m16" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Lite Cook"  />
+        <label for="i1_mod_m16_c">
+            <span class="modName">Lite Cook</span>
+            <span id="i1_mod_m16_b" class="modBracket"></span>
+            <span id="i1_mod_m16_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m16_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m16_1" name="i1_mod_m16_name" data-half="1"  />
+            <label for="i1_mod_m16_1" aria-label="Left half Lite Cook">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m16_2" name="i1_mod_m16_name" data-half="2"  />
+            <label for="i1_mod_m16_2" aria-label="Whole Lite Cook">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m16_3" name="i1_mod_m16_name" data-half="3"  />
+            <label for="i1_mod_m16_3" aria-label="Right half Lite Cook">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m16_s" title="i1_mod_m16_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m27">
+    <div>
+        <input id="i1_mod_m27_c" name="i1_mod_m27" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Banana Pepper"  />
+        <label for="i1_mod_m27_c">
+            <span class="modName">Banana Pepper</span>
+            <span id="i1_mod_m27_b" class="modBracket"></span>
+            <span id="i1_mod_m27_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m27_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m27_1" name="i1_mod_m27_name" data-half="1"  />
+            <label for="i1_mod_m27_1" aria-label="Left half Banana Pepper">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m27_2" name="i1_mod_m27_name" data-half="2"  />
+            <label for="i1_mod_m27_2" aria-label="Whole Banana Pepper">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m27_3" name="i1_mod_m27_name" data-half="3"  />
+            <label for="i1_mod_m27_3" aria-label="Right half Banana Pepper">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m27_s" title="i1_mod_m27_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m9">
+    <div>
+        <input id="i1_mod_m9_c" name="i1_mod_m9" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Extra Sauce"  />
+        <label for="i1_mod_m9_c">
+            <span class="modName">Extra Sauce</span>
+            <span id="i1_mod_m9_b" class="modBracket"></span>
+            <span id="i1_mod_m9_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m9_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m9_1" name="i1_mod_m9_name" data-half="1"  />
+            <label for="i1_mod_m9_1" aria-label="Left half Extra Sauce">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m9_2" name="i1_mod_m9_name" data-half="2"  />
+            <label for="i1_mod_m9_2" aria-label="Whole Extra Sauce">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m9_3" name="i1_mod_m9_name" data-half="3"  />
+            <label for="i1_mod_m9_3" aria-label="Right half Extra Sauce">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m9_s" title="i1_mod_m9_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m23">
+    <div>
+        <input id="i1_mod_m23_c" name="i1_mod_m23" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Pineapple"  />
+        <label for="i1_mod_m23_c">
+            <span class="modName">Pineapple</span>
+            <span id="i1_mod_m23_b" class="modBracket"></span>
+            <span id="i1_mod_m23_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m23_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m23_1" name="i1_mod_m23_name" data-half="1"  />
+            <label for="i1_mod_m23_1" aria-label="Left half Pineapple">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m23_2" name="i1_mod_m23_name" data-half="2"  />
+            <label for="i1_mod_m23_2" aria-label="Whole Pineapple">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m23_3" name="i1_mod_m23_name" data-half="3"  />
+            <label for="i1_mod_m23_3" aria-label="Right half Pineapple">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m23_s" title="i1_mod_m23_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m3">
+    <div>
+        <input id="i1_mod_m3_c" name="i1_mod_m3" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Basil"  />
+        <label for="i1_mod_m3_c">
+            <span class="modName">Basil</span>
+            <span id="i1_mod_m3_b" class="modBracket"></span>
+            <span id="i1_mod_m3_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m3_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m3_1" name="i1_mod_m3_name" data-half="1"  />
+            <label for="i1_mod_m3_1" aria-label="Left half Basil">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m3_2" name="i1_mod_m3_name" data-half="2"  />
+            <label for="i1_mod_m3_2" aria-label="Whole Basil">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m3_3" name="i1_mod_m3_name" data-half="3"  />
+            <label for="i1_mod_m3_3" aria-label="Right half Basil">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m3_s" title="i1_mod_m3_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+                </div>
+                <div class="ModsWrapper">
+     <div id="i1_mod_m11">
+    <div>
+        <input id="i1_mod_m11_c" name="i1_mod_m11" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Garlic"  />
+        <label for="i1_mod_m11_c">
+            <span class="modName">Garlic</span>
+            <span id="i1_mod_m11_b" class="modBracket"></span>
+            <span id="i1_mod_m11_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m11_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m11_1" name="i1_mod_m11_name" data-half="1"  />
+            <label for="i1_mod_m11_1" aria-label="Left half Garlic">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m11_2" name="i1_mod_m11_name" data-half="2"  />
+            <label for="i1_mod_m11_2" aria-label="Whole Garlic">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m11_3" name="i1_mod_m11_name" data-half="3"  />
+            <label for="i1_mod_m11_3" aria-label="Right half Garlic">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m11_s" title="i1_mod_m11_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m13">
+    <div>
+        <input id="i1_mod_m13_c" name="i1_mod_m13" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Green Peppers"  />
+        <label for="i1_mod_m13_c">
+            <span class="modName">Green Peppers</span>
+            <span id="i1_mod_m13_b" class="modBracket"></span>
+            <span id="i1_mod_m13_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m13_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m13_1" name="i1_mod_m13_name" data-half="1"  />
+            <label for="i1_mod_m13_1" aria-label="Left half Green Peppers">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m13_2" name="i1_mod_m13_name" data-half="2"  />
+            <label for="i1_mod_m13_2" aria-label="Whole Green Peppers">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m13_3" name="i1_mod_m13_name" data-half="3"  />
+            <label for="i1_mod_m13_3" aria-label="Right half Green Peppers">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m13_s" title="i1_mod_m13_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m14">
+    <div>
+        <input id="i1_mod_m14_c" name="i1_mod_m14" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Ham"  />
+        <label for="i1_mod_m14_c">
+            <span class="modName">Ham</span>
+            <span id="i1_mod_m14_b" class="modBracket"></span>
+            <span id="i1_mod_m14_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m14_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m14_1" name="i1_mod_m14_name" data-half="1"  />
+            <label for="i1_mod_m14_1" aria-label="Left half Ham">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m14_2" name="i1_mod_m14_name" data-half="2"  />
+            <label for="i1_mod_m14_2" aria-label="Whole Ham">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m14_3" name="i1_mod_m14_name" data-half="3"  />
+            <label for="i1_mod_m14_3" aria-label="Right half Ham">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m14_s" title="i1_mod_m14_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m7">
+    <div>
+        <input id="i1_mod_m7_c" name="i1_mod_m7" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Chicken"  />
+        <label for="i1_mod_m7_c">
+            <span class="modName">Chicken</span>
+            <span id="i1_mod_m7_b" class="modBracket"></span>
+            <span id="i1_mod_m7_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m7_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m7_1" name="i1_mod_m7_name" data-half="1"  />
+            <label for="i1_mod_m7_1" aria-label="Left half Chicken">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m7_2" name="i1_mod_m7_name" data-half="2"  />
+            <label for="i1_mod_m7_2" aria-label="Whole Chicken">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m7_3" name="i1_mod_m7_name" data-half="3"  />
+            <label for="i1_mod_m7_3" aria-label="Right half Chicken">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m7_s" title="i1_mod_m7_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m5">
+    <div>
+        <input id="i1_mod_m5_c" name="i1_mod_m5" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Black Olives"  />
+        <label for="i1_mod_m5_c">
+            <span class="modName">Black Olives</span>
+            <span id="i1_mod_m5_b" class="modBracket"></span>
+            <span id="i1_mod_m5_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m5_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m5_1" name="i1_mod_m5_name" data-half="1"  />
+            <label for="i1_mod_m5_1" aria-label="Left half Black Olives">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m5_2" name="i1_mod_m5_name" data-half="2"  />
+            <label for="i1_mod_m5_2" aria-label="Whole Black Olives">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m5_3" name="i1_mod_m5_name" data-half="3"  />
+            <label for="i1_mod_m5_3" aria-label="Right half Black Olives">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m5_s" title="i1_mod_m5_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m2">
+    <div>
+        <input id="i1_mod_m2_c" name="i1_mod_m2" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Bacon"  />
+        <label for="i1_mod_m2_c">
+            <span class="modName">Bacon</span>
+            <span id="i1_mod_m2_b" class="modBracket"></span>
+            <span id="i1_mod_m2_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m2_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m2_1" name="i1_mod_m2_name" data-half="1"  />
+            <label for="i1_mod_m2_1" aria-label="Left half Bacon">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m2_2" name="i1_mod_m2_name" data-half="2"  />
+            <label for="i1_mod_m2_2" aria-label="Whole Bacon">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m2_3" name="i1_mod_m2_name" data-half="3"  />
+            <label for="i1_mod_m2_3" aria-label="Right half Bacon">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m2_s" title="i1_mod_m2_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m15">
+    <div>
+        <input id="i1_mod_m15_c" name="i1_mod_m15" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Jalapenos"  />
+        <label for="i1_mod_m15_c">
+            <span class="modName">Jalapenos</span>
+            <span id="i1_mod_m15_b" class="modBracket"></span>
+            <span id="i1_mod_m15_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m15_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m15_1" name="i1_mod_m15_name" data-half="1"  />
+            <label for="i1_mod_m15_1" aria-label="Left half Jalapenos">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m15_2" name="i1_mod_m15_name" data-half="2"  />
+            <label for="i1_mod_m15_2" aria-label="Whole Jalapenos">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m15_3" name="i1_mod_m15_name" data-half="3"  />
+            <label for="i1_mod_m15_3" aria-label="Right half Jalapenos">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m15_s" title="i1_mod_m15_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m8">
+    <div>
+        <input id="i1_mod_m8_c" name="i1_mod_m8" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Diced Green Chiles"  />
+        <label for="i1_mod_m8_c">
+            <span class="modName">Diced Green Chiles</span>
+            <span id="i1_mod_m8_b" class="modBracket"></span>
+            <span id="i1_mod_m8_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m8_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m8_1" name="i1_mod_m8_name" data-half="1"  />
+            <label for="i1_mod_m8_1" aria-label="Left half Diced Green Chiles">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m8_2" name="i1_mod_m8_name" data-half="2"  />
+            <label for="i1_mod_m8_2" aria-label="Whole Diced Green Chiles">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m8_3" name="i1_mod_m8_name" data-half="3"  />
+            <label for="i1_mod_m8_3" aria-label="Right half Diced Green Chiles">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m8_s" title="i1_mod_m8_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m10">
+    <div>
+        <input id="i1_mod_m10_c" name="i1_mod_m10" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Feta Cheese"  />
+        <label for="i1_mod_m10_c">
+            <span class="modName">Feta Cheese</span>
+            <span id="i1_mod_m10_b" class="modBracket"></span>
+            <span id="i1_mod_m10_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m10_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m10_1" name="i1_mod_m10_name" data-half="1"  />
+            <label for="i1_mod_m10_1" aria-label="Left half Feta Cheese">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m10_2" name="i1_mod_m10_name" data-half="2"  />
+            <label for="i1_mod_m10_2" aria-label="Whole Feta Cheese">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m10_3" name="i1_mod_m10_name" data-half="3"  />
+            <label for="i1_mod_m10_3" aria-label="Right half Feta Cheese">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m10_s" title="i1_mod_m10_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m28">
+    <div>
+        <input id="i1_mod_m28_c" name="i1_mod_m28" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="welldone"  />
+        <label for="i1_mod_m28_c">
+            <span class="modName">welldone</span>
+            <span id="i1_mod_m28_b" class="modBracket"></span>
+            <span id="i1_mod_m28_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m28_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m28_1" name="i1_mod_m28_name" data-half="1"  />
+            <label for="i1_mod_m28_1" aria-label="Left half welldone">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m28_2" name="i1_mod_m28_name" data-half="2"  />
+            <label for="i1_mod_m28_2" aria-label="Whole welldone">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m28_3" name="i1_mod_m28_name" data-half="3"  />
+            <label for="i1_mod_m28_3" aria-label="Right half welldone">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m28_s" title="i1_mod_m28_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m17">
+    <div>
+        <input id="i1_mod_m17_c" name="i1_mod_m17" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Lite Sauce"  />
+        <label for="i1_mod_m17_c">
+            <span class="modName">Lite Sauce</span>
+            <span id="i1_mod_m17_b" class="modBracket"></span>
+            <span id="i1_mod_m17_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m17_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m17_1" name="i1_mod_m17_name" data-half="1"  />
+            <label for="i1_mod_m17_1" aria-label="Left half Lite Sauce">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m17_2" name="i1_mod_m17_name" data-half="2"  />
+            <label for="i1_mod_m17_2" aria-label="Whole Lite Sauce">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m17_3" name="i1_mod_m17_name" data-half="3"  />
+            <label for="i1_mod_m17_3" aria-label="Right half Lite Sauce">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m17_s" title="i1_mod_m17_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m21">
+    <div>
+        <input id="i1_mod_m21_c" name="i1_mod_m21" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Pepperoncini Pepper"  />
+        <label for="i1_mod_m21_c">
+            <span class="modName">Pepperoncini Pepper</span>
+            <span id="i1_mod_m21_b" class="modBracket"></span>
+            <span id="i1_mod_m21_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m21_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m21_1" name="i1_mod_m21_name" data-half="1"  />
+            <label for="i1_mod_m21_1" aria-label="Left half Pepperoncini Pepper">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m21_2" name="i1_mod_m21_name" data-half="2"  />
+            <label for="i1_mod_m21_2" aria-label="Whole Pepperoncini Pepper">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m21_3" name="i1_mod_m21_name" data-half="3"  />
+            <label for="i1_mod_m21_3" aria-label="Right half Pepperoncini Pepper">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m21_s" title="i1_mod_m21_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+     <div id="i1_mod_m1">
+    <div>
+        <input id="i1_mod_m1_c" name="i1_mod_m1" type="checkbox"  value="01" data-nohalf="False"  data-ispresel="False" data-roundup="False" data-usehalfprice="False" data-halfprice="0" data-mostexp="True" data-priceapplies="False" data-allowsugg="False" data-displayname="Artichoke"  />
+        <label for="i1_mod_m1_c">
+            <span class="modName">Artichoke</span>
+            <span id="i1_mod_m1_b" class="modBracket"></span>
+            <span id="i1_mod_m1_p" class="ModPrice"></span>
+        </label>
+    </div>
+        <div id="i1_mod_m1_wrapper" class="ModsDiv" >
+            <input type="radio" id="i1_mod_m1_1" name="i1_mod_m1_name" data-half="1"  />
+            <label for="i1_mod_m1_1" aria-label="Left half Artichoke">
+                <span class="mods mods-h1-active">Half1</span>
+                                </label>
+            <input type="radio" id="i1_mod_m1_2" name="i1_mod_m1_name" data-half="2"  />
+            <label for="i1_mod_m1_2" aria-label="Whole Artichoke">
+                <span class="mods mods-w-active">Whole</span>
+                                </label>
+            <input type="radio" id="i1_mod_m1_3" name="i1_mod_m1_name" data-half="3"  />
+            <label for="i1_mod_m1_3" aria-label="Right half Artichoke">
+                <span class="mods mods-h2-active">Half2</span>
+                                </label>
+<select id="i1_mod_m1_s" title="i1_mod_m1_s"><option value="0">Lite</option><option selected="selected" value="1">Normal</option><option value="2">Extra</option></select>        </div>
+</div>
+                </div>
+        </div>
+
+                    
+    <div id="i1_qty_holder" Class='ui-state-highlight ui-corner-all noBackImage itm_qty_holder'>
+        <h4 id="i1_qty_hdr" role="heading" aria-level="2" Class='ui-widget-header ui-corner-top itm_qty_hdr'>
+
+            Qty
+        </h4>
+        <div class="quantity">
+            <button aria-label="Decrease" type="button" onclick="updateQuantity(false)">&minus;</button>
+            <input aria-labelledby="i1_qty_hdr" id="i1_qty" name="i1_qty" value="1" maxlength="3" data-val="true" data-val-number="Numbers Only" data-val-range="Qty:1-999" data-val-range-min="1" data-val-range-max="999" />
+            <button aria-label="Increase" type="button" onclick="updateQuantity(true)">&plus;</button>
+        </div>
+    </div>
+    <script type="text/javascript">
+        const quantityInput = $(".quantity input").first();
+
+        function updateQuantity(isIncrease) {
+            let value = parseInt(quantityInput.val());
+
+            if (isNaN(value) || (value == 1 && !isIncrease)) {
+                value = 1;
+            } else if (isIncrease) {
+                value++;
+            } else {
+                value--;
+            }
+            quantityInput.val(value);
+        }
+    </script>
+
+                    
+        <div id="i1_notes_holder" Class='ui-state-highlight ui-corner-all noBackImage itm_notes_holder'>
+            <h4 id="i1_notes_hdr" role="heading" aria-level="2"  Class='ui-state-highlight ui-corner-all noBackImage itm_notes_hdr'>Notes:</h4>
+            <div>
+                <input aria-labelledby="i1_notes_hdr" class="txtXL" data-val="true" data-val-length="Max 32 characters allowed for notes" data-val-length-max="32" data-val-regex="Invalid characters" data-val-regex-pattern="^$|^[A-Za-z0-9 |!\/\\$@\^&amp;\&quot;&#39;()\{\},.:;\[\]\+\=?#*%\n\r\u2122\u00A9\u00AE\-_]+$" id="ItmNotes" maxlength="32" name="ItmNotes" placeholder="Max 32 characters allowed for notes" type="text" value="" />
+                <span class="field-validation-valid ui-helper-hidden" data-valmsg-for="ItmNotes" data-valmsg-replace="true"></span>
+            </div>
+
+        </div>        
+ 
+                </div>
+            </div>
+    </div>
+    <div id="divItemSugg">
+        <input type="hidden" id="hdnSuggOpts" data-hdr="Would you like to upgrade?" data-btnyes="Yes, Please" data-btnno="No, Thanks" />
+        <div id="divStyleSugg">
+            <h2>
+                Would you like to upgrade?
+                <span class="disclaimer"></span>
+            </h2>
+            <div id="divStyleOpts">
+
+            </div>
+        </div>
+        <div id="divModSugg">
+            <h2>
+                Would you like to add?
+                <span class="disclaimer"></span>
+            </h2>
+            <div id="divModOpts">
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        hrush.menuitem.init('i1', 'True', 'True', 'True', 'CheesePizza', 'Indv', 'False', 'False');
+        hrush.ga.viewItem('i1','CheesePizza','$4.99 - $18.49','Pizza','1','USD');
+    });
+</script>
