@@ -1,3 +1,4 @@
+/* worker build marker: blips POST r2 */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
