@@ -1069,21 +1069,21 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     let e=null,hmacs=null,idn='';
     if(rk==='subject'){
       const n=recNormName(b.n);if(n.length<2||n.length>60)return cj({error:'Name is required (2-60 characters)'},400);
-      const dob=recNormDob(b.dob).slice(0,10),dl=recNormId(b.dl).slice(0,25),desc=String(b.desc||'').trim().slice(0,400);
-      e={id:eid,k:'subject',n:n,dob:dob,dl:dl,desc:desc,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      const dob=recNormDob(b.dob).slice(0,10),dl=recNormId(b.dl).slice(0,25),desc=String(b.desc||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
+      e={id:eid,k:'subject',n:n,dob:dob,dl:dl,st:st,desc:desc,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hn:await recHmac(env,'n:'+n),hd:dob?await recHmac(env,'d:'+dob):'',hl:dl?await recHmac(env,'l:'+dl):'',hs:await recHmac(env,'s:'+((n.split(' ').pop()||'').slice(0,40)))};
       idn='s:'+hmacs.hn;
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       if(plate.length<2&&vin.length<6)return cj({error:'Enter a plate or a VIN'},400);
-      const mk=String(b.mk||'').trim().slice(0,30),md=String(b.md||'').trim().slice(0,30),cl=String(b.cl||'').trim().slice(0,24),note=String(b.note||'').trim().slice(0,400);
-      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,note:note,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      const mk=String(b.mk||'').trim().slice(0,30),md=String(b.md||'').trim().slice(0,30),cl=String(b.cl||'').trim().slice(0,24),note=String(b.note||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
+      e={id:eid,k:'vehicle',plate:plate,vin:vin,mk:mk,md:md,cl:cl,st:st,note:note,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={hp:plate?await recHmac(env,'p:'+plate):'',hv:vin?await recHmac(env,'v:'+vin):''};
       idn='v:'+(plate?'p:'+hmacs.hp:'v:'+hmacs.hv);
     }else{
       const addr=recNormName(b.addr);if(addr.length<5)return cj({error:'Address is required'},400);
-      const note=String(b.note||'').trim().slice(0,400);
-      e={id:eid,k:'address',addr:addr,note:note,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
+      const note=String(b.note||'').trim().slice(0,400),st=recNormId(b.st).slice(0,20);
+      e={id:eid,k:'address',addr:addr,st:st,note:note,ag:agency,by:acct.n,call:String(b.callId||'').slice(0,24),at:now};
       hmacs={ha:await recHmac(env,'a:'+recNormAddr(addr))};
       idn='a:'+hmacs.ha;
     }
@@ -1123,10 +1123,13 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
       want=idx.filter(function(x){return x.ha===wa;}).map(function(x){return x.k;});
     }
+    const stq=recNormId(b.st).slice(0,20);
     const out=[];
     for(let i=0;i<want.length&&out.length<40;i++){
       const rec=await recGet(want[i]);if(!rec)continue;
-      out.push({key:want[i],t:rec.t,entries:rec.entries.slice().reverse().slice(0,25)});
+      let es=rec.entries.slice().reverse();
+      if(stq){es=es.filter(function(x){return String(x.st||'').toUpperCase()===stq;});if(!es.length)continue;}
+      out.push({key:want[i],t:rec.t,entries:es.slice(0,25)});
     }
     return cj({ok:true,hits:out});
   }
