@@ -745,7 +745,7 @@ async function cadApi(request, env, url) {
     const meP = st.personnel.filter(function(p) { return p.e === acct.e; })[0] || null;
     let unit = null;
     if (meP && meP.u) unit = st.units.filter(function(x) { return x.id === meP.u; })[0] || null;
-    if (!unit) unit = st.units.filter(function(x) { return x.email === acct.e; })[0] || null;
+    if (!unit) unit = st.units.filter(function(x) { return x.email === acct.e; }).sort(function(p,q) { return (q.seen||0)-(p.seen||0); })[0] || null;
     const lat = Number(b.lat), lng = Number(b.lng);
     if (!unit && (acct.roles || []).indexOf('responder') >= 0) {
       const seqs = (st.units || []).map(function(u) { const m = /^U(\d+)-/.exec(String(u.id || '')); return m ? +m[1] : 0; });
