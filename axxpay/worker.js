@@ -542,6 +542,7 @@ export class CadDO {
     if (!k) return new Response(JSON.stringify({ error: 'no key' }), { status: 400 });
     if (b.op === 'save') {
       this.mem.set(k, b.v);
+      if (b.rk) this.mem.set(b.rk, String(b.v && b.v.rev || 0));
       try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {}
       if (b.rk) { try { await this.env.ACCOUNTS.put(b.rk, String(b.v && b.v.rev || 0)); } catch (e) {} }
       return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
@@ -728,13 +729,8 @@ async function cadApi(request, env, url) {
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/rev') {
-    let rv = null;
-    try {
-      const r = await cadStub(env, agency).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: 'cad:rev:' + agency }) });
-      if (r.ok) { const t = await r.text(); rv = t === 'null' ? null : String(t).replace(/^"|"$/g, ''); }
-    } catch (e) { rv = null; }
-    if (rv === null) { try { rv = await env.ACCOUNTS.get('cad:rev:' + agency); } catch (e) {} }
-    return cj({ ok: true, rev: parseInt(rv || '0', 10) || 0 });
+    const st2 = await cadState(env, agency);
+    return cj({ ok: true, rev: parseInt(st2.rev || 0, 10) || 0, wv: 20 });
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
