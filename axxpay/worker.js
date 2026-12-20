@@ -418,6 +418,41 @@ function cdotBuild(cls, j, dot, stl) {
   }
   return out;
 }
+function wzdxBuild(j, dot, stl) {
+  var out = { blips: [], lines: [] };
+  if (!j || !Array.isArray(j.features)) return out;
+  var n = Math.min(j.features.length, 3000);
+  for (var i = 0; i < n; i++) {
+    var f = j.features[i], p = f.properties || {}, g = f.geometry || {};
+    var cf = p.core_fields || p.core_details || p;
+    var desc = cdotStrip(cf.description || (cf.road_names && cf.road_names[0]) || '');
+    var title = cdotStrip((cf.road_names && cf.road_names[0]) || '');
+    var et = String(cf.event_type || 'work-zone');
+    var st0 = 0; try { var sd0 = Date.parse(p.start_date || cf.start_date || ''); if (isFinite(sd0)) st0 = sd0; } catch (e) {}
+    var pts = cdotPts(g);
+    if (!pts.length) continue;
+    var impact = String(cf.vehicle_impact || '').toLowerCase();
+    var isClosed = et.indexOf('closure') >= 0 || impact.indexOf('all-lanes-closed') >= 0;
+    var status = isClosed ? 'closed' : (impact.indexOf('some-lanes-closed') >= 0 ? 'heavy' : 'impacted');
+    var lp = { title: title, tooltip: desc.slice(0, 140), description: desc, status: status, st: String(stl).toUpperCase(), dot: dot, priority: status === 'heavy' ? 2 : 3 };
+    if (g.type === 'LineString' || g.type === 'MultiLineString') {
+      if (out.lines.length < 900) out.lines.push({ type: 'Feature', geometry: g, properties: lp });
+    } else if (pts.length >= 2) {
+      if (isClosed) {
+        var base = ('cdot:' + stl + ':' + String(p.road_event_id || cf.road_event_id || i)).slice(0, 44);
+        out.blips.push({ id: base + ':a', type: 'road_closed', lat: Math.round(pts[0][1] * 1e5) / 1e5, lng: Math.round(pts[0][0] * 1e5) / 1e5, note: ((title ? title + '. ' : '') + desc).slice(0, 160), ts: st0, by: dot });
+        var le = pts[pts.length - 1];
+        out.blips.push({ id: base + ':b', type: 'road_closed', lat: Math.round(le[1] * 1e5) / 1e5, lng: Math.round(le[0] * 1e5) / 1e5, note: ((title ? title + '. ' : '') + desc).slice(0, 160), ts: st0, by: dot });
+      } else if (out.lines.length < 900) {
+        out.lines.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: pts }, properties: lp });
+      }
+    } else if (out.blips.length < 400) {
+      out.blips.push({ id: ('cdot:' + stl + ':' + String(p.road_event_id || cf.road_event_id || i)).slice(0, 48), type: isClosed ? 'road_closed' : 'construction', lat: Math.round(pts[0][1] * 1e5) / 1e5, lng: Math.round(pts[0][0] * 1e5) / 1e5, note: ((title ? title + '. ' : '') + desc).slice(0, 160), ts: st0, by: dot });
+    }
+    if (out.blips.length >= 400) break;
+  }
+  return out;
+}
 async function cdotRefresh(env) {
   if (!env || !env.ACCOUNTS) return;
   var meta = null;
@@ -448,7 +483,8 @@ async function cdotRefresh(env) {
       } catch (e5) {}
     }
   }
-  if (hashes['wzdx'] && hashes['wzdx'] !== meta.h['wzdx']) {
+  var wzGo = (hashes['wzdx'] && hashes['wzdx'] !== meta.h['wzdx']) || stale || !meta.per['wzdx'] || !meta.per['wzdxlast'] || (Date.now() - meta.per['wzdxlast'] > 480000);
+  if (wzGo) {
     var merged = { blips: [], lines: [] };
     for (var si = 0; si < WZDX_STATES.length; si++) {
       try {
@@ -456,14 +492,15 @@ async function cdotRefresh(env) {
         if (sr.ok) {
           var sj = null; try { sj = await sr.json(); } catch (e4b) {}
           if (sj) {
-            var sb = cdotBuild('roadReports', sj, WZDX_STATES[si].name, WZDX_STATES[si].st.toLowerCase());
+            var sb = wzdxBuild(sj, WZDX_STATES[si].name, WZDX_STATES[si].st.toLowerCase());
             merged.blips = merged.blips.concat(sb.blips || []);
-            merged.lines = merged.lines.concat((sb.lines || []).map(function (x) { var q = Object.assign({}, x.properties || {}, { st: WZDX_STATES[si].st, dot: WZDX_STATES[si].name }); return { type: 'Feature', geometry: x.geometry, properties: q }; }));
+            merged.lines = merged.lines.concat(sb.lines || []);
           }
         }
       } catch (e6) {}
     }
-    if (merged.blips.length) { meta.per['wzdx'] = merged; meta.h['wzdx'] = hashes['wzdx']; dirty = true; }
+    meta.per['wzdxlast'] = Date.now();
+    if (merged.blips.length || merged.lines.length) { meta.per['wzdx'] = merged; if (hashes['wzdx']) meta.h['wzdx'] = hashes['wzdx']; dirty = true; }
   }
   if (dirty || stale || !meta.blips) {
     var bl = [], ln = [];
