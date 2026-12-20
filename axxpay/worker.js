@@ -591,7 +591,7 @@ async function cadState(env, ag) {
   st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
   return st;
 }
-async function cadSave(env, st, ag) { st.ts = Date.now(); try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
+async function cadSave(env, st, ag, keep) { st.ts = Date.now(); if (!keep) { st.rev = (st.rev || 0) + 1; try { await env.ACCOUNTS.put('cad:rev:' + ag, String(st.rev)); } catch (e) {} } try { await env.ACCOUNTS.put(cadStKey(ag), JSON.stringify(st)); } catch (e) {} }
 
 async function cadEnsureAdminPerson(env, acct, ag) {
   if (!acct || (acct.roles || []).indexOf('admin') < 0) return null;
@@ -693,12 +693,16 @@ async function cadApi(request, env, url) {
     const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, CTX)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
+  if (path === '/api/cad/rev') {
+    let rv = null; try { rv = await env.ACCOUNTS.get('cad:rev:' + agency); } catch (e) {}
+    return cj({ ok: true, rev: parseInt(rv || '0', 10) || 0 });
+  }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
     const unit = st.units.filter(function(x) { return x.email === acct.e; })[0];
     if (!unit) return cj({ error: 'no unit linked to this account' }, 404);
     const lat = Number(b.lat), lng = Number(b.lng);
-    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency); }
+    if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency, 1); }
     return cj({ ok: true });
   }
   if (path === '/api/cad/att') {
