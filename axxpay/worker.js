@@ -834,7 +834,7 @@ async function cadApi(request, env, url) {
       c.status = 'closed'; c.closedAt = Date.now(); c.closedBy = acct.n;
       (c.assigned || []).forEach(function(uid) {
         const u2 = st.units.filter(function(x) { return x.id === uid; })[0];
-        if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && u2.st === 'onscene') u2.st = 'available'; }
+        if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && (u2.st === 'onscene' || u2.st === 'enroute')) u2.st = 'available'; }
       });
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
@@ -859,6 +859,7 @@ async function cadApi(request, env, url) {
       if (c && u2) {
         c.assigned = (c.assigned || []).filter(function(y) { return y !== u2.id; });
         u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; });
+        if (!(u2.calls || []).length && (u2.st === 'onscene' || u2.st === 'enroute')) u2.st = 'available';
         await cadSave(env, st, agency);
       }
       return cj({ ok: true, state: st });
