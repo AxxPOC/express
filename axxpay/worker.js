@@ -539,7 +539,9 @@ async function cadApi(request, env, url) {
     }
     if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'newcall') {
-      const type = (String(b.type || 'other').toLowerCase().trim().slice(0, 30)) || 'other';
+      let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
+      const lt = type.toLowerCase();
+      if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
       st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
       const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(b.prio), addr: String(b.addr || '').slice(0, 200), notes: String(b.notes || '').slice(0, 600), cf: String(b.cf || '').trim().slice(0, 40), cl: String(b.cl || '').trim().slice(0, 40), cp: String(b.cp || '').trim().slice(0, 30), ce: String(b.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
       st.calls.push(c);
