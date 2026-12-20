@@ -446,7 +446,7 @@ async function cdotRefresh(env) {
     try { await env.ACCOUNTS.put('map:cdot', JSON.stringify(meta)); } catch (e6) {}
   }
 }
-async function cdotBlips(env, ctx) {
+async function cdotBlips(env, CTX) {
   try {
     var cm = null;
     try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
@@ -476,7 +476,7 @@ export default {
       try { return await createSession(request, env, url); }
       catch (e) { return json({ error: (e && e.msg) || 'could not build the order' }, (e && e.code) || 500); }
     }
-    if (url.pathname.indexOf('/api/cad/') === 0) {
+    if (url.pathname.indexOf('/api/cad/') === 0 || url.pathname === '/api/roadconditions') {
       try { return await cadApi(request, env, url); }
       catch (e) { return json({ error: 'cad error' }, 500); }
     }
@@ -548,7 +548,7 @@ async function cadApi(request, env, url) {
   if (path === '/api/roadconditions' && request.method === 'GET') {
     let cm = null;
     try { cm = JSON.parse(await env.ACCOUNTS.get('map:cdot') || 'null'); } catch (e) { cm = null; }
-    if (!cm || !cm.ts || Date.now() - cm.ts > 600000) { try { ctx.waitUntil(cdotRefresh(env)); } catch (e2) {} }
+    if (!cm || !cm.ts || Date.now() - cm.ts > 600000) { try { CTX.waitUntil(cdotRefresh(env)); } catch (e2) {} }
     return cj({ ok: true, type: 'FeatureCollection', features: (cm && cm.lines) || [], ts: (cm && cm.ts) || 0 });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
@@ -615,7 +615,7 @@ async function cadApi(request, env, url) {
     const st = await cadState(env, agency);
     let pblob = { blips: [] };
     try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, ctx)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
+    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, CTX)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
     return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/pos') {
@@ -881,7 +881,7 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
     try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
-    const cbl = await cdotBlips(env, ctx);
+    const cbl = await cdotBlips(env, CTX);
     return mj({ ok: true, blips: (blob.blips || []).filter(function(x) { return !x.clr; }).concat(cbl).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 150), ts: blob.ts || 0 });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
