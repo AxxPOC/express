@@ -648,8 +648,9 @@ async function mapApi(request, env, url) {
     blob.blips = blob.blips || [];
     const clr = pb.clr ? { at: Date.now(), by: String(pb.by || 'public').slice(0, 24) } : null;
     const rec = { id: String(pb.id || 'p' + Date.now() + Math.floor(Math.random() * 999)).slice(0, 40), type: String(pb.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(pb.note || '').slice(0, 160), ts: Number(pb.ts) || Date.now(), by: String(pb.by || 'public').slice(0, 24) };
+    if (pb.call !== undefined) rec.call = String(pb.call).trim().slice(0, 24);
     const ex = blob.blips.filter(function (x) { return x.id === rec.id; })[0];
-    if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; } }
+    if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; if (rec.call !== undefined) ex.call = rec.call; } }
     else if (!clr) blob.blips.push(rec);
     blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
     blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
