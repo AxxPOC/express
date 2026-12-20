@@ -1,3 +1,4 @@
+/* worker build marker: blips POST r2 */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -619,6 +620,23 @@ async function mapApi(request, env, url) {
   const mj = function(obj, st) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, mh) }); };
   const path = url.pathname;
   if (!env.ACCOUNTS) return mj({ error: 'storage not ready' }, 503);
+  if (path === '/api/map/blips' && request.method === 'POST') {
+    let pb; try { pb = await request.json(); } catch (e) { pb = {}; }
+    const lat = Number(pb.lat), lng = Number(pb.lng);
+    if (!(lat >= 36.8 && lat <= 41.2 && lng < -102 && lng > -109.2)) return mj({ ok: false, error: 'out of area' }, 400);
+    let blob; try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) { blob = { blips: [] }; }
+    blob.blips = blob.blips || [];
+    const rec = { id: String(pb.id || 'p' + Date.now() + Math.floor(Math.random() * 999)).slice(0, 40), type: String(pb.type || 'hazard').slice(0, 20), lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, note: String(pb.note || '').slice(0, 160), ts: Number(pb.ts) || Date.now(), by: String(pb.by || 'public').slice(0, 24) };
+    const ex = blob.blips.filter(function (x) { return x.id === rec.id; })[0];
+    if (ex) { if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; } }
+    else blob.blips.push(rec);
+    blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
+    blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
+    if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
+    blob.ts = Date.now();
+    try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
+    return mj({ ok: true, blips: blob.blips.filter(function (x) { return !x.clr; }) });
+  }
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
     try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
