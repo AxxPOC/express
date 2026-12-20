@@ -664,6 +664,13 @@ async function cadApi(request, env, url) {
     if (isFinite(lat) && isFinite(lng)) { unit.lat = Math.round(lat * 1e5) / 1e5; unit.lng = Math.round(lng * 1e5) / 1e5; unit.seen = Date.now(); await cadSave(env, st, agency); }
     return cj({ ok: true });
   }
+  if (path === '/api/cad/att') {
+    const cid = String((b.callId || '') + ''), aid = String((b.attId || '') + '');
+    if (!/^[A-Za-z0-9-]{1,24}$/.test(cid) || !/^[A-Za-z0-9]{1,24}$/.test(aid)) return cj({ error: 'bad id' }, 400);
+    let raw = null; try { raw = await env.ACCOUNTS.get('cadatt:' + agency + ':' + cid + ':' + aid); } catch (e2) {}
+    if (!raw) return cj({ error: 'attachment not found' }, 404);
+    return cj({ ok: true, att: JSON.parse(raw) });
+  }
   if (path === '/api/cad/action') {
     const kind = String(b.kind || '');
     const st = await cadState(env, agency);
@@ -883,6 +890,27 @@ async function cadApi(request, env, url) {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
       return cj({ error: 'call not found' }, 404);
+    }
+    if (kind === 'catt') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      const ak = String(b.ak || '');
+      if (['photo', 'video'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
+      let data = String(b.data || '');
+      if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
+      if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) return cj({ error: 'bad attachment data' }, 400);
+      const cap = ak === 'video' ? 12500000 : 2800000;
+      if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : 'Photo is too large' }, 413);
+      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : 'image/jpeg')).slice(0, 60);
+      const at2 = Date.now();
+      const aid = 'A' + at2.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+      const asize = Math.floor(data.length * 3 / 4);
+      try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: ak, mime: mime, data: data, by: acct.n, at: at2, size: asize })); } catch (e2) { return cj({ error: 'could not store attachment' }, 500); }
+      c.atts = (c.atts || []).filter(function (x) { return x && x.id; });
+      c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize });
+      c.atts = c.atts.slice(-24);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize } });
     }
     return cj({ error: 'unknown action' }, 400);
   }
