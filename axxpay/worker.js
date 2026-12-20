@@ -568,7 +568,7 @@ async function cadApi(request, env, url) {
       if (st.personnel.length >= 200) return cj({ error: 'Personnel list is full' }, 400);
       const roles = (Array.isArray(b.roles) ? b.roles : []).filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; });
       st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
-      const p = { id: 'P' + st.seq.p, n: nm, ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
+      const p = { id: 'P' + st.seq.p, n: nm, cs: String(b.cs || '').trim().slice(0, 24), ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
       st.personnel.push(p);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
@@ -584,7 +584,7 @@ async function cadApi(request, env, url) {
       if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return cj({ error: 'Enter a valid email' }, 400);
       if (p.lu && em !== p.e) return cj({ error: 'This person already signs in with ' + p.e + '; delete the login before changing the email' }, 400);
       const roles = Array.isArray(b.roles) ? b.roles.filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; }) : (p.roles || []);
-      p.n = nm; p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles;
+      p.n = nm; p.cs = String(b.cs == null ? p.cs : b.cs).trim().slice(0, 24); p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles;
       if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) { a2.n = nm; if (roles.length) a2.roles = roles; await cadPut(env, a2); } } catch (e2) {} }
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
