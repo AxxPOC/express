@@ -1154,7 +1154,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(ent.ag!==agency)return cj({error:'another agency saved this entry'},403);
     rec.entries=rec.entries.filter(function(x){return x.id!==eid;});
     if(rec.entries.length){if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);}
-    else{try{await env.ACCOUNTS.delete(rk2);}catch(e3){}const idx=await idxGet('recidx:'+rk);await idxPut('recidx:'+rk,idx.filter(function(x){return x.k!==rk2;}));}
+    else{await recPut(rk2,{t:rec.t,entries:[]});const idx=await idxGet('recidx:'+rk);await idxPut('recidx:'+rk,idx.filter(function(x){return x.k!==rk2;}));}
     return cj({ok:true});
   }
   return cj({error:'unknown action'},400);
