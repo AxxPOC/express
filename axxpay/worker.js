@@ -1,4 +1,4 @@
-/* worker build marker: blips POST r2 */
+/* worker build marker: blips POST r3 + cad state blips */
 /* Axx Express pay API — Stripe Checkout for express.axxpoc.com ordering pages.
    POST /create-session  {brand,slug,restaurant,street,city,base,miles,leg1,customer:{...},items:[{n,qty,mods:[{opts:[{n,p}]}]}]}
    GET  /confirm?session_id=cs_...   -> checks payment, emails the paid order once */
@@ -480,7 +480,10 @@ async function cadApi(request, env, url) {
   if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
-    return cj({ ok: true, state: st, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
+    let pblob = { blips: [] };
+    try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
+    const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
+    return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
