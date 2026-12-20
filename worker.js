@@ -778,6 +778,16 @@ async function cadApi(request, env, url) {
       }
       return cj({ ok: true, state: st });
     }
+    if (kind === 'uupd') {
+      if (!isDispatch && !isAdminRole) return cj({ error: 'dispatch role required' }, 403);
+      const uu = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
+      if (!uu) return cj({ error: 'unit not found' }, 404);
+      const un = String(b.name || '').trim().slice(0, 40);
+      if (un.length >= 2) uu.name = un;
+      if (['medic', 'engine', 'patrol', 'delivery', 'responder'].indexOf(b.type) >= 0) uu.type = b.type;
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
     if (kind === 'addunit') {
       const nm = String(b.name || '').trim().slice(0, 40);
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
