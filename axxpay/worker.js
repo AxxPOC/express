@@ -967,6 +967,40 @@ async function cadApi(request, env, url) {
       if (u2) { delete u2.dest; u2.seen = Date.now(); await cadSave(env, st, agency); }
       return cj({ ok: true, state: st });
     }
+    if (kind === 'cedit') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || '') && x.status === 'open'; })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      if (b.type != null && String(b.type).trim()) {
+        const lt = String(b.type).trim();
+        if (CALL_TYPES.indexOf(lt.toLowerCase()) >= 0) c.type = lt.toLowerCase();
+        else c.type = lt.slice(0, 60);
+      }
+      if (b.prio != null) c.prio = cadPrio(b.prio);
+      if (b.addr != null) {
+        const na = String(b.addr).trim().slice(0, 200);
+        if (na && na !== c.addr) { c.addr = na; delete c.lat; delete c.lng; }
+      }
+      if (isFinite(parseFloat(b.lat)) && isFinite(parseFloat(b.lng))) { c.lat = Math.round(parseFloat(b.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(b.lng) * 1e5) / 1e5; }
+      if (b.notes != null) c.notes = String(b.notes).trim().slice(0, 600);
+      if (b.cf != null) c.cf = String(b.cf).trim().slice(0, 40);
+      if (b.cl != null) c.cl = String(b.cl).trim().slice(0, 40);
+      if (b.cp != null) c.cp = String(b.cp).trim().slice(0, 30);
+      if (b.ce != null) c.ce = String(b.ce).trim().toLowerCase().slice(0, 80);
+      c.editedBy = acct.n; c.editedAt = Date.now();
+      await cadSave(env, st, agency);
+      return cj({ ok: true, call: c, state: st });
+    }
+    if (kind === 'cnum') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      if (!c.num) {
+        const d = new Date(Date.now() - 7 * 3600 * 1000);
+        const stamp = ('0' + (d.getUTCMonth() + 1)).slice(-2) + ('0' + d.getUTCDate()).slice(-2) + String(d.getUTCFullYear()).slice(2);
+        c.num = String(Math.floor(1000 + Math.random() * 9000)) + stamp;
+        await cadSave(env, st, agency);
+      }
+      return cj({ ok: true, num: c.num, state: st });
+    }
     if (kind === 'note') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
