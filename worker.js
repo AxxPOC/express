@@ -900,8 +900,8 @@ async function mapApi(request, env, url) {
   if (path === '/api/map/blips' && request.method === 'POST') {
     let pb; try { pb = await request.json(); } catch (e) { pb = {}; }
     if (String(pb.id || '').indexOf('cdot:') === 0 || String(pb.type || '') === 'road_closed') {
-      let au = null; try { au = await authUser(env, request, pb); } catch (e) { au = null; }
-      if (au && au.err) au = null;
+      let au = null;
+      try { const ca = await cadAuth(env, String(pb.token || '')); if (ca && ((ca.roles || []).indexOf('dispatch') >= 0 || (ca.roles || []).indexOf('admin') >= 0)) au = ca; } catch (e) {}
       let ok = !!au;
       if (!ok && String(pb.id || '').indexOf('cdot:') === 0 && pb.clr) {
         try {
