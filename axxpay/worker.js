@@ -496,7 +496,7 @@ async function cadApi(request, env, url) {
   const isDispatch = (acct.roles || []).indexOf('dispatch') >= 0;
   const isAdminRole = (acct.roles || []).indexOf('admin') >= 0;
   const agency = cadAg(acct);
-  if ((acct.roles || []).indexOf('admin') >= 0 && !acct.p) { try { const pp2 = await cadEnsureAdminPerson(env, acct, agency); if (pp2) { acct.p = pp2.id; await cadPut(env, acct); } } catch (e2) {}
+  if ((acct.roles || []).indexOf('admin') >= 0 && !acct.p) { try { const pp2 = await cadEnsureAdminPerson(env, acct, agency); if (pp2) { acct.p = pp2.id; await cadPut(env, acct); } } catch (e2) {} }
   if (path === '/api/cad/me') return cj({ ok: true, name: acct.n, email: acct.e, roles: acct.roles || [], agency: agency });
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
