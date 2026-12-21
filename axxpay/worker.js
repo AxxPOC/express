@@ -3311,25 +3311,41 @@ async function aiGeocode(addr) {
     const q = String(addr || '').trim();
     if (!q) return null;
     const full = /colorado|\bco\b|\b80\d{3}\b|\b81\d{3}\b/i.test(q) ? q : q + ', Colorado';
-    const r = await aiFetchT('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(full), { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)', 'Accept': 'application/json' } });
-    if (!r) return null;
-    const j = await r.json();
-    if (!Array.isArray(j) || !j.length) return null;
-    return [parseFloat(j[0].lat), parseFloat(j[0].lon)];
+    let r = await aiFetchT('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(full), { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)', 'Accept': 'application/json' } });
+    if (r) {
+      const j = await r.json();
+      if (Array.isArray(j) && j.length) return [parseFloat(j[0].lat), parseFloat(j[0].lon)];
+    }
+    r = await aiFetchT('https://photon.komoot.io/api/?limit=1&lang=en&q=' + encodeURIComponent(full), { headers: { 'Accept': 'application/json' } });
+    if (r) {
+      const p = await r.json();
+      const f = p && Array.isArray(p.features) && p.features[0];
+      const c = f && f.geometry && f.geometry.coordinates;
+      if (c && c.length >= 2) return [parseFloat(c[1]), parseFloat(c[0])];
+    }
+    return null;
   } catch (e) { return null; }
 }
 async function aiTowMiles(env, fromAddr, toAddr) {
   try {
     const a = await aiGeocode(fromAddr), b = await aiGeocode(toAddr);
     if (!a || !b) return 0;
-    const r = await aiFetchT('https://router.project-osrm.org/route/v1/driving/' + a[1] + ',' + a[0] + ';' + b[1] + ',' + b[0] + '?overview=false&alternatives=false&steps=false', { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)' } });
-    if (!r) return 0;
-    const j = await r.json();
-    const d = j && j.routes && j.routes[0] && j.routes[0].distance;
-    if (!d) return 0;
-    const mi = d / 1609.344;
-    if (mi > 250 || mi < 0.2) return 0;
-    return mi;
+    let r = await aiFetchT('https://router.project-osrm.org/route/v1/driving/' + a[1] + ',' + a[0] + ';' + b[1] + ',' + b[0] + '?overview=false&alternatives=false&steps=false', { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)' } });
+    if (r) {
+      const j = await r.json();
+      const d = j && j.routes && j.routes[0] && j.routes[0].distance;
+      if (d) {
+        const mi = d / 1609.344;
+        if (mi > 250 || mi < 0.2) return 0;
+        return mi;
+      }
+    }
+    const R = 3958.8, toRad = function (x) { return x * Math.PI / 180; };
+    const dLat = toRad(b[0] - a[0]), dLon = toRad(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const mi2 = 2 * R * Math.asin(Math.sqrt(h)) * 1.25;
+    if (mi2 > 250 || mi2 < 0.2) return 0;
+    return mi2;
   } catch (e) { return 0; }
 }
 async function rsTowQuote(env, st, name) {
