@@ -1189,25 +1189,25 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const wl=dl?await recHmac(env,'l:'+dl):'',wd=(dob&&dob!==recNormName(b.dob))?await recHmac(env,'d:'+dob):'';
       const wn=nm?await recHmac(env,'n:'+nm):'',ws=nm?await recHmac(env,'s:'+nm.split(' ').pop()):'';
       want=idx.filter(function(x){return (wl&&x.hl===wl)||(wd&&x.hd===wd)||(wn&&x.hn===wn)||(!wl&&!wd&&ws&&x.hs===ws);}).map(function(x){return x.k;});
-      if(!want.length){const words=nm.split(' ').filter(Boolean);want=await recScan(idx,'subject',function(es){const x0=es[0];const hay=recHay('subject',x0);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;if(dob&&(x0.dob||'')===dob)return true;if(dl&&(x0.dl||'')===dl)return true;return false;});}
+      if(!want.length){const words=nm.split(' ').filter(Boolean);want=await recScan(idx,'subject',function(es){return es.some(function(x){const hay=recHay('subject',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;if(dob&&(x.dob||'')===dob)return true;if(dl&&(x.dl||'')===dl)return true;return false;});});}
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       const wp=plate?await recHmac(env,'p:'+plate):'',wv2=vin?await recHmac(env,'v:'+vin):'';
       const mkm=recNormName(b.mk),mdm=recNormName(b.md);
       if(!wp&&!wv2&&!mkm&&!mdm)return cj({error:'Enter a plate, a VIN, a make or a model'},400);
       want=idx.filter(function(x){return (wp&&x.hp===wp)||(wv2&&x.hv===wv2);}).map(function(x){return x.k;});
-      if(!want.length){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ').filter(Boolean);want=await recScan(idx,'vehicle',function(es){const x0=es[0];if(wp&&String(x0.plate||'')===plate)return true;if(wv2&&String(x0.vin||'')===vin)return true;if(words.length&&words.every(function(w){return recHay('vehicle',x0).indexOf(w)>=0;}))return true;return false;});}
+      if(!want.length){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ').filter(Boolean);want=await recScan(idx,'vehicle',function(es){return es.some(function(x){if(wp&&String(x.plate||'')===plate)return true;if(wv2&&String(x.vin||'')===vin)return true;var hay=recHay('vehicle',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;return false;});});}
     }else if(rk==='address'){
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
       want=idx.filter(function(x){return x.ha===wa;}).map(function(x){return x.k;});
-      if(!want.length){const words=recNormAddr(addr).split(' ');want=await recScan(idx,'address',function(es){const hay=recHay('address',es[0]);return words.every(function(w){return hay.indexOf(w)>=0;});});}
+      if(!want.length){const words=recNormAddr(addr).split(' ');want=await recScan(idx,'address',function(es){return es.some(function(x){const hay=recHay('address',x);return words.every(function(w){return hay.indexOf(w)>=0;});});});}
     }else if(rk==='business'){
       const bn=recNormName(b.n);
       if(!bn)return cj({error:'Enter a business name'},400);
       const wb=await recHmac(env,'n:'+bn);
       want=idx.filter(function(x){return x.hb===wb;}).map(function(x){return x.k;});
-      if(!want.length){const words=bn.split(' ').filter(Boolean);want=await recScan(idx,'business',function(es){const hay=recHay('business',es[0]);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;return false;});}
+      if(!want.length){const words=bn.split(' ').filter(Boolean);want=await recScan(idx,'business',function(es){return es.some(function(x){const hay=recHay('business',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;return false;});});}
     }
     const stq=recNormId(b.st).slice(0,20);
     const out=[];
@@ -1400,7 +1400,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     for(let ki=0;ki<RKINDS.length;ki++){
       const rk2=RKINDS[ki];
       const idx=await idxGet('recidx:'+rk2);
-      const want=await recScan(idx,rk2,function(es){return recHay(rk2,es[0]).indexOf(q)>=0;});
+      const want=await recScan(idx,rk2,function(es){return es.some(function(x){return recHay(rk2,x).indexOf(q)>=0;});});
       for(let i=0;i<want.length&&out.length<60;i++){
         const rec=await recGet(want[i]);if(!rec||rec.t!==rk2)continue;
         const es=rec.entries.slice().reverse().filter(function(e){return recHay(rk2,e).indexOf(q)>=0;});
