@@ -1276,11 +1276,10 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const url='https://www.searchpeoplefree.com/find/'+slug+(st2?'/'+st2:'');
     const ck='spf:'+slug+':'+st2;
     let cached=null;
-    try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}
+    if(!b.fresh){try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}}
     const now=Date.now();
     if(cached&&cached.at&&now-cached.at<600000)return cj({ok:true,cached:true,url:url,blocked:cached.d.blocked,status:cached.d.status,count:cached.d.count,results:cached.d.results});
     let stp=0,body='',blocked=true,viaBr=false,src='spf',wres0=null;
-    if(!b.fresh){try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}}
     try{
       const rsp=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'en-US,en;q=0.9'}});
       stp=rsp.status;blocked=stp!==200;
