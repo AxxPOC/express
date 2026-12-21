@@ -3156,6 +3156,7 @@ async function aiFinishOrder(env, st) {
 }
 async function aiFlow(env, st, raw, t, name) {
   const s = st.slots;
+  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (st.flow === 'rs') {
     if (st.step === 'rs1') {
       s.loc = raw.slice(0, 200);
@@ -3197,17 +3198,9 @@ async function aiFlow(env, st, raw, t, name) {
     }
     if (st.step === 'ord2') { const e = aiEmail(raw); if (e) s.email = e; return await aiFinishOrder(env, st); }
   }
-  st.flow = ''; st.step = '';
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
 }
-async function aiHandle(env, st, msg) {
-  const raw = String(msg.text || '');
-  const t = raw.toLowerCase();
-  const name = (msg.name && msg.name !== 'Website visitor') ? String(msg.name).trim().split(' ')[0] : '';
-  if (!st.intro) { st.intro = 1; return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + ', how can I help you today?'; }
-  if (st.flow) return await aiFlow(env, st, raw, t, name);
-  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
-  if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
+function aiStartIntent(st, t, name) {
   if (/\b(tow|towing)\b/.test(t) || /(flat tire|tire blew|tire is flat|blew out|jump ?start|jump it|dead battery|battery is dead|won'?t start|will not start|out of gas|no gas|out of fuel|stranded|broke down|break(ed)? down|break ?down|stalled|overheated|locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout)/.test(t)) {
     st.flow = 'rs'; st.step = 'rs1';
     return 'Copy that' + (name ? ', ' + name : '') + '. What is the exact location or the nearest cross streets?';
@@ -3224,6 +3217,18 @@ async function aiHandle(env, st, msg) {
     st.flow = 'ord'; st.step = 'ord1';
     return 'I can check on that. What is the order number, or the email address you ordered with?';
   }
+  return '';
+}
+
+async function aiHandle(env, st, msg) {
+  const raw = String(msg.text || '');
+  const t = raw.toLowerCase();
+  const name = (msg.name && msg.name !== 'Website visitor') ? String(msg.name).trim().split(' ')[0] : '';
+  if (!st.intro) { st.intro = 1; const qI = aiStartIntent(st, t, name); return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + ', how can I help you today?' + (qI ? ' ' + qI : ''); }
+  if (st.flow) return await aiFlow(env, st, raw, t, name);
+  const q0 = aiStartIntent(st, t, name); if (q0) return q0;
+  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
+  if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
   if (/(deliver|delivery|order|food|groceries|express|restaurant|hungry|dinner|lunch)/.test(t)) {
     return 'Delivery runs 24/7 across Colorado Springs. You can order at https://express.axxpoc.com and delivery is $9.99 plus $2 per mile, up to 15 miles. If you already have an order going, give me the order number or the email you ordered with and I will check it.';
   }
