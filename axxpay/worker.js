@@ -1322,7 +1322,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
           if(ws2.length){wbody=wb;wres0=ws2;}
         }catch(e){}
       }
-      if(wres0&&wres0.length){blocked=false;stp=200;src='web';results=results.concat(wres0);}
+      if(wres0&&wres0.length){blocked=false;stp=200;src='web';}
     }
     let results=[];
     if(body){
@@ -1333,6 +1333,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
         if(title&&!seen[href]){seen[href]=1;if(title&&!seen[href]){seen[href]=1;var nm2=title,ci2='';var mi2=title.match(/^(.*?)\s+in\s+(.+)$/i);if(mi2){nm2=mi2[1];ci2=mi2[2];}results.push({url:'https://www.searchpeoplefree.com'+href,title:title,n:nm2,city:ci2});}}
       }
     }
+    if(wres0&&wres0.length)results=results.concat(wres0);
     const d={blocked:blocked,status:stp,count:results.length,results:results,viaBr:viaBr,src:src};
     try{await env.ACCOUNTS.put(ck,JSON.stringify({at:now,d:d}),{expirationTtl:900});}catch(e){}
     const out2={ok:true,url:url,...d};if(isAdminRole&&b.dbg)out2.dbg=String(body||'').slice(0,3000);return cj(out2);
