@@ -3146,8 +3146,15 @@ async function aiDispatch(env, msg) {
 }
 async function aiFinishRoadside(env, st, name, qn) {
   const s = st.slots;
-  const type = /tow|towing/.test(String(s.veh || '') + String(s.det || '')) ? 'towing' : 'roadside';
-  const notes = ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + (qn ? ' | ' + qn : '') + ' | via website chat').slice(0, 600);
+  const isTow = s.need === 'tow' || /tow/i.test(String(s.veh || '')) || !!s.towto;
+  const type = isTow ? 'towing' : 'roadside';
+  let notes = 'Vehicle/need: ' + (isTow ? 'tow' : (s.veh || 'see chat')) + ' | Vehicle: ' + (s.veh || 'see chat');
+  if (s.towto) notes += ' | Tow destination: ' + s.towto;
+  if (s.gate) notes += ' | Gate/base access: yes (+$50)';
+  if (s.roll === 'no') notes += ' | Does not roll: $60 fee, loaded tow';
+  else if (s.roll === 'maybe') notes += ' | Roll status unconfirmed: $60 DNR fee included pending crew check';
+  notes += ' | Callback: ' + (s.ph || 'via web chat') + (qn ? ' | ' + qn : '') + (s.miles ? ' | Trip: ' + s.miles + ' mi' : '') + ' | via website chat';
+  notes = notes.slice(0, 600);
   const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.';
@@ -3223,10 +3230,22 @@ async function aiFlow(env, st, raw, t, name) {
       return rsQuote(env, st, name);
     }
     if (st.step === 'rsD') {
-      s.towto = raw.replace(/^(to |towing to |tow it to |towing it to |heading to )/i, '').slice(0, 200);
+      s.towto = aiCleanDest(raw);
       if (/\b(gate|gated|base|installation|fort carson|peterson|schriever|academy)\b/.test(t) && !/\bno\b/.test(t)) s.gate = 'yes';
       if (!s.towto) return 'Where are we towing the vehicle to?';
-      return rsTowHandoff(env, st, name);
+      st.step = 'rsB';
+      return 'Got it' + (s.towto ? ', tow to ' + s.towto : '') + '. Two quick checks so I can price the tow exactly: is the parking brake on or stuck, or can it be disengaged? And are all the wheels and the axle intact, or is anything missing or damaged?';
+    }
+    if (st.step === 'rsB') {
+      const rb = aiRollCheck(t);
+      if (rb === 'no') s.roll = 'no';
+      else if (rb === 'yes') s.roll = 'yes';
+      if (!s.roll) {
+        st.tries = (st.tries || 0) + 1;
+        if (st.tries >= 2) s.roll = 'maybe';
+        else return 'I need that to price the tow right: can the parking brake be disengaged, and are all the wheels and the axle intact?';
+      }
+      return await rsTowQuote(env, st, name);
     }
     if (st.step === 'rsQ') {
       if (/\b(yes|yeah|yep|sure|ok|okay|sounds good|works|do it|approved|accept|go ahead|fine|correct)\b/.test(t)) return await aiFinishRoadside(env, st, name, s.quote ? 'Quote: ' + s.quote + ', accepted by customer' : '');
@@ -3269,6 +3288,79 @@ async function aiFlow(env, st, raw, t, name) {
     if (st.step === 'as3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishAssist(env, st, name); }
   }
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+function aiCleanDest(raw) {
+  let d = String(raw || '').trim();
+  const m = d.match(/tow(?:ing)?(?:\s+it)?\s+to\s+(.{2,140}?)(?=\?|!|,|;|$|\s+also\b|\s+but\b)/i);
+  if (m) d = m[1];
+  d = d.replace(/^(?:can you |could you |can u |please |plz )/i, '').replace(/^(?:to |towing to |tow it to |towing it to |tow to |heading to |heading over to |take it to |bring it to |go to )/i, '').trim();
+  d = d.split(/\?|!|\s+also\b|\s+but\b/i)[0].trim();
+  d = d.replace(/^(?:the |a )/i, '').trim();
+  return d.slice(0, 120);
+}
+function aiRollCheck(t) {
+  const bad = /(park(ing)? ?brake|brake)[^.]{0,40}(stuck|frozen|seized|jammed|locked|won'?t|can'?t|can not|not (release|disengage))|can'?t (disengage|release)|cannot (disengage|release)|(stuck|frozen|seized|jammed) (parking )?brake|(missing|damaged|bent|broken|gone|wobbl|sheared)[^.]{0,40}(wheel|tire|tyre|axle|axel|lug)|(wheel|tire|tyre|axle|axel|lug)[^.]{0,40}(missing|damaged|bent|broken|gone|wobbl|sheared)|(no|missing|lost) (wheels?|tires?|tyres?|axles?|axels?|lug nuts?)\b/.test(t);
+  const good = /(all (good|fine|intact|set|there)|everything( is)? (good|fine|intact|ok|okay)|no( problem| problems| issues| damage| missing)|nothing( is)? (wrong|missing|broken|damaged)|rolls? (fine|free|just)|brake (is )?(off|fine|released|works|down|not stuck|disengaged?)|disengages? (fine|just)|wheels (are )?(all|fine|intact|good)|intact)/.test(t);
+  if (bad) return 'no';
+  if (good) return 'yes';
+  return '';
+}
+function aiFetchT(u, o, ms) { return Promise.race([fetch(u, o || {}), new Promise(function (res) { setTimeout(function () { res(null); }, ms || 7000); })]); }
+async function aiGeocode(addr) {
+  try {
+    const q = String(addr || '').trim();
+    if (!q) return null;
+    const full = /colorado|\bco\b|\b80\d{3}\b|\b81\d{3}\b/i.test(q) ? q : q + ', Colorado';
+    const r = await aiFetchT('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(full), { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)', 'Accept': 'application/json' } });
+    if (!r) return null;
+    const j = await r.json();
+    if (!Array.isArray(j) || !j.length) return null;
+    return [parseFloat(j[0].lat), parseFloat(j[0].lon)];
+  } catch (e) { return null; }
+}
+async function aiTowMiles(env, fromAddr, toAddr) {
+  try {
+    const a = await aiGeocode(fromAddr), b = await aiGeocode(toAddr);
+    if (!a || !b) return 0;
+    const r = await aiFetchT('https://router.project-osrm.org/route/v1/driving/' + a[1] + ',' + a[0] + ';' + b[1] + ',' + b[0] + '?overview=false&alternatives=false&steps=false', { headers: { 'User-Agent': 'AxxPOC-dispatch/1.0 (axxpoc.com)' } });
+    if (!r) return 0;
+    const j = await r.json();
+    const d = j && j.routes && j.routes[0] && j.routes[0].distance;
+    if (!d) return 0;
+    const mi = d / 1609.344;
+    if (mi > 250 || mi < 0.2) return 0;
+    return mi;
+  } catch (e) { return 0; }
+}
+async function rsTowQuote(env, st, name) {
+  const s = st.slots;
+  const mi0 = await aiTowMiles(env, s.loc || '', s.towto || '');
+  if (!mi0) return rsTowHandoff(env, st, name);
+  const mi = Math.max(0.1, Math.round(mi0 * 10) / 10);
+  s.miles = mi;
+  const haz = /(highway|freeway|interstate|middle lane|median)/.test(String(s.loc || ''));
+  const gate = s.gate === 'yes';
+  let extra = '';
+  if (s.roll === 'no') {
+    let lo = 150 + 60 + 5 * mi, hi = 150 + 60 + 10 * mi;
+    if (gate) { lo += 50; hi += 50; }
+    if (haz) { lo += 50; hi += 50; }
+    s.quote = '$' + Math.ceil(lo) + ' to $' + Math.ceil(hi) + ' tow (loaded, does not roll)';
+    extra = ' That is the $150 base, the $60 does-not-roll fee since the vehicle cannot roll on its own, and $5 to $10 a mile for the ' + mi + ' miles because loaded towing has no free miles' + (gate ? ', plus the $50 gate or base access fee' : '') + (haz ? ', plus the $50 hazardous-location fee' : '') + '.';
+  } else {
+    let amt = 150 + 4 * Math.max(0, mi - 10);
+    if (gate) amt += 50;
+    if (haz) amt += 50;
+    if (s.roll === 'maybe') amt += 60;
+    s.quote = '$' + Math.ceil(amt) + ' tow';
+    extra = ' That is the $150 base' + (mi > 10 ? ' plus $4 a mile for the ' + (Math.round((mi - 10) * 10) / 10) + ' miles past your first 10 free miles' : ' since the trip stays within your first 10 free miles');
+    if (s.roll === 'maybe') extra += ", plus the $60 does-not-roll fee if the crew finds the parking brake will not release or a wheel or axle is missing or damaged (they will check on arrival and I will take it off if it does not apply)";
+    if (gate) extra += ', plus the $50 gate or base access fee';
+    if (haz) extra += ', plus the $50 hazardous-location fee';
+    extra += '.';
+  }
+  st.step = 'rsQ';
+  return 'Here is your tow quote: ' + s.quote + '. That is our listed rate.' + extra + ' Does that work for you?';
 }
 function aiVeh(raw) {
   const m = String(raw || '').match(/\b(red|blue|green|black|white|silver|gray|grey|gold|orange|purple|brown|maroon|tan|yellow)\b[\s,]+(.{2,60})/i);
