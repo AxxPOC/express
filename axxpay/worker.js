@@ -535,14 +535,33 @@ async function cdotBlips(env, CTX) {
 }
 
 export class CadDO {
-  constructor(state, env) { this.state = state; this.env = env; this.mem = new Map(); }
+  constructor(state, env) { this.state = state; this.env = env; this.mem = new Map(); this.subs = new Map(); this.enc = new TextEncoder(); }
   async fetch(req) {
+    const up = new URL(req.url);
+    if (up.pathname === '/sub') {
+      const k2 = up.searchParams.get('k') || '';
+      if (!k2) return new Response(JSON.stringify({ error: 'no key' }), { status: 400 });
+      const enc = this.enc || (this.enc = new TextEncoder());
+      let ctrl = null; let hb = null;
+      const stream = new ReadableStream({
+        start: (c) => {
+          ctrl = c;
+          let set = this.subs.get(k2); if (!set) { set = new Set(); this.subs.set(k2, set); }
+          set.add(ctrl);
+          try { c.enqueue(enc.encode('retry: 3000\n\n')); } catch (e) {}
+          hb = setInterval(function () { try { c.enqueue(enc.encode(': ping\n\n')); } catch (e) { try { clearInterval(hb); } catch (e2) {} } }, 25000);
+        },
+        cancel: () => { if (hb) { try { clearInterval(hb); } catch (e) {} } try { const set = this.subs.get(k2); if (set) { set.delete(ctrl); if (!set.size) this.subs.delete(k2); } } catch (e) {} }
+      });
+      return new Response(stream, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' } });
+    }
     let b = {}; try { b = await req.json(); } catch (e) { return new Response(JSON.stringify({ error: 'bad request' }), { status: 400 }); }
-    const isSave = b.op === 'save' || (new URL(req.url).pathname === '/save');
+    const isSave = b.op === 'save' || (up.pathname === '/save');
     const k = String(b.k || '');
     if (!k) return new Response(JSON.stringify({ error: 'no key' }), { status: 400 });
     if (isSave) {
       this.mem.set(k, b.v);
+      try { const set = this.subs.get(k); if (set && set.size) { const msg = this.enc.encode('data: ' + JSON.stringify({ rev: (b.v && b.v.rev) || 0, ts: (b.v && b.v.ts) || 0 }) + '\n\n'); set.forEach(function (c) { try { c.enqueue(msg); } catch (e) { set.delete(c); } }); } } catch (e2) {}
       if (b.rk) this.mem.set(b.rk, String(b.v && b.v.rev || 0));
       try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {}
       if (b.rk) { try { await this.env.ACCOUNTS.put(b.rk, String(b.v && b.v.rev || 0)); } catch (e) {} }
@@ -666,6 +685,16 @@ async function cadApi(request, env, url) {
     if (!cm || !cm.ts || Date.now() - cm.ts > 600000) { try { CTX.waitUntil(cdotRefresh(env)); } catch (e2) {} }
     return cj({ ok: true, type: 'FeatureCollection', features: (cm && cm.lines) || [], ts: (cm && cm.ts) || 0 });
   }
+  if (path === '/api/cad/stream' && request.method === 'GET') {
+    const qp = url.searchParams.get('token') || '';
+    const acctS = await cadAuth(env, qp);
+    if (!acctS) return cj({ error: 'not signed in' }, 401);
+    const agS = cadAg(acctS);
+    try {
+      const rr = await cadStub(env, agS).fetch('https://cad.do/sub?k=' + encodeURIComponent(cadStKey(agS)));
+      return new Response(rr.body, { status: rr.status, headers: Object.assign({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' }, ch) });
+    } catch (e) { return cj({ error: 'stream unavailable' }, 503); }
+  }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
@@ -736,7 +765,7 @@ async function cadApi(request, env, url) {
   }
   if (path === '/api/cad/rev') {
     const st2 = await cadState(env, agency);
-    return cj({ ok: true, rev: parseInt(st2.rev || 0, 10) || 0, wv: 23 });
+    return cj({ ok: true, rev: parseInt(st2.rev || 0, 10) || 0, wv: 24 });
   }
   if (path === '/api/cad/pos') {
     const st = await cadState(env, agency);
