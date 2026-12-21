@@ -3098,9 +3098,12 @@ function aiGetState(env, cid) { return env.ACCOUNTS.get('chat:ai:' + cid).then(f
 async function aiSetState(env, cid, s) { try { await env.ACCOUNTS.put('chat:ai:' + cid, JSON.stringify(s)); } catch (e) {} }
 function aiPhone(t) { const m = String(t).match(/(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)/); if (!m) return ''; const d = m[0].replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') return d.slice(1); return d.length === 10 ? d : ''; }
 function aiEmail(t) { const m = String(t).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; }
+function aiNeed(t) { if (/flat tire|tire blew|tire is flat|blew out/.test(t)) return 'flat tire'; if (/jump ?start|jump it|dead battery|battery is dead/.test(t)) return 'jump start'; if (/\btow(ing)?\b/.test(t)) return 'tow'; if (/out of gas|no gas|out of fuel/.test(t)) return 'fuel delivery'; if (/locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout/.test(t)) return 'vehicle lockout'; return ''; }
+function aiJoin(a) { if (!a.length) return ''; if (a.length === 1) return a[0]; return a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
+const AI_CAD_AG = 'axx-public-operations-center';
 async function aiCreateCall(env, st, c) {
   try {
-    const ag = CAD_LEGACY_AG;
+    const ag = AI_CAD_AG;
     const cst = await cadState(env, ag);
     cst.seq = cst.seq || {}; cst.seq.call = (cst.seq.call || 1000) + 1;
     const call = { id: 'C-' + cst.seq.call, type: String(c.type || 'other'), prio: cadPrio(c.prio || '3'), addr: String(c.addr || '').slice(0, 200), notes: String(c.notes || '').slice(0, 600), cf: String(c.cf || '').trim().slice(0, 40), cl: '', cp: String(c.cp || '').trim().slice(0, 30), ce: String(c.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: st.n, assigned: [] };
@@ -3147,20 +3150,20 @@ async function aiFinishRoadside(env, st, name) {
   const notes = ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600);
   const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'You are all set' + (name ? ', ' + name : '') + '. I have the call logged: ' + type + ' at ' + (s.loc || 'the location you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher is getting a unit moving. Stay somewhere safe and keep your phone close.';
+  return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.';
 }
 async function aiFinishLock(env, st, name) {
   const s = st.slots;
   const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will call you shortly to confirm timing and get the locksmith rolling.';
+  return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will call you shortly to confirm timing and get the locksmith rolling.' + (id ? ' Your call for service number is ' + id + '.' : '');
 }
 async function aiFinishSec(env, st, name) {
   const s = st.slots;
   const welfare = /welfare|check on|well ?being/.test(String(s.det || ''));
   const id = await aiCreateCall(env, st, { type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'The call is logged and a unit is being coordinated' + (s.ph ? '; we will call you at ' + s.ph : '') + ' with what we find.';
+  return 'The call is logged and a unit is being coordinated' + (s.ph ? '; we will call you at ' + s.ph : '') + ' with what we find.' + (id ? ' Your call for service number is ' + id + '.' : '');
 }
 async function aiFinishOrder(env, st) {
   const s = st.slots;
@@ -3179,17 +3182,25 @@ async function aiFlow(env, st, raw, t, name) {
   if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (st.flow === 'rs') {
     if (st.step === 'rs1') {
-      s.loc = raw.slice(0, 200);
-      const p = aiPhone(raw); if (p) s.ph = p;
+      const loc0 = raw.replace(/^(i think )?i'?m (at|near|on|in|by) /i, '').replace(/^(i am at|im at|we are at|we're at|near|on|at|by) /i, '').trim();
+      if (loc0) s.loc = loc0.slice(0, 200);
+      const p = aiPhone(raw); if (p && !s.ph) s.ph = p;
+      if (!s.need) { const mn = aiNeed(t); if (mn) s.need = mn; }
+      if (!s.loc) return 'What is the exact location or the nearest cross streets?';
       st.step = 'rs2';
-      return 'Got it. What does the vehicle need (flat tire, jump start, tow, and so on), what is the vehicle (color, make and model), and what is the best phone number to reach you?';
+      const parts = [];
+      if (!s.need) parts.push('what does the vehicle need (flat tire, jump start, tow, and so on)');
+      if (!s.veh) parts.push('what is the vehicle (color, make and model)');
+      if (!s.ph) parts.push('what is the best phone number to reach you');
+      if (!parts.length) return await aiFinishRoadside(env, st, name);
+      return 'Got it. ' + aiJoin(parts) + '?';
     }
     if (st.step === 'rs2') {
-      s.veh = raw.slice(0, 200);
-      const p = aiPhone(raw); if (p) s.ph = p;
-      if (s.ph) return await aiFinishRoadside(env, st, name);
-      st.step = 'rs3';
-      return 'And the best phone number to reach you on?';
+      if (!s.veh) s.veh = raw.slice(0, 200);
+      const p = aiPhone(raw); if (p && !s.ph) s.ph = p;
+      if (!s.need) { const mn = aiNeed(t); if (mn) s.need = mn; }
+      if (!s.ph) { st.step = 'rs3'; return 'And the best phone number to reach you on?'; }
+      return await aiFinishRoadside(env, st, name);
     }
     if (st.step === 'rs3') {
       const p = aiPhone(raw);
@@ -3223,6 +3234,9 @@ async function aiFlow(env, st, raw, t, name) {
 function aiStartIntent(st, t, name) {
   if (/\b(tow|towing)\b/.test(t) || /(flat tire|tire blew|tire is flat|blew out|jump ?start|jump it|dead battery|battery is dead|won'?t start|will not start|out of gas|no gas|out of fuel|stranded|broke down|break(ed)? down|break ?down|stalled|overheated|locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout)/.test(t)) {
     st.flow = 'rs'; st.step = 'rs1';
+    const s0 = st.slots || (st.slots = {});
+    const mn = aiNeed(t); if (mn && !s0.need) s0.need = mn;
+    const p0 = aiPhone(t); if (p0 && !s0.ph) s0.ph = p0;
     return 'Copy that' + (name ? ', ' + name : '') + '. What is the exact location or the nearest cross streets?';
   }
   if (/(locksmith|lock smith|locked out of (my|the|our) (house|home|apartment|business|shop|store|office|garage)|locked my keys in the house|re ?key|change (the )?locks|key holding|lock ?box)/.test(t)) {
