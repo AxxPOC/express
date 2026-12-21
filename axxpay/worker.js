@@ -3229,6 +3229,21 @@ async function aiFlow(env, st, raw, t, name) {
     }
     if (st.step === 'ord2') { const e = aiEmail(raw); if (e) s.email = e; return await aiFinishOrder(env, st); }
   }
+  if (st.flow === 'assist') {
+    if (st.step === 'as1') {
+      if (/(\bno\b|no thanks|not now|nope|just the (numbers?|info)|list is enough|that.?s all)/.test(t)) { st.flow = ''; st.step = ''; return 'Sounds good. Dispatch is here around the clock if anything changes.'; }
+      st.slots.need = (st.slots.need ? st.slots.need + '; ' : '') + raw.slice(0, 200);
+      st.step = 'as2';
+      return 'On it. What is the best phone number to reach you on, and where are you located (city or cross streets)?';
+    }
+    if (st.step === 'as2') {
+      const p = aiPhone(raw); if (p && !s.ph) s.ph = p;
+      if (!s.loc) s.loc = (p ? raw.replace(/(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/g, '').replace(/\s{2,}/g, ' ').trim() : raw).slice(0, 200);
+      if (!s.ph) { st.step = 'as3'; return 'And the best phone number to reach you on?'; }
+      return await aiFinishAssist(env, st, name);
+    }
+    if (st.step === 'as3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishAssist(env, st, name); }
+  }
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
 }
 function aiStartIntent(st, t, name) {
@@ -3254,6 +3269,19 @@ function aiStartIntent(st, t, name) {
   return '';
 }
 
+function aiAssist(t) {
+  if (/(food (bank|pantry|stamps)|snap benefits|need food|no food|feed my|nothing to eat|hungry and)/.test(t)) return { need: 'food', msg: 'Here is who can help with food right now: dial 2-1-1 and Pikes Peak United Way will connect you to the closest food programs. Care and Share Food Bank runs food distribution, (719) 528-1247. The Marian House serves hot meals at 14 W Bijou St, (719) 475-7314. Want me to log this so a dispatcher can follow up and help connect you?' };
+  if (/(shelter|homeless|place to stay|sleep tonight|sleeping (in my car|outside|rough))/.test(t)) return { need: 'shelter', msg: 'Here is who can help with shelter right now: Springs Rescue Mission at 5 W Las Vegas St takes people in 24 hours a day, (719) 632-1822. The Salvation Army Colorado Springs also helps with housing, (719) 636-3891. Dialing 2-1-1 reaches everything else open right now. Want me to log this so a dispatcher can follow up and help connect you?' };
+  if (/((rent|utilit|electric bill|gas bill|water bill|power bill|evict|shut ?off).{0,40}(help|assist|afford|behind|pay)|(help|assist|afford|behind|can.?t pay).{0,40}(rent|utilit|bill))/.test(t)) return { need: 'rent/utilities', msg: 'Here is who can help with rent and utilities right now: The Salvation Army Family Hope Center assists with rent and utility bills, (719) 578-9190. El Paso County Human Services runs the assistance programs, (719) 636-0000. Dialing 2-1-1 reaches the countywide help line. Want me to log this so a dispatcher can follow up and help connect you?' };
+  if (/(assistance|financial help|benefits|medicaid|welfare|public aid|help paying)/.test(t)) return { need: 'public assistance', msg: 'Here is where to start for assistance right now: dial 2-1-1 and Pikes Peak United Way will connect you to local programs for food, housing, bills and benefits. El Paso County Human Services runs the main assistance programs, (719) 636-0000. The Salvation Army Family Hope Center helps with emergency needs, (719) 578-9190. Want me to log this so a dispatcher can follow up and help connect you?' };
+  return null;
+}
+async function aiFinishAssist(env, st, name) {
+  const s = st.slots;
+  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Public assistance referral: ' + (s.need || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  st.flow = ''; st.step = ''; st.callId = id;
+  return 'You are all set' + (name ? ', ' + name : '') + '. I logged the request' + (id ? ' and your call for service number is ' + id + '.' : '.') + ' A dispatcher will follow up' + (s.ph ? ' at ' + s.ph : ' here') + ' to help connect you.';
+}
 async function aiHandle(env, st, msg) {
   const raw = String(msg.text || '');
   const t = raw.toLowerCase();
@@ -3263,6 +3291,8 @@ async function aiHandle(env, st, msg) {
   const q0 = aiStartIntent(st, t, name); if (q0) return q0;
   if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
+  const AS = aiAssist(t);
+  if (AS && !st.flow) { st.flow = 'assist'; st.step = 'as1'; st.slots.need = AS.need; return AS.msg; }
   if (/(deliver|delivery|order|food|groceries|express|restaurant|hungry|dinner|lunch)/.test(t)) {
     return 'Delivery runs 24/7 across Colorado Springs. You can order at https://express.axxpoc.com and delivery is $9.99 plus $2 per mile, up to 15 miles. If you already have an order going, give me the order number or the email you ordered with and I will check it.';
   }
