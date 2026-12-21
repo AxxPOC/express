@@ -3032,6 +3032,20 @@ async function chatApi(request, env, url) {
     if (!me) return chatJson({ error: 'not signed in' }, 401, mo);
     return chatJson({ ok: true, name: me.n, email: me.e, roles: me.roles || [], agency: cadAg(me) }, 200, mo);
   }
+  if (path === '/api/chat/oncall') {
+    const r = aiRoster();
+    return chatJson({ ok: true, name: (r && r[0]) || 'Dispatch', shift: aiIsDay() ? 'day' : 'night' }, 200, mo);
+  }
+  if (path === '/api/chat/end' && request.method === 'POST') {
+    const cid = String(b.cid || '').slice(0, 24);
+    if (!cid) return chatJson({ error: 'missing chat id' }, 400, mo);
+    try { await env.ACCOUNTS.put('chat:end:' + cid, '1', { expirationTtl: 2592000 }); } catch (eEnd) {}
+    const arr = await chatLoad(env);
+    let chg = 0;
+    for (const m of arr) { if (m.cid === cid && m.from === 'visitor' && m.status === 'new') { m.status = 'answered'; chg++; } }
+    if (chg) await chatSave(env, arr);
+    return chatJson({ ok: true }, 200, mo);
+  }
   const acct = await cadAuth(env, String(b.token || url.searchParams.get('token') || ''));
   if (path === '/api/chat/recent') {
     if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
