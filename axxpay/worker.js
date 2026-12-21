@@ -671,6 +671,14 @@ export default {
       try { return await cadApi(request, env, url); }
       catch (e) { return json({ error: 'cad error' }, 500); }
     }
+    if (url.pathname.indexOf('/api/chat/') === 0) {
+      try { return await chatApi(request, env, url); }
+      catch (e) { return chatJson({ error: 'chat error' }, 500, request.headers.get('origin') || ''); }
+    }
+    if (url.pathname.indexOf('/api/donate/') === 0) {
+      try { return await donateApi(request, env, url); }
+      catch (e) { return chatJson({ error: 'donate error' }, 500, request.headers.get('origin') || ''); }
+    }
     if (url.pathname.indexOf('/api/map/') === 0) {
       try { return await mapApi(request, env, url); }
       catch (e) { return json({ error: 'map error' }, 500); }
@@ -2979,4 +2987,91 @@ async function placeFree(env,b,u){
   await refReward(env,u);if(u.refPaid)await putUser(env,u);
   try{await broadcastOrder(env,{oid:oidPF,brand:String(b.brand||''),r:md.restaurant,raddr:(md.street?md.street+', ':'')+md.city,caddr:md.address,cname:md.customer,cphone:md.phone,cnotes:md.notes,cart:(b.items||[]).map(function(x){return {q:x.qty||1,n:String(x.n||'').slice(0,120),m:(x.mods||[]).map(String).slice(0,8)};}).slice(0,30),items:md.items,miles:T.miles,rlat:isFinite(Number(b.rlat))?Number(b.rlat):null,rlng:isFinite(Number(b.rlng))?Number(b.rlng):null,clat:isFinite(Number(b.clat))?Number(b.clat):null,clng:isFinite(Number(b.clng))?Number(b.clng):null,totalC:Math.round(total*100),at:stamp(),atMs:Date.now(),st:'open',by:null,denied:[],claimedAtMs:null,cemail:u.e});}catch(e){}
   return json({ok:true,total:0,cb:cb,emailed:ok?'yes':'pending'});
+}
+
+/* ===== AxxPOC site: public dispatch chat + donations ===== */
+const CHAT_KEY = 'axxpoc:chat';
+function chatHeaders(mo) {
+  const ok = CORS_SITES.indexOf(mo) >= 0 || MAP_ORIGINS.indexOf(mo) >= 0;
+  return { 'Access-Control-Allow-Origin': ok ? mo : 'https://axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+}
+function chatJson(obj, st, mo) { return new Response(JSON.stringify(obj), { status: st || 200, headers: Object.assign({ 'Content-Type': 'application/json' }, chatHeaders(mo)) }); }
+async function chatLoad(env) { try { const r = await env.ACCOUNTS.get(CHAT_KEY); const a = r ? JSON.parse(r) : []; return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+async function chatSave(env, a) { try { await env.ACCOUNTS.put(CHAT_KEY, JSON.stringify(a.slice(-400))); } catch (e) {} }
+function chatId() { return 'm' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36); }
+async function chatApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  const path = url.pathname;
+  if (!env.ACCOUNTS) return chatJson({ error: 'storage not ready' }, 503, mo);
+  const b = request.method === 'POST' ? await request.json().catch(function () { return {}; }) : {};
+  if (path === '/api/chat/send' && request.method === 'POST') {
+    const text = String(b.text || '').trim().slice(0, 500);
+    if (!text) return chatJson({ error: 'Type a message first.' }, 400, mo);
+    const ip = request.headers.get('cf-connecting-ip') || 'x';
+    if (await env.ACCOUNTS.get('chat:rl:' + ip)) return chatJson({ error: 'Sending too fast, give it a few seconds.' }, 429, mo);
+    const name = String(b.name || '').trim().slice(0, 40) || 'Website visitor';
+    const cid = String(b.cid || '').slice(0, 24) || b64url(new Uint8Array(crypto.getRandomValues(new Uint8Array(9)))).slice(0, 12);
+    const arr = await chatLoad(env);
+    const msg = { id: chatId(), cid: cid, ts: Date.now(), from: 'visitor', name: name, text: text, status: 'new' };
+    arr.push(msg);
+    await chatSave(env, arr);
+    await env.ACCOUNTS.put('chat:rl:' + ip, '1', { expirationTtl: 30 });
+    return chatJson({ ok: true, cid: cid, id: msg.id }, 200, mo);
+  }
+  if (path === '/api/chat/thread') {
+    const cid = String(url.searchParams.get('cid') || '').slice(0, 24);
+    if (!cid) return chatJson({ error: 'missing chat id' }, 400, mo);
+    const arr = await chatLoad(env);
+    return chatJson({ ok: true, messages: arr.filter(function (m) { return m.cid === cid; }).slice(-50) }, 200, mo);
+  }
+  const acct = await cadAuth(env, String(b.token || url.searchParams.get('token') || ''));
+  if (path === '/api/chat/recent') {
+    if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
+    const arr = await chatLoad(env);
+    return chatJson({ ok: true, messages: arr.slice(-200), unread: arr.filter(function (m) { return m.from === 'visitor' && m.status === 'new'; }).length }, 200, mo);
+  }
+  if (path === '/api/chat/read' && request.method === 'POST') {
+    if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
+    const arr = await chatLoad(env);
+    for (const m of arr) { if (m.from === 'visitor' && m.status === 'new') m.status = 'read'; }
+    await chatSave(env, arr);
+    return chatJson({ ok: true }, 200, mo);
+  }
+  if (path === '/api/chat/reply' && request.method === 'POST') {
+    if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
+    const text = String(b.text || '').trim().slice(0, 500);
+    const cid = String(b.cid || '').slice(0, 24);
+    if (!text || !cid) return chatJson({ error: 'reply needs a chat id and text' }, 400, mo);
+    const arr = await chatLoad(env);
+    arr.push({ id: chatId(), cid: cid, ts: Date.now(), from: 'dispatch', name: (acct.n || 'Dispatch').slice(0, 40), text: text, status: 'answered' });
+    for (const m of arr) { if (m.cid === cid && m.from === 'visitor' && m.status === 'new') m.status = 'answered'; }
+    await chatSave(env, arr);
+    return chatJson({ ok: true }, 200, mo);
+  }
+  return chatJson({ error: 'not found' }, 404, mo);
+}
+async function donateApi(request, env, url) {
+  const mo = request.headers.get('origin') || '';
+  if (!env.STRIPE_SECRET_KEY) return chatJson({ error: 'Payments are not set up yet' }, 503, mo);
+  if (url.pathname === '/api/donate/session' && request.method === 'POST') {
+    const b = await request.json().catch(function () { return {}; });
+    const amt = Math.round(Number(b.amount) * 100);
+    if (!isFinite(amt) || amt < 100) return chatJson({ error: 'Choose a donation of $1 or more.' }, 400, mo);
+    if (amt > 1000000) return chatJson({ error: 'For gifts over $10,000, please call dispatch.' }, 400, mo);
+    const monthly = !!b.monthly;
+    const form = new URLSearchParams();
+    form.set('mode', monthly ? 'subscription' : 'payment');
+    form.set('line_items[0][quantity]', '1');
+    form.set('line_items[0][price_data][currency]', 'usd');
+    form.set('line_items[0][price_data][unit_amount]', String(amt));
+    if (monthly) form.set('line_items[0][price_data][recurring][interval]', 'month');
+    form.set('line_items[0][price_data][product_data][name]', monthly ? 'AxxPOC monthly donation' : 'Donation to Axx Public Operations Center');
+    form.set('success_url', 'https://axxpoc.com/donate.html?thanks=1&session_id={CHECKOUT_SESSION_ID}');
+    form.set('cancel_url', 'https://axxpoc.com/donate.html?canceled=1');
+    const sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
+    const sj = await sr.json();
+    if (!sr.ok) return chatJson({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502, mo);
+    return chatJson({ ok: true, url: sj.url }, 200, mo);
+  }
+  return chatJson({ error: 'not found' }, 404, mo);
 }
