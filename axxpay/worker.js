@@ -1143,6 +1143,16 @@ async function recIdxH(env,rk,e){if(rk==='subject'){return {hn:await recHmac(env
 function recNormId(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function recNormDob(s){let t=String(s||'').trim();let m=t.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);if(m){let y=m[3].length===2?(Number(m[3])<30?2000+Number(m[3]):1900+Number(m[3])):Number(m[3]);return y+'-'+('0'+Number(m[1])).slice(-2)+'-'+('0'+Number(m[2])).slice(-2);}m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+('0'+Number(m[2])).slice(-2)+'-'+('0'+Number(m[3])).slice(-2);return recNormName(t);}
 function recNormAddr(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+async function spfBrFetch(env,url){
+  if(!env.CF_BR_TOKEN)return null;
+  try{
+    const r2=await fetch('https://api.cloudflare.com/client/v4/accounts/8bde30ddc78c651910e6fb7ecb6fde54/browser-rendering/content',{method:'POST',headers:{'Authorization':'Bearer '+env.CF_BR_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({url:url,rejectResourceTypes:['image','font','media'],gotoOptions:{waitUntil:'domcontentloaded',timeout:25000}})});
+    if(!r2.ok)return null;
+    const j=await r2.json();
+    if(j&&j.success===true&&typeof j.result==='string'&&j.result.length>2000)return j.result;
+  }catch(e){}
+  return null;
+}
 async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
   const ks=await cadRecKeys(env);
   if(!ks)return cj({error:'Records key not configured yet'},503);
@@ -1150,6 +1160,16 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
   const idxPut=async function(k2,arr){try{await env.ACCOUNTS.put(k2,JSON.stringify(arr.slice(-2000)));}catch(e2){}};
   const recGet=async function(rk){const raw=await env.ACCOUNTS.get(rk);if(!raw)return null;let bl=null;try{bl=JSON.parse(raw);}catch(e){return null;}const rec=await recDec(env,bl);return rec&&rec.entries?rec:null;};
   const recPut=async function(rk,rec){const bl=await recEnc(env,rec);if(!bl)return false;try{await env.ACCOUNTS.put(rk,JSON.stringify(bl));return true;}catch(e){return false;}};
+  if(kind==='recimp'){
+    const ti=String(b.t||'').slice(0,140),ui=String(b.u||'').trim().slice(0,300);
+    const mi=ti.match(/^(.*?)\s+in\s+(.+)$/i);
+    const nm=recNormName(mi?mi[1]:ti).slice(0,60);
+    if(nm.length<2)return cj({error:'Name is required'},400);
+    b.rkind='subject';b.n=nm;b.fn='';b.mn='';b.ln='';
+    if(mi){const cs=mi[2];const smi=cs.match(/,\s*([A-Za-z]{2})\s*$/);if(smi)b.st=smi[1];b.adrn=cs;}
+    b.dm=('Imported from SearchPeopleFree'+(ui?' \u00b7 '+ui:'')).slice(0,300);
+    kind='recsave';
+  }
   if(kind==='recsave'){
     const rk=String(b.rkind||'');
     if(['subject','vehicle','address','business'].indexOf(rk)<0)return cj({error:'bad record kind'},400);
@@ -1259,24 +1279,28 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}
     const now=Date.now();
     if(cached&&cached.at&&now-cached.at<600000)return cj({ok:true,cached:true,url:url,blocked:cached.d.blocked,status:cached.d.status,count:cached.d.count,results:cached.d.results});
-    let stp=0,body='',blocked=true;
+    let stp=0,body='',blocked=true,viaBr=false;
     try{
       const rsp=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'en-US,en;q=0.9'}});
       stp=rsp.status;blocked=stp!==200;
       if(stp===200)body=await rsp.text();
     }catch(e){blocked=true;stp=0;}
+    if(blocked){
+      const br=await spfBrFetch(env,url);
+      if(br){body=br;blocked=false;viaBr=true;stp=200;}
+    }
     let results=[];
     if(body){
       const re=/<h[23][^>]*>\s*<a[^>]+href="(\/find\/[^"?#]+)"[^>]*>([\s\S]*?)<\/a>/g;
       let m2;const seen={};
       while((m2=re.exec(body))&&results.length<10){
         const href=m2[1];const title=String(m2[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
-        if(title&&!seen[href]){seen[href]=1;results.push({url:'https://www.searchpeoplefree.com'+href,title:title});}
+        if(title&&!seen[href]){seen[href]=1;if(title&&!seen[href]){seen[href]=1;var nm2=title,ci2='';var mi2=title.match(/^(.*?)\s+in\s+(.+)$/i);if(mi2){nm2=mi2[1];ci2=mi2[2];}results.push({url:'https://www.searchpeoplefree.com'+href,title:title,n:nm2,city:ci2});}}
       }
     }
-    const d={blocked:blocked,status:stp,count:results.length,results:results};
+    const d={blocked:blocked,status:stp,count:results.length,results:results,viaBr:viaBr};
     try{await env.ACCOUNTS.put(ck,JSON.stringify({at:now,d:d}),{expirationTtl:900});}catch(e){}
-    return cj({ok:true,url:url,...d});
+    const out2={ok:true,url:url,...d};if(isAdminRole&&b.dbg)out2.dbg=String(body||'').slice(0,3000);return cj(out2);
   }
   if(kind==='recbycall'){
     const cid=String(b.callId||'');if(!/^[A-Za-z0-9-]{1,24}$/.test(cid))return cj({error:'bad call id'},400);
