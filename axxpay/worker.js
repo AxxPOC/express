@@ -13,7 +13,7 @@ const CORS = {
 };
 const cents = (n) => Math.round(Number(n) * 100);
 const money = (n) => '$' + (Math.round(Number(n) * 100) / 100).toFixed(2);
-const CORS_SITES = ['https://express.axxpoc.com', 'https://map.axxpoc.com', 'https://axxpoc.com', 'https://www.axxpoc.com'];
+const CORS_SITES = ['https://express.axxpoc.com', 'https://map.axxpoc.com', 'https://axxpoc.com', 'https://www.axxpoc.com', 'http://axxpoc.com', 'http://www.axxpoc.com'];
 let CORSO = SITE;
 const corsHeaders = () => { const h = Object.assign({}, CORS); h['Access-Control-Allow-Origin'] = CORSO; return h; };
 const json = (body, status = 200) =>
@@ -650,7 +650,7 @@ export default {
     { const _ro = request.headers.get('Origin') || ''; CORSO = CORS_SITES.indexOf(_ro) >= 0 ? _ro : SITE; }
     if (request.method === 'OPTIONS') {
       const _o = request.headers.get('origin') || '';
-      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+      const _allow = ['https://express.axxpoc.com','https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com','http://axxpoc.com','http://www.axxpoc.com'];
       const _h = Object.assign({}, CORS, { 'Access-Control-Allow-Origin': _allow.indexOf(_o) >= 0 ? _o : SITE, 'Vary': 'Origin' });
       return new Response(null, { status: 204, headers: _h });
     }
@@ -1675,7 +1675,7 @@ async function cadMsg(env,cj,b,acct,agency,isAdminRole,kind){
 }
 
 /* ===== AxxPOC Map API (map.axxpoc.com) ===== */
-const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com'];
+const MAP_ORIGINS = ['https://map.axxpoc.com','http://map.axxpoc.com','https://cad.axxpoc.com','http://cad.axxpoc.com','https://mdt.axxpoc.com','http://mdt.axxpoc.com','https://express.axxpoc.com','https://axxpoc.com','https://www.axxpoc.com','http://axxpoc.com','http://www.axxpoc.com'];
 async function mapApi(request, env, url) {
   const mo = request.headers.get('origin') || '';
   const mh = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://map.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
@@ -3015,7 +3015,7 @@ async function chatApi(request, env, url) {
     const msg = { id: chatId(), cid: cid, ts: Date.now(), from: 'visitor', name: name, text: text, status: 'new' };
     arr.push(msg);
     await chatSave(env, arr);
-    await env.ACCOUNTS.put('chat:rl:' + ip, '1', { expirationTtl: 30 });
+    await env.ACCOUNTS.put('chat:rl:' + ip, '1', { expirationTtl: 65 });
     return chatJson({ ok: true, cid: cid, id: msg.id }, 200, mo);
   }
   if (path === '/api/chat/thread') {
