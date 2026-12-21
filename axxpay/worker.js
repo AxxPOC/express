@@ -3144,26 +3144,26 @@ async function aiDispatch(env, msg) {
     }
   } catch (e) {}
 }
-async function aiFinishRoadside(env, st, name) {
+async function aiFinishRoadside(env, st, name, qn) {
   const s = st.slots;
   const type = /tow|towing/.test(String(s.veh || '') + String(s.det || '')) ? 'towing' : 'roadside';
-  const notes = ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600);
+  const notes = ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + (qn ? ' | ' + qn : '') + ' | via website chat').slice(0, 600);
   const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.';
 }
 async function aiFinishLock(env, st, name) {
   const s = st.slots;
-  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will call you shortly to confirm timing and get the locksmith rolling.' + (id ? ' Your call for service number is ' + id + '.' : '');
+  return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will reach out shortly with your quote and get the locksmith rolling. Nothing is scheduled until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
 }
 async function aiFinishSec(env, st, name) {
   const s = st.slots;
   const welfare = /welfare|check on|well ?being/.test(String(s.det || ''));
-  const id = await aiCreateCall(env, st, { type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'The call is logged and a unit is being coordinated' + (s.ph ? '; we will call you at ' + s.ph : '') + ' with what we find.' + (id ? ' Your call for service number is ' + id + '.' : '');
+  return 'The request is logged' + (id ? ' and your call for service number is ' + id : '') + '. A dispatcher will reach out shortly to walk you through the details and any cost. Nothing is scheduled until you approve it.';
 }
 async function aiFinishOrder(env, st) {
   const s = st.slots;
@@ -3179,7 +3179,7 @@ async function aiFinishOrder(env, st) {
 }
 async function aiFlow(env, st, raw, t, name) {
   const s = st.slots;
-  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
+  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (st.flow === 'rs') {
     if (st.step === 'rs1') {
       const loc0 = raw.replace(/^(i think )?i'?m (at|near|on|in|by) /i, '').replace(/^(i am at|im at|we are at|we're at|near|on|at|by) /i, '').trim();
@@ -3192,7 +3192,7 @@ async function aiFlow(env, st, raw, t, name) {
       if (!s.need) parts.push('what does the vehicle need (flat tire, jump start, tow, and so on)');
       if (!s.veh) parts.push('what is the vehicle (color, make and model)');
       if (!s.ph) parts.push('what is the best phone number to reach you');
-      if (!parts.length) return await aiFinishRoadside(env, st, name);
+      if (!parts.length) return rsNext(env, st, name, raw, t);
       parts[0] = parts[0].charAt(0).toUpperCase() + parts[0].slice(1); return 'Got it. ' + aiJoin(parts) + '?';
     }
     if (st.step === 'rs2') {
@@ -3200,14 +3200,37 @@ async function aiFlow(env, st, raw, t, name) {
       const p = aiPhone(raw); if (p && !s.ph) s.ph = p;
       if (!s.need) { const mn = aiNeed(t); if (mn) s.need = mn; }
       if (!s.ph) { st.step = 'rs3'; return 'And the best phone number to reach you on?'; }
-      return await aiFinishRoadside(env, st, name);
+      return rsNext(env, st, name, raw, t);
     }
     if (st.step === 'rs3') {
       const p = aiPhone(raw);
-      if (p) { s.ph = p; return await aiFinishRoadside(env, st, name); }
+      if (p) { s.ph = p; return rsNext(env, st, name, raw, t); }
       st.tries = (st.tries || 0) + 1;
-      if (st.tries >= 2) return await aiFinishRoadside(env, st, name);
+      if (st.tries >= 2) return rsNext(env, st, name, raw, t);
       return 'I still need a phone number for the driver to call when they are close. What number works best?';
+    }
+    if (st.step === 'rsS') {
+      if (/\b(yes|yeah|yep|spare|have (a|one)|got (a|one)|in the trunk|with (the|me)|affirmative)\b/.test(t)) { s.spare = 'yes'; return rsQuote(env, st, name); }
+      if (/\b(no|nope|don'?t|do not|none|negative)\b/.test(t)) { s.spare = 'no'; return rsNoQuoteTire(env, st, name); }
+      return 'Do you have a spare tire with the vehicle, yes or no?';
+    }
+    if (st.step === 'rsG') {
+      const gm = t.match(/(\d+(?:\.\d+)?)\s*(?:gallons?|gals?|gall?)/); if (gm && !s.gal) s.gal = gm[1];
+      const fm = t.match(/(regular|midgrade|premium|diesel|unleaded|\b85\b|\b87\b|\b91\b|e85)/); if (fm && !s.fuel) s.fuel = fm[1];
+      if (!s.gal) return 'How many gallons do you need?';
+      if (!s.fuel) return 'What kind of fuel (85 regular, 87, 91 premium, diesel, E85)?';
+      return rsQuote(env, st, name);
+    }
+    if (st.step === 'rsD') {
+      s.towto = raw.replace(/^(to |towing to |tow it to |towing it to |heading to )/i, '').slice(0, 200);
+      if (/\b(gate|gated|base|installation|fort carson|peterson|schriever|academy)\b/.test(t) && !/\bno\b/.test(t)) s.gate = 'yes';
+      if (!s.towto) return 'Where are we towing the vehicle to?';
+      return rsTowHandoff(env, st, name);
+    }
+    if (st.step === 'rsQ') {
+      if (/\b(yes|yeah|yep|sure|ok|okay|sounds good|works|do it|approved|accept|go ahead|fine|correct)\b/.test(t)) return await aiFinishRoadside(env, st, name, s.quote ? 'Quote: ' + s.quote + ', accepted by customer' : '');
+      if (/\b(no|nope|too much|expensive|pricey|never ?mind|cancel|not now|hold off|wait)\b/.test(t)) return rsNoQuoteDecline(env, st, name);
+      return 'Just to confirm, does the quote work for you, yes or no?';
     }
   }
   if (st.flow === 'lk') {
@@ -3269,6 +3292,68 @@ function aiStartIntent(st, t, name) {
   return '';
 }
 
+function aiCrisis(t) {
+  if (/(suicid|kill myself|end (my life|it all)|want to die|self.?harm|hurt myself|no reason to live|can.?t go on|hopeless|panic attack|anxiety attack|mental health|depressed|need someone to talk to|feeling (really|very) (low|down))/.test(t)) return 'I am connecting you with crisis support now. Tap the crisis bar in this chat to reach a real counselor by call or text, any hour. I am really glad you reached out, and you deserve support right now. If you are in immediate danger, please call 911. For free, confidential support 24/7, call or text 988. You can also text HOME to 741741. I can stay right here with you, or have a dispatcher check on you: tell me what would help.';
+  return null;
+}
+function aiCommunity(t) {
+  if (/(ice cream|icecream|gelato|sundae)/.test(t) && !/(deliver|order|bring me)/.test(t)) return 'Happy to help with that. Around town the favorites are Josh & John\'s downtown at 329 N Tejon St, BJ\'s Velvet Freez on N Union Blvd, Rizuto\'s on Barnes Rd and The Ice Cream Mill on E Woodmen Rd. Tell me your cross streets and I will point you to the closest one.';
+  if (/(bored|nothing to do|something to do|what should i do|things to do|what is there to do|entertain)/.test(t)) return 'I can help with that. Garden of the Gods is free and always worth the trip, Cheyenne Mountain Zoo is a great half day at 4250 Cheyenne Mountain Zoo Rd, and downtown has the museums and Josh & John\'s for a walk and a cone. Tell me what you are in the mood for and where you are and I will narrow it down. And if it is food you want, Axx Express delivers 24/7.';
+  if (/(recommend|any suggestion|where should i|best place|good spot|near me|around here|what.?s good)/.test(t) && !/(tow|roadside|lock|tire|battery|gas|fuel)/.test(t)) return 'Happy to be your local guide. Tell me what you are looking for (food, coffee, ice cream, something outdoors, anything) and roughly where you are, and I will point you somewhere good.';
+  return null;
+}
+function rsNext(env, st, name, raw, t) {
+  const s = st.slots;
+  if (s.need === 'tow' || /\btow/.test(String(s.veh || '') + t)) { s.need = s.need || 'tow'; st.step = 'rsD'; return 'On it. Where are we towing the vehicle to? Also, is it in a gated community or on a military base? A gate or base adds a $50 access fee.'; }
+  if (s.need === 'flat tire') { if (!s.spare) { st.step = 'rsS'; return 'Do you have a spare tire with the vehicle? A tire change with your spare is a flat $75.'; } return rsQuote(env, st, name); }
+  if (s.need === 'fuel delivery') { if (!s.gal || !s.fuel) { st.step = 'rsG'; return 'How many gallons do you need, and what kind (85 regular, 87, 91 premium, diesel, E85)?'; } return rsQuote(env, st, name); }
+  if (s.need) return rsQuote(env, st, name);
+  return rsNoQuoteGeneric(env, st, name);
+}
+function rsQuote(env, st, name) {
+  const s = st.slots; let amt = 0, label = '', extra = '';
+  if (s.need === 'flat tire') { amt = 75; label = 'tire change with your spare'; }
+  else if (s.need === 'jump start') { amt = 75; label = 'battery jump start'; }
+  else if (s.need === 'vehicle lockout') { amt = 75; label = 'lockout assistance'; }
+  else if (s.need === 'fuel delivery') {
+    const g = parseFloat(s.gal); const fm = String(s.fuel).toLowerCase();
+    const price = ({ '85': 16, 'regular': 16, 'unleaded': 16, '87': 17, 'midgrade': 17, 'e85': 17, 'unl88': 17, '91': 18, 'premium': 18, 'diesel': 20 })[fm] || 16;
+    let total = 75 + g * price; if (g > 2) { total += 20; extra = ' That includes the $75 service call, ' + s.gal + ' gallons at $' + price + ' a gallon, and the $20 larger-order refill trip.'; } else { extra = ' That is the $75 service call plus ' + s.gal + ' gallon' + (g === 1 ? '' : 's') + ' at $' + price + ' a gallon.'; }
+    amt = Math.round(total * 100) / 100; label = 'fuel delivery, ' + s.gal + ' gallon' + (g === 1 ? '' : 's') + ' of ' + s.fuel;
+  } else return rsNoQuoteGeneric(env, st, name);
+  if (/(highway|freeway|interstate|middle lane|median)/.test(String(s.loc || ''))) { amt += 50; extra += ' Your location on a busy highway adds the $50 hazardous-location fee.'; }
+  s.quote = '$' + (amt % 1 ? amt.toFixed(2) : amt) + ' ' + label;
+  st.step = 'rsQ';
+  return 'Here is your quote: ' + s.quote + '. That is our listed rate.' + extra + ' Does that work for you?';
+}
+function rsNoQuoteDecline(env, st, name) {
+  const s = st.slots; const qn = s.quote ? 'Quote: offered ' + s.quote + ', not accepted' : 'Quote: not accepted';
+  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | ' + qn + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+    st.flow = ''; st.step = ''; st.callId = id;
+    return 'Understood, no problem. I have everything a dispatcher needs and they will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' to talk through the quote. Nothing rolls until you approve a price.' + (id ? ' Your call for service number is ' + id + '.' : '');
+  });
+}
+function rsNoQuoteGeneric(env, st, name) {
+  const s = st.slots;
+  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || (s.need || 'see chat')) + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+    st.flow = ''; st.step = ''; st.callId = id;
+    return 'Thanks. That need is priced case by case, so I have logged everything and a dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your quote. Nothing rolls until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
+  });
+}
+function rsNoQuoteTire(env, st, name) {
+  const s = st.slots;
+  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tire change, no spare available, tow or repair needed | Vehicle: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+    st.flow = ''; st.step = ''; st.callId = id;
+    return 'Thanks for letting me know. Without a spare this becomes a tow or a roadside repair, and pricing depends on the situation. A dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your quote. Nothing rolls until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
+  });
+}
+function rsTowHandoff(env, st, name) {
+  const s = st.slots;
+  return aiCreateCall(env, st, { type: 'towing', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tow | Vehicle: ' + (s.veh || 'see chat') + (s.towto ? ' | Tow destination: ' + s.towto : '') + (s.gate ? ' | Gate/base access: yes' : '') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+    st.flow = ''; st.step = ''; st.callId = id;
+    return 'You are all set' + (name ? ', ' + name : '') + (id ? ', and your call for service number is ' + id + '.' : '.') + ' Towing is $150 base plus per-mile charges after the first 10 unloaded miles, and it varies by vehicle size, so a dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your exact quote for the tow to ' + s.towto + '. Nothing rolls until you approve that quote.';
+  });
+}
 function aiAssist(t) {
   if (/(food (bank|pantry|stamps)|snap benefits|need food|no food|feed my|nothing to eat|hungry and)/.test(t)) return { need: 'food', msg: 'Here is who can help with food right now: dial 2-1-1 and Pikes Peak United Way will connect you to the closest food programs. Care and Share Food Bank runs food distribution, (719) 528-1247. The Marian House serves hot meals at 14 W Bijou St, (719) 475-7314. Want me to log this so a dispatcher can follow up and help connect you?' };
   if (/(shelter|homeless|place to stay|sleep tonight|sleeping (in my car|outside|rough))/.test(t)) return { need: 'shelter', msg: 'Here is who can help with shelter right now: Springs Rescue Mission at 5 W Las Vegas St takes people in 24 hours a day, (719) 632-1822. The Salvation Army Colorado Springs also helps with housing, (719) 636-3891. Dialing 2-1-1 reaches everything else open right now. Want me to log this so a dispatcher can follow up and help connect you?' };
@@ -3286,13 +3371,18 @@ async function aiHandle(env, st, msg) {
   const raw = String(msg.text || '');
   const t = raw.toLowerCase();
   const name = (msg.name && msg.name !== 'Website visitor') ? String(msg.name).trim().split(' ')[0] : '';
-  if (!st.intro) { st.intro = 1; const qI = aiStartIntent(st, t, name); return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + (qI ? '.' : ', how can I help you today?') + (qI ? ' ' + qI : ''); }
+  if (!st.intro) {
+    st.intro = 1; const qI = aiStartIntent(st, t, name); const pre = 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + '. ';
+    if (!qI) { const K0 = aiCrisis(t); if (K0) return pre + K0; const A0 = aiAssist(t); if (A0) { st.flow = 'assist'; st.step = 'as1'; st.slots.need = A0.need; return pre + A0.msg; } const C0 = aiCommunity(t); if (C0) return pre + C0; }
+    return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + (qI ? '.' : ', how can I help you today?') + (qI ? ' ' + qI : ''); }
   if (st.flow) return await aiFlow(env, st, raw, t, name);
   const q0 = aiStartIntent(st, t, name); if (q0) return q0;
-  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
+  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
+  const K0 = aiCrisis(t); if (K0) return K0;
   const AS = aiAssist(t);
   if (AS && !st.flow) { st.flow = 'assist'; st.step = 'as1'; st.slots.need = AS.need; return AS.msg; }
+  const C0 = aiCommunity(t); if (C0 && !st.flow) return C0;
   if (/(deliver|delivery|order|food|groceries|express|restaurant|hungry|dinner|lunch)/.test(t)) {
     return 'Delivery runs 24/7 across Colorado Springs. You can order at https://express.axxpoc.com and delivery is $9.99 plus $2 per mile, up to 15 miles. If you already have an order going, give me the order number or the email you ordered with and I will check it.';
   }
