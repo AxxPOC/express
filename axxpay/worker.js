@@ -885,6 +885,31 @@ async function cadApi(request, env, url) {
       await cadSave(env, st, agency);
       return cj({ ok: true, call: c, state: st });
     }
+    if (kind === 'agencies') {
+      const out = [];
+      try { const l = await env.ACCOUNTS.list({ prefix: 'cad:ag:' }); for (const k of l.keys) { try { const d = JSON.parse(await env.ACCOUNTS.get(k.name) || '{}'); if (d.ag) out.push({ ag: d.ag, name: d.name || d.ag }); } catch (e) {} } } catch (e) {}
+      out.sort(function (x, y) { var a2 = String(x.name).toLowerCase(), b2 = String(y.name).toLowerCase(); return a2 < b2 ? -1 : (a2 > b2 ? 1 : 0); });
+      return cj({ ok: true, agencies: out });
+    }
+    if (kind === 'callimport') {
+      const items = Array.isArray(b.calls) ? b.calls.slice(0, 100) : [];
+      if (!items.length) return cj({ error: 'No calls found in the file' }, 400);
+      st.seq = st.seq || {};
+      let added = 0;
+      for (const it of items) {
+        if (!it || typeof it !== 'object') continue;
+        let type = String(it.type || 'other').trim().slice(0, 60) || 'other';
+        const lt = type.toLowerCase();
+        if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
+        st.seq.call = (st.seq.call || 1000) + 1;
+        const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(it.prio), addr: String(it.addr || '').slice(0, 200), notes: String(it.notes || '').slice(0, 600), cf: String(it.cf || '').trim().slice(0, 40), cl: String(it.cl || '').trim().slice(0, 40), cp: String(it.cp || '').trim().slice(0, 30), ce: String(it.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+        const nn = String(it.num || '').trim().slice(0, 30); if (nn) c.num = nn;
+        if (isFinite(parseFloat(it.lat)) && isFinite(parseFloat(it.lng))) { c.lat = Math.round(parseFloat(it.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(it.lng) * 1e5) / 1e5; }
+        st.calls.push(c); added++;
+      }
+      if (added) await cadSave(env, st, agency);
+      return cj({ ok: true, added: added, state: st });
+    }
     if (kind === 'reopen') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
