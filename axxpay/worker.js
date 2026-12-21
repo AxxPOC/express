@@ -1167,7 +1167,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(nm.length<2)return cj({error:'Name is required'},400);
     b.rkind='subject';b.n=nm;b.fn='';b.mn='';b.ln='';
     if(mi){const cs=mi[2];const smi=cs.match(/,\s*([A-Za-z]{2})\s*$/);if(smi)b.st=smi[1];b.adrn=cs;}
-    b.dm=('Imported from SearchPeopleFree'+(ui?' \u00b7 '+ui:'')).slice(0,300);
+    b.dm=('Imported from '+String(b.src||'SearchPeopleFree').slice(0,40)+(ui?' \u00b7 '+ui:'')).slice(0,300);
     kind='recsave';
   }
   if(kind==='recsave'){
@@ -1279,7 +1279,8 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}
     const now=Date.now();
     if(cached&&cached.at&&now-cached.at<600000)return cj({ok:true,cached:true,url:url,blocked:cached.d.blocked,status:cached.d.status,count:cached.d.count,results:cached.d.results});
-    let stp=0,body='',blocked=true,viaBr=false;
+    let stp=0,body='',blocked=true,viaBr=false,src='spf',wres0=null;
+    if(!b.fresh){try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}}
     try{
       const rsp=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'en-US,en;q=0.9'}});
       stp=rsp.status;blocked=stp!==200;
@@ -1288,6 +1289,40 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(blocked){
       const br=await spfBrFetch(env,url);
       if(br){body=br;blocked=false;viaBr=true;stp=200;}
+    }
+    if(blocked){
+      let wbody='';
+      const wq='"'+nm+'"';
+      const wtry=[
+        ['https://www.bing.com/search?q='+encodeURIComponent(wq)+'&count=10&mkt=en-US&setlang=en-US',/<li class="b_algo"[\s\S]*?<h2[^>]*>\s*<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/li>/g,null],
+        ['https://html.duckduckgo.com/html/?q='+encodeURIComponent(wq),/<a[^>]+rel="nofollow"[^>]+class="result__a"[^>]*>([\s\S]*?)<\/a>[\s\S]*?(?:class="result__snippet"[^>]*>([\s\S]*?)<\/a>)?/g,'ddg']
+      ];
+      for(const wt2 of wtry){
+        if(wres0)break;
+        try{
+          const wr=await fetch(wt2[0],{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'en-US,en;q=0.9'}});
+          if(wr.status!==200)continue;
+          const wb=await wr.text();
+          const ws2=[];const wseen={};
+          let wm;
+          if(wt2[2]==='ddg'){
+            while((wm=wt2[1].exec(wb))&&ws2.length<8){
+              let wu=String(wm[0].match(/href="([^"]+)"/)?wm[0].match(/href="([^"]+)"/)[1]:'');
+              const um=wu.match(/uddg=([^&"]+)/);if(um){try{wu=decodeURIComponent(um[1]);}catch(e2){continue;}}
+              const wt3=String(wm[1]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+              const wsn=wm[2]?String(wm[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220):'';
+              if(wt3&&wu&&/^https?:/.test(wu)&&!wseen[wu]){wseen[wu]=1;ws2.push({type:'web',url:wu,title:wt3,n:nm,city:'',snippet:wsn});}
+            }
+          }else{
+            while((wm=wt2[1].exec(wb))&&ws2.length<8){
+              const wu=wm[1],wt3=String(wm[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140),wsn=String(wm[3]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220);
+              if(wt3&&wu&&!wseen[wu]){wseen[wu]=1;ws2.push({type:'web',url:wu,title:wt3,n:nm,city:'',snippet:wsn});}
+            }
+          }
+          if(ws2.length){wbody=wb;wres0=ws2;}
+        }catch(e){}
+      }
+      if(wres0&&wres0.length){blocked=false;stp=200;src='web';results=results.concat(wres0);}
     }
     let results=[];
     if(body){
@@ -1298,7 +1333,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
         if(title&&!seen[href]){seen[href]=1;if(title&&!seen[href]){seen[href]=1;var nm2=title,ci2='';var mi2=title.match(/^(.*?)\s+in\s+(.+)$/i);if(mi2){nm2=mi2[1];ci2=mi2[2];}results.push({url:'https://www.searchpeoplefree.com'+href,title:title,n:nm2,city:ci2});}}
       }
     }
-    const d={blocked:blocked,status:stp,count:results.length,results:results,viaBr:viaBr};
+    const d={blocked:blocked,status:stp,count:results.length,results:results,viaBr:viaBr,src:src};
     try{await env.ACCOUNTS.put(ck,JSON.stringify({at:now,d:d}),{expirationTtl:900});}catch(e){}
     const out2={ok:true,url:url,...d};if(isAdminRole&&b.dbg)out2.dbg=String(body||'').slice(0,3000);return cj(out2);
   }
