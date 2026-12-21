@@ -1077,6 +1077,7 @@ async function recEnc(env,obj){const ks=await cadRecKeys(env);if(!ks)return null
 async function recDec(env,blob){const ks=await cadRecKeys(env);if(!ks)return null;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(blob.i)},ks.aes,b64ToBytes(blob.c));return JSON.parse(new TextDecoder().decode(pt));}catch(e){return null;}}
 function recNormName(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function recPub(e){const c=Object.assign({},e);delete c.by;delete c.upby;return c;}
+async function recIdxH(env,rk,e){if(rk==='subject'){return {hn:await recHmac(env,'n:'+e.n),hd:e.dob?await recHmac(env,'d:'+e.dob):'',hl:e.dl?await recHmac(env,'l:'+e.dl):'',hs:await recHmac(env,'s:'+((e.n.split(' ').pop()||'').slice(0,40)))};}if(rk==='vehicle'){return {hp:e.plate?await recHmac(env,'p:'+e.plate):'',hv:e.vin?await recHmac(env,'v:'+e.vin):''};}return {ha:await recHmac(env,'a:'+recNormAddr(e.addr))};}
 function recNormId(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function recNormDob(s){let t=String(s||'').trim();let m=t.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);if(m){let y=m[3].length===2?(Number(m[3])<30?2000+Number(m[3]):1900+Number(m[3])):Number(m[3]);return y+'-'+('0'+Number(m[1])).slice(-2)+'-'+('0'+Number(m[2])).slice(-2);}m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+('0'+Number(m[2])).slice(-2)+'-'+('0'+Number(m[3])).slice(-2);return recNormName(t);}
 function recNormAddr(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
@@ -1222,7 +1223,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const ent=rec.entries.filter(function(x){return x.id===eid;})[0];
     if(!ent)return cj({error:'entry not found'},404);
     if(ent.ag!==agency)return cj({error:'another agency saved this entry'},403);
-    const idx=await idxGet('recidx:'+rk);const ih=idx.filter(function(x){return x.k===rk2;})[0];
+    const idx=await idxGet('recidx:'+rk);let ih=idx.filter(function(x){return x.k===rk2;})[0];
     let ch=false;
     if(rk==='subject'){
       if(b.fn!=null||b.mn!=null||b.ln!=null){
@@ -1260,7 +1261,8 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     if(!ch)return cj({ok:true,entry:recPub(ent),unchanged:true});
     ent.up=Date.now();ent.upby=acct.n;
     if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);
-    if(ih)await idxPut('recidx:'+rk,idx);
+    if(!ih){const nh2=await recIdxH(env,rk,ent);if(nh2){idx.push(Object.assign({k:rk2},nh2));ih=idx[idx.length-1];}}
+    await idxPut('recidx:'+rk,idx);
     return cj({ok:true,entry:recPub(ent)});
   }
   if(kind==='reclink'){
