@@ -3082,7 +3082,7 @@ function aiRoster() {
 function aiPickName(cid) { const r = aiRoster(); return r[aiHash(String(cid || 'x')) % r.length]; }
 function aiGetState(env, cid) { return env.ACCOUNTS.get('chat:ai:' + cid).then(function (r) { try { return r ? JSON.parse(r) : null; } catch (e) { return null; } }); }
 async function aiSetState(env, cid, s) { try { await env.ACCOUNTS.put('chat:ai:' + cid, JSON.stringify(s)); } catch (e) {} }
-function aiPhone(t) { const s = String(t).replace(/[^0-9]/g, ' '); const m = s.match(/1 ?\d{3} \d{3} \d{4}/) || s.match(/\d{10}/); if (!m) return ''; const d = m[0].replace(/[^0-9]/g, ''); if (d.length === 11 && d[0] === '1') return d.slice(1); return d.length === 10 ? d : ''; }
+function aiPhone(t) { const m = String(t).match(/(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)/); if (!m) return ''; const d = m[0].replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') return d.slice(1); return d.length === 10 ? d : ''; }
 function aiEmail(t) { const m = String(t).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; }
 async function aiCreateCall(env, st, c) {
   try {
