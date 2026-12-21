@@ -923,6 +923,7 @@ async function cadApi(request, env, url) {
     if (kind === 'callimport') {
       const items = Array.isArray(b.calls) ? b.calls.slice(0, 100) : [];
       if (!items.length) return cj({ error: 'No calls found in the file' }, 400);
+      const arch = !!b.arch;
       st.seq = st.seq || {};
       let added = 0;
       for (const it of items) {
@@ -931,7 +932,9 @@ async function cadApi(request, env, url) {
         const lt = type.toLowerCase();
         if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
         st.seq.call = (st.seq.call || 1000) + 1;
-        const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(it.prio), addr: String(it.addr || '').slice(0, 200), notes: String(it.notes || '').slice(0, 600), cf: String(it.cf || '').trim().slice(0, 40), cl: String(it.cl || '').trim().slice(0, 40), cp: String(it.cp || '').trim().slice(0, 30), ce: String(it.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+        const dt = arch && isFinite(parseFloat(it.dt)) ? parseInt(parseFloat(it.dt), 10) : 0;
+        const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(it.prio), addr: String(it.addr || '').slice(0, 200), notes: String(it.notes || '').slice(0, 600), cf: String(it.cf || '').trim().slice(0, 40), cl: String(it.cl || '').trim().slice(0, 40), cp: String(it.cp || '').trim().slice(0, 30), ce: String(it.ce || '').trim().toLowerCase().slice(0, 80), status: arch ? 'closed' : 'open', openedAt: dt || Date.now(), by: acct.n, assigned: [] };
+        if (arch) { c.closedAt = dt || Date.now(); c.closedBy = acct.n; }
         const nn = String(it.num || '').trim().slice(0, 30); if (nn) c.num = nn;
         if (isFinite(parseFloat(it.lat)) && isFinite(parseFloat(it.lng))) { c.lat = Math.round(parseFloat(it.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(it.lng) * 1e5) / 1e5; }
         st.calls.push(c); added++;
