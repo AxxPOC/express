@@ -3299,8 +3299,9 @@ function aiCleanDest(raw) {
   return d.slice(0, 120);
 }
 function aiRollCheck(t) {
-  const bad = /(park(ing)? ?brake|brake)[^.]{0,40}(stuck|frozen|seized|jammed|locked|won'?t|can'?t|can not|not (release|disengage))|can'?t (disengage|release)|cannot (disengage|release)|(stuck|frozen|seized|jammed) (parking )?brake|(missing|damaged|bent|broken|gone|wobbl|sheared)[^.]{0,40}(wheel|tire|tyre|axle|axel|lug)|(wheel|tire|tyre|axle|axel|lug)[^.]{0,40}(missing|damaged|bent|broken|gone|wobbl|sheared)|(no|missing|lost) (wheels?|tires?|tyres?|axles?|axels?|lug nuts?)\b/.test(t);
-  const good = /(all (good|fine|intact|set|there)|everything( is)? (good|fine|intact|ok|okay)|no( problem| problems| issues| damage| missing)|nothing( is)? (wrong|missing|broken|damaged)|rolls? (fine|free|just)|brake (is )?(off|fine|released|works|down|not stuck|disengaged?)|disengages? (fine|just)|wheels (are )?(all|fine|intact|good)|intact)/.test(t);
+  t = String(t || '').replace(/nothing[^.]{0,40}(missing|damaged|bent|broken|wrong|gone)/gi, ' fine ').replace(/no (missing|damaged|bent|broken|damage|problems?|issues?)[^.]{0,10}/gi, ' fine ').replace(/not (missing|damaged|bent|broken|stuck)/gi, ' fine ');
+  const bad = /(can'?t roll|won'?t roll|does not roll|doesn'?t roll|not roll(ing)?|no roll)|(park(ing)? ?brake|brake)[^.]{0,40}(stuck|frozen|seized|jammed|locked|won'?t|can'?t|can not|not (release|disengage))|can'?t (disengage|release)|cannot (disengage|release)|(stuck|frozen|seized|jammed) (parking )?brake|(missing|damaged|bent|broken|gone|wobbl|sheared)[^.]{0,40}(wheel|tire|tyre|axle|axel|lug)|(wheel|tire|tyre|axle|axel|lug)[^.]{0,40}(missing|damaged|bent|broken|gone|wobbl|sheared)|(no|missing|lost) (wheels?|tires?|tyres?|axles?|axels?|lug nuts?)\b/.test(t);
+  const good = /(all (good|fine|intact|set|there)|everything( is)? (good|fine|intact|ok|okay)|no( problem| problems| issues| damage| missing)|nothing( is)? (wrong|missing|broken|damaged)|rolls?( fine| free| just| ok)|it (can|will|does)? ?roll|^yes|(^|\W)(yes|yeah|yep|correct|right)\b|brake (is )?(off|fine|released|works|down|not stuck|disengaged?)|disengages? (fine|just)|wheels (are )?(all|fine|intact|good)|intact)/.test(t);
   if (bad) return 'no';
   if (good) return 'yes';
   return '';
