@@ -683,6 +683,10 @@ export default {
       try { return await mapApi(request, env, url); }
       catch (e) { return json({ error: 'map error' }, 500); }
     }
+    if (url.pathname.indexOf('/api/engage/') === 0) {
+      try { return await engageApi(request, env, url); }
+      catch (e) { return json({ error: 'engage error' }, 500); }
+    }
     if (url.pathname.indexOf('/api/') === 0) {
       try { return await accountsApi(request, env, url); }
       catch (e) { return json({ error: 'account error' }, 500); }
@@ -3550,4 +3554,80 @@ async function donateApi(request, env, url) {
     return chatJson({ ok: true, url: sj.url }, 200, mo);
   }
   return chatJson({ error: 'not found' }, 404, mo);
+}
+
+/* ===== AxxPOC Newsroom engagement: reactions, views, comments ===== */
+const ENG_SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const ENG_BAD_RE = /\b(fuck|shit|bitch|cunt|nigger|nigga|faggot|rape|molest|penis|vagina|dildo|asshole|whore|slut|kill yourself|kys)\b/i;
+function engSKey(slug){ return 'eng:s:' + slug; }
+function engCKey(slug){ return 'eng:c:' + slug; }
+async function engageApi(request, env, url) {
+  const path = url.pathname.slice('/api/engage/'.length);
+  if (path === 'stats' && request.method === 'GET') {
+    const list = (url.searchParams.get('slugs') || url.searchParams.get('slug') || '').split(',').map(s => s.trim()).filter(s => ENG_SLUG.test(s)).slice(0, 60);
+    const stats = {};
+    await Promise.all(list.map(async (s) => {
+      let st = null; try { st = JSON.parse(await env.ACCOUNTS.get(engSKey(s)) || 'null'); } catch (e) {}
+      let nc = 0; try { const c = JSON.parse(await env.ACCOUNTS.get(engCKey(s)) || '[]'); nc = Array.isArray(c) ? c.length : 0; } catch (e) {}
+      stats[s] = { l: (st && st.l) || 0, d: (st && st.d) || 0, v: (st && st.v) || 0, nc: nc };
+    }));
+    return json({ ok: true, stats: stats });
+  }
+  if (path === 'view' && request.method === 'POST') {
+    const b = await request.json().catch(() => ({}));
+    const s = String(b.slug || '');
+    if (!ENG_SLUG.test(s)) return json({ ok: false, error: 'bad slug' }, 400);
+    let st = null; try { st = JSON.parse(await env.ACCOUNTS.get(engSKey(s)) || 'null'); } catch (e) {}
+    st = st || { l: 0, d: 0, v: 0 };
+    st.v = (st.v || 0) + 1;
+    try { await env.ACCOUNTS.put(engSKey(s), JSON.stringify(st)); } catch (e) {}
+    return json({ ok: true, stats: { l: st.l, d: st.d, v: st.v } });
+  }
+  if (path === 'react' && request.method === 'POST') {
+    const b = await request.json().catch(() => ({}));
+    const s = String(b.slug || '');
+    if (!ENG_SLUG.test(s)) return json({ ok: false, error: 'bad slug' }, 400);
+    const r = (b.r === 'like' || b.r === 'dislike') ? b.r : '';
+    const pv = (b.prev === 'like' || b.prev === 'dislike') ? b.prev : '';
+    if (!r && !pv) return json({ ok: false, error: 'bad reaction' }, 400);
+    let st = null; try { st = JSON.parse(await env.ACCOUNTS.get(engSKey(s)) || 'null'); } catch (e) {}
+    st = st || { l: 0, d: 0, v: 0 };
+    if (r === 'like') st.l = (st.l || 0) + 1;
+    if (r === 'dislike') st.d = (st.d || 0) + 1;
+    if (pv === 'like') st.l = Math.max(0, (st.l || 0) - 1);
+    if (pv === 'dislike') st.d = Math.max(0, (st.d || 0) - 1);
+    try { await env.ACCOUNTS.put(engSKey(s), JSON.stringify(st)); } catch (e) {}
+    return json({ ok: true, stats: { l: st.l, d: st.d, v: st.v } });
+  }
+  if (path === 'comments' && request.method === 'GET') {
+    const s = String(url.searchParams.get('slug') || '');
+    if (!ENG_SLUG.test(s)) return json({ ok: false, error: 'bad slug' }, 400);
+    let cs = []; try { cs = JSON.parse(await env.ACCOUNTS.get(engCKey(s)) || '[]'); } catch (e) {}
+    if (!Array.isArray(cs)) cs = [];
+    return json({ ok: true, cs: cs.slice(0, 100) });
+  }
+  if (path === 'comment' && request.method === 'POST') {
+    const b = await request.json().catch(() => ({}));
+    const s = String(b.slug || '');
+    if (!ENG_SLUG.test(s)) return json({ ok: false, error: 'bad slug' }, 400);
+    const name = String(b.name || '').replace(/[\r\n\t]+/g, ' ').slice(0, 40).trim() || 'Anonymous';
+    const text = String(b.text || '').replace(/[\r\n\t]+/g, ' ').slice(0, 500).trim();
+    if (text.length < 2) return json({ ok: false, error: 'Write a little more before posting.' }, 400);
+    const low = (text + ' ' + name).toLowerCase();
+    if (/https?:|www\.|[a-z0-9-]+\.(com|net|org|info|xyz|ru|link|me|io)(\/|$|\s)/.test(low)) return json({ ok: false, error: 'Links are not allowed in comments.' }, 400);
+    if (ENG_BAD_RE.test(low)) return json({ ok: false, error: 'That comment was not allowed.' }, 400);
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    let ih = 0; for (let i = 0; i < ip.length; i++) ih = (ih * 31 + ip.charCodeAt(i)) >>> 0;
+    const rl = 'eng:rl:' + ih;
+    let busy = false; try { busy = !!(await env.ACCOUNTS.get(rl)); } catch (e) {}
+    if (busy) return json({ ok: false, error: 'One moment: you just posted. Try again in a minute.' }, 429);
+    try { await env.ACCOUNTS.put(rl, '1', { expirationTtl: 60 }); } catch (e) {}
+    let cs = []; try { cs = JSON.parse(await env.ACCOUNTS.get(engCKey(s)) || '[]'); } catch (e) {}
+    if (!Array.isArray(cs)) cs = [];
+    cs.unshift({ n: name, t: text, ts: new Date().toISOString() });
+    cs = cs.slice(0, 200);
+    try { await env.ACCOUNTS.put(engCKey(s), JSON.stringify(cs)); } catch (e) {}
+    return json({ ok: true, cs: cs.slice(0, 100) });
+  }
+  return json({ ok: false, error: 'not found' }, 404);
 }
