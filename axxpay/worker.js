@@ -3193,7 +3193,7 @@ async function aiFlow(env, st, raw, t, name) {
       if (!s.veh) parts.push('what is the vehicle (color, make and model)');
       if (!s.ph) parts.push('what is the best phone number to reach you');
       if (!parts.length) return await aiFinishRoadside(env, st, name);
-      return 'Got it. ' + aiJoin(parts) + '?';
+      parts[0] = parts[0].charAt(0).toUpperCase() + parts[0].slice(1); return 'Got it. ' + aiJoin(parts) + '?';
     }
     if (st.step === 'rs2') {
       if (!s.veh) s.veh = raw.slice(0, 200);
