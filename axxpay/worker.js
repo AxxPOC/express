@@ -3008,14 +3008,16 @@ async function chatApi(request, env, url) {
     const text = String(b.text || '').trim().slice(0, 500);
     if (!text) return chatJson({ error: 'Type a message first.' }, 400, mo);
     const ip = request.headers.get('cf-connecting-ip') || 'x';
-    if (await env.ACCOUNTS.get('chat:rl:' + ip)) return chatJson({ error: 'Sending too fast, give it a few seconds.' }, 429, mo);
+    const rlRaw = await env.ACCOUNTS.get('chat:rl:' + ip);
+    const rlN = rlRaw ? (parseInt(rlRaw, 10) || 0) : 0;
+    if (rlN >= 8) return chatJson({ error: 'Sending too fast, give it a few seconds.' }, 429, mo);
     const name = String(b.name || '').trim().slice(0, 40) || 'Website visitor';
     const cid = String(b.cid || '').slice(0, 24) || b64url(new Uint8Array(crypto.getRandomValues(new Uint8Array(9)))).slice(0, 12);
     const arr = await chatLoad(env);
     const msg = { id: chatId(), cid: cid, ts: Date.now(), from: 'visitor', name: name, text: text, status: 'new' };
     arr.push(msg);
     await chatSave(env, arr);
-    await env.ACCOUNTS.put('chat:rl:' + ip, '1', { expirationTtl: 65 });
+    await env.ACCOUNTS.put('chat:rl:' + ip, String(rlN + 1), { expirationTtl: 60 });
     try { if (CTX && CTX.waitUntil) CTX.waitUntil(aiDispatch(env, msg)); } catch (eAI) {}
     return chatJson({ ok: true, cid: cid, id: msg.id }, 200, mo);
   }
