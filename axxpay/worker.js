@@ -511,7 +511,7 @@ async function zavoApi(request,env,url){
   if((path==='/unlist'||path==='/relist')&&request.method==='POST'){
     const s=await zavoAuthTok(env,request);
     if(!s)return json({error:'not signed in'},401);
-    const li=await zavoListing(env,String(b.id||''));
+    const rid=String(b.id||'').replace(/^zl-/,'');const li=await zavoListing(env,rid);
     if(!li||li.e!==s.e)return json({error:'listing not found'},404);
     li.active=path==='/relist'?1:0;
     await env.ACCOUNTS.put('zli:'+li.id,JSON.stringify(li));
