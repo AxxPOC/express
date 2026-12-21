@@ -873,7 +873,7 @@ async function cadApi(request, env, url) {
     const isResp = (acct.roles || []).indexOf('responder') >= 0;
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
-    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'newcall') {
       let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
       const lt = type.toLowerCase();
