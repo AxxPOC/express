@@ -97,13 +97,21 @@ async function shopCheckout(request, env) {
   if (list.length > 20) return json({ error: 'too many items' }, 400);
   const form = new URLSearchParams();
   form.set('mode', 'payment');
-  form.set('success_url', 'https://axxpoc.com/shop.html?paid=1');
-  form.set('cancel_url', 'https://axxpoc.com/shop.html');
+  const zv = body.source === 'zavo';
+  form.set('success_url', zv ? 'https://axxpoc.com/zavo/?paid={CHECKOUT_SESSION_ID}' : 'https://axxpoc.com/shop.html?paid=1');
+  form.set('cancel_url', zv ? 'https://axxpoc.com/zavo/' : 'https://axxpoc.com/shop.html');
   form.set('billing_address_collection', 'auto');
   let i = 0, total = 0;
+  const zcartItems = [];
   for (const it of list) {
-    const p = SHOPCATALOG[String(it.id || '')];
+    const pid = String(it.id || '');
+    let p = SHOPCATALOG[pid] || null;
+    if (!p && pid.indexOf('zl-') === 0) {
+      const zl = await zavoListing(env, pid.slice(3));
+      if (zl && zl.active) p = { n: zl.title, c: zl.c, e: zl.e };
+    }
     if (!p) return json({ error: 'unknown item' }, 400);
+    zcartItems.push({ id: pid, qty: qty, n: p.n, c: p.c, e: p.e || '' });
     const qty = Math.floor(Number(it.qty));
     if (!(qty >= 1 && qty <= 50)) return json({ error: 'bad quantity' }, 400);
     form.set('line_items[' + i + '][quantity]', String(qty));
@@ -113,10 +121,40 @@ async function shopCheckout(request, env) {
     total += p.c * qty; i++;
   }
   if (total < 50) return json({ error: 'minimum order is $0.50' }, 400);
+  let zvUser = null, zvBal = 0;
+  if (zv && body.acct && env.ACCOUNTS) {
+    const zem = await env.ACCOUNTS.get('t:' + String(body.acct));
+    if (zem) { zvUser = await getUser(env, zem); if (zvUser) zvBal = Math.max(0, Math.min(Number(body.useBal) > 0 ? Number(body.useBal) : (Number(zvUser.bal) || 0), Number(zvUser.bal) || 0, total / 100)); }
+  }
+  if (zv && zvBal > 0 && Math.round(zvBal * 100) >= total) {
+    const okey = String(body.orderKey || '').slice(0, 80);
+    if (okey && env.ACCOUNTS && await env.ACCOUNTS.get('zof:' + okey)) return json({ ok: true, free: true, dup: 1 });
+    if (okey && env.ACCOUNTS) await env.ACCOUNTS.put('zof:' + okey, '1', { expirationTtl: 2592000 });
+    await zavoCompleteOrder(env, zcartItems, zvUser ? zvUser.e : String((body.contact || {}).email || '').toLowerCase(), total, total);
+    return json({ ok: true, free: true, total: 0 });
+  }
+  if (zv) {
+    if (body.contact && body.contact.email) form.set('customer_email', String(body.contact.email).trim().toLowerCase());
+    form.set('metadata[kind]', 'zavo');
+    form.set('setup_future_usage', 'card');
+    for (const k of Array.from(form.keys())) if (k.indexOf('line_items[') === 0) form.delete(k);
+    let disc = Math.round(zvBal * 100);
+    let charge = total - disc;
+    if (charge < 50 && total >= 50) { disc = total - 50; charge = 50; }
+    form.set('line_items[0][quantity]', '1');
+    form.set('line_items[0][price_data][currency]', 'usd');
+    form.set('line_items[0][price_data][unit_amount]', String(charge));
+    form.set('line_items[0][price_data][product_data][name]', 'ZAVO order');
+    form.set('line_items[0][price_data][product_data][description]', zcartItems.map(function (x) { return x.qty + 'x ' + x.n; }).join('; ').slice(0, 400));
+    zvBal = disc / 100;
+  }
   let sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
   let sj = await sr.json();
   if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
-  return json({ ok: true, url: sj.url });
+  if (zv && env.ACCOUNTS) {
+    try { await zavoCartPut(env, sj.id, { items: zcartItems, total: total, bal: Math.round(zvBal * 100), email: zvUser ? zvUser.e : String((body.contact || {}).email || '').toLowerCase(), ts: Date.now() }); } catch (e) {}
+  }
+  return json({ ok: true, url: sj.url, total: zv ? Math.round((total - Math.round(zvBal * 100))) / 100 : undefined });
 }
 async function invoiceLink(request, env) {
   const key = env.STRIPE_SECRET_KEY || '';
@@ -290,6 +328,7 @@ async function confirm(url, env) {
   const md = s.metadata || {};
   const out = { paid, id: s.id, kind: md.kind || 'order', total: s.amount_total / 100, restaurant: md.restaurant, customer: md.customer };
   if (!paid) return json(out);
+  if (md.kind === 'zavo') return await confirmZavo(env, s, out);
   if (md.kind === 'topup') return await confirmTopup(env, s, out);
   if (md.kind === 'giftcard') return await confirmGift(env, s, out);
   if (md.kind === 'plus') return await confirmPlus(env, s, out);
@@ -370,6 +409,231 @@ async function confirmOrder(env, s, out) {
   });
   return json({ ...out, emailed: ok ? 'yes' : 'failed' });
 }
+/* ===== ZAVO marketplace: seller accounts, listings, reviews, payouts ===== */
+const ZAVO_SITE='https://axxpoc.com/zavo/';
+const ZAVO_FEE=0.05, ZAVO_MONTHLY=999, ZAVO_MIN_CASHOUT=1000;
+const ZAVO_CATS=['holiday','apparel','toys-kids','tactical-workwear','auto-tools','home-outdoor'];
+function zslug(s){return String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);}
+async function zavoSeller(env,email){if(!env.ACCOUNTS||!email)return null;const raw=await env.ACCOUNTS.get('zavos:'+email);return raw?JSON.parse(raw):null;}
+async function zavoPutSeller(env,s){await env.ACCOUNTS.put('zavos:'+s.e,JSON.stringify(s));}
+async function zavoListing(env,id){if(!env.ACCOUNTS||!id)return null;const raw=await env.ACCOUNTS.get('zli:'+id);return raw?JSON.parse(raw):null;}
+async function zavoAuthTok(env,request){if(!env.ACCOUNTS)return null;const h=request.headers.get('Authorization')||'';const tok=String(h.replace(/^Bearer\s+/i,'')).trim();if(!tok)return null;const em=await env.ACCOUNTS.get('zavt:'+tok);if(!em)return null;const s=await zavoSeller(env,em);return s&&s.e===em?s:null;}
+function zavoFeesDue(s){const months=Math.max(0,Math.floor((Date.now()-Number(s.joined||Date.now()))/2629800000));return Math.max(0,months*ZAVO_MONTHLY-Number(s.feePaid||0));}
+function zavoEarned(s){let g=0;(s.sales||[]).forEach(function(x){g+=Number(x.net||0);});return g;}
+function zavoAvailable(s){return Math.max(0,zavoEarned(s)-zavoFeesDue(s)-Number(s.pending||0));}
+async function zavoCreditSeller(env,e,it){if(!env.ACCOUNTS||!e)return;const s=await zavoSeller(env,e);if(!s)return;s.sales=s.sales||[];s.sales.push({ts:stamp(),id:it.id,t:String(it.title||'').slice(0,80),qty:it.qty||1,gross:it.gross||0,net:it.net||0,sid:it.sid||''});if(s.sales.length>200)s.sales=s.sales.slice(-200);await zavoPutSeller(env,s);}
+async function zavoCompleteOrder(env,items,email,totalC,balC){
+  for(const it of (items||[])){const gross=Math.round(Number(it.c||0))*Math.max(1,Math.round(Number(it.qty||1)));await zavoCreditSeller(env,it.e,{id:it.id,title:it.n,qty:it.qty,gross:gross,net:Math.round(gross*(1-ZAVO_FEE))});}
+  const em=String(email||'').toLowerCase();
+  if(em&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){const u=await getUser(env,em);if(u){u.orders=u.orders||[];u.orders.push({id:newId(),date:stamp(),brand:'ZAVO',items:(items||[]).map(function(x){return{qty:x.qty||1,n:String(x.n||'').slice(0,120)};}),total:Math.round(Number(totalC||0))/100,url:ZAVO_SITE});if(u.orders.length>20)u.orders=u.orders.slice(-20);if(balC>0){u.bal=Math.round(((Number(u.bal)||0)-balC/100)*100)/100;led(u,-(balC/100),'ZAVO order');}await putUser(env,u);}}
+}
+async function zavoCartPut(env,sid,cart){await env.ACCOUNTS.put('zcart:'+sid,JSON.stringify(cart),{expirationTtl:2592000});}
+async function zavoCartGet(env,sid){if(!env.ACCOUNTS)return null;const raw=await env.ACCOUNTS.get('zcart:'+sid);return raw?JSON.parse(raw):null;}
+async function confirmZavo(env,s,out){
+  if(!env.ACCOUNTS)return json(out);
+  if(await env.ACCOUNTS.get('zpaid:'+s.id))return json(Object.assign({},out,{already:1}));
+  const zc=await zavoCartGet(env,s.id);
+  if(!zc)return json(Object.assign({},out,{nocart:1}));
+  if(s.payment_status!=='paid')return json(Object.assign({},out,{paid:false}));
+  await zavoCompleteOrder(env,zc.items,zc.email,zc.total,zc.bal||0);
+  await env.ACCOUNTS.put('zpaid:'+s.id,'1',{expirationTtl:2592000});
+  return json(Object.assign({},out,{ok:1}));
+}
+async function zavoReviews(env,kind,slug){if(!env.ACCOUNTS)return[];const raw=await env.ACCOUNTS.get('zrev:'+kind+':'+slug);return raw?JSON.parse(raw):[];}
+function zavoRate(list){if(!list||!list.length)return{r:0,n:0};let t=0;for(const x of list)t+=Number(x.r||0);return{r:Math.round((t/list.length)*10)/10,n:list.length};}
+function zavoProduct(li,origin){return{slug:'zl-'+li.id,name:li.title,price:Math.round(Number(li.c))/100,cat:li.cat||'home-outdoor',desc:li.desc||'',img:li.img?origin+'/api/zavo/img/'+li.img:(li.url||''),brand:'',seller:li.sl||'',offers:[{s:li.sl||'',price:Math.round(Number(li.c))/100}],zl:1};}
+async function zavoIndex(env){if(!env.ACCOUNTS)return[];let ids=[];try{ids=JSON.parse(await env.ACCOUNTS.get('zlistings')||'[]')||[];}catch(e){ids=[];}const out=[];for(const id of ids.slice(-300)){const li=await zavoListing(env,id);if(li&&li.active)out.push(li);}return out;}
+async function zavoApi(request,env,url){
+  const path=url.pathname.slice('/api/zavo'.length)||'/';
+  let b={};if(request.method==='POST'){try{b=await request.json();}catch(e){b={};}}
+  if(path==='/signup'&&request.method==='POST'){
+    if(!env.ACCOUNTS)return json({error:'storage not ready'},503);
+    const store=String(b.store||'').trim().slice(0,40),email=String(b.email||'').trim().toLowerCase(),pw=String(b.password||'');
+    if(store.length<2)return json({error:'Store name is required'},400);
+    if(!validEmail(email))return json({error:'Enter a valid email address'},400);
+    if(pw.length<6)return json({error:'Password must be at least 6 characters'},400);
+    if(await zavoSeller(env,email))return json({error:'That email already has a seller account. Sign in instead.'},409);
+    const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+    const hash=await hashPassword(pw,salt);
+    const tok=newToken();
+    let slugs={};try{slugs=JSON.parse(await env.ACCOUNTS.get('zavoslugs')||'{}')||{};}catch(e){slugs={};}
+    let slug=zslug(store)||'seller';const base=slug;let n=1;
+    while(slugs[slug]&&slugs[slug]!==email){n++;slug=(base+'-'+n).slice(0,40);}
+    slugs[slug]=email;
+    const rec={e:email,store:store,slug:slug,hash:hash,salt:salt,joined:Date.now(),sales:[],payouts:[],feePaid:0,pending:0,page:{blurb:'',phone:'',website:'',hours:''},tokens:{}};
+    rec.tokens[tok]=new Date().toISOString();
+    await env.ACCOUNTS.put('zavoslugs',JSON.stringify(slugs));
+    await zavoPutSeller(env,rec);
+    await env.ACCOUNTS.put('zavt:'+tok,email,{expirationTtl:7776000});
+    return json({ok:true,token:tok,store:store,slug:slug});
+  }
+  if(path==='/login'&&request.method==='POST'){
+    const email=String(b.email||'').trim().toLowerCase(),pw=String(b.password||'');
+    const s=await zavoSeller(env,email);
+    if(!s)return json({error:'No seller account with that email yet. Create one first.'},404);
+    const hash=await hashPassword(pw,s.salt);
+    if(hash!==s.hash)return json({error:'Wrong password. Try again.'},401);
+    const tok=newToken();s.tokens=s.tokens||{};s.tokens[tok]=new Date().toISOString();
+    await zavoPutSeller(env,s);
+    await env.ACCOUNTS.put('zavt:'+tok,email,{expirationTtl:7776000});
+    return json({ok:true,token:tok,store:s.store,slug:s.slug});
+  }
+  if(path==='/me'&&request.method==='GET'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    const mine=(await zavoIndex(env)).filter(function(x){return x.e===s.e;});
+    const fees=zavoFeesDue(s);let gross=0,net=0;(s.sales||[]).forEach(function(x){gross+=Number(x.gross||0);net+=Number(x.net||0);});
+    return json({ok:true,store:s.store,slug:s.slug,page:s.page||{},listings:mine,payouts:(s.payouts||[]).slice().reverse(),joined:s.joined,
+      earnings:{gross:gross/100,net:net/100,fee5:(gross-net)/100,monthly:fees/100,available:zavoAvailable(s)/100,held:(s.pending||0)/100},connect:!!s.connect});
+  }
+  if(path==='/listing'&&request.method==='POST'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    const title=String(b.title||'').trim().slice(0,100);
+    const priceC=Math.round(Number(b.price)*100);
+    const desc=String(b.desc||'').trim().slice(0,2000);
+    const cat=ZAVO_CATS.indexOf(zslug(b.cat))>=0?zslug(b.cat):'home-outdoor';
+    if(title.length<3)return json({error:'Give the product a name'},400);
+    if(!(priceC>=50&&priceC<=500000))return json({error:'Price must be between $0.50 and $5,000'},400);
+    let img='',url='';
+    if(b.imgB64&&String(b.imgB64).indexOf('data:image/')===0&&String(b.imgB64).length<700000){
+      const m=/^data:(image\/[a-z0-9+.]+);base64,(.+)$/.exec(String(b.imgB64));
+      if(m){img='z'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await env.ACCOUNTS.put('zi:'+img,JSON.stringify({ct:m[1],b64:m[2]}),{expirationTtl:31536000});}
+    } else if(b.imgUrl&&/^https:\/\//.test(String(b.imgUrl)))url=String(b.imgUrl).slice(0,500);
+    const id='z'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const li={id:id,e:s.e,sl:s.slug,store:s.store,title:title,c:priceC,desc:desc,cat:cat,img:img,url:url,ts:Date.now(),active:1};
+    await env.ACCOUNTS.put('zli:'+id,JSON.stringify(li));
+    let idx=[];try{idx=JSON.parse(await env.ACCOUNTS.get('zlistings')||'[]')||[];}catch(e){idx=[];}
+    idx.push(id);if(idx.length>500)idx=idx.slice(-500);
+    await env.ACCOUNTS.put('zlistings',JSON.stringify(idx));
+    return json({ok:true,listing:zavoProduct(li,new URL(request.url).origin)});
+  }
+  if((path==='/unlist'||path==='/relist')&&request.method==='POST'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    const li=await zavoListing(env,String(b.id||''));
+    if(!li||li.e!==s.e)return json({error:'listing not found'},404);
+    li.active=path==='/relist'?1:0;
+    await env.ACCOUNTS.put('zli:'+li.id,JSON.stringify(li));
+    return json({ok:true});
+  }
+  if(path==='/page'&&request.method==='POST'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    s.page={blurb:String(b.blurb||'').trim().slice(0,600),phone:String(b.phone||'').trim().slice(0,30),website:String(b.website||'').trim().slice(0,120),hours:String(b.hours||'').trim().slice(0,200)};
+    await zavoPutSeller(env,s);
+    return json({ok:true,page:s.page});
+  }
+  if(path==='/import'&&request.method==='POST'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    const u=String(b.url||'').trim();
+    if(!/^https?:\/\//.test(u))return json({error:'Paste a product link'},400);
+    const out={};
+    try{
+      const r=await fetch(u,{headers:{'User-Agent':'Mozilla/5.0 (compatible; ZAVOImport/1.0)'}});
+      if(r.ok){const txt=(await r.text()).slice(0,400000);
+        const og=function(p){const m=new RegExp('<meta[^>]+property=["\']og:'+p+'["\'][^>]*content=["\']([^"\']+)',"i").exec(txt)||new RegExp('<meta[^>]+content=["\']([^"\']+)[^>]*property=["\']og:'+p+'["\']',"i").exec(txt);return m?m[1]:'';};
+        out.title=og('title').slice(0,100);out.img=og('image').slice(0,500);
+        out.desc=og('description').slice(0,2000);
+        const pm=/"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)/.exec(txt);
+        if(pm)out.price=Math.min(Math.max(parseFloat(pm[1]),0.5),5000);
+        if(!out.title){const ti=/<title[^>]*>([^<]+)</i.exec(txt);if(ti)out.title=ti[1].trim().slice(0,100);}
+      }
+    }catch(e){}
+    return json({ok:true,found:!!(out.title||out.img),prefill:out});
+  }
+  if(path==='/listings'&&request.method==='GET'){
+    if(!env.ACCOUNTS)return json({error:'storage not ready'},503);
+    const origin=new URL(request.url).origin;
+    const lis=await zavoIndex(env);
+    const prods=[],sellers={};
+    for(const li of lis){
+      prods.push(zavoProduct(li,origin));
+      if(!sellers[li.e]){const s=await zavoSeller(env,li.e);if(s){const rv=await zavoReviews(env,'seller',s.slug);const ag=zavoRate(rv);const pg=s.page||{};sellers[li.e]={slug:s.slug,name:s.store,blurb:pg.blurb||'',phone:pg.phone||'',website:pg.website||'',hours:pg.hours||'',rating:ag.r,rn:ag.n};}}
+    }
+    return json({ok:true,products:prods,sellers:Object.values(sellers)});
+  }
+  if(path==='/reviews'&&request.method==='GET'){
+    const kind=zslug(url.searchParams.get('kind')||''),slug=String(url.searchParams.get('slug')||'').slice(0,80);
+    if(['seller','brand','product'].indexOf(kind)<0||!slug)return json({error:'bad kind'},400);
+    const list=(await zavoReviews(env,kind,slug)).slice(-50).reverse();
+    const ag=zavoRate(list);
+    return json({ok:true,kind:kind,slug:slug,reviews:list,rating:ag.r,count:ag.n});
+  }
+  if(path==='/review'&&request.method==='POST'){
+    if(!env.ACCOUNTS)return json({error:'storage not ready'},503);
+    const em=b.tok?await env.ACCOUNTS.get('t:'+String(b.tok)):null;
+    if(!em)return json({error:'Sign in to leave a review'},401);
+    const u=await getUser(env,em);
+    if(!u)return json({error:'Sign in to leave a review'},401);
+    const kind=zslug(b.kind||''),slug=String(b.slug||'').slice(0,80);
+    const r=Math.round(Number(b.rating));
+    const txt=String(b.text||'').trim().slice(0,600);
+    if(['seller','brand','product'].indexOf(kind)<0||!slug)return json({error:'bad kind'},400);
+    if(!(r>=1&&r<=5))return json({error:'Pick a star rating'},400);
+    const key='zrev:'+kind+':'+slug;
+    let list=[];try{list=JSON.parse(await env.ACCOUNTS.get(key)||'[]')||[];}catch(e){list=[];}
+    list=list.filter(function(x){return x&&x.e!==em;});
+    list.push({e:em,n:String(u.n||em.split('@')[0]).slice(0,40),r:r,txt:txt,ts:stamp()});
+    if(list.length>200)list=list.slice(-200);
+    await env.ACCOUNTS.put(key,JSON.stringify(list));
+    return json({ok:true});
+  }
+  if(path.indexOf('/img/')===0&&request.method==='GET'){
+    const iid=path.slice(5);
+    const raw=await env.ACCOUNTS.get('zi:'+iid);
+    if(!raw)return new Response('not found',{status:404});
+    let o=null;try{o=JSON.parse(raw);}catch(e){return new Response('bad image',{status:500});}
+    const bytes=Uint8Array.from(atob(o.b64),function(c){return c.charCodeAt(0);});
+    return new Response(bytes,{headers:{'Content-Type':o.ct||'image/jpeg','Cache-Control':'public, max-age=86400'}});
+  }
+  if(path==='/cashout'&&request.method==='POST'){
+    const s=await zavoAuthTok(env,request);
+    if(!s)return json({error:'not signed in'},401);
+    const fees=zavoFeesDue(s);
+    const amt=zavoAvailable(s);
+    if(amt<ZAVO_MIN_CASHOUT)return json({error:'Minimum cash-out is $10. Available: $'+(amt/100).toFixed(2)},400);
+    const settle=async function(st,extra){s.payouts=s.payouts||[];const p={id:newId(),ts:stamp(),amt:amt/100,st:st};if(extra)Object.assign(p,extra);s.payouts.push(p);s.feePaid=Number(s.feePaid||0)+fees;if(st!=='paid')s.pending=Number(s.pending||0)+amt;await zavoPutSeller(env,s);return json({ok:true,st:st,amt:amt/100});};
+    if(s.connect){
+      try{
+        const tr=await fetch('https://api.stripe.com/v1/transfers',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'amount='+amt+'&currency=usd&destination='+encodeURIComponent(s.connect)});
+        const tj=await tr.json();
+        if(tr.ok&&tj.id)return await settle('paid',{ref:tj.id});
+      }catch(e){}
+      try{
+        const al=await fetch('https://api.stripe.com/v1/account_links',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'account='+encodeURIComponent(s.connect)+'&refresh_url='+encodeURIComponent(ZAVO_SITE)+'&return_url='+encodeURIComponent(ZAVO_SITE)+'&type=account_onboarding'});
+        const aj=await al.json();
+        if(al.ok&&aj.url)return json({ok:true,needs:aj.url});
+      }catch(e){}
+      return await settle('requested');
+    }
+    try{
+      const ar=await fetch('https://api.stripe.com/v1/accounts',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'type=express&email='+encodeURIComponent(s.e)+'&business_profile[name]='+encodeURIComponent(s.store.slice(0,60))+'&capabilities[transfers][requested]=true&capabilities[card_payments][requested]=true'});
+      const aj2=await ar.json();
+      if(ar.ok&&aj2.id){
+        s.connect=aj2.id;await zavoPutSeller(env,s);
+        try{
+          const al=await fetch('https://api.stripe.com/v1/account_links',{method:'POST',headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body:'account='+encodeURIComponent(aj2.id)+'&refresh_url='+encodeURIComponent(ZAVO_SITE)+'&return_url='+encodeURIComponent(ZAVO_SITE)+'&type=account_onboarding'});
+          const lj=await al.json();
+          if(al.ok&&lj.url)return json({ok:true,needs:lj.url,connect:1});
+        }catch(e){}
+        return json({ok:true,connect:1});
+      }
+    }catch(e){}
+    return await settle('requested');
+  }
+  if(path==='/confirm'&&request.method==='GET'){
+    const sid=String(url.searchParams.get('session_id')||'');
+    if(!/^cs_(test|live)_/.test(sid))return json({error:'bad session id'},400);
+    if(!env.STRIPE_SECRET_KEY)return json({error:'Stripe key not set yet'},503);
+    const s=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(sid),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(function(r){return r.json();});
+    if(s.error)return json({error:s.error.message},502);
+    return await confirmZavo(env,s,{id:s.id,total:s.amount_total/100});
+  }
+  return json({error:'not found'},404);
+}
+
 /* ===== Accounts v4: account numbers, cash back, referrals, friends, sends, split ===== */
 function isPremium(brand,rest){const l=(String(brand||'')+' '+String(rest||'')).toLowerCase();return l.indexOf('texas roadhouse')>=0||l.indexOf('texas-roadhouse')>=0||l.indexOf('axxgrocery')>=0||l.indexOf('axx grocery')>=0;}
 async function ensureAn(env,u){
@@ -686,6 +950,10 @@ export default {
     if (url.pathname.indexOf('/api/engage/') === 0) {
       try { return await engageApi(request, env, url); }
       catch (e) { return json({ error: 'engage error' }, 500); }
+    }
+    if (url.pathname.indexOf('/api/zavo/') === 0) {
+      try { return await zavoApi(request, env, url); }
+      catch (e) { return json({ error: 'zavo error' }, 500); }
     }
     if (url.pathname.indexOf('/api/') === 0) {
       try { return await accountsApi(request, env, url); }
