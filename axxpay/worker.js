@@ -3185,6 +3185,7 @@ async function aiFlow(env, st, raw, t, name) {
       const loc0 = raw.replace(/^(i think )?i'?m (at|near|on|in|by) /i, '').replace(/^(i am at|im at|we are at|we're at|near|on|at|by) /i, '').trim();
       if (loc0) s.loc = loc0.slice(0, 200);
       const p = aiPhone(raw); if (p && !s.ph) s.ph = p;
+      if (!s.veh) { const vv = aiVeh(raw); if (vv) s.veh = vv; }
       if (!s.need) { const mn = aiNeed(t); if (mn) s.need = mn; }
       if (!s.loc) return 'What is the exact location or the nearest cross streets?';
       st.step = 'rs2';
@@ -3268,6 +3269,14 @@ async function aiFlow(env, st, raw, t, name) {
     if (st.step === 'as3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishAssist(env, st, name); }
   }
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+function aiVeh(raw) {
+  const m = String(raw || '').match(/\b(red|blue|green|black|white|silver|gray|grey|gold|orange|purple|brown|maroon|tan|yellow)\b[\s,]+(.{2,60})/i);
+  if (!m) return '';
+  let v = m[0].replace(/(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}/g, '').replace(/[\s,;]+$/, '').trim();
+  v = v.split(/\s(?:and|&)\s/i)[0].trim();
+  if (!/(ford|chev|toyota|honda|nissan|jeep|dodge|ram|gmc|hyundai|kia|subaru|volkswagen|vw|bmw|mercedes|audi|lexus|mazda|cadillac|buick|acura|tesla|car|truck|suv|van|pickup|\bcivic\b|\bcamry\b|\bcorolla\b|\bf-?150\b)/i.test(v)) return '';
+  return v.slice(0, 120);
 }
 function aiStartIntent(st, t, name) {
   if (/\b(tow|towing)\b/.test(t) || /(flat tire|tire blew|tire is flat|blew out|jump ?start|jump it|dead battery|battery is dead|won'?t start|will not start|out of gas|no gas|out of fuel|stranded|broke down|break(ed)? down|break ?down|stalled|overheated|locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout)/.test(t)) {
@@ -3355,8 +3364,9 @@ function rsTowHandoff(env, st, name) {
   });
 }
 function aiAssist(t) {
-  if (/(food (bank|pantry|stamps)|snap benefits|need food|no food|feed my|nothing to eat|hungry and)/.test(t)) return { need: 'food', msg: 'Here is who can help with food right now: dial 2-1-1 and Pikes Peak United Way will connect you to the closest food programs. Care and Share Food Bank runs food distribution, (719) 528-1247. The Marian House serves hot meals at 14 W Bijou St, (719) 475-7314. Want me to log this so a dispatcher can follow up and help connect you?' };
+  if (/(food (bank|pantry|stamps)|snap benefits|need food|no food|feed my|nothing to eat|hungry and|free groceries|groceries.{0,40}(help|free|afford|stamp)|can'?t afford (food|groceries)|food for my)/.test(t)) return { need: 'food', msg: 'Here is who can help with food right now: dial 2-1-1 and Pikes Peak United Way will connect you to the closest food programs. Care and Share Food Bank runs food distribution, (719) 528-1247. The Marian House serves hot meals at 14 W Bijou St, (719) 475-7314. Want me to log this so a dispatcher can follow up and help connect you?' };
   if (/(shelter|homeless|place to stay|sleep tonight|sleeping (in my car|outside|rough))/.test(t)) return { need: 'shelter', msg: 'Here is who can help with shelter right now: Springs Rescue Mission at 5 W Las Vegas St takes people in 24 hours a day, (719) 632-1822. The Salvation Army Colorado Springs also helps with housing, (719) 636-3891. Dialing 2-1-1 reaches everything else open right now. Want me to log this so a dispatcher can follow up and help connect you?' };
+  if (/(clothes|clothing|winter coat|warm jacket|coat for)/.test(t)) return { need: 'clothing', msg: 'Here is who can help with clothing right now: The Salvation Army Family Hope Center helps with clothing vouchers, (719) 578-9190. Springs Rescue Mission gives out clothing and meals at 5 W Las Vegas St, (719) 632-1822. Dialing 2-1-1 reaches everything else open right now. Want me to log this so a dispatcher can follow up and help connect you?' };
   if (/((rent|utilit|electric bill|gas bill|water bill|power bill|evict|shut ?off).{0,40}(help|assist|afford|behind|pay)|(help|assist|afford|behind|can.?t pay).{0,40}(rent|utilit|bill))/.test(t)) return { need: 'rent/utilities', msg: 'Here is who can help with rent and utilities right now: The Salvation Army Family Hope Center assists with rent and utility bills, (719) 578-9190. El Paso County Human Services runs the assistance programs, (719) 636-0000. Dialing 2-1-1 reaches the countywide help line. Want me to log this so a dispatcher can follow up and help connect you?' };
   if (/(assistance|financial help|benefits|medicaid|welfare|public aid|help paying)/.test(t)) return { need: 'public assistance', msg: 'Here is where to start for assistance right now: dial 2-1-1 and Pikes Peak United Way will connect you to local programs for food, housing, bills and benefits. El Paso County Human Services runs the main assistance programs, (719) 636-0000. The Salvation Army Family Hope Center helps with emergency needs, (719) 578-9190. Want me to log this so a dispatcher can follow up and help connect you?' };
   return null;
