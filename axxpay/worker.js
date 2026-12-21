@@ -85,6 +85,90 @@ function orderTotals(body, p, member) {
   return { priced, base, leg1, miles, fee, tax, svc, small, total, member: !!member };
 }
 
+const SHOPCATALOG={'100-sheets-christmas-tissue-paper-wrapping-paper':{n:"100 Sheets Christmas Tissue Paper & Wrapping Paper",c:2999},'shark-onesie-wearable-blanket-ultra-soft-hooded-flannel':{n:"Shark Onesie Wearable Blanket \u2013 Ultra-Soft Hooded Flannel",c:5999},'needoh-teenie-cool-cats-3-pack-1':{n:"NeeDoh Teenie Cool Cats 3-Pack",c:5409},'5a-frontier-mens-winter-tactical-pant':{n:"5A Frontier\u2122 Men's Winter Tactical Pant",c:9999},'needoh-nice-ice-baby-4-pack-1':{n:"NeeDoh Nice Ice Baby 4-Pack",c:5209},'needoh-color-change-4-pack-1':{n:"NeeDoh Color Change 4-Pack",c:5059},'womens-gothic-asymmetric-hem-skirt':{n:"Women's Gothic Asymmetric Hem Skirt",c:3499},'needoh-nice-ice-mini-1':{n:"NeeDoh Nice Ice Mini",c:4749},'needoh-sensory-sampler-1':{n:"NeeDoh Sensory Sampler",c:2109},'peakline-peakvac-wand-wired-handheld-car-vacuum-cleaner-silver':{n:"Peakline PeakVac Wand | Wired Handheld Car Vacuum Cleaner, Silver",c:4999},'5a-apparel-mens-executive-long-sleeve-button-down-shirt':{n:"5A Apparel\u2122 Men's Executive Long-Sleeve Button-Down Shirt",c:4999},'wooden-playhouse-for-kids-outdoor-garden-with-working-door-blue':{n:"Wooden Playhouse For Kids Outdoor Garden With Working Door, Blue",c:49999},'needoh-good-vibes-only-1':{n:"NeeDoh Good Vibes Only",c:4459},'needoh-color-change-fidget-ball-1':{n:"NeeDoh Color Change Fidget Ball",c:3439},'wooden-peg-board-beads-game':{n:"Wooden Peg Board Beads Game",c:1999},'5a-vanguard-mens-tactical-pant':{n:"5A Vanguard\u2122 Men's Tactical Pant",c:7999},'needoh-cloud-pleaser-1':{n:"NeeDoh Cloud Pleaser",c:7309},'needoh-mello-mallow-1':{n:"NeeDoh Mello Mallow",c:5139},'needoh-stack-pack-1':{n:"NeeDoh Stack Pack",c:2109},'kids-bounce-house-inflatable-slide-with-splash-pool-water-cannon-climbing-wall':{n:"Kids Bounce House Inflatable Slide with Splash Pool, Water Cannon, Climbing Wall",c:34999},'christmas-decorative-stockings':{n:"Christmas Decorative Stockings",c:1699},'vintage-black-gold-elk-snowflake-christmas-tree-wrapping-paper':{n:"Vintage Black Gold Elk Snowflake Christmas Tree Wrapping Paper",c:1199},'jmexsuss-66ft-200-led-christmas-lights-outdoor-indoor-christmas-tree-lights':{n:"JMEXSUSS 66Ft 200 LED Christmas Lights Outdoor Indoor Christmas Tree Lights",c:8999},'needoh-nice-sicle-1':{n:"NeeDoh Nice-Sicle",c:5279},'needoh-jelly-squish-1':{n:"NeeDoh Jelly Squish",c:4729},'needoh-nice-ice-baby-single-1':{n:"NeeDoh Nice Ice Baby (Single)",c:2399},'pink-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{n:"Pink Wooden Toddler Play Kitchen With Sink & Accessories, Safe Gift For Kids 3+",c:14999},'needoh-gumdrop-1':{n:"NeeDoh Gumdrop",c:4059},'vintage-christmas-kraft-wrapping-paper-christmas-gift-wrapping-paper':{n:"Vintage Christmas Kraft Wrapping Paper Christmas Gift Wrapping Paper",c:1299},'gray-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{n:"Gray Wooden Toddler Play Kitchen With Sink & Accessories, Safe Gift For Kids 3+",c:14999},'needoh-nice-cream-cone-1':{n:"NeeDoh Nice Cream Cone",c:5809},'150-pcs-building-blocks-set-with-wheels-learning-toddler-blocks-for-3-year-old':{n:"150 PCS Building Blocks Set With Wheels, Learning Toddler Blocks For 3+ Year old",c:5999},'christmas-kraft-paper-vintage-gift-wrapping-paper':{n:"Christmas Kraft Paper Vintage Gift Wrapping Paper",c:1099},'5a-vanguard-tactical-boot-socks-unisex':{n:"5A Vanguard\u2122 Tactical Boot Socks | Unisex",c:1999},'baby-rocking-horse-lion-with-sound-plush-stuffed-rocking-for-18-36-months':{n:"Baby Rocking Horse Lion with Sound, Plush Stuffed Rocking for 18-36 Months",c:11499},'needoh-squishmas-knittens-1':{n:"NeeDoh Squishmas Knittens",c:6769},'needoh-fuzz-ball-flower-power-1':{n:"NeeDoh Fuzz Ball Flower Power",c:5399},'needoh-super-fuzz-ball-1':{n:"NeeDoh Super Fuzz Ball",c:8779},'needoh-squishmas-countdown-advent-calendar-1':{n:"NeeDoh Squishmas Countdown Advent Calendar",c:31109},'outdoor-wooden-kids-playhouse-w-picnic-table-benches-for-kids-ages-3-8':{n:"Outdoor Wooden Kids Playhouse w/ Picnic Table & Benches, for Kids Ages 3-8",c:44999},'needoh-stack-pack-variety-1':{n:"NeeDoh Stack Pack Variety",c:2109},'kids-rocking-horse':{n:"Kids Rocking Horse",c:13999},'5a-apparel-mens-slim-straight-casual-jeans':{n:"5A Apparel\u2122 Men's Slim Straight Casual Jeans",c:3999},'5a-vanguard-tactical-duty-polo':{n:"5A Vanguard\u2122 Tactical Duty Polo",c:6999},'14-foot-fenced-trampoline-with-ladder-and-rust-proof-coating':{n:"14 Foot Fenced Trampoline With Ladder And Rust Proof Coating",c:74999},'needoh-teenie-fuzz-ball-3-pack-1':{n:"NeeDoh Teenie Fuzz Ball 3-Pack",c:5539},'needoh-nice-cube-swirl-1':{n:"NeeDoh Nice Cube Swirl",c:4739},'peakline-peakvac-wand-cordless-rechargeable-handheld-vacuum-silver':{n:"Peakline PeakVac Wand | Cordless Rechargeable Handheld Vacuum, Silver",c:6999},'needoh-fuzz-ball-1':{n:"NeeDoh Fuzz Ball",c:5279},'train-table-84-pieces-wooden-kids-activity-table-with-collapsible-storage-bin':{n:"Train Table 84 Pieces Wooden Kids Activity Table With Collapsible Storage Bin",c:12999},'needoh-nice-cube-glow-1':{n:"NeeDoh Nice Cube Glow",c:4739},'needoh-color-change-1':{n:"NeeDoh Color Change",c:4559},'needoh-donut-1':{n:"NeeDoh Donut",c:8119},'prime-guard-power-blast-windshield-washer-fluid-solvent-1-gallon':{n:"Prime Guard Power Blast Windshield Washer Fluid & Solvent | 1 Gallon",c:499},'go-fast-tango-energy-drink-16-fl-oz-can':{n:"GO FAST!\u00ae Tango Energy Drink \u2013 16 fl oz Can",c:349},'wooden-dinosaur-rocking-horse-child-ride-on-toy-for-18-36-months':{n:"Wooden Dinosaur Rocking Horse, Child Ride-On Toy, For 18-36 Months",c:12499},'needoh-groovy-fruit-1':{n:"NeeDoh Groovy Fruit",c:5409},'needoh-groovy-glob-dream-drop-1':{n:"NeeDoh Groovy Glob Dream Drop",c:4269},'needoh-teenie-cool-cats-4-pack-1':{n:"NeeDoh Teenie Cool Cats 4-Pack",c:6479},'portable-cornhole-board-with-foldable-legs-and-side-handle':{n:"Portable Cornhole Board With Foldable Legs And Side Handle",c:10999},'68-piece-emergency-tire-repair-kit-cars-trucks-motorcycles':{n:"Peakline PeakPlug | 68-Piece Emergency Tire Repair Kit",c:1699},'needoh-nice-cube-1':{n:"NeeDoh Nice Cube",c:4129},'5a-vanguard-duty-boot':{n:"5A Vanguard\u2122 Duty Boot",c:11999},'christmas-rope-lights1000led-328ft-outdoor-decorative-string-strobe':{n:"Christmas Rope Lights,1000LED 328Ft Outdoor Decorative String Strobe",c:5999}};
+
+async function shopCheckout(request, env) {
+  const key = env.STRIPE_SECRET_KEY || '';
+  if (!key) return json({ error: 'Payments are not set up yet' }, 503);
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+  const list = Array.isArray(body.items) ? body.items : [];
+  if (!list.length) return json({ error: 'cart is empty' }, 400);
+  if (list.length > 20) return json({ error: 'too many items' }, 400);
+  const form = new URLSearchParams();
+  form.set('mode', 'payment');
+  form.set('success_url', 'https://axxpoc.com/shop.html?paid=1');
+  form.set('cancel_url', 'https://axxpoc.com/shop.html');
+  form.set('billing_address_collection', 'auto');
+  let i = 0, total = 0;
+  for (const it of list) {
+    const p = SHOPCATALOG[String(it.id || '')];
+    if (!p) return json({ error: 'unknown item' }, 400);
+    const qty = Math.floor(Number(it.qty));
+    if (!(qty >= 1 && qty <= 50)) return json({ error: 'bad quantity' }, 400);
+    form.set('line_items[' + i + '][quantity]', String(qty));
+    form.set('line_items[' + i + '][price_data][currency]', 'usd');
+    form.set('line_items[' + i + '][price_data][unit_amount]', String(p.c));
+    form.set('line_items[' + i + '][price_data][product_data][name]', p.n.slice(0, 120));
+    total += p.c * qty; i++;
+  }
+  if (total < 50) return json({ error: 'minimum order is $0.50' }, 400);
+  const pm = ['card', 'klarna', 'affirm', 'afterpay_clearpay', 'paypal'];
+  for (let j = 0; j < pm.length; j++) form.set('payment_method_types[' + j + ']', pm[j]);
+  let sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
+  let sj = await sr.json();
+  if (!sr.ok && sj.error && /payment_method_types/i.test(String(sj.error.message || ''))) {
+    const f2 = new URLSearchParams(form.toString());
+    for (let j = 0; j < pm.length; j++) f2.delete('payment_method_types[' + j + ']');
+    sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f2.toString() });
+    sj = await sr.json();
+    if (sr.ok) return json({ ok: true, url: sj.url, note: 'created without pay-later methods' });
+  }
+  if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
+  return json({ ok: true, url: sj.url });
+}
+async function invoiceLink(request, env) {
+  const key = env.STRIPE_SECRET_KEY || '';
+  if (!key) return json({ error: 'Payments are not set up yet' }, 503);
+  let body;
+  try { body = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400); }
+  const want = String(env.INVOICE_KEY || 'axx-invoice-2026');
+  if (String(body.key || '') !== want) return json({ error: 'wrong staff key' }, 401);
+  const amt = Math.round(Number(body.amount) * 100);
+  if (!(amt >= 100 && amt <= 1000000)) return json({ error: 'amount must be $1 to $10,000' }, 400);
+  const desc = String(body.desc || '').trim().slice(0, 200);
+  if (!desc) return json({ error: 'description required' }, 400);
+  const to = String(body.to || '').trim().toLowerCase();
+  const ref = String(body.ref || '').trim().slice(0, 100);
+  const form = new URLSearchParams();
+  form.set('mode', 'payment');
+  form.set('success_url', 'https://axxpoc.com/paid.html');
+  form.set('cancel_url', 'https://axxpoc.com/');
+  if (to && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) form.set('customer_email', to);
+  form.set('billing_address_collection', 'auto');
+  form.set('line_items[0][quantity]', '1');
+  form.set('line_items[0][price_data][currency]', 'usd');
+  form.set('line_items[0][price_data][unit_amount]', String(amt));
+  form.set('line_items[0][price_data][product_data][name]', 'AxxPOC invoice');
+  form.set('line_items[0][price_data][product_data][description]', desc);
+  form.set('metadata[kind]', 'invoice');
+  form.set('metadata[desc]', desc);
+  if (ref) form.set('metadata[ref]', ref);
+  const pm = ['card', 'klarna', 'affirm', 'afterpay_clearpay', 'paypal'];
+  for (let j = 0; j < pm.length; j++) form.set('payment_method_types[' + j + ']', pm[j]);
+  let sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
+  let sj = await sr.json();
+  if (!sr.ok && sj.error && /payment_method_types/i.test(String(sj.error.message || ''))) {
+    const f2 = new URLSearchParams(form.toString());
+    for (let j = 0; j < pm.length; j++) f2.delete('payment_method_types[' + j + ']');
+    sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f2.toString() });
+    sj = await sr.json();
+    if (sr.ok) return json({ ok: true, url: sj.url, note: 'created without pay-later methods' });
+  }
+  if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
+  return json({ ok: true, url: sj.url });
+}
+
 async function createSession(request, env, url) {
   const key = env.STRIPE_SECRET_KEY || '';
   if (!key) return json({ error: 'Stripe key not set yet' }, 503);
@@ -592,6 +676,14 @@ export default {
     if (url.pathname === '/create-session' && request.method === 'POST') {
       try { return await createSession(request, env, url); }
       catch (e) { return json({ error: (e && e.msg) || 'could not build the order' }, (e && e.code) || 500); }
+    }
+    if (url.pathname === '/shop-checkout' && request.method === 'POST') {
+      try { return await shopCheckout(request, env); }
+      catch (e) { return json({ error: (e && e.msg) || 'checkout failed' }, (e && e.code) || 500); }
+    }
+    if (url.pathname === '/invoice' && request.method === 'POST') {
+      try { return await invoiceLink(request, env); }
+      catch (e) { return json({ error: (e && e.msg) || 'invoice failed' }, (e && e.code) || 500); }
     }
     if (url.pathname.indexOf('/api/cad/') === 0 || url.pathname === '/api/roadconditions') {
       try { return await cadApi(request, env, url); }
