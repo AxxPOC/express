@@ -3258,7 +3258,7 @@ async function aiHandle(env, st, msg) {
   const raw = String(msg.text || '');
   const t = raw.toLowerCase();
   const name = (msg.name && msg.name !== 'Website visitor') ? String(msg.name).trim().split(' ')[0] : '';
-  if (!st.intro) { st.intro = 1; const qI = aiStartIntent(st, t, name); return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + ', how can I help you today?' + (qI ? ' ' + qI : ''); }
+  if (!st.intro) { st.intro = 1; const qI = aiStartIntent(st, t, name); return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + (qI ? '.' : ', how can I help you today?') + (qI ? ' ' + qI : ''); }
   if (st.flow) return await aiFlow(env, st, raw, t, name);
   const q0 = aiStartIntent(st, t, name); if (q0) return q0;
   if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
