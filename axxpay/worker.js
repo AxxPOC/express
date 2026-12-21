@@ -1149,7 +1149,7 @@ async function spfBrFetch(env,url){
     const r2=await fetch('https://api.cloudflare.com/client/v4/accounts/8bde30ddc78c651910e6fb7ecb6fde54/browser-rendering/content',{method:'POST',headers:{'Authorization':'Bearer '+env.CF_BR_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({url:url,rejectResourceTypes:['image','font','media'],gotoOptions:{waitUntil:'domcontentloaded',timeout:25000}})});
     if(!r2.ok)return null;
     const j=await r2.json();
-    if(j&&j.success===true&&typeof j.result==='string'&&j.result.length>2000)return j.result;
+    if(j&&j.success===true&&typeof j.result==='string'&&j.result.length>2000&&j.result.indexOf('Attention Required')<0)return j.result;
   }catch(e){}
   return null;
 }
