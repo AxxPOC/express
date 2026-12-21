@@ -1193,7 +1193,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       if(!wp&&!wv2&&!mkm&&!mdm)return cj({error:'Enter a plate, a VIN, a make or a model'},400);
       want=idx.filter(function(x){return (wp&&x.hp===wp)||(wv2&&x.hv===wv2);}).map(function(x){return x.k;});
       if(!want.length){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ').filter(Boolean);want=await recScan(idx,'vehicle',function(es){const x0=es[0];if(wp&&String(x0.plate||'')===plate)return true;if(wv2&&String(x0.vin||'')===vin)return true;if(words.length&&words.every(function(w){return recHay('vehicle',x0).indexOf(w)>=0;}))return true;return false;});}
-    }else{
+    }else if(rk==='address'){
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
       want=idx.filter(function(x){return x.ha===wa;}).map(function(x){return x.k;});
