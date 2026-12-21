@@ -1215,6 +1215,36 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }
     return cj({ok:true,hits:out});
   }
+  if(kind==='recext'){
+    const nm=recNormName(b.n).slice(0,60), st2=String(b.st||'').trim().toUpperCase().slice(0,2);
+    if(!nm)return cj({error:'Enter a name'},400);
+    const slug=nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(!slug)return cj({error:'Enter a name'},400);
+    const url='https://www.searchpeoplefree.com/find/'+slug+(st2?'/'+st2:'');
+    const ck='spf:'+slug+':'+st2;
+    let cached=null;
+    try{cached=await env.ACCOUNTS.get(ck,'json');}catch(e){}
+    const now=Date.now();
+    if(cached&&cached.at&&now-cached.at<600000)return cj({ok:true,cached:true,url:url,blocked:cached.d.blocked,status:cached.d.status,count:cached.d.count,results:cached.d.results});
+    let stp=0,body='',blocked=true;
+    try{
+      const rsp=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'en-US,en;q=0.9'}});
+      stp=rsp.status;blocked=stp!==200;
+      if(stp===200)body=await rsp.text();
+    }catch(e){blocked=true;stp=0;}
+    let results=[];
+    if(body){
+      const re=/<h[23][^>]*>\s*<a[^>]+href="(\/find\/[^"?#]+)"[^>]*>([\s\S]*?)<\/a>/g;
+      let m2;const seen={};
+      while((m2=re.exec(body))&&results.length<10){
+        const href=m2[1];const title=String(m2[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+        if(title&&!seen[href]){seen[href]=1;results.push({url:'https://www.searchpeoplefree.com'+href,title:title});}
+      }
+    }
+    const d={blocked:blocked,status:stp,count:results.length,results:results};
+    try{await env.ACCOUNTS.put(ck,JSON.stringify({at:now,d:d}),{expirationTtl:900});}catch(e){}
+    return cj({ok:true,url:url,...d});
+  }
   if(kind==='recbycall'){
     const cid=String(b.callId||'');if(!/^[A-Za-z0-9-]{1,24}$/.test(cid))return cj({error:'bad call id'},400);
     const cl2=await idxGet('reccall:'+agency+':'+cid);
