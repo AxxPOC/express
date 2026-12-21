@@ -3016,6 +3016,7 @@ async function chatApi(request, env, url) {
     arr.push(msg);
     await chatSave(env, arr);
     await env.ACCOUNTS.put('chat:rl:' + ip, '1', { expirationTtl: 65 });
+    try { if (CTX && CTX.waitUntil) CTX.waitUntil(aiDispatch(env, msg)); } catch (eAI) {}
     return chatJson({ ok: true, cid: cid, id: msg.id }, 200, mo);
   }
   if (path === '/api/chat/thread') {
@@ -3047,6 +3048,7 @@ async function chatApi(request, env, url) {
     const text = String(b.text || '').trim().slice(0, 500);
     const cid = String(b.cid || '').slice(0, 24);
     if (!text || !cid) return chatJson({ error: 'reply needs a chat id and text' }, 400, mo);
+    try { const sAI = await aiGetState(env, cid); if (sAI) { sAI.human = 1; sAI.humanTs = Date.now(); await aiSetState(env, cid, sAI); } } catch (eAI) {}
     const arr = await chatLoad(env);
     arr.push({ id: chatId(), cid: cid, ts: Date.now(), from: 'dispatch', name: (acct.n || 'Dispatch').slice(0, 40), text: text, status: 'answered' });
     for (const m of arr) { if (m.cid === cid && m.from === 'visitor' && m.status === 'new') m.status = 'answered'; }
@@ -3055,6 +3057,197 @@ async function chatApi(request, env, url) {
   }
   return chatJson({ error: 'not found' }, 404, mo);
 }
+// ===== AI dispatcher (AxxPOC web dispatch chat) =====
+const AI_DAY_NAMES = ['Avery Morgan', 'Ethan Walker', 'Cody Tomheart'];
+const AI_NIGHT_POOL = ['Marcus Reed', 'Tonya Blake', 'Derek Shaw', 'Elena Cortez', 'Ray Mendoza', 'Holly Barnes', 'Victor Lane', 'Grace Whitaker', 'Nate Coleman', 'Priya Nair', 'Cole Bennett', 'Sofia Grant', 'Wade Hutchins', 'Renee Aldridge', 'Tom Whitfield', 'Dana Okafor', 'Frank Delgado', 'June Calloway'];
+function aiLocalNow() { return new Date(Date.now() - 7 * 3600000); }
+function aiIsDay() { const h = aiLocalNow().getUTCHours(); return h >= 7 && h < 19; }
+function aiHash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) >>> 0; return h; }
+function aiRoster() {
+  if (aiIsDay()) return AI_DAY_NAMES.slice();
+  const d = aiLocalNow();
+  const day = d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+  const pool = AI_NIGHT_POOL.slice();
+  let h = aiHash(day) || 7;
+  const out = [];
+  for (let i = 0; i < 3 && pool.length; i++) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; out.push(pool.splice(h % pool.length, 1)[0]); }
+  return out.length ? out : AI_DAY_NAMES.slice();
+}
+function aiPickName(cid) { const r = aiRoster(); return r[aiHash(String(cid || 'x')) % r.length]; }
+function aiGetState(env, cid) { return env.ACCOUNTS.get('chat:ai:' + cid).then(function (r) { try { return r ? JSON.parse(r) : null; } catch (e) { return null; } }); }
+async function aiSetState(env, cid, s) { try { await env.ACCOUNTS.put('chat:ai:' + cid, JSON.stringify(s)); } catch (e) {} }
+function aiPhone(t) { const s = String(t).replace(/[^0-9]/g, ' '); const m = s.match(/1 ?\d{3} \d{3} \d{4}/) || s.match(/\d{10}/); if (!m) return ''; const d = m[0].replace(/[^0-9]/g, ''); if (d.length === 11 && d[0] === '1') return d.slice(1); return d.length === 10 ? d : ''; }
+function aiEmail(t) { const m = String(t).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; }
+async function aiCreateCall(env, st, c) {
+  try {
+    const ag = CAD_LEGACY_AG;
+    const cst = await cadState(env, ag);
+    cst.seq = cst.seq || {}; cst.seq.call = (cst.seq.call || 1000) + 1;
+    const call = { id: 'C-' + cst.seq.call, type: String(c.type || 'other'), prio: cadPrio(c.prio || '3'), addr: String(c.addr || '').slice(0, 200), notes: String(c.notes || '').slice(0, 600), cf: String(c.cf || '').trim().slice(0, 40), cl: '', cp: String(c.cp || '').trim().slice(0, 30), ce: String(c.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: st.n, assigned: [] };
+    cst.calls.push(call);
+    await cadSave(env, cst, ag);
+    return call.id;
+  } catch (e) { return ''; }
+}
+async function aiOrderLookup(env, email, oid) {
+  if (!email) return null;
+  let u = null; try { u = await getUser(env, email); } catch (e) {}
+  if (!u || !(u.orders || []).length) return null;
+  let list = (u.orders || []).slice();
+  if (oid) { const f = list.filter(function (x) { return String(x.id).indexOf(oid) >= 0; }); if (f.length) list = f; }
+  const o = list[list.length - 1];
+  const id = String(o.id || '');
+  let off = null, dst = null;
+  try { const r = await env.ACCOUNTS.get('off:' + id); off = r ? JSON.parse(r) : null; } catch (e) {}
+  try { const r = await env.ACCOUNTS.get('dst:' + id); dst = r ? JSON.parse(r) : null; } catch (e) {}
+  return { id: id, restaurant: o.restaurant || '', st: dst ? 'delivered' : ((off && off.st === 'claimed') ? 'on the way' : 'finding a driver') };
+}
+async function aiDispatch(env, msg) {
+  try {
+    await new Promise(function (r) { setTimeout(r, 2800 + Math.floor(Math.random() * 4200)); });
+    const arr = await chatLoad(env);
+    const i = arr.map(function (m) { return m.id; }).lastIndexOf(msg.id);
+    if (i < 0) return;
+    for (let j = i + 1; j < arr.length; j++) { if (arr[j].cid === msg.cid && arr[j].from === 'dispatch') return; }
+    let st = await aiGetState(env, msg.cid);
+    if (!st) st = { n: aiPickName(msg.cid), slots: {}, flow: '', step: '', intro: 0, callId: '', hold: 0, tries: 0, created: Date.now() };
+    if (st.human || st.hold) { await aiSetState(env, msg.cid, st); return; }
+    const rep = await aiHandle(env, st, msg);
+    await aiSetState(env, msg.cid, st);
+    if (rep) {
+      const arr2 = await chatLoad(env);
+      arr2.push({ id: chatId(), cid: msg.cid, ts: Date.now(), from: 'dispatch', name: st.n, text: rep, status: 'answered', ai: 1 });
+      await chatSave(env, arr2);
+    }
+  } catch (e) {}
+}
+async function aiFinishRoadside(env, st, name) {
+  const s = st.slots;
+  const type = /tow|towing/.test(String(s.veh || '') + String(s.det || '')) ? 'towing' : 'roadside';
+  const notes = ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600);
+  const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
+  st.flow = ''; st.step = ''; st.callId = id;
+  return 'You are all set' + (name ? ', ' + name : '') + '. I have the call logged: ' + type + ' at ' + (s.loc || 'the location you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher is getting a unit moving. Stay somewhere safe and keep your phone close.';
+}
+async function aiFinishLock(env, st, name) {
+  const s = st.slots;
+  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  st.flow = ''; st.step = ''; st.callId = id;
+  return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will call you shortly to confirm timing and get the locksmith rolling.';
+}
+async function aiFinishSec(env, st, name) {
+  const s = st.slots;
+  const welfare = /welfare|check on|well ?being/.test(String(s.det || ''));
+  const id = await aiCreateCall(env, st, { type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  st.flow = ''; st.step = ''; st.callId = id;
+  return 'The call is logged and a unit is being coordinated' + (s.ph ? '; we will call you at ' + s.ph : '') + ' with what we find.';
+}
+async function aiFinishOrder(env, st) {
+  const s = st.slots;
+  const o = await aiOrderLookup(env, s.email || '', s.oid || '');
+  st.flow = ''; st.step = '';
+  if (o && o.id) {
+    if (o.st === 'delivered') return 'Found it. Your order from ' + (o.restaurant || 'the restaurant') + ' shows delivered. If anything was missing or wrong, tell me here and we will make it right.';
+    if (o.st === 'on the way') return 'Found it. Your driver is on the way with your order from ' + (o.restaurant || 'the restaurant') + ' right now.';
+    return 'Found it. We are lining up a driver for your order from ' + (o.restaurant || 'the restaurant') + ' right now. You will see updates here as it moves.';
+  }
+  st.hold = 1;
+  return 'I could not pull that up with what I have. I am flagging a dispatcher to trace it, and they will message you here shortly.';
+}
+async function aiFlow(env, st, raw, t, name) {
+  const s = st.slots;
+  if (st.flow === 'rs') {
+    if (st.step === 'rs1') {
+      s.loc = raw.slice(0, 200);
+      const p = aiPhone(raw); if (p) s.ph = p;
+      st.step = 'rs2';
+      return 'Got it. What does the vehicle need (flat tire, jump start, tow, and so on), what is the vehicle (color, make and model), and what is the best phone number to reach you?';
+    }
+    if (st.step === 'rs2') {
+      s.veh = raw.slice(0, 200);
+      const p = aiPhone(raw); if (p) s.ph = p;
+      if (s.ph) return await aiFinishRoadside(env, st, name);
+      st.step = 'rs3';
+      return 'And the best phone number to reach you on?';
+    }
+    if (st.step === 'rs3') {
+      const p = aiPhone(raw);
+      if (p) { s.ph = p; return await aiFinishRoadside(env, st, name); }
+      st.tries = (st.tries || 0) + 1;
+      if (st.tries >= 2) return await aiFinishRoadside(env, st, name);
+      return 'I still need a phone number for the driver to call when they are close. What number works best?';
+    }
+  }
+  if (st.flow === 'lk') {
+    if (st.step === 'lk1') { s.loc = raw.slice(0, 200); const p = aiPhone(raw); if (p) s.ph = p; st.step = 'lk2'; return 'Understood. Is anyone inside or in any danger, and what does the locksmith need to handle (front door, rekey, lock change)?'; }
+    if (st.step === 'lk2') { s.det = raw.slice(0, 400); const p = aiPhone(raw); if (p) s.ph = p; st.step = 'lk3'; return 'And the best phone number to reach you?'; }
+    if (st.step === 'lk3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishLock(env, st, name); }
+  }
+  if (st.flow === 'sec') {
+    if (st.step === 'sc1') { s.loc = raw.slice(0, 200); const p = aiPhone(raw); if (p) s.ph = p; st.step = 'sc2'; return 'On it. What exactly should the unit check or handle when they arrive?'; }
+    if (st.step === 'sc2') { s.det = raw.slice(0, 400); const p = aiPhone(raw); if (p) s.ph = p; st.step = 'sc3'; return 'And the best phone number to reach you with what we find?'; }
+    if (st.step === 'sc3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishSec(env, st, name); }
+  }
+  if (st.flow === 'ord') {
+    if (st.step === 'ord1') {
+      const e = aiEmail(raw); if (e) s.email = e;
+      const om = raw.match(/\bo[a-z0-9]{9,}\b/i); if (om && /[0-9]/.test(om[0])) s.oid = om[0].toLowerCase();
+      if (!s.email) { st.step = 'ord2'; return 'To pull that up I will need the email address the order was placed with. What is it?'; }
+      return await aiFinishOrder(env, st);
+    }
+    if (st.step === 'ord2') { const e = aiEmail(raw); if (e) s.email = e; return await aiFinishOrder(env, st); }
+  }
+  st.flow = ''; st.step = '';
+  return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+async function aiHandle(env, st, msg) {
+  const raw = String(msg.text || '');
+  const t = raw.toLowerCase();
+  const name = (msg.name && msg.name !== 'Website visitor') ? String(msg.name).trim().split(' ')[0] : '';
+  if (!st.intro) { st.intro = 1; return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + ', how can I help you today?'; }
+  if (st.flow) return await aiFlow(env, st, raw, t, name);
+  if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|suicid|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
+  if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
+  if (/\b(tow|towing)\b/.test(t) || /(flat tire|tire blew|tire is flat|blew out|jump ?start|jump it|dead battery|battery is dead|won'?t start|will not start|out of gas|no gas|out of fuel|stranded|broke down|break(ed)? down|break ?down|stalled|overheated|locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout)/.test(t)) {
+    st.flow = 'rs'; st.step = 'rs1';
+    return 'Copy that' + (name ? ', ' + name : '') + '. What is the exact location or the nearest cross streets?';
+  }
+  if (/(locksmith|lock smith|locked out of (my|the|our) (house|home|apartment|business|shop|store|office|garage)|locked my keys in the house|re ?key|change (the )?locks|key holding|lock ?box)/.test(t)) {
+    st.flow = 'lk'; st.step = 'lk1';
+    return 'Understood. What is the address for the locksmith call?';
+  }
+  if (/(welfare check|security check|patrol|check on my (house|home|business|property|mom|dad|grandma|grandpa|neighbor|friend|relative)|vacation watch|watch (my|the) (house|home|property|business)|alarm went off|alarm response|broke into|someone (is )?at my (door|house|business|car))/.test(t)) {
+    st.flow = 'sec'; st.step = 'sc1';
+    return 'I can get a unit on that. What is the address or location we should check?';
+  }
+  if (/(where is my|where.?s my|order status|track my|eta|how long|still waiting|never came|never arrived|never showed|hasn'?t (come|arrived|showed)|not here yet|refund)/.test(t) && /(order|deliver|food|driver)/.test(t)) {
+    st.flow = 'ord'; st.step = 'ord1';
+    return 'I can check on that. What is the order number, or the email address you ordered with?';
+  }
+  if (/(deliver|delivery|order|food|groceries|express|restaurant|hungry|dinner|lunch)/.test(t)) {
+    return 'Delivery runs 24/7 across Colorado Springs. You can order at https://express.axxpoc.com and delivery is $9.99 plus $2 per mile, up to 15 miles. If you already have an order going, give me the order number or the email you ordered with and I will check it.';
+  }
+  if (/(how much|price|pricing|cost|rate|rates|fee|fees|charge)/.test(t)) {
+    return 'Roadside and towing rates are listed at https://axxpoc.com/roadside.html. Tell me exactly what you need and I can give you the specifics for your situation.';
+  }
+  if (/(service area|do you cover|which areas|what areas|counties|where do you (operate|serve|deliver)|do you go to)/.test(t)) {
+    return 'We cover Colorado Springs and the surrounding Front Range: El Paso, Teller, Elbert, Douglas, Pueblo and Fremont counties. If you are outside the service area, call dispatch at (719) 425-5297 and we will see what we can work out.';
+  }
+  if (/(hours|open|when are you|24\/7|what time do)/.test(t)) {
+    return 'Dispatch is staffed 24 hours a day, every day of the year, and Axx Express delivery runs around the clock as well.';
+  }
+  if (/(weather|alert|warning|advisory|wind|snow|red flag|road condition|closure|closed road)/.test(t)) {
+    return 'The live warnings and advisories are on our alerts page at https://axxpoc.com/alerts.html. If something is happening where you are right now, tell me and I will get a call started.';
+  }
+  if (/^(hi|hey|hello|yo|good (morning|afternoon|evening))\b/.test(t) && raw.length < 40) {
+    return 'Hello' + (name ? ', ' + name : '') + '. What can we help you with?';
+  }
+  if (/(thank|thanks|thx|appreciate)/.test(t) && raw.length < 60) {
+    return 'You are welcome. Anything else we can help with?';
+  }
+  return 'I can help with that. Tell me a bit more about what you need and I will get it moving. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+
 async function donateApi(request, env, url) {
   const mo = request.headers.get('origin') || '';
   if (!env.STRIPE_SECRET_KEY) return chatJson({ error: 'Payments are not set up yet' }, 503, mo);
