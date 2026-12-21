@@ -954,7 +954,7 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'uupd') {
-      if (!isDispatch && !isAdminRole) return cj({ error: 'dispatch role required' }, 403);
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       const uu = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (!uu) return cj({ error: 'unit not found' }, 404);
       const un = String(b.name || '').trim().slice(0, 40);
@@ -965,6 +965,7 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'addunit') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       const nm = String(b.name || '').trim().slice(0, 40);
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
       const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
@@ -973,6 +974,7 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'delunit') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       const did = String(b.unitId || '');
       (st.personnel || []).forEach(function (x) { if (x.u === did) delete x.u; });
       st.units = st.units.filter(function(x) { return x.id !== did; });
@@ -980,11 +982,13 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st });
     }
     if (kind === 'linkunit') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (u2) { u2.email = String(b.email || '').trim().toLowerCase(); if (u2.email) await cadSetUnitRef(env, u2.email, agency, u2.id); await cadSave(env, st, agency); }
       return cj({ ok: true, state: st });
     }
     if (kind === 'punit') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
       const u2 = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (!u2) return cj({ error: 'unit not found' }, 404);
