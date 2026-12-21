@@ -113,17 +113,8 @@ async function shopCheckout(request, env) {
     total += p.c * qty; i++;
   }
   if (total < 50) return json({ error: 'minimum order is $0.50' }, 400);
-  const pm = ['card', 'klarna', 'affirm', 'afterpay_clearpay', 'paypal'];
-  for (let j = 0; j < pm.length; j++) form.set('payment_method_types[' + j + ']', pm[j]);
   let sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
   let sj = await sr.json();
-  if (!sr.ok && sj.error && /payment_method_types/i.test(String(sj.error.message || ''))) {
-    const f2 = new URLSearchParams(form.toString());
-    for (let j = 0; j < pm.length; j++) f2.delete('payment_method_types[' + j + ']');
-    sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f2.toString() });
-    sj = await sr.json();
-    if (sr.ok) return json({ ok: true, url: sj.url, note: 'created without pay-later methods' });
-  }
   if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
   return json({ ok: true, url: sj.url });
 }
@@ -154,17 +145,8 @@ async function invoiceLink(request, env) {
   form.set('metadata[kind]', 'invoice');
   form.set('metadata[desc]', desc);
   if (ref) form.set('metadata[ref]', ref);
-  const pm = ['card', 'klarna', 'affirm', 'afterpay_clearpay', 'paypal'];
-  for (let j = 0; j < pm.length; j++) form.set('payment_method_types[' + j + ']', pm[j]);
   let sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
   let sj = await sr.json();
-  if (!sr.ok && sj.error && /payment_method_types/i.test(String(sj.error.message || ''))) {
-    const f2 = new URLSearchParams(form.toString());
-    for (let j = 0; j < pm.length; j++) f2.delete('payment_method_types[' + j + ']');
-    sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' }, body: f2.toString() });
-    sj = await sr.json();
-    if (sr.ok) return json({ ok: true, url: sj.url, note: 'created without pay-later methods' });
-  }
   if (!sr.ok) return json({ error: sj.error && sj.error.message ? sj.error.message : 'stripe error' }, 502);
   return json({ ok: true, url: sj.url });
 }
