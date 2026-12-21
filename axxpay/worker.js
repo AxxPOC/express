@@ -3064,13 +3064,17 @@ function aiLocalNow() { return new Date(Date.now() - 7 * 3600000); }
 function aiIsDay() { const h = aiLocalNow().getUTCHours(); return h >= 7 && h < 19; }
 function aiHash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) >>> 0; return h; }
 function aiRoster() {
-  if (aiIsDay()) return AI_DAY_NAMES.slice();
   const d = aiLocalNow();
-  const day = d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+  const h = d.getUTCHours();
+  const isDay = h >= 7 && h < 19;
+  if (isDay) return AI_DAY_NAMES.slice();
+  let y = d.getUTCFullYear(), mo = d.getUTCMonth(), day = d.getUTCDate();
+  if (h < 7) { const t = new Date(Date.UTC(y, mo, day - 1)); y = t.getUTCFullYear(); mo = t.getUTCMonth(); day = t.getUTCDate(); }
+  const key = y + '-' + (mo + 1) + '-' + day + '-night';
   const pool = AI_NIGHT_POOL.slice();
-  let h = aiHash(day) || 7;
+  let hh = aiHash(key) || 7;
   const out = [];
-  for (let i = 0; i < 3 && pool.length; i++) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; out.push(pool.splice(h % pool.length, 1)[0]); }
+  for (let i = 0; i < 3 && pool.length; i++) { hh = (Math.imul(hh, 1103515245) + 12345) >>> 0; out.push(pool.splice(hh % pool.length, 1)[0]); }
   return out.length ? out : AI_DAY_NAMES.slice();
 }
 function aiPickName(cid) { const r = aiRoster(); return r[aiHash(String(cid || 'x')) % r.length]; }
