@@ -1294,8 +1294,9 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       let wbody='';
       const wq='"'+String(b.n||nm).trim().slice(0,80)+'"';
       const wtry=[
-        ['https://www.bing.com/search?q='+encodeURIComponent(wq)+'&count=10&mkt=en-US&setlang=en-US',/<li class="b_algo"[\s\S]*?<h2[^>]*>\s*<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/li>/g,null],
-        ['https://html.duckduckgo.com/html/?q='+encodeURIComponent(wq),/<a[^>]+rel="nofollow"[^>]+class="result__a"[^>]*>([\s\S]*?)<\/a>[\s\S]*?(?:class="result__snippet"[^>]*>([\s\S]*?)<\/a>)?/g,'ddg']
+        ['https://html.duckduckgo.com/html/?q='+encodeURIComponent(wq),/<a[^>]+rel="nofollow"[^>]+class="result__a"[^>]*>([\s\S]*?)<\/a>[\s\S]*?(?:class="result__snippet"[^>]*>([\s\S]*?)<\/a>)?/g,'ddg'],
+        ['https://lite.duckduckgo.com/lite/?q='+encodeURIComponent(wq),/<a[^>]+class="result-link"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>([\s\S]{0,600}?)(?:class="result-snippet"[^>]*>([\s\S]*?)<\/td>)?/g,'lite'],
+        ['https://www.bing.com/search?q='+encodeURIComponent(wq)+'&count=10&mkt=en-US&setlang=en-US',/<li class="b_algo"[\s\S]*?<h2[^>]*>\s*<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/li>/g,null]
       ];
       for(const wt2 of wtry){
         if(wres0)break;
@@ -1305,7 +1306,15 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
           const wb=await wr.text();
           const ws2=[];const wseen={};
           let wm;
-          if(wt2[2]==='ddg'){
+          if(wt2[2]==='lite'){
+            while((wm=wt2[1].exec(wb))&&ws2.length<8){
+              let wu=String(wm[1]);
+              const um=wu.match(/uddg=([^&"]+)/);if(um){try{wu=decodeURIComponent(um[1]);}catch(e2){continue;}}
+              const wt3=String(wm[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+              const wsn=wm[4]?String(wm[4]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220):'';
+              if(wt3&&wu&&/^https?:\/\//.test(wu)&&!wseen[wu]&&!/duckduckgo\.com/.test(wu)){wseen[wu]=1;ws2.push({type:'web',url:wu,title:wt3,n:nm,city:'',snippet:wsn});}
+            }
+          }else if(wt2[2]==='ddg'){
             while((wm=wt2[1].exec(wb))&&ws2.length<8){
               let wu=String(wm[0].match(/href="([^"]+)"/)?wm[0].match(/href="([^"]+)"/)[1]:'');
               const um=wu.match(/uddg=([^&"]+)/);if(um){try{wu=decodeURIComponent(um[1]);}catch(e2){continue;}}
