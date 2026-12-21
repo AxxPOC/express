@@ -3100,7 +3100,7 @@ function aiPhone(t) { const m = String(t).match(/(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3
 function aiEmail(t) { const m = String(t).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; }
 function aiNeed(t) { if (/flat tire|tire blew|tire is flat|blew out/.test(t)) return 'flat tire'; if (/jump ?start|jump it|dead battery|battery is dead/.test(t)) return 'jump start'; if (/\btow(ing)?\b/.test(t)) return 'tow'; if (/out of gas|no gas|out of fuel/.test(t)) return 'fuel delivery'; if (/locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout/.test(t)) return 'vehicle lockout'; return ''; }
 function aiJoin(a) { if (!a.length) return ''; if (a.length === 1) return a[0]; return a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
-const AI_CAD_AG = 'axx-public-operations-center';
+const AI_CAD_AG = 'axx'; // Jacobus's CAD account reads agency 'axx' (/api/cad/me); calls must land where he sees them
 async function aiCreateCall(env, st, c) {
   try {
     const ag = AI_CAD_AG;
