@@ -1082,7 +1082,7 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize } });
     }
     if (kind === 'msgsend' || kind === 'msgsin' || kind === 'msgsread' || kind === 'msgusers') return await cadMsg(env, cj, b, acct, agency, isAdminRole, kind);
-    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
+    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany' || kind === 'recext') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
     return cj({ error: 'unknown action' }, 400);
   }
   return cj({ error: 'not found' }, 404);
