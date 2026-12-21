@@ -1292,7 +1292,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     }
     if(blocked){
       let wbody='';
-      const wq='"'+nm+'"';
+      const wq='"'+String(b.n||nm).trim().slice(0,80)+'"';
       const wtry=[
         ['https://www.bing.com/search?q='+encodeURIComponent(wq)+'&count=10&mkt=en-US&setlang=en-US',/<li class="b_algo"[\s\S]*?<h2[^>]*>\s*<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>[\s\S]*?<\/li>/g,null],
         ['https://html.duckduckgo.com/html/?q='+encodeURIComponent(wq),/<a[^>]+rel="nofollow"[^>]+class="result__a"[^>]*>([\s\S]*?)<\/a>[\s\S]*?(?:class="result__snippet"[^>]*>([\s\S]*?)<\/a>)?/g,'ddg']
@@ -1315,8 +1315,11 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
             }
           }else{
             while((wm=wt2[1].exec(wb))&&ws2.length<8){
-              const wu=wm[1],wt3=String(wm[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140),wsn=String(wm[3]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220);
-              if(wt3&&wu&&!wseen[wu]){wseen[wu]=1;ws2.push({type:'web',url:wu,title:wt3,n:nm,city:'',snippet:wsn});}
+              let wu=String(wm[1]).replace(/&amp;/g,'&');
+              const um=wu.match(/[?&]u=a1([A-Za-z0-9_-]+)(&|$)/);
+              if(um){try{let b64=um[1].replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';const dec=atob(b64);if(/^https?:\/\//.test(dec))wu=dec;}catch(e2){}}
+              const wt3=String(wm[2]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140),wsn=String(wm[3]).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220);
+              if(wt3&&wu&&/^https?:\/\//.test(wu)&&!wseen[wu]&&!/bing\.com|duckduckgo\.com|microsoft\.com\/bing/.test(wu)){wseen[wu]=1;ws2.push({type:'web',url:wu,title:wt3,n:nm,city:'',snippet:wsn});}
             }
           }
           if(ws2.length){wbody=wb;wres0=ws2;}
