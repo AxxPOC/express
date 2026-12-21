@@ -3024,6 +3024,11 @@ async function chatApi(request, env, url) {
     const arr = await chatLoad(env);
     return chatJson({ ok: true, messages: arr.filter(function (m) { return m.cid === cid; }).slice(-50) }, 200, mo);
   }
+  if (path === '/api/portal/me') {
+    const me = await cadAuth(env, String(url.searchParams.get('token') || ''));
+    if (!me) return chatJson({ error: 'not signed in' }, 401, mo);
+    return chatJson({ ok: true, name: me.n, email: me.e, roles: me.roles || [], agency: cadAg(me) }, 200, mo);
+  }
   const acct = await cadAuth(env, String(b.token || url.searchParams.get('token') || ''));
   if (path === '/api/chat/recent') {
     if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
