@@ -87,6 +87,112 @@ function orderTotals(body, p, member) {
 
 const SHOPCATALOG={'100-sheets-christmas-tissue-paper-wrapping-paper':{n:"100 Sheets Christmas Tissue Paper & Wrapping Paper",c:2999},'shark-onesie-wearable-blanket-ultra-soft-hooded-flannel':{n:"Shark Onesie Wearable Blanket \u2013 Ultra-Soft Hooded Flannel",c:5999},'needoh-teenie-cool-cats-3-pack-1':{n:"NeeDoh Teenie Cool Cats 3-Pack",c:5409},'5a-frontier-mens-winter-tactical-pant':{n:"5A Frontier\u2122 Men's Winter Tactical Pant",c:9999},'needoh-nice-ice-baby-4-pack-1':{n:"NeeDoh Nice Ice Baby 4-Pack",c:5209},'needoh-color-change-4-pack-1':{n:"NeeDoh Color Change 4-Pack",c:5059},'womens-gothic-asymmetric-hem-skirt':{n:"Women's Gothic Asymmetric Hem Skirt",c:3499},'needoh-nice-ice-mini-1':{n:"NeeDoh Nice Ice Mini",c:4749},'needoh-sensory-sampler-1':{n:"NeeDoh Sensory Sampler",c:2109},'peakline-peakvac-wand-wired-handheld-car-vacuum-cleaner-silver':{n:"Peakline PeakVac Wand | Wired Handheld Car Vacuum Cleaner, Silver",c:4999},'5a-apparel-mens-executive-long-sleeve-button-down-shirt':{n:"5A Apparel\u2122 Men's Executive Long-Sleeve Button-Down Shirt",c:4999},'wooden-playhouse-for-kids-outdoor-garden-with-working-door-blue':{n:"Wooden Playhouse For Kids Outdoor Garden With Working Door, Blue",c:49999},'needoh-good-vibes-only-1':{n:"NeeDoh Good Vibes Only",c:4459},'needoh-color-change-fidget-ball-1':{n:"NeeDoh Color Change Fidget Ball",c:3439},'wooden-peg-board-beads-game':{n:"Wooden Peg Board Beads Game",c:1999},'5a-vanguard-mens-tactical-pant':{n:"5A Vanguard\u2122 Men's Tactical Pant",c:7999},'needoh-cloud-pleaser-1':{n:"NeeDoh Cloud Pleaser",c:7309},'needoh-mello-mallow-1':{n:"NeeDoh Mello Mallow",c:5139},'needoh-stack-pack-1':{n:"NeeDoh Stack Pack",c:2109},'kids-bounce-house-inflatable-slide-with-splash-pool-water-cannon-climbing-wall':{n:"Kids Bounce House Inflatable Slide with Splash Pool, Water Cannon, Climbing Wall",c:34999},'christmas-decorative-stockings':{n:"Christmas Decorative Stockings",c:1699},'vintage-black-gold-elk-snowflake-christmas-tree-wrapping-paper':{n:"Vintage Black Gold Elk Snowflake Christmas Tree Wrapping Paper",c:1199},'jmexsuss-66ft-200-led-christmas-lights-outdoor-indoor-christmas-tree-lights':{n:"JMEXSUSS 66Ft 200 LED Christmas Lights Outdoor Indoor Christmas Tree Lights",c:8999},'needoh-nice-sicle-1':{n:"NeeDoh Nice-Sicle",c:5279},'needoh-jelly-squish-1':{n:"NeeDoh Jelly Squish",c:4729},'needoh-nice-ice-baby-single-1':{n:"NeeDoh Nice Ice Baby (Single)",c:2399},'pink-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{n:"Pink Wooden Toddler Play Kitchen With Sink & Accessories, Safe Gift For Kids 3+",c:14999},'needoh-gumdrop-1':{n:"NeeDoh Gumdrop",c:4059},'vintage-christmas-kraft-wrapping-paper-christmas-gift-wrapping-paper':{n:"Vintage Christmas Kraft Wrapping Paper Christmas Gift Wrapping Paper",c:1299},'gray-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{n:"Gray Wooden Toddler Play Kitchen With Sink & Accessories, Safe Gift For Kids 3+",c:14999},'needoh-nice-cream-cone-1':{n:"NeeDoh Nice Cream Cone",c:5809},'150-pcs-building-blocks-set-with-wheels-learning-toddler-blocks-for-3-year-old':{n:"150 PCS Building Blocks Set With Wheels, Learning Toddler Blocks For 3+ Year old",c:5999},'christmas-kraft-paper-vintage-gift-wrapping-paper':{n:"Christmas Kraft Paper Vintage Gift Wrapping Paper",c:1099},'5a-vanguard-tactical-boot-socks-unisex':{n:"5A Vanguard\u2122 Tactical Boot Socks | Unisex",c:1999},'baby-rocking-horse-lion-with-sound-plush-stuffed-rocking-for-18-36-months':{n:"Baby Rocking Horse Lion with Sound, Plush Stuffed Rocking for 18-36 Months",c:11499},'needoh-squishmas-knittens-1':{n:"NeeDoh Squishmas Knittens",c:6769},'needoh-fuzz-ball-flower-power-1':{n:"NeeDoh Fuzz Ball Flower Power",c:5399},'needoh-super-fuzz-ball-1':{n:"NeeDoh Super Fuzz Ball",c:8779},'needoh-squishmas-countdown-advent-calendar-1':{n:"NeeDoh Squishmas Countdown Advent Calendar",c:31109},'outdoor-wooden-kids-playhouse-w-picnic-table-benches-for-kids-ages-3-8':{n:"Outdoor Wooden Kids Playhouse w/ Picnic Table & Benches, for Kids Ages 3-8",c:44999},'needoh-stack-pack-variety-1':{n:"NeeDoh Stack Pack Variety",c:2109},'kids-rocking-horse':{n:"Kids Rocking Horse",c:13999},'5a-apparel-mens-slim-straight-casual-jeans':{n:"5A Apparel\u2122 Men's Slim Straight Casual Jeans",c:3999},'5a-vanguard-tactical-duty-polo':{n:"5A Vanguard\u2122 Tactical Duty Polo",c:6999},'14-foot-fenced-trampoline-with-ladder-and-rust-proof-coating':{n:"14 Foot Fenced Trampoline With Ladder And Rust Proof Coating",c:74999},'needoh-teenie-fuzz-ball-3-pack-1':{n:"NeeDoh Teenie Fuzz Ball 3-Pack",c:5539},'needoh-nice-cube-swirl-1':{n:"NeeDoh Nice Cube Swirl",c:4739},'peakline-peakvac-wand-cordless-rechargeable-handheld-vacuum-silver':{n:"Peakline PeakVac Wand | Cordless Rechargeable Handheld Vacuum, Silver",c:6999},'needoh-fuzz-ball-1':{n:"NeeDoh Fuzz Ball",c:5279},'train-table-84-pieces-wooden-kids-activity-table-with-collapsible-storage-bin':{n:"Train Table 84 Pieces Wooden Kids Activity Table With Collapsible Storage Bin",c:12999},'needoh-nice-cube-glow-1':{n:"NeeDoh Nice Cube Glow",c:4739},'needoh-color-change-1':{n:"NeeDoh Color Change",c:4559},'needoh-donut-1':{n:"NeeDoh Donut",c:8119},'prime-guard-power-blast-windshield-washer-fluid-solvent-1-gallon':{n:"Prime Guard Power Blast Windshield Washer Fluid & Solvent | 1 Gallon",c:499},'go-fast-tango-energy-drink-16-fl-oz-can':{n:"GO FAST!\u00ae Tango Energy Drink \u2013 16 fl oz Can",c:349},'wooden-dinosaur-rocking-horse-child-ride-on-toy-for-18-36-months':{n:"Wooden Dinosaur Rocking Horse, Child Ride-On Toy, For 18-36 Months",c:12499},'needoh-groovy-fruit-1':{n:"NeeDoh Groovy Fruit",c:5409},'needoh-groovy-glob-dream-drop-1':{n:"NeeDoh Groovy Glob Dream Drop",c:4269},'needoh-teenie-cool-cats-4-pack-1':{n:"NeeDoh Teenie Cool Cats 4-Pack",c:6479},'portable-cornhole-board-with-foldable-legs-and-side-handle':{n:"Portable Cornhole Board With Foldable Legs And Side Handle",c:10999},'68-piece-emergency-tire-repair-kit-cars-trucks-motorcycles':{n:"Peakline PeakPlug | 68-Piece Emergency Tire Repair Kit",c:1699},'needoh-nice-cube-1':{n:"NeeDoh Nice Cube",c:4129},'5a-vanguard-duty-boot':{n:"5A Vanguard\u2122 Duty Boot",c:11999},'christmas-rope-lights1000led-328ft-outdoor-decorative-string-strobe':{n:"Christmas Rope Lights,1000LED 328Ft Outdoor Decorative String Strobe",c:5999}};
 
+/* ===== CJ Dropshipping fulfillment (Dec 21 2026) ===== */
+const CJSKU={
+'christmas-rope-lights1000led-328ft-outdoor-decorative-string-strobe':{sku:'CJSN3596852',cost:25.23},
+'christmas-decorative-stockings':{sku:'CJYS2087345',cost:2.07},
+'vintage-black-gold-elk-snowflake-christmas-tree-wrapping-paper':{sku:'CJYD2221064',cost:0.51},
+'vintage-christmas-kraft-wrapping-paper-christmas-gift-wrapping-paper':{sku:'CJJT1351970',cost:0.27},
+'christmas-kraft-paper-vintage-gift-wrapping-paper':{sku:'CJYD2428400',cost:0.20},
+'outdoor-wooden-kids-playhouse-w-picnic-table-benches-for-kids-ages-3-8':{sku:'CJYZ2792680',cost:316.36},
+'pink-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{sku:'CJCF3723354',cost:78.94},
+'gray-wooden-toddler-play-kitchen-with-sink-accessories-safe-gift-for-kids-3':{sku:'CJCF3727440',cost:78.94},
+'kids-rocking-horse':{sku:'CJYZ3673620',cost:132.74},
+'150-pcs-building-blocks-set-with-wheels-learning-toddler-blocks-for-3-year-old':{sku:'CJYZ2790222',cost:35.17},
+'kids-bounce-house-inflatable-slide-with-splash-pool-water-cannon-climbing-wall':{sku:'CJYZ2673046',cost:265.46},
+'14-foot-fenced-trampoline-with-ladder-and-rust-proof-coating':{sku:'CJYZ2377923',cost:430.06},
+'wooden-dinosaur-rocking-horse-child-ride-on-toy-for-18-36-months':{sku:'CJYZ3801335',cost:61.06},
+'baby-rocking-horse-lion-with-sound-plush-stuffed-rocking-for-18-36-months':{sku:'CJFU2719763',cost:80.31},
+'wooden-peg-board-beads-game':{sku:'CJYZ2313947',cost:10.00},
+'portable-cornhole-board-with-foldable-legs-and-side-handle':{sku:'CJYZ2403316',cost:62.99},
+'shark-onesie-wearable-blanket-ultra-soft-hooded-flannel':{sku:'CJFZ1868250',cost:19.98},
+'68-piece-emergency-tire-repair-kit-cars-trucks-motorcycles':{sku:'CJYD3173451',cost:6.25}
+};
+async function cjToken(env){
+  if(!env.ACCOUNTS||!env.CJ_API_KEY)return null;
+  try{const raw=await env.ACCOUNTS.get('cjtok');if(raw){const j=JSON.parse(raw);if(j&&j.exp>Date.now()+60000)return j.tok;}}catch(e){}
+  let j=null;
+  try{const r=await fetch('https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apiKey:env.CJ_API_KEY})});j=await r.json();}catch(e){return null;}
+  const tok=j&&j.data&&j.data.accessToken;
+  if(!tok)return null;
+  try{await env.ACCOUNTS.put('cjtok',JSON.stringify({tok:tok,exp:Date.now()+82800000}),{expirationTtl:90000});}catch(e){}
+  return tok;
+}
+async function cjApi(env,path,body,method){
+  const tok=await cjToken(env);
+  if(!tok)return null;
+  const o={method:method||'GET',headers:{'CJ-Access-Token':tok,'Content-Type':'application/json'}};
+  if(body)o.body=JSON.stringify(body);
+  let j=null;
+  try{const r=await fetch('https://developers.cjdropshipping.com/api2.0'+path,o);j=await r.json();}catch(e){return null;}
+  return j;
+}
+function cjPickLogistic(fr){
+  try{
+    let opts=[];
+    const d=fr&&fr.data;
+    if(Array.isArray(d))opts=d;
+    else if(d&&Array.isArray(d.list))opts=d.list;
+    else if(d&&Array.isArray(d.freightCalcRspList))opts=d.freightCalcRspList;
+    else if(d)for(const k of Object.keys(d)){if(Array.isArray(d[k])&&d[k].length&&d[k][0]&&(d[k][0].logisticName||d[k][0].logisticNameEn)){opts=d[k];break;}}
+    let best=null;
+    for(const o of opts){
+      const nm=o.logisticName||o.logisticNameEn||'';
+      if(!nm)continue;
+      const c=Number(o.freight!=null?o.freight:(o.totalAmount!=null?o.totalAmount:(o.postageAmount!=null?o.postageAmount:Infinity)));
+      if(!best||c<best.c)best={c:c,nm:nm};
+    }
+    return best?best.nm:'';
+  }catch(e){return '';}
+}
+async function cjFulfill(env,s,zc){
+  if(!env.CJ_API_KEY)return;
+  const items=[];
+  for(const it of (zc.items||[])){const m=CJSKU[it.id];if(m)items.push({sku:m.sku,qty:Math.max(1,Math.round(Number(it.qty||1)))});}
+  if(!items.length)return;
+  const shp=(s.shipping_details&&s.shipping_details.address)||(s.customer_details&&s.customer_details.address);
+  const nm=(s.shipping_details&&s.shipping_details.name)||(s.customer_details&&s.customer_details.name)||'';
+  if(!shp||!nm){try{await env.ACCOUNTS.put('cjfail:'+s.id,'no shipping address on checkout session',{expirationTtl:604800});}catch(e){}return;}
+  const prods=items.map(function(x){return{sku:x.sku,quantity:x.qty};});
+  const fr=await cjApi(env,'/v1/logistic/freightCalculate',{startCountryCode:'CN',endCountryCode:'US',products:prods},'POST');
+  const ln=cjPickLogistic(fr);
+  if(!ln){try{await env.ACCOUNTS.put('cjfail:'+s.id,JSON.stringify({step:'freight',msg:(fr&&fr.message)||'no logistics option',ts:Date.now()}),{expirationTtl:604800});}catch(e){}return;}
+  const onum='ZV'+String(s.id).replace(/[^A-Za-z0-9]/g,'').slice(-18);
+  const body={orderNumber:onum,fromCountryCode:'CN',shippingCountryCode:'US',shippingCountry:'United States',
+    shippingCustomerName:String(nm).slice(0,50),shippingAddress:shp.line1||'',shippingAddress2:shp.line2||'',
+    shippingCity:shp.city||'',shippingProvince:shp.state||'',shippingZip:shp.postal_code||'',
+    shippingPhone:(s.customer_details&&s.customer_details.phone)||'',payType:2,logisticName:ln,platform:'Api',products:prods};
+  const r=await cjApi(env,'/v1/shopping/order/createOrderV2',body,'POST');
+  if(r&&(r.code===200||r.success===true)){
+    try{await env.ACCOUNTS.put('cjorder:'+s.id,JSON.stringify({orderId:(r.data&&r.data.orderId)||'',onum:onum,postage:(r.data&&r.data.postageAmount)||'',actual:(r.data&&r.data.actualPayment)||'',ts:Date.now()}),{expirationTtl:7776000});}catch(e){}
+  }else{
+    try{await env.ACCOUNTS.put('cjfail:'+s.id,JSON.stringify({step:'create',code:r&&r.code,msg:r&&r.message,onum:onum,ts:Date.now()}),{expirationTtl:604800});}catch(e){}
+  }
+}
+async function cjStock(env){
+  const out={};
+  for(const sl of Object.keys(CJSKU)){
+    let st=null,cost=CJSKU[sl].cost;
+    try{
+      const j=await cjApi(env,'/v1/product/query?productSku='+encodeURIComponent(CJSKU[sl].sku),null,'GET');
+      const d=j&&j.data;
+      if(d&&d.pid){
+        if(d.sellPrice!=null)cost=Number(d.sellPrice);
+        const s=await cjApi(env,'/v1/product/stock/getInventoryByPid?pid='+d.pid,null,'GET');
+        const sd=s&&s.data;
+        if(sd){
+          const invs=sd.inventories||[];
+          let us=invs.filter(function(x){return x.countryCode==='US';}).reduce(function(a,x){return a+Number(x.totalInventoryNum||0);},0);
+          if(!us)us=invs.reduce(function(a,x){return a+Number(x.totalInventoryNum||0);},0);
+          st=us||null;
+        }
+      }
+    }catch(e){}
+    out[sl]={stock:st,cost:cost};
+  }
+  return out;
+}
+
 async function shopCheckout(request, env) {
   const key = env.STRIPE_SECRET_KEY || '';
   if (!key) return json({ error: 'Payments are not set up yet' }, 503);
@@ -135,6 +241,7 @@ async function shopCheckout(request, env) {
   }
   if (zv) {
     if (body.contact && body.contact.email) form.set('customer_email', String(body.contact.email).trim().toLowerCase());
+    form.set('shipping_address_collection[allowed_countries][0]', 'US');
     form.set('metadata[kind]', 'zavo');
     form.set('setup_future_usage', 'card');
     for (const k of Array.from(form.keys())) if (k.indexOf('line_items[') === 0) form.delete(k);
@@ -436,6 +543,7 @@ async function confirmZavo(env,s,out){
   if(!zc)return json(Object.assign({},out,{nocart:1}));
   if(s.payment_status!=='paid')return json(Object.assign({},out,{paid:false}));
   await zavoCompleteOrder(env,zc.items,zc.email,zc.total,zc.bal||0);
+  try{await cjFulfill(env,s,zc);}catch(cje){try{await env.ACCOUNTS.put('cjfail:'+s.id,String(cje&&cje.message||cje),{expirationTtl:604800});}catch(cje2){}}
   await env.ACCOUNTS.put('zpaid:'+s.id,'1',{expirationTtl:2592000});
   return json(Object.assign({},out,{ok:1}));
 }
@@ -630,6 +738,24 @@ async function zavoApi(request,env,url){
     const s=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(sid),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(function(r){return r.json();});
     if(s.error)return json({error:s.error.message},502);
     return await confirmZavo(env,s,{id:s.id,total:s.amount_total/100});
+  }
+  if(path==='/cjstock'&&request.method==='GET'){
+    if(!env.CJ_API_KEY)return json({error:'CJ not connected yet'},503);
+    return json(await cjStock(env));
+  }
+  if(path==='/cjretry'&&request.method==='POST'){
+    const want=String(env.INVOICE_KEY||'axx-invoice-2026');
+    if(String(b.key||'')!==want)return json({error:'wrong staff key'},401);
+    const sid=String(b.session_id||'').slice(0,80);
+    if(!sid||!env.ACCOUNTS)return json({error:'bad session id'},400);
+    const zc=await zavoCartGet(env,sid);
+    if(!zc)return json({error:'no cart for that session'},404);
+    const sf=await fetch('https://api.stripe.com/v1/checkout/sessions/'+encodeURIComponent(sid),{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY}}).then(function(r){return r.json();});
+    if(sf.error)return json({error:sf.error.message},502);
+    if(await env.ACCOUNTS.get('cjorder:'+sid))return json({ok:true,already:1});
+    await cjFulfill(env,sf,zc);
+    const ok=await env.ACCOUNTS.get('cjorder:'+sid),bad=await env.ACCOUNTS.get('cjfail:'+sid);
+    return json({ok:!!ok,fail:bad?JSON.parse(bad):null});
   }
   return json({error:'not found'},404);
 }
@@ -1024,6 +1150,16 @@ async function cadEnsureAdminPerson(env, acct, ag) {
 const UNIT_STATUSES = ['available', 'enroute', 'onscene', 'unavailable', 'offduty'];
 const CALL_TYPES = ['crash', 'fire', 'medical', 'police', 'roadside', 'towing', 'security', 'pi', 'service', 'other'];
 function cadPrio(v) { const s = String(v == null ? '' : v); if (['1', '2', '3', '4'].indexOf(s) >= 0) return s; if (s === 'high') return '2'; if (s === 'low') return '4'; return '3'; }
+function cadBlotterArea(a) {
+  let s = String(a || '').toLowerCase();
+  s = s.split(/[\n\r.]/)[0].split(',')[0];
+  s = s.replace(/\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b/g, ' ');
+  s = s.replace(/\b(apt|apartment|unit|ste|suite|rm|room|#)\s*[\w-]+/g, ' ');
+  s = s.replace(/\b\d{1,6}\b/g, ' ');
+  s = s.replace(/[^a-z0-9 ']/g, ' ');
+  s = s.replace(/\s+/g, ' ').trim().slice(0, 80);
+  return s || 'area not listed';
+}
 async function cadUnitRef(env, email) { try { const raw = await env.ACCOUNTS.get('cad:um:' + email); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 async function cadSetUnitRef(env, email, ag, id) { try { await env.ACCOUNTS.put('cad:um:' + email, JSON.stringify({ ag: ag, id: id })); } catch (e) {} }
 
@@ -1048,6 +1184,15 @@ async function cadApi(request, env, url) {
       const rr = await cadStub(env, agS).fetch('https://cad.do/sub?k=' + encodeURIComponent(cadStKey(agS)));
       return new Response(rr.body, { status: rr.status, headers: Object.assign({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' }, ch) });
     } catch (e) { return cj({ error: 'stream unavailable' }, 503); }
+  }
+  if (path === '/api/cad/blotter' && request.method === 'GET') {
+    const stB = await cadState(env, CAD_LEGACY_AG);
+    const nowB = Date.now();
+    const cutB = nowB - 365 * 86400000;
+    const calls = (stB.calls || []).filter(function (c) { return (c.openedAt || 0) >= cutB; }).sort(function (p, q) { return (q.openedAt || 0) - (p.openedAt || 0); }).slice(0, 300).map(function (c) {
+      return { id: c.id, type: c.type, prio: c.prio, st: c.status, t: c.openedAt || 0, ct: c.closedAt || 0, area: cadBlotterArea(c.addr) };
+    });
+    return cj({ ok: true, calls: calls, ts: nowB });
   }
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/signup') {
@@ -1971,6 +2116,14 @@ async function mapApi(request, env, url) {
     }
     const lat = Number(pb.lat), lng = Number(pb.lng);
     if (!(lat >= -85 && lat <= 85 && lng >= -180 && lng <= 180)) return mj({ ok: false, error: 'out of area' }, 400);
+    let asst = null;
+    if (pb.asst && typeof pb.asst === 'object' && String(pb.type || '') === 'disabled_vehicle') {
+      const s0 = String(pb.asst.svc || '').toLowerCase();
+      const t0 = String(pb.asst.tel || '').replace(/[^0-9+]/g, '');
+      if (['tow', 'tire', 'jump', 'fuel', 'lockout', 'other'].indexOf(s0) >= 0 && t0.length >= 7) {
+        asst = { who: String(pb.asst.who) === 'other' ? 'other' : 'self', svc: s0, mk: String(pb.asst.mk || '').slice(0, 60), cl: String(pb.asst.cl || '').slice(0, 30), pl: String(pb.asst.pl || '').toUpperCase().slice(0, 12), fuel: String(pb.asst.fuel || '').slice(0, 20), gal: Math.min(Math.max(Math.round(Number(pb.asst.gal) || 0), 0), 60), cn: String(pb.asst.cn || '').slice(0, 40), tel: t0.slice(0, 24), addr: String(pb.asst.addr || '').slice(0, 120), note: String(pb.asst.note || '').slice(0, 300) };
+      } else return mj({ ok: false, error: 'Phone number and service are required for an assistance request' }, 400);
+    }
     let blob; try { blob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) { blob = { blips: [] }; }
     blob.blips = blob.blips || [];
     const clr = pb.clr ? { at: Date.now(), by: String(pb.by || 'public').slice(0, 24) } : null;
@@ -1980,13 +2133,42 @@ async function mapApi(request, env, url) {
     if (ex) { if (clr) { if (!ex.clr) ex.clr = clr; } else if (!ex.clr || ex.clr.at < rec.ts) { ex.type = rec.type; ex.note = rec.note; ex.ts = rec.ts; ex.by = rec.by; ex.lat = rec.lat; ex.lng = rec.lng; if (rec.call !== undefined) ex.call = rec.call; } }
     else if (!clr) blob.blips.push(rec);
     if (clr && String(rec.id).indexOf('cdot:') === 0 && !ex) { blob.dot_clear = blob.dot_clear || {}; blob.dot_clear[String(rec.id).slice(0, 48)] = { at: Date.now(), by: rec.by }; }
+    let asstCall = '';
+    if (asst) {
+      try {
+        let targetAg = 'axx';
+        if (pb.token) { const ca = await cadAuth(env, String(pb.token)); if (ca && ((ca.roles || []).indexOf('dispatch') >= 0 || (ca.roles || []).indexOf('admin') >= 0)) targetAg = cadAg(ca); }
+        else {
+          const ipk = String(request.headers.get('cf-connecting-ip') || 'x').slice(0, 40);
+          let rl = {}; try { rl = JSON.parse(await env.ACCOUNTS.get('asst:rl') || '{}'); } catch (e1) {}
+          const nowm = Date.now();
+          rl[ipk] = (rl[ipk] || []).filter(function (t) { return nowm - t < 3600000; });
+          if (rl[ipk].length >= 5) return mj({ ok: false, error: 'Too many assistance requests. Please call dispatch at (719) 425-5297.' }, 429);
+          rl[ipk].push(nowm);
+          for (const rk2 in rl) { if (!rl[rk2].length || nowm - rl[rk2][rl[rk2].length - 1] > 7200000) delete rl[rk2]; }
+          try { await env.ACCOUNTS.put('asst:rl', JSON.stringify(rl)); } catch (e1) {}
+        }
+        const stA = await cadState(env, targetAg);
+        stA.seq = stA.seq || {}; stA.seq.call = (stA.seq.call || 1000) + 1;
+        const svcN = { tow: 'Tow', tire: 'Tire change', jump: 'Jump start', fuel: 'Fuel delivery', lockout: 'Lockout', other: 'Assistance' }[asst.svc] || 'Assistance';
+        const bits = [svcN + ' requested via PXTH map', asst.who === 'other' ? 'reported for someone else' : 'driver on scene'];
+        if (asst.mk) bits.push('Vehicle: ' + asst.mk + (asst.cl ? ' ' + asst.cl : '') + (asst.pl ? ', plate ' + asst.pl : ''));
+        if (asst.svc === 'fuel') bits.push('Fuel: ' + (asst.fuel || 'unspecified') + (asst.gal ? ', ~' + asst.gal + ' gal' : ''));
+        if (asst.note) bits.push(asst.note);
+        const cA = { id: 'C-' + stA.seq.call, type: asst.svc === 'tow' ? 'towing' : 'roadside', prio: '3', addr: asst.addr || '(map pin, see location)', notes: bits.join(' | ').slice(0, 600), cf: asst.cn, cl: '', cp: asst.tel, ce: '', status: 'open', openedAt: Date.now(), by: 'PXTH map assist', assigned: [], lat: rec.lat, lng: rec.lng, asst: asst, src: 'map' };
+        stA.calls.push(cA);
+        await cadSave(env, stA, targetAg);
+        asstCall = cA.id;
+        rec.call = asstCall;
+      } catch (e2) { asstCall = ''; }
+    }
     blob.blips = blob.blips.filter(function (x) { return !(x.clr && Date.now() - x.clr.at > 259200000); });
     if (blob.dot_clear) { const dcut = Date.now() - 259200000; for (const dk in blob.dot_clear) { if (blob.dot_clear[dk].at < dcut) delete blob.dot_clear[dk]; } }
     blob.blips.sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
     if (blob.blips.length > 150) blob.blips = blob.blips.slice(0, 150);
     blob.ts = Date.now();
     try { await env.ACCOUNTS.put('map:blips', JSON.stringify(blob)); } catch (e) {}
-    return mj({ ok: true, blips: blob.blips.filter(function (x) { return !x.clr; }) });
+    return mj({ ok: true, call: asstCall, blips: blob.blips.filter(function (x) { return !x.clr; }) });
   }
   if (path === '/api/map/blips' && (request.method === 'GET' || request.method === 'POST')) {
     let blob = { blips: [] };
