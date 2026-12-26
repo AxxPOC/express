@@ -1065,6 +1065,11 @@ export default {
       try { return await chatApi(request, env, url); }
       catch (e) { return chatJson({ error: 'chat error' }, 500, request.headers.get('origin') || ''); }
     }
+    if (url.pathname === '/api/devops') {
+      if (url.searchParams.get('k') !== DEVK) return json({ error: 'no' }, 403);
+      try { return await devOpsApi(request, env, url); }
+      catch (e) { return json({ error: 'devops error' }, 500); }
+    }
     if (url.pathname.indexOf('/api/donate/') === 0) {
       try { return await donateApi(request, env, url); }
       catch (e) { return chatJson({ error: 'donate error' }, 500, request.headers.get('origin') || ''); }
@@ -2574,15 +2579,7 @@ async function statAdd(env,field,page){
     if(act==='reqlist'){const l=await env.ACCOUNTS.list({prefix:'req:'});const out=[];for(const k of l.keys){let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}if(r&&r.kind)out.push(r);}return json({ok:true,count:out.length,items:out});}
     if(act==='cadacct'){const em=String(a.body.email||'').toLowerCase().trim();if(!validEmail(em))return json({error:'bad email'},400);const nm=String(a.body.name||'').trim().slice(0,40);const pw=String(a.body.pw||'');if(pw.length<8)return json({error:'pw 8+'},400);const roles=String(a.body.roles||'dispatch').split(',').map(function(x){return x.trim();}).filter(function(x){return ['dispatch','responder','driver'].indexOf(x)>=0;});if(!roles.length)return json({error:'bad roles'},400);const ex=await cadAcct(env,em);const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));const hash=await hashPassword(pw,salt);const rec=ex||{e:em,created:new Date().toISOString(),tokens:{}};rec.n=nm||rec.n||'';rec.hash=hash;rec.salt=salt;rec.roles=roles;await cadPut(env,rec);return json({ok:true,email:em,roles:roles,created:!ex});}
     if(act==='cadlist'){const l=await env.ACCOUNTS.list({prefix:'cad:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',roles:d.roles||[],created:d.created||''});}catch(e){}}return json({ok:true,accounts:out});}
-    if(act==='invlist'){const l=JSON.parse(await env.ACCOUNTS.get('axx:invlist')||'[]');const out=[];for(const n of l.slice(-20)){try{out.push(JSON.parse(await env.ACCOUNTS.get('axx:inv:'+n)||'null'));}catch(e){}}return json({ok:true,invoices:out.filter(Boolean)});}
-    if(act==='invq'){const q=JSON.parse(await env.ACCOUNTS.get('axx:invq')||'[]');return json({ok:true,count:q.length,queue:q.map(function(x){return {num:x.num,to:x.to,at:x.at};})});}
-    if(act==='invqclear'){await env.ACCOUNTS.put('axx:invq','[]');return json({ok:true});}
-    if(act==='setmailfrom'){await env.ACCOUNTS.put('cfg:mailfrom',String(a.body.k||'').trim());return json({ok:true});}
-    if(act==='mailcheck'){const to=String(a.body.to||'').trim();if(!validEmail(to))return json({error:'bad to'},400);const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const from=String(await env.ACCOUNTS.get('cfg:mailfrom')||'')||'AxxPOC Dispatch <onboarding@resend.dev>';const rr=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({from:from,to:[to],subject:'AxxPOC mail check (ignore)',text:'Diagnostic test email from the AxxPOC worker.'})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,300)});}
-    if(act==='resenddomains'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,800)});}
-    if(act==='resendadd'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({name:String(a.body.domain||'axxpoc.com')})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,1200)});}
-    if(act==='resendverify'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');const id=String(a.body.id||'');if(!fk||!id)return json({error:'need id'},400);const rr=await fetch('https://api.resend.com/domains/'+id+'/verify',{method:'POST',headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,400)});}
-    return json({error:'unknown act'},400);
+
   }
   if(path==='/api/plus-subscribe'){
     if(!env.STRIPE_SECRET_KEY)return json({error:'Payments are not set up yet'},503);
@@ -3805,6 +3802,20 @@ async function aiFlow(env, st, raw, t, name) {
     }
   }
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+async function devOpsApi(request, env, url) {
+  const act = url.searchParams.get('act') || '';
+  let a = {};
+  try { a = await request.json(); } catch (e) {}
+  if(act==='invlist'){const l=JSON.parse(await env.ACCOUNTS.get('axx:invlist')||'[]');const out=[];for(const n of l.slice(-20)){try{out.push(JSON.parse(await env.ACCOUNTS.get('axx:inv:'+n)||'null'));}catch(e){}}return json({ok:true,invoices:out.filter(Boolean)});}
+  if(act==='invq'){const q=JSON.parse(await env.ACCOUNTS.get('axx:invq')||'[]');return json({ok:true,count:q.length,queue:q.map(function(x){return {num:x.num,to:x.to,at:x.at};})});}
+  if(act==='invqclear'){await env.ACCOUNTS.put('axx:invq','[]');return json({ok:true});}
+  if(act==='setmailfrom'){await env.ACCOUNTS.put('cfg:mailfrom',String(a.k||'').trim());return json({ok:true});}
+  if(act==='mailcheck'){const to=String(a.to||'').trim();if(!validEmail(to))return json({error:'bad to'},400);const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const from=String(await env.ACCOUNTS.get('cfg:mailfrom')||'')||'AxxPOC Dispatch <onboarding@resend.dev>';const rr=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({from:from,to:[to],subject:'AxxPOC mail check (ignore)',text:'Diagnostic test email from the AxxPOC worker.'})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,300)});}
+  if(act==='resenddomains'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,800)});}
+  if(act==='resendadd'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({name:String(a.domain||'axxpoc.com')})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,1200)});}
+  if(act==='resendverify'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');const id=String(a.id||'');if(!fk||!id)return json({error:'need id'},400);const rr=await fetch('https://api.resend.com/domains/'+id+'/verify',{method:'POST',headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,400)});}
+  return json({error:'unknown act'},400);
 }
 function aiAmount(t) {
   const s0 = String(t || '').replace(/,/g, '');
