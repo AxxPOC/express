@@ -2574,6 +2574,14 @@ async function statAdd(env,field,page){
     if(act==='reqlist'){const l=await env.ACCOUNTS.list({prefix:'req:'});const out=[];for(const k of l.keys){let r=null;try{r=JSON.parse(await env.ACCOUNTS.get(k.name)||'null');}catch(e){}if(r&&r.kind)out.push(r);}return json({ok:true,count:out.length,items:out});}
     if(act==='cadacct'){const em=String(a.body.email||'').toLowerCase().trim();if(!validEmail(em))return json({error:'bad email'},400);const nm=String(a.body.name||'').trim().slice(0,40);const pw=String(a.body.pw||'');if(pw.length<8)return json({error:'pw 8+'},400);const roles=String(a.body.roles||'dispatch').split(',').map(function(x){return x.trim();}).filter(function(x){return ['dispatch','responder','driver'].indexOf(x)>=0;});if(!roles.length)return json({error:'bad roles'},400);const ex=await cadAcct(env,em);const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));const hash=await hashPassword(pw,salt);const rec=ex||{e:em,created:new Date().toISOString(),tokens:{}};rec.n=nm||rec.n||'';rec.hash=hash;rec.salt=salt;rec.roles=roles;await cadPut(env,rec);return json({ok:true,email:em,roles:roles,created:!ex});}
     if(act==='cadlist'){const l=await env.ACCOUNTS.list({prefix:'cad:'});const out=[];for(const k of l.keys){try{const d=JSON.parse(await env.ACCOUNTS.get(k.name)||'{}');out.push({email:d.e,name:d.n||'',roles:d.roles||[],created:d.created||''});}catch(e){}}return json({ok:true,accounts:out});}
+    if(act==='invlist'){const l=JSON.parse(await env.ACCOUNTS.get('axx:invlist')||'[]');const out=[];for(const n of l.slice(-20)){try{out.push(JSON.parse(await env.ACCOUNTS.get('axx:inv:'+n)||'null'));}catch(e){}}return json({ok:true,invoices:out.filter(Boolean)});}
+    if(act==='invq'){const q=JSON.parse(await env.ACCOUNTS.get('axx:invq')||'[]');return json({ok:true,count:q.length,queue:q.map(function(x){return {num:x.num,to:x.to,at:x.at};})});}
+    if(act==='invqclear'){await env.ACCOUNTS.put('axx:invq','[]');return json({ok:true});}
+    if(act==='setmailfrom'){await env.ACCOUNTS.put('cfg:mailfrom',String(a.body.k||'').trim());return json({ok:true});}
+    if(act==='mailcheck'){const to=String(a.body.to||'').trim();if(!validEmail(to))return json({error:'bad to'},400);const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const from=String(await env.ACCOUNTS.get('cfg:mailfrom')||'')||'AxxPOC Dispatch <onboarding@resend.dev>';const rr=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({from:from,to:[to],subject:'AxxPOC mail check (ignore)',text:'Diagnostic test email from the AxxPOC worker.'})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,300)});}
+    if(act==='resenddomains'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,800)});}
+    if(act==='resendadd'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');if(!fk)return json({error:'no mailkey'},400);const rr=await fetch('https://api.resend.com/domains',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+fk},body:JSON.stringify({name:String(a.body.domain||'axxpoc.com')})});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,1200)});}
+    if(act==='resendverify'){const fk=String(await env.ACCOUNTS.get('cfg:mailkey')||'');const id=String(a.body.id||'');if(!fk||!id)return json({error:'need id'},400);const rr=await fetch('https://api.resend.com/domains/'+id+'/verify',{method:'POST',headers:{Authorization:'Bearer '+fk}});return json({status:rr.status,body:(await rr.text().catch(()=>'')).slice(0,400)});}
     return json({error:'unknown act'},400);
   }
   if(path==='/api/plus-subscribe'){
@@ -3611,7 +3619,8 @@ async function aiFinishRoadside(env, st, name, qn) {
   notes = notes.slice(0, 600);
   const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
-  return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.';
+  if (s.quote) st.invOffer = 1;
+  return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.' + (s.quote ? ' One more thing: if you want to settle this call online, I can put together your invoice and a secure payment link right now. Want me to put that together?' : '');
 }
 async function aiFinishLock(env, st, name) {
   const s = st.slots;
@@ -3741,7 +3750,146 @@ async function aiFlow(env, st, raw, t, name) {
     }
     if (st.step === 'as3') { const p = aiPhone(raw); if (p) s.ph = p; return await aiFinishAssist(env, st, name); }
   }
+  if (st.flow === 'inv') {
+    if (/\b(never ?mind|forget it|cancel (that|the invoice|it)|stop)\b/.test(t) && st.step !== 'ivB') { st.flow = ''; st.step = ''; return 'No problem, that is dropped. Anything else we can help with?'; }
+    if (st.step === 'iv1') {
+      const nm = raw.replace(/^(my name is|i am|im|i'm|it is|this is)\s+/i, '').trim().slice(0, 60);
+      if (!nm) return 'What is your full name, as it should appear on the invoice?';
+      s.iname = nm; st.step = 'iv2';
+      return 'Thank you, ' + nm.split(' ')[0] + '. What email address should the invoice go to?';
+    }
+    if (st.step === 'iv2') {
+      const e = aiEmail(raw);
+      if (!e) { st.tries = (st.tries || 0) + 1; if (st.tries >= 2) { st.flow = ''; st.step = ''; st.hold = 1; return 'I am having trouble catching the email address, so I am flagging a dispatcher to finish the invoice with you here. Dispatch is also direct at (719) 425-5297.'; } return 'That does not look like an email address yet. What email should the invoice go to?'; }
+      s.iemail = e; st.tries = 0; st.step = 'iv3';
+      return 'Got it. And the best phone number to put on the invoice?';
+    }
+    if (st.step === 'iv3') {
+      const p = aiPhone(raw);
+      if (!p) { st.tries = (st.tries || 0) + 1; if (st.tries >= 2) { s.iph = ''; st.step = 'iv4'; return 'No problem, we can leave the phone line off the invoice. What is the address of the incident?'; } return 'What is the best phone number to put on the invoice?'; }
+      s.iph = p; st.step = 'iv4';
+      return 'Perfect. And what is the address of the incident?';
+    }
+    if (st.step === 'iv4') {
+      s.iloc = raw.trim().slice(0, 200);
+      if (!s.iloc) return 'What is the address of the incident?';
+      st.step = 'iv5';
+      return 'And the billing address for the invoice: is it the same as the incident address, or different?';
+    }
+    if (st.step === 'iv5') {
+      if (/\b(yes|yeah|yep|yup|same|correct|identical|that.?s it)\b/.test(t)) s.ibill = s.iloc; else s.ibill = raw.trim().slice(0, 200);
+      if (s.quote) {
+        const hits = String(s.quote).match(/\$\s*\d+(?:\.\d{1,2})?/g) || [];
+        if (hits.length === 1) return await aiBuildInvoice(env, st);
+        st.step = 'iv6';
+        return 'The last piece: what final dollar amount should the invoice be for (it can land anywhere in the quoted range)?';
+      }
+      st.step = 'iv6';
+      return 'Last piece: what service was provided, and what dollar amount should the invoice be for?';
+    }
+    if (st.step === 'iv6') {
+      const am = aiAmount(raw);
+      if (am) {
+        s.iamount = am;
+        s.idesc = raw.replace(/\$\s*\d+(?:\.\d{1,2})?/g, '').replace(/\d+(?:\.\d{1,2})?\s*(dollars?|usd|bucks)\b/gi, '').replace(/\b(amount|total|invoice|for)\b[\s:]*$/i, '').replace(/[,;:\s]+$/, '').trim().slice(0, 180) || 'Call for service';
+        return await aiBuildInvoice(env, st);
+      }
+      st.step = 'iv7';
+      return 'What dollar amount should the invoice be for (for example $75)?';
+    }
+    if (st.step === 'iv7') {
+      const am = aiAmount(raw);
+      if (!am) { st.tries = (st.tries || 0) + 1; if (st.tries >= 2) { st.flow = ''; st.step = ''; st.hold = 1; return 'I want the amount exactly right, so I am flagging a dispatcher to finish this with you. Dispatch is also direct at (719) 425-5297.'; } return 'I still need the dollar amount for the invoice (for example $75).'; }
+      s.iamount = am;
+      return await aiBuildInvoice(env, st);
+    }
+  }
   return 'Give me one more detail on that and I will get it logged. If it is easier, dispatch is direct at (719) 425-5297.';
+}
+function aiAmount(t) {
+  const s0 = String(t || '').replace(/,/g, '');
+  const m = s0.match(/\$\s*(\d+(?:\.\d{1,2})?)/) || s0.match(/(\d+(?:\.\d{1,2})?)\s*(?:dollars?|usd|bucks)\b/i);
+  return m ? Math.round(parseFloat(m[1]) * 100) / 100 : 0;
+}
+function escA(x) { return String(x || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+async function aiMailInvoice(env, inv) {
+  const amtS = '$' + (inv.total % 1 ? inv.total.toFixed(2) : String(inv.total));
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111">' +
+    '<div style="background:#0b0f14;color:#fff;padding:18px 22px"><strong style="font-size:18px">Axx Public Operations Center</strong><br><span style="color:#9aa3b2;font-size:12px">24/7 dispatch · (719) 425-5297 · axxpoc.com</span></div>' +
+    '<div style="padding:22px;border:1px solid #e4e7ec;border-top:0">' +
+    '<h2 style="margin:0 0 4px">Invoice ' + escA(inv.num) + '</h2>' +
+    '<p style="margin:0 0 14px;color:#555">Issued ' + escA(inv.at) + (inv.call ? ' · Call for service ' + escA(inv.call) : '') + '</p>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px"><tr><td style="padding:8px 0;vertical-align:top"><strong>Billed to</strong><br>' + escA(inv.name) + '<br>' + escA(inv.billing || inv.incident || '') + '<br>' + escA(inv.email) + (inv.phone ? '<br>' + escA(inv.phone) : '') + '</td>' +
+    '<td style="padding:8px 0;vertical-align:top;text-align:right"><strong>Service location</strong><br>' + escA(inv.incident || '') + '</td></tr></table>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:12px"><tr style="background:#f5f7fa"><th style="text-align:left;padding:8px">Service</th><th style="text-align:right;padding:8px">Amount</th></tr>' +
+    '<tr><td style="padding:8px;border-bottom:1px solid #eee">' + escA(inv.desc || 'Call for service') + '</td><td style="padding:8px;border-bottom:1px solid #eee;text-align:right">' + amtS + '</td></tr>' +
+    '<tr><td style="padding:10px 8px;text-align:right"><strong>Total due</strong></td><td style="padding:10px 8px;text-align:right"><strong>' + amtS + '</strong></td></tr></table>' +
+    '<p style="margin:18px 0 6px"><a href="' + inv.url + '" style="background:#7cb518;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold">Pay invoice online</a></p>' +
+    '<p style="color:#666;font-size:13px">Secure card payment through Stripe (Apple Pay, Google Pay and pay-later options available at checkout). AxxPOC never takes card payments over the phone.</p>' +
+    '</div><p style="color:#888;font-size:12px;text-align:center">Axx Public Operations Center is a private dispatch service, not a government agency. In an emergency always dial 911.</p></div>';
+  let fk = ''; try { fk = String(await env.ACCOUNTS.get('cfg:mailkey') || ''); } catch (e) {}
+  let from = ''; try { from = String(await env.ACCOUNTS.get('cfg:mailfrom') || ''); } catch (e) {}
+  if (fk) {
+    try {
+      const rr = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + fk }, body: JSON.stringify({ from: from || 'AxxPOC Dispatch <onboarding@resend.dev>', to: [inv.email], subject: 'AxxPOC invoice ' + inv.num + ' — ' + amtS, html: html }) });
+      if (rr.ok) return { sent: true };
+    } catch (e) {}
+  }
+  try { const q = JSON.parse(await env.ACCOUNTS.get('axx:invq') || '[]'); q.push({ num: inv.num, to: inv.email, at: stamp(), html: html }); await env.ACCOUNTS.put('axx:invq', JSON.stringify(q.slice(-50))); } catch (e) {}
+  try { await mailDispatch(env, { '_subject': 'AxxPOC invoice ' + inv.num + ' — email copy needed', 'Invoice': inv.num, 'Total': amtS, 'Client email': inv.email, 'Payment link': inv.url, 'Note': 'The send to the client email failed; the invoice copy is queued. Forward the copy or the pay link to the client.' }); } catch (e) {}
+  return { sent: false };
+}
+async function aiBuildInvoice(env, st) {
+  const s = st.slots;
+  let amt = Math.round((Number(s.iamount) || 0) * 100) / 100;
+  let desc = String(s.idesc || '').slice(0, 180);
+  if (!amt && s.quote) {
+    const hits = String(s.quote).match(/\$\s*\d+(?:\.\d{1,2})?/g) || [];
+    if (hits.length === 1) { amt = aiAmount(s.quote); if (!desc) desc = String(s.quote).replace(/^\$[\d.]+\s*/, '').trim(); }
+  }
+  if (!desc) desc = 'Call for service';
+  st.flow = ''; st.step = '';
+  if (!(amt >= 1 && amt <= 10000)) { st.hold = 1; return 'I want the invoice amount exactly right, so I am flagging a dispatcher to finish this with you. Dispatch is also direct at (719) 425-5297.'; }
+  let url = '';
+  try {
+    const form = new URLSearchParams();
+    form.set('mode', 'payment');
+    form.set('success_url', 'https://axxpoc.com/paid.html');
+    form.set('cancel_url', 'https://axxpoc.com/');
+    if (s.iemail && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.iemail)) form.set('customer_email', s.iemail);
+    form.set('billing_address_collection', 'auto');
+    form.set('line_items[0][quantity]', '1');
+    form.set('line_items[0][price_data][currency]', 'usd');
+    form.set('line_items[0][price_data][unit_amount]', String(Math.round(amt * 100)));
+    form.set('line_items[0][price_data][product_data][name]', 'AxxPOC invoice');
+    form.set('line_items[0][price_data][product_data][description]', ((st.callId ? 'Call for service ' + st.callId + ' — ' : '') + desc).slice(0, 200));
+    form.set('metadata[kind]', 'invoice');
+    form.set('metadata[ref]', 'INV-' + Date.now() + (st.callId ? ' / ' + st.callId : ''));
+    const sr = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' }, body: form.toString() });
+    const sj = await sr.json();
+    if (sr.ok && sj.url) url = sj.url;
+  } catch (e) {}
+  if (!url) { st.hold = 1; return 'I hit a snag creating the payment link, so a dispatcher will finish the invoice with you shortly. Dispatch is also direct at (719) 425-5297.'; }
+  let seq = 1000;
+  try { seq = (parseInt(await env.ACCOUNTS.get('axx:invseq'), 10) || 1000) + 1; } catch (e) {}
+  try { await env.ACCOUNTS.put('axx:invseq', String(seq)); } catch (e) {}
+  const num = 'INV-' + seq;
+  const inv = { num: num, at: stamp(), call: st.callId || '', name: s.iname || '', email: s.iemail || '', phone: s.iph || '', incident: s.iloc || '', billing: s.ibill || '', desc: desc, total: amt, url: url, status: 'sent' };
+  try { await env.ACCOUNTS.put('axx:inv:' + num, JSON.stringify(inv)); } catch (e) {}
+  try { const l = JSON.parse(await env.ACCOUNTS.get('axx:invlist') || '[]'); l.push(num); await env.ACCOUNTS.put('axx:invlist', JSON.stringify(l.slice(-200))); } catch (e) {}
+  if (st.callId) {
+    try {
+      const cst = await cadState(env, 'axx');
+      const call = (cst.calls || []).filter(function (c) { return c.id === st.callId; })[0];
+      if (call) { call.notes = ((call.notes || '') + ' | Invoice ' + num + ' $' + (amt % 1 ? amt.toFixed(2) : String(amt)) + ', pay link sent, billed to ' + (s.ibill || 'see chat')).slice(0, 600); await cadSave(env, cst, 'axx'); }
+    } catch (e2) {}
+  }
+  const mail = await aiMailInvoice(env, inv);
+  const amtS = '$' + (amt % 1 ? amt.toFixed(2) : String(amt));
+  let rep = 'Your invoice ' + num + ' is ready for ' + amtS + '. You can pay online here whenever you are ready: ' + url;
+  if (mail.sent) rep += ' A copy is headed to ' + s.iemail + ' by email right now.';
+  else rep += ' I am getting your email copy of the invoice sent over as well.';
+  return rep;
 }
 function aiCleanDest(raw) {
   let d = String(raw || '').trim();
@@ -3861,6 +4009,10 @@ function aiStartIntent(st, t, name) {
     st.flow = 'ord'; st.step = 'ord1';
     return 'I can check on that. What is the order number, or the email address you ordered with?';
   }
+  if (/\b(invoice|bill me|billing|payment link|pay (online|by card|with card|my bill)|charge me|send me (an invoice|a bill|a payment link)|need to pay|want to pay online)\b/.test(t) && !/(order|food|deliver)/.test(t)) {
+    st.flow = 'inv'; st.step = 'iv1';
+    return 'I can put that invoice together for you right now. What is your full name, as it should appear on the invoice?';
+  }
   return '';
 }
 
@@ -3949,6 +4101,11 @@ async function aiHandle(env, st, msg) {
     if (!qI) { const K0 = aiCrisis(t); if (K0) return pre + K0; const A0 = aiAssist(t); if (A0) { st.flow = 'assist'; st.step = 'as1'; st.slots.need = A0.need; return pre + A0.msg; } const C0 = aiCommunity(t); if (C0) return pre + C0; }
     return 'Thank you for contacting the AxxPOC dispatch center, my name is ' + st.n.split(' ')[0] + (qI ? '.' : ', how can I help you today?') + (qI ? ' ' + qI : ''); }
   if (st.flow) return await aiFlow(env, st, raw, t, name);
+  if (st.invOffer) {
+    st.invOffer = 0;
+    if (/\b(yes|yeah|yep|yup|sure|ok|okay|please|go ahead|sounds good|that works|do it|set it up|put it together|fine)\b/.test(t)) { st.flow = 'inv'; st.step = 'iv1'; return 'Let us get that sorted. What is your full name, as it should appear on the invoice?'; }
+    if (/\b(no|nope|not now|no thanks|not right now|later)\b/.test(t)) return 'No problem at all. Dispatch is here around the clock if you change your mind.';
+  }
   const q0 = aiStartIntent(st, t, name); if (q0) return q0;
   if (/(911|life.?threat|shoot|shooting|gun|weapon|stab|bleed|overdose|heart attack|not breathing|unconscious|house.?fire|building.?fire|fire alarm|intruder|breaking in|robbery)/.test(t)) return 'If anyone is in immediate danger, hang up and dial 911 right now. If it is not an emergency, tell me exactly what is happening and where, and I will get it moving immediately.';
   if (/(human|real person|actual person|talk to (someone|a person)|speak to (someone|a person)|speak with (someone|a person)|manager|supervisor|complain|complaint)/.test(t)) { st.hold = 1; return 'Absolutely. I am flagging a dispatcher into this conversation now. If it is urgent in the meantime, dispatch is direct at (719) 425-5297.'; }
