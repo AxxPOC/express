@@ -1473,7 +1473,6 @@ async function cadApi(request, env, url) {
       if (c.assigned.indexOf(u2.id) < 0) c.assigned.push(u2.id);
       u2.calls = u2.calls || [];
       if (u2.calls.indexOf(c.id) < 0) u2.calls.push(c.id);
-      if (u2.st === 'available' || u2.st === 'offduty') u2.st = 'enroute';
       u2.seen = Date.now();
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
