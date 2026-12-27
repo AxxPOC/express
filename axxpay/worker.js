@@ -1168,6 +1168,114 @@ function cadBlotterArea(a) {
 async function cadUnitRef(env, email) { try { const raw = await env.ACCOUNTS.get('cad:um:' + email); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 async function cadSetUnitRef(env, email, ag, id) { try { await env.ACCOUNTS.put('cad:um:' + email, JSON.stringify({ ag: ag, id: id })); } catch (e) {} }
 
+
+function cadFmtTs(ts) {
+  const d = new Date(Number(ts) || 0);
+  if (!d.getTime()) return '';
+  try { return d.toLocaleString('en-US', { timeZone: 'America/Denver', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' MT'; }
+  catch (e) { return d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC'; }
+}
+async function cadCaseCompile(env, st, agency, c) {
+  const units = st.units || [];
+  const unitName = function (id) { const u = units.filter(function (x) { return x.id === id; })[0]; return u ? (u.name || u.id) : id; };
+  const scans = [];
+  for (let i = 0; i < (c.sights || []).length; i++) {
+    let s = null;
+    try { s = JSON.parse(await env.ACCOUNTS.get('sight:' + agency + ':' + c.sights[i].id) || 'null'); } catch (e) { s = null; }
+    if (s) scans.push({ id: s.id, plate: s.plate, vin: s.vin || null, conf: s.conf, at: s.at, lat: s.lat, lng: s.lng, spd: s.spd, make: s.make || '', model: s.model || '', color: s.color || '', thumb: s.thumb || '', by: s.by || '' });
+  }
+  const stmts = [];
+  for (let i = 0; i < (c.stmts || []).length; i++) {
+    let s2 = null;
+    try { s2 = JSON.parse(await env.ACCOUNTS.get('stmt:' + agency + ':' + c.stmts[i].id) || 'null'); } catch (e2) { s2 = null; }
+    if (s2) stmts.push({ id: s2.id, name: s2.name, contact: s2.contact || '', text: s2.text || '', at: s2.at, by: s2.by || '' });
+  }
+  const evs = [];
+  for (let i = 0; i < (c.sightev || []).length; i++) {
+    let s3 = null;
+    try { s3 = JSON.parse(await env.ACCOUNTS.get('sightev:' + agency + ':' + c.sightev[i].id) || 'null'); } catch (e3) { s3 = null; }
+    if (s3) evs.push({ id: s3.id, at: s3.at, by: s3.by || '', name: s3.name || '', dob: s3.dob || '', addr: s3.addr || '', lic: s3.lic || '', vmake: s3.vmake || '', vmodel: s3.vmodel || '', vcolor: s3.vcolor || '', vplate: s3.vplate || '', notes: s3.notes || '', lat: s3.lat, lng: s3.lng, photos: (s3.atts || []).length });
+  }
+  const tl = [];
+  tl.push({ at: c.openedAt || 0, kind: 'opened', txt: 'Call opened - ' + (c.type || '') + (c.addr ? ' - ' + c.addr : ''), by: c.by || '' });
+  (c.notesLog || []).forEach(function (n) { tl.push({ at: n.at, kind: 'note', txt: n.txt, by: n.by || '' }); });
+  (c.atts || []).forEach(function (a) { tl.push({ at: a.at, kind: 'att', txt: (a.k === 'video' ? 'Video clip' : a.k === 'audio' ? 'Voice note' : 'Photo') + ' added' + (a.lat && a.lng ? ' (GPS ' + a.lat + ', ' + a.lng + ')' : ''), by: a.by || '', aid: a.id, ak: a.k }); });
+  (c.sights || []).forEach(function (s4) { tl.push({ at: s4.at, kind: 'scan', txt: 'Plate scan ' + s4.plate, by: s4.by || '', sid: s4.id }); });
+  (c.sightev || []).forEach(function (s5) { tl.push({ at: s5.at, kind: 'evid', txt: 'Evidence pack ' + s5.id + (s5.idf ? ' (ID captured)' : '') + (s5.veh ? ' (vehicle)' : ''), by: s5.by || '', eid: s5.id }); });
+  (c.stmts || []).forEach(function (s6) { tl.push({ at: s6.at, kind: 'stmt', txt: 'Witness statement - ' + s6.name, by: s6.by || '', wid: s6.id }); });
+  (c.custody || []).forEach(function (x) { tl.push({ at: x.at, kind: x.act === 'case' ? 'case' : (x.act === 'view' ? 'view' : 'custody'), txt: x.what, by: x.by || '' }); });
+  if (c.case) tl.push({ at: c.case.at, kind: 'case', txt: 'Case file created', by: c.case.by || '' });
+  if (c.closedAt) tl.push({ at: c.closedAt, kind: 'closed', txt: 'Call closed', by: c.closedBy || '' });
+  tl.sort(function (p, q) { return (p.at || 0) - (q.at || 0); });
+  const pts = [];
+  if (c.lat && c.lng) pts.push({ lat: c.lat, lng: c.lng, kind: 'scene', label: 'Call location', at: c.openedAt || 0 });
+  scans.forEach(function (s7) { if (s7.lat && s7.lng) pts.push({ lat: s7.lat, lng: s7.lng, kind: 'scan', label: 'Plate ' + s7.plate, at: s7.at }); });
+  evs.forEach(function (s8) { if (s8.lat && s8.lng) pts.push({ lat: s8.lat, lng: s8.lng, kind: 'evid', label: 'Evidence ' + s8.id + (s8.name ? ' (' + s8.name + ')' : ''), at: s8.at }); });
+  (c.atts || []).forEach(function (a2) { if (a2.lat && a2.lng) pts.push({ lat: a2.lat, lng: a2.lng, kind: a2.k === 'photo' ? 'photo' : (a2.k === 'video' ? 'video' : 'audio'), label: (a2.k === 'video' ? 'Video clip ' : a2.k === 'audio' ? 'Voice note ' : 'Photo ') + a2.id, at: a2.at, aid: a2.id }); });
+  const atts = (c.atts || []).map(function (a3) { return { id: a3.id, k: a3.k, mime: a3.mime, by: a3.by || '', at: a3.at, size: a3.size, lat: a3.lat || null, lng: a3.lng || null }; });
+  return {
+    call: { id: c.id, num: c.num || '', type: c.type, prio: c.prio, addr: c.addr, notes: c.notes, cf: c.cf || '', cl: c.cl || '', cp: c.cp || '', ce: c.ce || '', status: c.status, openedAt: c.openedAt, closedAt: c.closedAt || 0, closedBy: c.closedBy || '', lat: c.lat || null, lng: c.lng || null, editedBy: c.editedBy || '', editedAt: c.editedAt || 0 },
+    agency: agency, units: (c.assigned || []).map(unitName), atts: atts, scans: scans, evs: evs, stmts: stmts, timeline: tl, pts: pts,
+    custody: (c.custody || []).slice().reverse(),
+    ck: (c.case && c.case.ck) || {},
+    case: c.case ? { key: c.case.key, at: c.case.at, by: c.case.by || '', views: c.case.views || 0, lastView: c.case.lastView || 0 } : null
+  };
+}
+async function cadCaseMedia(env, comp) {
+  const c = comp.call;
+  const media = {};
+  let budget = 24000000;
+  for (let i = 0; i < (comp.atts || []).length; i++) {
+    let raw = null;
+    try { raw = await env.ACCOUNTS.get('cadatt:' + comp.agency + ':' + c.id + ':' + comp.atts[i].id); } catch (e4) { raw = null; }
+    if (!raw) continue;
+    let obj = null; try { obj = JSON.parse(raw); } catch (e5) { obj = null; }
+    if (!obj || !obj.data) continue;
+    const sz = obj.data.length;
+    if (sz <= budget) { media[comp.atts[i].id] = obj; budget -= sz; }
+  }
+  return media;
+}
+function cadCaseHtml(comp, agnName, media) {
+  function eH(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  const c = comp.call;
+  const prn = { '1': 'P1 Critical', '2': 'P2 High', '3': 'P3 Standard', '4': 'P4 Low' }[String(c.prio)] || ('P' + c.prio);
+  const h = [];
+  h.push('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case file ' + eH(c.num || c.id) + ' - ' + eH(agnName) + '</title>');
+  h.push('<style>body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f4f5f7;color:#16181d}.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}.hd{background:#101317;color:#fff;padding:18px 20px;border-radius:12px;margin-bottom:14px}.hd h1{margin:0 0 4px;font-size:21px}.hd .sub{color:#9fb0c0;font-size:13px}.sec{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:14px 16px;margin-bottom:12px;page-break-inside:avoid}.sec h2{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#5a6675}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.kv{font-size:13px}.kv b{display:block;font-size:11px;text-transform:uppercase;color:#8a94a0;font-weight:600;margin-bottom:2px}.tl{list-style:none;margin:0;padding:0}.tl li{padding:5px 0;border-bottom:1px solid #eef1f4;font-size:13.5px}.tl li:last-child{border-bottom:0}.t{color:#8a94a0;font-variant-numeric:tabular-nums;margin-right:8px;font-size:12px}.who{color:#5a6675;font-size:12px}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.pgrid img{width:100%;border-radius:8px;border:1px solid #e3e6ea}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #eef1f4}th{font-size:11px;text-transform:uppercase;color:#8a94a0;font-weight:600}.stmt{border-left:3px solid #2563eb;padding:6px 10px;margin:8px 0;background:#f8fafc;border-radius:0 8px 8px 0;font-size:13.5px}.ck{list-style:none;margin:0;padding:0;font-size:14px}.ck li{padding:3px 0}video,audio{width:100%;max-width:640px;display:block;margin:8px 0}.note{color:#5a6675;font-size:12.5px}.ft{color:#8a94a0;font-size:11.5px;text-align:center;margin-top:18px}@media print{body{background:#fff}.hd{background:#101317!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.prbtn{display:none}}</style></head><body><div class="wrap">');
+  h.push('<div class="hd"><h1>CASE FILE ' + eH(c.num || c.id) + '</h1><div class="sub">' + eH(agnName) + ' - AxxPOC CAD</div></div>');
+  h.push('<button class="prbtn" onclick="window.print()" style="margin:0 0 12px;padding:8px 14px;border-radius:8px;border:1px solid #cbd3db;background:#fff;font-size:13px;cursor:pointer">Print / save as PDF</button>');
+  h.push('<div class="sec"><h2>Incident</h2><div class="grid"><div class="kv"><b>Call</b>' + eH(c.id) + '</div><div class="kv"><b>Type</b>' + eH(c.type) + '</div><div class="kv"><b>Priority</b>' + eH(prn) + '</div><div class="kv"><b>Status</b>' + eH(c.status) + '</div><div class="kv"><b>Opened</b>' + eH(cadFmtTs(c.openedAt)) + '</div>' + (c.closedAt ? '<div class="kv"><b>Closed</b>' + eH(cadFmtTs(c.closedAt)) + (c.closedBy ? ' by ' + eH(c.closedBy) : '') + '</div>' : '') + '<div class="kv"><b>Location</b>' + eH(c.addr || 'none listed') + '</div>' + (c.lat && c.lng ? '<div class="kv"><b>Coordinates</b>' + eH(c.lat + ', ' + c.lng) + '</div>' : '') + '<div class="kv"><b>Units assigned</b>' + eH(comp.units.join(', ') || 'none') + '</div></div>');
+  const who = [c.cf, c.cl].filter(Boolean).join(' ');
+  const ct2 = [c.cp, c.ce].filter(Boolean).join(' | ');
+  if (who || ct2 || c.notes) h.push('<div style="margin-top:10px"><div class="kv"><b>Caller</b>' + eH([who, ct2].filter(Boolean).join(' - ') || 'none listed') + '</div>' + (c.notes ? '<div class="kv" style="margin-top:8px"><b>Details at intake</b>' + eH(c.notes) + '</div>' : '') + '</div>');
+  h.push('</div>');
+  if (comp.pts.length) {
+    let mnLa = 90, mxLa = -90, mnLo = 180, mxLo = -180;
+    comp.pts.forEach(function (p) { if (p.lat >= -85 && p.lat <= 85 && p.lng >= -180 && p.lng <= 180) { mnLa = Math.min(mnLa, p.lat); mxLa = Math.max(mxLa, p.lat); mnLo = Math.min(mnLo, p.lng); mxLo = Math.max(mxLo, p.lng); } });
+    if (mnLa < 90) {
+      const padL = 0.012;
+      const src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + (mnLo - padL) + '%2C' + (mnLa - padL) + '%2C' + (mxLo + padL) + '%2C' + (mxLa + padL) + '&layer=mapnik&marker=' + comp.pts[0].lat + '%2C' + comp.pts[0].lng;
+      h.push('<div class="sec"><h2>Map - evidence points</h2><iframe style="width:100%;height:280px;border:0;border-radius:8px" src="' + eH(src) + '"></iframe><div style="margin-top:8px;font-size:13px">' + comp.pts.map(function (p) { return '<div>' + eH(p.label) + ' <span class="t">' + eH(cadFmtTs(p.at)) + '</span> - ' + eH(p.lat + ', ' + p.lng) + '</div>'; }).join('') + '</div></div>');
+    }
+  }
+  h.push('<div class="sec"><h2>Timeline</h2><ul class="tl">' + comp.timeline.map(function (t) { return '<li><span class="t">' + eH(cadFmtTs(t.at)) + '</span>' + eH(t.txt) + (t.by ? ' <span class="who">- ' + eH(t.by) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>');
+  const atts = comp.atts || [];
+  const photos = atts.filter(function (a) { return a.k === 'photo'; });
+  const vids = atts.filter(function (a) { return a.k === 'video' || a.k === 'audio'; });
+  if (photos.length) h.push('<div class="sec"><h2>Photos</h2><div class="pgrid">' + photos.map(function (a) { const m = media[a.id]; return '<figure style="margin:0"><img alt="photo ' + eH(a.id) + '" src="' + (m ? 'data:' + eH(m.mime) + ';base64,' + m.data : '') + '"' + (m ? '' : ' style="display:none"') + '>' + (m ? '' : '<div class="note">Photo ' + eH(a.id) + ' too large for this view</div>') + '<figcaption class="note">' + eH(cadFmtTs(a.at)) + (a.by ? ' - ' + eH(a.by) : '') + (a.lat && a.lng ? ' - GPS ' + eH(a.lat + ', ' + a.lng) : '') + '</figcaption></figure>'; }).join('') + '</div></div>');
+  if (vids.length) h.push('<div class="sec"><h2>Video and audio</h2>' + vids.map(function (a) { const m = media[a.id]; const cap = '<div class="note">' + (a.k === 'video' ? 'Body cam / video clip ' : 'Voice note ') + eH(a.id) + ' - ' + eH(cadFmtTs(a.at)) + (a.by ? ' - ' + eH(a.by) : '') + (a.lat && a.lng ? ' - GPS ' + eH(a.lat + ', ' + a.lng) : '') + (m ? '' : ' - too large for this view, available on request') + '</div>'; if (!m) return cap; return (a.k === 'video' ? '<video controls preload="metadata" src="data:' + eH(m.mime) + ';base64,' + m.data + '"></video>' : '<audio controls src="data:' + eH(m.mime) + ';base64,' + m.data + '"></audio>') + cap; }).join('') + '</div>');
+  if (comp.scans.length) h.push('<div class="sec"><h2>Vehicle scans</h2><table><tr><th>Plate / VIN</th><th>Confidence</th><th>Time</th><th>Location</th><th>Speed</th><th>Vehicle</th><th>By</th></tr>' + comp.scans.map(function (s) { return '<tr><td>' + eH(s.plate || ('VIN ' + s.vin)) + '</td><td>' + eH(s.conf + '%') + '</td><td>' + eH(cadFmtTs(s.at)) + '</td><td>' + eH(s.lat && s.lng ? (s.lat + ', ' + s.lng) : 'none') + '</td><td>' + eH(s.spd != null ? s.spd + ' mph' : '-') + '</td><td>' + eH([s.make, s.model, s.color].filter(Boolean).join(' ') || '-') + '</td><td>' + eH(s.by || '') + '</td></tr>'; }).join('') + '</table></div>');
+  if (comp.evs.length) h.push('<div class="sec"><h2>People and ID captures</h2>' + comp.evs.map(function (v) { return '<div class="stmt"><b>' + eH(v.name || 'Evidence pack ' + v.id) + '</b>' + (v.dob ? ' - DOB ' + eH(v.dob) : '') + (v.lic ? ' - License ' + eH(v.lic) : '') + (v.addr ? '<br>' + eH(v.addr) : '') + ((v.vmake || v.vmodel || v.vcolor || v.vplate) ? '<br>Vehicle: ' + eH([v.vmake, v.vmodel, v.vcolor, v.vplate ? 'plate ' + v.vplate : ''].filter(Boolean).join(' ')) : '') + (v.notes ? '<br>' + eH(v.notes) : '') + (v.lat && v.lng ? '<br>GPS ' + eH(v.lat + ', ' + v.lng) : '') + '<div class="note">' + eH(cadFmtTs(v.at)) + (v.by ? ' - captured by ' + eH(v.by) : '') + (v.photos ? ' - ' + v.photos + ' photo(s)' : '') + '</div></div>'; }).join('') + '</div>');
+  if (comp.stmts.length) h.push('<div class="sec"><h2>Witness statements</h2>' + comp.stmts.map(function (w) { return '<div class="stmt"><b>' + eH(w.name) + '</b>' + (w.contact ? ' - ' + eH(w.contact) : '') + '<div>' + eH(w.text || '(no written statement)') + '</div><div class="note">' + eH(cadFmtTs(w.at)) + (w.by ? ' - taken by ' + eH(w.by) : '') + '</div></div>'; }).join('') + '</div>');
+  const ckKeys = Object.keys(comp.ck || {}).filter(function (k) { return comp.ck[k]; });
+  if (ckKeys.length) h.push('<div class="sec"><h2>Checklist done</h2><ul class="ck">' + ckKeys.map(function (k) { return '<li>&#10003; ' + eH(k) + '</li>'; }).join('') + '</ul></div>');
+  if ((comp.custody || []).length) h.push('<div class="sec"><h2>Chain of custody</h2><ul class="tl">' + comp.custody.map(function (x) { return '<li><span class="t">' + eH(cadFmtTs(x.at)) + '</span>' + eH(x.what) + (x.by ? ' <span class="who">- ' + eH(x.by) + '</span>' : '') + '</li>'; }).join('') + '</ul></div>');
+  h.push('<div class="ft">Generated by AxxPOC CAD - ' + eH(cadFmtTs(Date.now())) + ' - shareable case link for incident ' + eH(c.num || c.id) + '</div>');
+  h.push('</div></body></html>');
+  return h.join('');
+}
+
 async function cadApi(request, env, url) {
   const mo = request.headers.get('origin') || '';
   const ch = { 'Access-Control-Allow-Origin': MAP_ORIGINS.indexOf(mo) >= 0 ? mo : 'https://cad.axxpoc.com', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
@@ -1199,6 +1307,26 @@ async function cadApi(request, env, url) {
     });
     return cj({ ok: true, calls: calls, ts: nowB });
   }
+
+  if (path === '/api/cad/caseview' && request.method === 'GET') {
+    const key = String(url.searchParams.get('key') || '').trim().toLowerCase();
+    if (!/^[a-z0-9]{20,40}$/.test(key)) return cj({ error: 'bad link' }, 400);
+    let ref = null;
+    try { ref = JSON.parse(await env.ACCOUNTS.get('cadcasekey:' + key) || 'null'); } catch (e) { ref = null; }
+    if (!ref || !ref.ag || !ref.callId) return cj({ error: 'link not found' }, 404);
+    const stV = await cadState(env, ref.ag);
+    const cV = (stV.calls || []).filter(function (x) { return x.id === ref.callId; })[0];
+    if (!cV) return cj({ error: 'link not found' }, 404);
+    const compV = await cadCaseCompile(env, stV, ref.ag, cV);
+    try {
+      cV.case = cV.case || {}; cV.case.views = (cV.case.views || 0) + 1; cV.case.lastView = Date.now();
+      cV.custody = (cV.custody || []); cV.custody.push({ at: Date.now(), by: 'case link', act: 'view', what: 'Case link opened' }); cV.custody = cV.custody.slice(-200);
+      await cadSave(env, stV, ref.ag);
+    } catch (e2) {}
+    const mediaV = await cadCaseMedia(env, compV);
+    return new Response(cadCaseHtml(compV, ref.agencyName || ref.ag, mediaV), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
@@ -1406,7 +1534,7 @@ async function cadApi(request, env, url) {
     const isResp = (acct.roles || []).indexOf('responder') >= 0;
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
-    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind === 'sightev' || kind === 'sightevget' || kind === 'sightbolo' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'stmt' || kind === 'sightvehicle' || kind === 'casecreate' || kind === 'caseget' || kind === 'caseck' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind === 'sightev' || kind === 'sightevget' || kind === 'sightbolo' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'drvproof') {
       const uid = String(b.unitId || '');
       const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
@@ -1659,7 +1787,9 @@ async function cadApi(request, env, url) {
     if (kind === 'sightsave') {
       if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
       const plate = String(b.plate || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (plate.length < 4 || plate.length > 8) return cj({ error: 'bad plate' }, 400);
+      let vin = String(b.vin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (vin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) vin = '';
+      if (!vin && (plate.length < 4 || plate.length > 8)) return cj({ error: 'bad plate' }, 400);
       const conf = Math.max(0, Math.min(100, Math.round(Number(b.conf) || 0)));
       let thumb = String(b.thumb || '');
       if (thumb.indexOf('base64,') >= 0) thumb = thumb.slice(thumb.indexOf('base64,') + 7);
@@ -1668,7 +1798,7 @@ async function cadApi(request, env, url) {
       const at = Date.now();
       const sid = 'S' + at.toString(36) + Math.floor(Math.random() * 46656).toString(36);
       const callId = String(b.callId || '');
-      const scan = { id: sid, plate: plate, conf: conf, state: String(b.vstate || '').slice(0, 4), make: String(b.make || '').slice(0, 40), model: String(b.model || '').slice(0, 60), color: String(b.color || '').slice(0, 20), lat: Number(b.lat) || null, lng: Number(b.lng) || null, spd: Number(b.spd) || null, hdg: Number(b.hdg) || null, by: acct.n, agency: agency, at: at, callId: callId || null, thumb: thumb };
+      const scan = { id: sid, plate: plate, vin: vin || null, conf: conf, state: String(b.vstate || '').slice(0, 4), make: String(b.make || '').slice(0, 40), model: String(b.model || '').slice(0, 60), color: String(b.color || '').slice(0, 20), lat: Number(b.lat) || null, lng: Number(b.lng) || null, spd: Number(b.spd) || null, hdg: Number(b.hdg) || null, by: acct.n, agency: agency, at: at, callId: callId || null, thumb: thumb };
       let idx = [];
       try { idx = JSON.parse(await env.ACCOUNTS.get('sightidx:' + agency) || '[]'); } catch (e) { idx = []; }
       const prior = idx.filter(function (x) { return x && x.plate === plate; }).slice(-5).reverse().map(function (x) { return { id: x.id, at: x.at, callId: x.callId || null, by: x.by || null }; });
@@ -1676,6 +1806,14 @@ async function cadApi(request, env, url) {
       if (idx.length > 3000) idx = idx.slice(-3000);
       try { await env.ACCOUNTS.put('sightidx:' + agency, JSON.stringify(idx)); } catch (e2) {}
       try { await env.ACCOUNTS.put('sight:' + agency + ':' + sid, JSON.stringify(scan)); } catch (e3) {}
+      const pkey = plate || ('VIN:' + vin);
+      if (pkey) {
+        let pidx = [];
+        try { pidx = JSON.parse(await env.ACCOUNTS.get('sightplate:' + agency + ':' + pkey) || '[]'); } catch (epp1) { pidx = []; }
+        pidx.push({ id: sid, at: at, lat: scan.lat, lng: scan.lng, spd: scan.spd, conf: conf, callId: callId || null, by: acct.n });
+        if (pidx.length > 200) pidx = pidx.slice(-200);
+        try { await env.ACCOUNTS.put('sightplate:' + agency + ':' + pkey, JSON.stringify(pidx)); } catch (epp2) {}
+      }
       let boloHit = null;
       try {
         const bl = JSON.parse(await env.ACCOUNTS.get('sightbolo:' + agency) || '[]');
@@ -1739,6 +1877,7 @@ async function cadApi(request, env, url) {
       c.sightev = (c.sightev || []).filter(function (x) { return x && x.id; });
       c.sightev.push({ id: ev.id, at: ev.at, by: ev.by, p: hasP, idf: hasId, veh: hasV, nt: hasN });
       c.sightev = c.sightev.slice(-40);
+      c.custody = (c.custody || []); c.custody.push({ at: ev.at, by: acct.n, act: 'added', what: 'Evidence pack ' + ev.id + (ev.name ? ' (' + ev.name + ')' : '') }); c.custody = c.custody.slice(-200);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, ev: { id: ev.id, at: ev.at, atts: ev.atts } });
     }
@@ -1791,26 +1930,116 @@ async function cadApi(request, env, url) {
       hl2 = hl2.filter(Boolean);
       return cj({ ok: true, entries: bl2, hits: hl2.slice(-40).reverse() });
     }
+
+    if (kind === 'stmt') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      const nm = String(b.name || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, 80);
+      const ct2 = String(b.contact || '').trim().slice(0, 80);
+      const tx = String(b.text || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, 4000);
+      if (!nm) return cj({ error: 'witness name required' }, 400);
+      if (!tx && !ct2) return cj({ error: 'add what they said or a way to reach them' }, 400);
+      const at3 = Date.now();
+      const sid3 = 'W' + at3.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+      const rec3 = { id: sid3, callId: c.id, agency: agency, by: acct.n, at: at3, name: nm, contact: ct2, text: tx };
+      try { await env.ACCOUNTS.put('stmt:' + agency + ':' + sid3, JSON.stringify(rec3)); } catch (e3) { return cj({ error: 'could not store statement' }, 500); }
+      c.stmts = (c.stmts || []).filter(function (x) { return x && x.id; });
+      c.stmts.push({ id: sid3, name: nm, at: at3, by: acct.n });
+      c.stmts = c.stmts.slice(-40);
+      c.custody = (c.custody || []); c.custody.push({ at: at3, by: acct.n, act: 'added', what: 'Witness statement - ' + nm }); c.custody = c.custody.slice(-200);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st, stmt: rec3 });
+    }
+    if (kind === 'sightvehicle') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const qPlate = String(b.plate || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      let qVin = String(b.vin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (qVin && !/^[A-HJ-NPR-Z0-9]{17}$/.test(qVin)) qVin = '';
+      const qkey = (qVin ? 'VIN:' + qVin : (qPlate.length >= 4 && qPlate.length <= 8 ? qPlate : ''));
+      if (!qkey) return cj({ error: 'bad plate or vin' }, 400);
+      let pidx = [];
+      try { pidx = JSON.parse(await env.ACCOUNTS.get('sightplate:' + agency + ':' + qkey) || '[]'); } catch (e4) { pidx = []; }
+      if (!pidx.length && qPlate && !qVin) {
+        let idx4 = [];
+        try { idx4 = JSON.parse(await env.ACCOUNTS.get('sightidx:' + agency) || '[]'); } catch (e5) { idx4 = []; }
+        const mine = idx4.filter(function (x) { return x && x.plate === qPlate; }).slice(-100);
+        for (let i4 = 0; i4 < mine.length; i4++) {
+          let full4 = null;
+          try { full4 = JSON.parse(await env.ACCOUNTS.get('sight:' + agency + ':' + mine[i4].id) || 'null'); } catch (e6) { full4 = null; }
+          if (full4) pidx.push({ id: full4.id, at: full4.at, lat: full4.lat, lng: full4.lng, spd: full4.spd, conf: full4.conf, callId: full4.callId || null, by: full4.by || null });
+        }
+        if (pidx.length) { try { await env.ACCOUNTS.put('sightplate:' + agency + ':' + qkey, JSON.stringify(pidx.slice(-200))); } catch (e7) {} }
+      }
+      const entries = pidx.slice(-120).reverse();
+      const enrich = [];
+      for (let j4 = 0; j4 < Math.min(12, entries.length); j4++) {
+        let full5 = null;
+        try { full5 = JSON.parse(await env.ACCOUNTS.get('sight:' + agency + ':' + entries[j4].id) || 'null'); } catch (e8) { full5 = null; }
+        if (full5) enrich.push({ id: full5.id, at: full5.at, conf: full5.conf, make: full5.make || '', model: full5.model || '', color: full5.color || '', state: full5.state || '', lat: full5.lat, lng: full5.lng, spd: full5.spd, hdg: full5.hdg, callId: full5.callId || null, thumb: full5.thumb || '', by: full5.by || '' });
+      }
+      const used5 = {};
+      entries.forEach(function (x) { if (x.callId) used5[x.callId] = 1; });
+      const callMap5 = {};
+      (st.calls || []).forEach(function (x) { if (used5[x.id]) callMap5[x.id] = { id: x.id, type: x.type, addr: x.addr, num: x.num || '', status: x.status, openedAt: x.openedAt }; });
+      return cj({ ok: true, key: qkey, plate: qVin ? '' : qPlate, vin: qVin || null, count: pidx.length, first: pidx.length ? pidx[0].at : null, last: pidx.length ? pidx[pidx.length - 1].at : null, entries: entries, recent: enrich, calls: callMap5 });
+    }
+    if (kind === 'casecreate') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      if (!c.case) {
+        let k6 = '';
+        const chars6 = 'abcdefghjkmnpqrstuvwxyz23456789';
+        for (let i6 = 0; i6 < 28; i6++) k6 += chars6[Math.floor(Math.random() * chars6.length)];
+        c.case = { key: k6, at: Date.now(), by: acct.n, ck: {} };
+        c.custody = (c.custody || []); c.custody.push({ at: c.case.at, by: acct.n, act: 'case', what: 'Case file created' }); c.custody = c.custody.slice(-200);
+        try {
+          let agn6 = agency;
+          try { const agRaw6 = await env.ACCOUNTS.get('cad:ag:' + agency); if (agRaw6) agn6 = (JSON.parse(agRaw6).name || agency); } catch (e9) {}
+          await env.ACCOUNTS.put('cadcasekey:' + k6, JSON.stringify({ ag: agency, callId: c.id, agencyName: agn6 }));
+        } catch (e10) {}
+        await cadSave(env, st, agency);
+      }
+      return cj({ ok: true, case: c.case });
+    }
+    if (kind === 'caseck') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c || !c.case) return cj({ error: 'no case file yet' }, 404);
+      const it = String(b.item || '').slice(0, 60);
+      if (!it) return cj({ error: 'bad item' }, 400);
+      c.case.ck = c.case.ck || {};
+      if (b.on) c.case.ck[it] = 1; else delete c.case.ck[it];
+      await cadSave(env, st, agency);
+      return cj({ ok: true, case: c.case, state: st });
+    }
+    if (kind === 'caseget') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      const comp = await cadCaseCompile(env, st, agency, c);
+      return cj({ ok: true, casefile: comp });
+    }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
       const ak = String(b.ak || '');
-      if (['photo', 'video'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
+      if (['photo', 'video', 'audio'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
       let data = String(b.data || '');
       if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
       if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) return cj({ error: 'bad attachment data' }, 400);
       const cap = ak === 'video' ? 12500000 : 2800000;
-      if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : 'Photo is too large' }, 413);
-      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : 'image/jpeg')).slice(0, 60);
+      if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : (ak === 'audio' ? 'Recording is too large' : 'Photo is too large') }, 413);
+      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : ak === 'audio' ? 'audio/webm' : 'image/jpeg')).slice(0, 60);
       const at2 = Date.now();
       const aid = 'A' + at2.toString(36) + Math.floor(Math.random() * 46656).toString(36);
       const asize = Math.floor(data.length * 3 / 4);
-      try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: ak, mime: mime, data: data, by: acct.n, at: at2, size: asize })); } catch (e2) { return cj({ error: 'could not store attachment' }, 500); }
+      const alat = Number(b.lat), alng = Number(b.lng);
+      const aloc = (isFinite(alat) && isFinite(alng) && Math.abs(alat) <= 90 && Math.abs(alng) <= 180) ? { lat: Math.round(alat * 1e5) / 1e5, lng: Math.round(alng * 1e5) / 1e5 } : null;
+      try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: ak, mime: mime, data: data, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null })); } catch (e2) { return cj({ error: 'could not store attachment' }, 500); }
       c.atts = (c.atts || []).filter(function (x) { return x && x.id; });
-      c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize });
+      c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null });
       c.atts = c.atts.slice(-24);
+      c.custody = (c.custody || []); c.custody.push({ at: at2, by: acct.n, act: 'added', what: (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
       await cadSave(env, st, agency);
-      return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize } });
+      return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null } });
     }
     if (kind === 'msgsend' || kind === 'msgsin' || kind === 'msgsread' || kind === 'msgusers') return await cadMsg(env, cj, b, acct, agency, isAdminRole, kind);
     if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany' || kind === 'recext' || kind === 'recimp') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
