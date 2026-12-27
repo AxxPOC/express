@@ -1407,6 +1407,56 @@ async function cadApi(request, env, url) {
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
     if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (kind === 'drvproof') {
+      const uid = String(b.unitId || '');
+      const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
+      if (!unit) return cj({ error: 'unit not found' }, 404);
+      const em = String(unit.email || '').toLowerCase().trim();
+      if (!em) return cj({ error: 'This unit is not linked to a driver account' }, 400);
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const ol = await env.ACCOUNTS.list({ prefix: 'off:' });
+      let best = null, act = null;
+      for (const k of ol.keys) {
+        try {
+          const o = JSON.parse(await env.ACCOUNTS.get(k.name) || 'null');
+          if (!o || o.by !== em) continue;
+          if (o.st === 'claimed') { if (!act || (o.claimedAtMs || 0) > (act.claimedAtMs || 0)) act = o; }
+          else if (o.st === 'done') { if (!best || (o.claimedAtMs || o.atMs || 0) > (best.claimedAtMs || best.atMs || 0)) best = o; }
+        } catch (e2) {}
+      }
+      const o = act || best;
+      if (!o) return cj({ error: 'No delivery orders on file for this unit' }, 404);
+      let photo = false;
+      try { const pl = await env.ACCOUNTS.list({ prefix: 'dph:' + o.oid }); photo = pl.keys.length > 0; } catch (e2) {}
+      return cj({ ok: true, proof: { oid: o.oid, active: o.st === 'claimed', st: o.st, r: o.r || '', raddr: o.raddr || '', caddr: o.caddr || '', claimedAtMs: o.claimedAtMs || null, arrivedMs: o.arrivedMs || null, placedMs: o.placedMs || null, pickedMs: o.pickedMs || null, pay: o.pay || '', cashMs: o.cashMs || null, photo: photo } });
+    }
+    if (kind === 'oredraw') {
+      const uid = String(b.unitId || '');
+      const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
+      if (!unit) return cj({ error: 'unit not found' }, 404);
+      const em = String(unit.email || '').toLowerCase().trim();
+      if (!em) return cj({ error: 'This unit is not linked to a driver account' }, 400);
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const ol = await env.ACCOUNTS.list({ prefix: 'off:' });
+      let act = null;
+      for (const k of ol.keys) {
+        try {
+          const o = JSON.parse(await env.ACCOUNTS.get(k.name) || 'null');
+          if (o && o.by === em && o.st === 'claimed' && (!act || (o.claimedAtMs || 0) > (act.claimedAtMs || 0))) act = o;
+        } catch (e2) {}
+      }
+      if (!act) return cj({ error: 'No active delivery to redraw for this unit' }, 404);
+      act.redrawMs = Date.now();
+      await putOff(env, act);
+      const pings = [];
+      for (const pk of ['psub:', 'csub:']) {
+        try {
+          const s = JSON.parse(await env.ACCOUNTS.get(pk + em) || 'null');
+          if (s && s.e && String(s.e).indexOf('https://') === 0) pings.push(await sendPush(env, { e: s.e, k: pk + em }));
+        } catch (e2) {}
+      }
+      return cj({ ok: true, redrawn: act.oid, pings: pings });
+    }
     if (kind === 'newcall') {
       let type = String(b.type || 'other').trim().slice(0, 60) || 'other';
       const lt = type.toLowerCase();
