@@ -1406,7 +1406,7 @@ async function cadApi(request, env, url) {
     const isResp = (acct.roles || []).indexOf('responder') >= 0;
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
-    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'drvproof') {
       const uid = String(b.unitId || '');
       const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
@@ -1655,6 +1655,48 @@ async function cadApi(request, env, url) {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
       return cj({ error: 'call not found' }, 404);
+    }
+    if (kind === 'sightsave') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const plate = String(b.plate || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (plate.length < 4 || plate.length > 8) return cj({ error: 'bad plate' }, 400);
+      const conf = Math.max(0, Math.min(100, Math.round(Number(b.conf) || 0)));
+      let thumb = String(b.thumb || '');
+      if (thumb.indexOf('base64,') >= 0) thumb = thumb.slice(thumb.indexOf('base64,') + 7);
+      if (!thumb || !/^[A-Za-z0-9+/=\s]+$/.test(thumb.slice(0, 80))) thumb = '';
+      if (thumb.length > 500000) thumb = '';
+      const at = Date.now();
+      const sid = 'S' + at.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+      const callId = String(b.callId || '');
+      const scan = { id: sid, plate: plate, conf: conf, state: String(b.vstate || '').slice(0, 4), make: String(b.make || '').slice(0, 40), model: String(b.model || '').slice(0, 60), color: String(b.color || '').slice(0, 20), lat: Number(b.lat) || null, lng: Number(b.lng) || null, spd: Number(b.spd) || null, hdg: Number(b.hdg) || null, by: acct.n, agency: agency, at: at, callId: callId || null, thumb: thumb };
+      let idx = [];
+      try { idx = JSON.parse(await env.ACCOUNTS.get('sightidx:' + agency) || '[]'); } catch (e) { idx = []; }
+      const prior = idx.filter(function (x) { return x && x.plate === plate; }).slice(-5).reverse().map(function (x) { return { id: x.id, at: x.at, callId: x.callId || null, by: x.by || null }; });
+      idx.push({ id: sid, plate: plate, at: at, callId: callId || null, by: acct.n });
+      if (idx.length > 3000) idx = idx.slice(-3000);
+      try { await env.ACCOUNTS.put('sightidx:' + agency, JSON.stringify(idx)); } catch (e2) {}
+      try { await env.ACCOUNTS.put('sight:' + agency + ':' + sid, JSON.stringify(scan)); } catch (e3) {}
+      if (callId) {
+        const c = st.calls.filter(function (x) { return x.id === callId; })[0];
+        if (c) { c.sights = (c.sights || []).filter(function (x) { return x && x.id; }); c.sights.push({ id: sid, plate: plate, by: acct.n, at: at }); c.sights = c.sights.slice(-40); await cadSave(env, st, agency); }
+      }
+      return cj({ ok: true, scan: { id: sid, plate: plate, conf: conf, at: at, callId: callId || null }, prior: prior });
+    }
+    if (kind === 'sightlist') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      let idx = [];
+      try { idx = JSON.parse(await env.ACCOUNTS.get('sightidx:' + agency) || '[]'); } catch (e) { idx = []; }
+      const n = Math.max(1, Math.min(120, Number(b.n) || 60));
+      const counts = {};
+      idx.forEach(function (x) { if (x && x.plate) counts[x.plate] = (counts[x.plate] || 0) + 1; });
+      return cj({ ok: true, scans: idx.slice(-n).reverse().map(function (x) { return { id: x.id, plate: x.plate, at: x.at, callId: x.callId || null, by: x.by || null, hits: counts[x.plate] || 1 }; }) });
+    }
+    if (kind === 'sightget') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      let s = null;
+      try { s = JSON.parse(await env.ACCOUNTS.get('sight:' + agency + ':' + String(b.id || '')) || 'null'); } catch (e) { s = null; }
+      if (s) return cj({ ok: true, scan: s });
+      return cj({ error: 'scan not found' }, 404);
     }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
