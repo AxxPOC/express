@@ -1100,6 +1100,17 @@ export default {
 
 /* ===== AxxPOC CAD API (cad.axxpoc.com / mdt.axxpoc.com) ===== */
 const CAD_LEGACY_AG = 'axx';
+const AXX_PROD_AG = 'axx-public-operations-center';
+function cadStSeed(st, ag) {
+  if (ag !== AXX_PROD_AG) return false;
+  if (Array.isArray(st.stations) && st.stations.length) return false;
+  st.seq = st.seq || {};
+  const i1 = (st.seq.s = (st.seq.s || 0) + 1), i2 = (st.seq.s = (st.seq.s || 0) + 1), i3 = (st.seq.s = (st.seq.s || 0) + 1);
+  st.stations = [{ id: 'S' + i1, name: 'Vanguard Station' }, { id: 'S' + i2, name: 'Frontier Station' }, { id: 'S' + i3, name: 'Regional Operations Center' }];
+  return true;
+}
+function cadStName(st, id) { const s = (st.stations || []).filter(function (x) { return x.id === id; })[0]; return s ? s.name : ''; }
+function cadStByName(st, nm) { return (st.stations || []).filter(function (x) { return String(x.name).toLowerCase() === String(nm || '').toLowerCase(); })[0] || null; }
 async function cadAcct(env, email) { const raw = await env.ACCOUNTS.get('cad:' + email); return raw ? JSON.parse(raw) : null; }
 async function cadPut(env, a) { await env.ACCOUNTS.put('cad:' + a.e, JSON.stringify(a)); }
 async function cadAuth(env, tok) {
@@ -1126,6 +1137,7 @@ async function cadState(env, ag) {
   st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
   st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
   st.agencies = Array.isArray(st.agencies) ? st.agencies.slice(0, 300) : [];
+  st.stations = Array.isArray(st.stations) ? st.stations.slice(0, 60) : [];
   return st;
 }
 async function cadSave(env, st, ag, keep) {
@@ -1300,12 +1312,20 @@ async function cadApi(request, env, url) {
     } catch (e) { return cj({ error: 'stream unavailable' }, 503); }
   }
   if (path === '/api/cad/blotter' && request.method === 'GET') {
-    const stB = await cadState(env, CAD_LEGACY_AG);
+    const stB = await cadState(env, AXX_PROD_AG);
+    const seedB = cadStSeed(stB, AXX_PROD_AG);
+    let migB = !stB.stationMig;
+    if (migB) {
+      const vgB = cadStByName(stB, 'Vanguard Station');
+      if (vgB) (stB.calls || []).forEach(function (c) { if (!c.station) { c.station = vgB.id; c.stn = vgB.name; } });
+      stB.stationMig = 1;
+    }
     const nowB = Date.now();
     const cutB = nowB - 365 * 86400000;
     const calls = (stB.calls || []).filter(function (c) { return (c.openedAt || 0) >= cutB; }).sort(function (p, q) { return (q.openedAt || 0) - (p.openedAt || 0); }).slice(0, 300).map(function (c) {
-      return { id: c.id, type: c.type, prio: c.prio, st: c.status, t: c.openedAt || 0, ct: c.closedAt || 0, area: cadBlotterArea(c.addr) };
+      return { id: c.id, type: c.type, prio: c.prio, st: c.status, t: c.openedAt || 0, ct: c.closedAt || 0, area: cadBlotterArea(c.addr), stn: c.stn || cadStName(stB, c.station) };
     });
+    if (seedB || migB) { try { await cadSave(env, stB, AXX_PROD_AG); } catch (e) {} }
     return cj({ ok: true, calls: calls, ts: nowB });
   }
 
@@ -1592,6 +1612,10 @@ async function cadApi(request, env, url) {
       if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
       st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
       const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(b.prio), addr: String(b.addr || '').slice(0, 200), notes: String(b.notes || '').slice(0, 600), cf: String(b.cf || '').trim().slice(0, 40), cl: String(b.cl || '').trim().slice(0, 40), cp: String(b.cp || '').trim().slice(0, 30), ce: String(b.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      cadStSeed(st, agency);
+      const sid4 = String(b.station || '').trim();
+      const s4 = sid4 ? (cadStByName(st, sid4) || (st.stations || []).filter(function (x) { return x.id === sid4; })[0]) : cadStByName(st, 'Vanguard Station');
+      if (s4) { c.station = s4.id; c.stn = s4.name; }
       if (isFinite(parseFloat(b.lat)) && isFinite(parseFloat(b.lng))) { c.lat = Math.round(parseFloat(b.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(b.lng) * 1e5) / 1e5; }
       st.calls.push(c);
       await cadSave(env, st, agency);
@@ -1635,7 +1659,8 @@ async function cadApi(request, env, url) {
       const addrs = (Array.isArray(b.addrs) ? b.addrs : []).slice(0, 12).map(function (x) { return { a: String((x && x.a) || '').trim().slice(0, 160), t: String((x && x.t) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.a; });
       st.seq = st.seq || {}; st.seq.a = (st.seq.a || 0) + 1;
       const prs = (Array.isArray(b.prs) ? b.prs : []).slice(0, 60).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
-      const rec = { id: 'A' + st.seq.a, ag: '', name: nm, onCad: 0, nums: nums, addrs: addrs, prs: prs, notes: String(b.notes || '').trim().slice(0, 600), by: acct.n, created: Date.now() };
+      const stnA = (Array.isArray(b.stns) ? b.stns : []).slice(0, 20).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), d: String((x && x.d) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.n; });
+      const rec = { id: 'A' + st.seq.a, ag: '', name: nm, onCad: 0, nums: nums, addrs: addrs, stns: stnA, prs: prs, notes: String(b.notes || '').trim().slice(0, 600), by: acct.n, created: Date.now() };
       st.agencies.push(rec);
       await cadSave(env, st, agency);
       return cj({ ok: true, agency: rec, state: st });
@@ -1648,6 +1673,7 @@ async function cadApi(request, env, url) {
       if (Array.isArray(b.nums)) rec.nums = b.nums.slice(0, 12).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 24), w: String((x && x.w) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.n; });
       if (Array.isArray(b.addrs)) rec.addrs = b.addrs.slice(0, 12).map(function (x) { return { a: String((x && x.a) || '').trim().slice(0, 160), t: String((x && x.t) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.a; });
       if (Array.isArray(b.prs)) rec.prs = b.prs.slice(0, 60).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
+      if (Array.isArray(b.stns)) rec.stns = b.stns.slice(0, 20).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), d: String((x && x.d) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.n; });
       if (b.notes !== undefined) rec.notes = String(b.notes).trim().slice(0, 600);
       await cadSave(env, st, agency);
       return cj({ ok: true, agency: rec, state: st });
@@ -1660,6 +1686,58 @@ async function cadApi(request, env, url) {
       st.agencies.splice(i, 1);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
+    }
+    if (kind === 'stationlist') {
+      const sd0 = cadStSeed(st, agency);
+      if (sd0) await cadSave(env, st, agency);
+      return cj({ ok: true, stations: st.stations || [], state: st });
+    }
+    if (kind === 'stationadd') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      cadStSeed(st, agency);
+      const nm5 = String(b.name || '').trim().slice(0, 60);
+      if (nm5.length < 2) return cj({ error: 'Station name is required' }, 400);
+      if ((st.stations || []).some(function (x) { return String(x.name).toLowerCase() === nm5.toLowerCase(); })) return cj({ error: 'That station already exists' }, 400);
+      if (st.stations.length >= 60) return cj({ error: 'Station list is full' }, 400);
+      st.seq = st.seq || {}; st.seq.s = (st.seq.s || 0) + 1;
+      const rec5 = { id: 'S' + st.seq.s, name: nm5, by: acct.n, created: Date.now() };
+      st.stations.push(rec5);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, station: rec5, state: st });
+    }
+    if (kind === 'stationedit') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const rec6 = (st.stations || []).filter(function (x) { return x.id === String(b.stId || ''); })[0];
+      if (!rec6) return cj({ error: 'station not found' }, 404);
+      const nm6 = String(b.name || '').trim().slice(0, 60);
+      if (nm6.length < 2) return cj({ error: 'Station name is required' }, 400);
+      rec6.name = nm6;
+      (st.calls || []).forEach(function (c) { if (c.station === rec6.id) c.stn = nm6; });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, station: rec6, state: st });
+    }
+    if (kind === 'stationdel') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const i6 = (st.stations || []).findIndex(function (x) { return x.id === String(b.stId || ''); });
+      if (i6 < 0) return cj({ error: 'station not found' }, 404);
+      st.stations.splice(i6, 1);
+      (st.calls || []).forEach(function (c) { if (c.station === String(b.stId || '')) { delete c.station; c.stn = ''; } });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'callstation') {
+      const c7 = st.calls.filter(function (x) { return x.id === String(b.callId || ''); })[0];
+      if (!c7) return cj({ error: 'call not found' }, 404);
+      const sid7 = String(b.stId || '').trim();
+      if (!sid7) { delete c7.station; c7.stn = ''; }
+      else {
+        const s7 = (st.stations || []).filter(function (x) { return x.id === sid7; })[0];
+        if (!s7) return cj({ error: 'station not found' }, 404);
+        c7.station = s7.id; c7.stn = s7.name;
+      }
+      c7.editedBy = acct.n; c7.editedAt = Date.now();
+      await cadSave(env, st, agency);
+      return cj({ ok: true, call: c7, state: st });
     }
     if (kind === 'cagentag') {
       if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
@@ -1682,11 +1760,11 @@ async function cadApi(request, env, url) {
       if (c.agtags.length >= 40) return cj({ error: 'Too many agencies on one call' }, 400);
       const offs = (Array.isArray(b.off) ? b.off : []).slice(0, 20).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
       st.seq = st.seq || {}; st.seq.t = (st.seq.t || 0) + 1;
-      const t = { id: 'T' + st.seq.t, agId: rec.id, agn: rec.name, onc: rec.onCad ? 1 : 0, cfs: String(b.cfs || '').trim().slice(0, 40), inc: String(b.inc || '').trim().slice(0, 40), off: offs, by: acct.n, at: Date.now() };
+      const t = { id: 'T' + st.seq.t, agId: rec.id, agn: rec.name, onc: rec.onCad ? 1 : 0, cfs: String(b.cfs || '').trim().slice(0, 40), inc: String(b.inc || '').trim().slice(0, 40), stn: String(b.stn || '').trim().slice(0, 60), off: offs, by: acct.n, at: Date.now() };
       c.agtags.push(t);
       let pd = false;
       (t.off || []).forEach(function (o) { if (!rec.prs.some(function (p) { return p.n === o.n && p.bd === o.bd; })) { rec.prs.push({ n: o.n, bd: o.bd, v: o.v, r: o.r }); if (rec.prs.length > 60) rec.prs.shift(); pd = true; } });
-      (c.notesLog = c.notesLog || []).push({ by: acct.n, at: Date.now(), txt: 'Agency on call: ' + rec.name + (t.cfs ? ' · CFS ' + t.cfs : '') + (t.inc ? ' · INC ' + t.inc : '') + ((t.off || []).length ? ' · ' + t.off.map(function (o) { return o.n; }).join(', ') : '') });
+      (c.notesLog = c.notesLog || []).push({ by: acct.n, at: Date.now(), txt: 'Agency on call: ' + rec.name + (t.cfs ? ' · CFS ' + t.cfs : '') + (t.inc ? ' · INC ' + t.inc : '') + (t.stn ? ' · ' + t.stn : '') + ((t.off || []).length ? ' · ' + t.off.map(function (o) { return o.n; }).join(', ') : '') });
       await cadSave(env, st, agency);
       return cj({ ok: true, tag: t, state: st });
     }
@@ -1738,7 +1816,10 @@ async function cadApi(request, env, url) {
         if (CALL_TYPES.indexOf(lt) >= 0) type = lt;
         st.seq.call = (st.seq.call || 1000) + 1;
         const dt = arch && isFinite(parseFloat(it.dt)) ? parseInt(parseFloat(it.dt), 10) : 0;
-        const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(it.prio), addr: String(it.addr || '').slice(0, 200), notes: String(it.notes || '').slice(0, 600), cf: String(it.cf || '').trim().slice(0, 40), cl: String(it.cl || '').trim().slice(0, 40), cp: String(it.cp || '').trim().slice(0, 30), ce: String(it.ce || '').trim().toLowerCase().slice(0, 80), status: arch ? 'closed' : 'open', openedAt: dt || Date.now(), by: acct.n, assigned: [] };
+        cadStSeed(st, agency);
+      const c = { id: 'C-' + st.seq.call, type: type, prio: cadPrio(it.prio), addr: String(it.addr || '').slice(0, 200), notes: String(it.notes || '').slice(0, 600), cf: String(it.cf || '').trim().slice(0, 40), cl: String(it.cl || '').trim().slice(0, 40), cp: String(it.cp || '').trim().slice(0, 30), ce: String(it.ce || '').trim().toLowerCase().slice(0, 80), status: arch ? 'closed' : 'open', openedAt: dt || Date.now(), by: acct.n, assigned: [] };
+      const sv2 = cadStByName(st, 'Vanguard Station');
+      if (sv2) { c.station = sv2.id; c.stn = sv2.name; }
         if (arch) { c.closedAt = dt || Date.now(); c.closedBy = acct.n; }
         const nn = String(it.num || '').trim().slice(0, 30); if (nn) c.num = nn;
         if (isFinite(parseFloat(it.lat)) && isFinite(parseFloat(it.lng))) { c.lat = Math.round(parseFloat(it.lat) * 1e5) / 1e5; c.lng = Math.round(parseFloat(it.lng) * 1e5) / 1e5; }
@@ -2166,6 +2247,44 @@ async function cadApi(request, env, url) {
     }
     if (kind === 'msgsend' || kind === 'msgsin' || kind === 'msgsread' || kind === 'msgusers') return await cadMsg(env, cj, b, acct, agency, isAdminRole, kind);
     if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany' || kind === 'recext' || kind === 'recimp') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
+    if (kind === 'calldelete') {
+      if (agency !== AXX_PROD_AG || String(acct.e || '').toLowerCase() !== 'ytwolf32@gmail.com') return cj({ error: 'Only Chief J. Brandt can delete archived calls' }, 403);
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      if (c.status !== 'closed') return cj({ error: 'Only archived (closed) calls can be deleted' }, 400);
+      let sids = (c.sights || []).map(function (x) { return x && x.id; }).filter(Boolean);
+      try {
+        let idx = JSON.parse(await env.ACCOUNTS.get('sightidx:' + agency) || '[]');
+        idx.forEach(function (x) { if (x && x.callId === c.id && x.id) sids.push(x.id); });
+        idx = idx.filter(function (x) { return !(x && (x.callId === c.id || sids.indexOf(x.id) >= 0)); });
+        try { await env.ACCOUNTS.put('sightidx:' + agency, JSON.stringify(idx.slice(-3000))); } catch (e2) {}
+      } catch (e3) {}
+      sids = Array.from(new Set(sids));
+      const plates = {};
+      for (const sid of sids) {
+        try {
+          const raw = await env.ACCOUNTS.get('sight:' + agency + ':' + sid);
+          if (raw) { const sc = JSON.parse(raw); if (sc && sc.plate) plates[sc.plate] = 1; }
+          await env.ACCOUNTS.delete('sight:' + agency + ':' + sid);
+        } catch (e4) {}
+      }
+      for (const pl of Object.keys(plates)) {
+        try {
+          let pidx = JSON.parse(await env.ACCOUNTS.get('sightplate:' + agency + ':' + pl) || '[]');
+          pidx = pidx.filter(function (x) { return !(x && sids.indexOf(x.id) >= 0); });
+          await env.ACCOUNTS.put('sightplate:' + agency + ':' + pl, JSON.stringify(pidx.slice(-200)));
+        } catch (e5) {}
+      }
+      try {
+        const l = await env.ACCOUNTS.list({ prefix: 'cadatt:' + agency + ':' + c.id + ':' });
+        for (const k of l.keys) { try { await env.ACCOUNTS.delete(k.name); } catch (e6) {} }
+      } catch (e7) {}
+      try { if (c.case && c.case.key) await env.ACCOUNTS.delete('cadcasekey:' + c.case.key); } catch (e8) {}
+      st.calls = st.calls.filter(function (x) { return x.id !== c.id; });
+      (st.units || []).forEach(function (u) { if (u && Array.isArray(u.calls)) u.calls = u.calls.filter(function (y) { return y !== c.id; }); });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, deleted: c.id, state: st });
+    }
     return cj({ error: 'unknown action' }, 400);
   }
   return cj({ error: 'not found' }, 404);
