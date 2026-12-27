@@ -1406,7 +1406,7 @@ async function cadApi(request, env, url) {
     const isResp = (acct.roles || []).indexOf('responder') >= 0;
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
-    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind === 'sightev' || kind === 'sightevget' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind === 'sightev' || kind === 'sightevget' || kind === 'sightbolo' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'drvproof') {
       const uid = String(b.unitId || '');
       const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
@@ -1676,11 +1676,25 @@ async function cadApi(request, env, url) {
       if (idx.length > 3000) idx = idx.slice(-3000);
       try { await env.ACCOUNTS.put('sightidx:' + agency, JSON.stringify(idx)); } catch (e2) {}
       try { await env.ACCOUNTS.put('sight:' + agency + ':' + sid, JSON.stringify(scan)); } catch (e3) {}
+      let boloHit = null;
+      try {
+        const bl = JSON.parse(await env.ACCOUNTS.get('sightbolo:' + agency) || '[]');
+        const be = bl.filter(function (x) { return x && x.plate === plate; })[0];
+        if (be) {
+          boloHit = { id: 'H' + at.toString(36) + Math.floor(Math.random() * 46656).toString(36), plate: plate, boloId: be.id, reason: be.reason || '', scanId: sid, by: acct.n, lat: scan.lat, lng: scan.lng, at: at, callId: callId || null };
+          let hl = [];
+          try { hl = JSON.parse(await env.ACCOUNTS.get('sightbolohit:' + agency) || '[]'); } catch (e4) { hl = []; }
+          hl.push(boloHit); hl = hl.slice(-200);
+          try { await env.ACCOUNTS.put('sightbolohit:' + agency, JSON.stringify(hl)); } catch (e5) {}
+          st.boloLast = { plate: plate, reason: boloHit.reason, by: acct.n, at: at, lat: scan.lat, lng: scan.lng, callId: callId || null };
+          await cadSave(env, st, agency);
+        }
+      } catch (e6) {}
       if (callId) {
         const c = st.calls.filter(function (x) { return x.id === callId; })[0];
         if (c) { c.sights = (c.sights || []).filter(function (x) { return x && x.id; }); c.sights.push({ id: sid, plate: plate, by: acct.n, at: at }); c.sights = c.sights.slice(-40); await cadSave(env, st, agency); }
       }
-      return cj({ ok: true, scan: { id: sid, plate: plate, conf: conf, at: at, callId: callId || null }, prior: prior });
+      return cj({ ok: true, scan: { id: sid, plate: plate, conf: conf, at: at, callId: callId || null }, prior: prior, bolo: boloHit ? { plate: boloHit.plate, reason: boloHit.reason, by: boloHit.by, at: boloHit.at } : null });
     }
     if (kind === 'sightlist') {
       if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
@@ -1734,6 +1748,48 @@ async function cadApi(request, env, url) {
       try { ev2 = JSON.parse(await env.ACCOUNTS.get('sightev:' + agency + ':' + String(b.id || '')) || 'null'); } catch (e) { ev2 = null; }
       if (ev2) return cj({ ok: true, ev: ev2 });
       return cj({ error: 'evidence not found' }, 404);
+    }
+    if (kind === 'sightbolo') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const act = String(b.act || 'list');
+      let bl2 = [];
+      try { bl2 = JSON.parse(await env.ACCOUNTS.get('sightbolo:' + agency) || '[]'); } catch (e7) { bl2 = []; }
+      bl2 = bl2.filter(function (x) { return x && x.id && x.plate; });
+      const clipR = function (s) { return String(s || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, 240); };
+      if (act === 'add') {
+        const plate = String(b.plate || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (plate.length < 4 || plate.length > 8) return cj({ error: 'plate needs 4 to 8 letters or numbers' }, 400);
+        if (bl2.filter(function (x) { return x.plate === plate; }).length) return cj({ error: plate + ' is already on the watchlist' }, 400);
+        bl2.push({ id: 'B' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), plate: plate, reason: clipR(b.reason), by: acct.n, at: Date.now() });
+        bl2 = bl2.slice(-300);
+        try { await env.ACCOUNTS.put('sightbolo:' + agency, JSON.stringify(bl2)); } catch (e8) { return cj({ error: 'could not store watchlist' }, 500); }
+        return cj({ ok: true, entries: bl2 });
+      }
+      if (act === 'edit') {
+        const e0 = bl2.filter(function (x) { return x.id === String(b.id || ''); })[0];
+        if (!e0) return cj({ error: 'watchlist entry not found' }, 404);
+        if (b.plate != null && String(b.plate).trim()) {
+          const plate = String(b.plate).toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (plate.length < 4 || plate.length > 8) return cj({ error: 'plate needs 4 to 8 letters or numbers' }, 400);
+          if (bl2.filter(function (x) { return x.plate === plate && x.id !== e0.id; }).length) return cj({ error: plate + ' is already on the watchlist' }, 400);
+          e0.plate = plate;
+        }
+        if (b.reason != null) e0.reason = clipR(b.reason);
+        e0.editedBy = acct.n; e0.editedAt = Date.now();
+        try { await env.ACCOUNTS.put('sightbolo:' + agency, JSON.stringify(bl2)); } catch (e9) { return cj({ error: 'could not store watchlist' }, 500); }
+        return cj({ ok: true, entries: bl2 });
+      }
+      if (act === 'del') {
+        const id = String(b.id || ''); const before = bl2.length;
+        bl2 = bl2.filter(function (x) { return x.id !== id; });
+        if (bl2.length === before) return cj({ error: 'watchlist entry not found' }, 404);
+        try { await env.ACCOUNTS.put('sightbolo:' + agency, JSON.stringify(bl2)); } catch (e10) { return cj({ error: 'could not store watchlist' }, 500); }
+        return cj({ ok: true, entries: bl2 });
+      }
+      let hl2 = [];
+      try { hl2 = JSON.parse(await env.ACCOUNTS.get('sightbolohit:' + agency) || '[]'); } catch (e11) { hl2 = []; }
+      hl2 = hl2.filter(Boolean);
+      return cj({ ok: true, entries: bl2, hits: hl2.slice(-40).reverse() });
     }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
