@@ -1125,6 +1125,7 @@ async function cadState(env, ag) {
   if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
   st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
   st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
+  st.agencies = Array.isArray(st.agencies) ? st.agencies.slice(0, 300) : [];
   return st;
 }
 async function cadSave(env, st, ag, keep) {
@@ -1601,6 +1602,128 @@ async function cadApi(request, env, url) {
       try { const l = await env.ACCOUNTS.list({ prefix: 'cad:ag:' }); for (const k of l.keys) { try { const d = JSON.parse(await env.ACCOUNTS.get(k.name) || '{}'); if (d.ag) out.push({ ag: d.ag, name: d.name || d.ag }); } catch (e) {} } } catch (e) {}
       out.sort(function (x, y) { var a2 = String(x.name).toLowerCase(), b2 = String(y.name).toLowerCase(); return a2 < b2 ? -1 : (a2 > b2 ? 1 : 0); });
       return cj({ ok: true, agencies: out });
+    }
+
+    if (kind === 'agencylist') {
+      st.agencies = Array.isArray(st.agencies) ? st.agencies : [];
+      let dirty = false;
+      try {
+        const l = await env.ACCOUNTS.list({ prefix: 'cad:ag:' });
+        for (const k of l.keys) {
+          try {
+            const d = JSON.parse(await env.ACCOUNTS.get(k.name) || '{}');
+            if (!d.ag) continue;
+            const have = st.agencies.filter(function (a) { return a.ag === d.ag; })[0];
+            if (!have) {
+              st.seq = st.seq || {}; st.seq.a = (st.seq.a || 0) + 1;
+              st.agencies.push({ id: 'A' + st.seq.a, ag: d.ag, name: d.name || d.ag, onCad: 1, nums: [], addrs: [], prs: [], notes: '', by: 'system', created: Date.now() });
+              dirty = true;
+            } else { const nm2 = d.name || d.ag; if (have.name !== nm2) { have.name = nm2; dirty = true; } }
+          } catch (e) {}
+        }
+      } catch (e) {}
+      if (dirty) await cadSave(env, st, agency);
+      return cj({ ok: true, agencies: st.agencies });
+    }
+    if (kind === 'agencyadd') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const nm = String(b.name || '').trim().slice(0, 60);
+      if (nm.length < 2) return cj({ error: 'Agency name is required' }, 400);
+      st.agencies = Array.isArray(st.agencies) ? st.agencies : [];
+      if (st.agencies.length >= 300) return cj({ error: 'Agency list is full' }, 400);
+      const nums = (Array.isArray(b.nums) ? b.nums : []).slice(0, 12).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 24), w: String((x && x.w) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.n; });
+      const addrs = (Array.isArray(b.addrs) ? b.addrs : []).slice(0, 12).map(function (x) { return { a: String((x && x.a) || '').trim().slice(0, 160), t: String((x && x.t) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.a; });
+      st.seq = st.seq || {}; st.seq.a = (st.seq.a || 0) + 1;
+      const prs = (Array.isArray(b.prs) ? b.prs : []).slice(0, 60).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
+      const rec = { id: 'A' + st.seq.a, ag: '', name: nm, onCad: 0, nums: nums, addrs: addrs, prs: prs, notes: String(b.notes || '').trim().slice(0, 600), by: acct.n, created: Date.now() };
+      st.agencies.push(rec);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, agency: rec, state: st });
+    }
+    if (kind === 'agencyupd') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const rec = (st.agencies || []).filter(function (a) { return a.id === String(b.agId || ''); })[0];
+      if (!rec) return cj({ error: 'agency not found' }, 404);
+      if (b.name !== undefined) { const nm = String(b.name).trim().slice(0, 60); if (nm.length < 2) return cj({ error: 'Agency name is required' }, 400); if (!rec.ag) rec.name = nm; }
+      if (Array.isArray(b.nums)) rec.nums = b.nums.slice(0, 12).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 24), w: String((x && x.w) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.n; });
+      if (Array.isArray(b.addrs)) rec.addrs = b.addrs.slice(0, 12).map(function (x) { return { a: String((x && x.a) || '').trim().slice(0, 160), t: String((x && x.t) || '').trim().slice(0, 60) }; }).filter(function (x) { return x.a; });
+      if (Array.isArray(b.prs)) rec.prs = b.prs.slice(0, 60).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
+      if (b.notes !== undefined) rec.notes = String(b.notes).trim().slice(0, 600);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, agency: rec, state: st });
+    }
+    if (kind === 'agencydel') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const i = (st.agencies || []).findIndex(function (a) { return a.id === String(b.agId || ''); });
+      if (i < 0) return cj({ error: 'agency not found' }, 404);
+      if (st.agencies[i].ag) return cj({ error: 'This agency runs on the CAD and is managed automatically' }, 400);
+      st.agencies.splice(i, 1);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'cagentag') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const c = st.calls.filter(function (x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      let rec = (st.agencies || []).filter(function (a) { return a.id === String(b.agId || ''); })[0];
+      if (!rec && String(b.ag || '').trim()) {
+        const slug = String(b.ag).trim().toLowerCase();
+        rec = (st.agencies || []).filter(function (a) { return a.ag === slug; })[0];
+        if (!rec) {
+          let nm = slug;
+          try { const ar = await env.ACCOUNTS.get('cad:ag:' + slug); if (ar) nm = JSON.parse(ar).name || slug; } catch (e) {}
+          st.seq = st.seq || {}; st.seq.a = (st.seq.a || 0) + 1;
+          rec = { id: 'A' + st.seq.a, ag: slug, name: nm, onCad: 1, nums: [], addrs: [], prs: [], notes: '', by: acct.n, created: Date.now() };
+          (st.agencies = st.agencies || []).push(rec);
+        }
+      }
+      if (!rec) return cj({ error: 'agency not found' }, 404);
+      c.agtags = Array.isArray(c.agtags) ? c.agtags : [];
+      if (c.agtags.length >= 40) return cj({ error: 'Too many agencies on one call' }, 400);
+      const offs = (Array.isArray(b.off) ? b.off : []).slice(0, 20).map(function (x) { return { n: String((x && x.n) || '').trim().slice(0, 60), bd: String((x && x.bd) || '').trim().slice(0, 24), v: String((x && x.v) || '').trim().slice(0, 80), r: String((x && x.r) || '').trim().slice(0, 40) }; }).filter(function (x) { return x.n; });
+      st.seq = st.seq || {}; st.seq.t = (st.seq.t || 0) + 1;
+      const t = { id: 'T' + st.seq.t, agId: rec.id, agn: rec.name, onc: rec.onCad ? 1 : 0, cfs: String(b.cfs || '').trim().slice(0, 40), inc: String(b.inc || '').trim().slice(0, 40), off: offs, by: acct.n, at: Date.now() };
+      c.agtags.push(t);
+      let pd = false;
+      (t.off || []).forEach(function (o) { if (!rec.prs.some(function (p) { return p.n === o.n && p.bd === o.bd; })) { rec.prs.push({ n: o.n, bd: o.bd, v: o.v, r: o.r }); if (rec.prs.length > 60) rec.prs.shift(); pd = true; } });
+      (c.notesLog = c.notesLog || []).push({ by: acct.n, at: Date.now(), txt: 'Agency on call: ' + rec.name + (t.cfs ? ' · CFS ' + t.cfs : '') + (t.inc ? ' · INC ' + t.inc : '') + ((t.off || []).length ? ' · ' + t.off.map(function (o) { return o.n; }).join(', ') : '') });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, tag: t, state: st });
+    }
+    if (kind === 'cagentagdel') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const c = st.calls.filter(function (x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      c.agtags = (c.agtags || []).filter(function (t) { return t.id !== String(b.tagId || ''); });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
+    if (kind === 'calltransfer') {
+      if (!isDispatch) return cj({ error: 'dispatcher role required' }, 403);
+      const toAg = String(b.toAg || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+      if (!toAg || toAg === agency) return cj({ error: 'Pick a different agency' }, 400);
+      let agn = toAg;
+      try { const ar = await env.ACCOUNTS.get('cad:ag:' + toAg); if (!ar) return cj({ error: 'That agency is not on the CAD' }, 404); agn = JSON.parse(ar).name || toAg; } catch (e) { return cj({ error: 'That agency is not on the CAD' }, 404); }
+      const c = st.calls.filter(function (x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      let st2 = null;
+      try { const r = await cadStub(env, toAg).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: cadStKey(toAg) }) }); if (r.ok) st2 = await r.json(); } catch (e) { st2 = null; }
+      if (!st2 || typeof st2 !== 'object') st2 = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
+      st2.units = Array.isArray(st2.units) ? st2.units.slice(0, 120) : [];
+      st2.calls = Array.isArray(st2.calls) ? st2.calls.slice(-200) : [];
+      st2.seq = st2.seq || {}; st2.seq.call = (st2.seq.call || 1000) + 1;
+      st2.rev = (st2.rev || 0) + 1;
+      let ourName = agency;
+      try { const o = await env.ACCOUNTS.get('cad:ag:' + agency); if (o) ourName = JSON.parse(o).name || agency; } catch (e) {}
+      const nc = { id: 'C-' + st2.seq.call, type: c.type, prio: c.prio, addr: c.addr, notes: ('Transferred from ' + ourName + ' by ' + acct.n + (c.num ? ' · original incident #' + c.num : '') + '. ' + (c.notes || '')).slice(0, 600), cf: c.cf, cl: c.cl, cp: c.cp, ce: c.ce, status: 'open', openedAt: Date.now(), by: acct.n, assigned: [], xfrom: agency, xid: c.id };
+      if (c.asst) nc.asst = c.asst;
+      if (isFinite(parseFloat(c.lat)) && isFinite(parseFloat(c.lng))) { nc.lat = c.lat; nc.lng = c.lng; }
+      st2.calls.push(nc);
+      try { await cadStub(env, toAg).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: cadStKey(toAg), v: st2, rk: 'cad:rev:' + toAg }) }); } catch (e) { return cj({ error: 'Could not reach the other agency' }, 502); }
+      c.xto = { ag: toAg, agn: agn, at: Date.now(), by: acct.n, cid: nc.id };
+      (c.notesLog = c.notesLog || []).push({ by: acct.n, at: Date.now(), txt: 'Call transferred to ' + agn + ' (their call ' + nc.id + ')' });
+      await cadSave(env, st, agency);
+      return cj({ ok: true, theirs: nc.id, state: st });
     }
     if (kind === 'callimport') {
       const items = Array.isArray(b.calls) ? b.calls.slice(0, 100) : [];
