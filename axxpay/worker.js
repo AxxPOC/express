@@ -1546,6 +1546,14 @@ async function cadApi(request, env, url) {
       if (un.length >= 2) uu.name = un;
       if (['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0) uu.type = b.type;
       if (b.cs !== undefined) { const ucs = String(b.cs || '').trim().slice(0, 40); if (ucs) uu.cs = ucs; else delete uu.cs; }
+      if (b.email !== undefined) {
+        const ne = String(b.email || '').trim().toLowerCase().slice(0, 80);
+        if (ne && ne.indexOf('@') < 0) return cj({ error: 'bad email' }, 400);
+        const olde = String(uu.email || '').toLowerCase();
+        uu.email = ne;
+        if (ne) await cadSetUnitRef(env, ne, agency, uu.id);
+        else if (olde) { try { const r = await cadUnitRef(env, olde); if (r && r.ag === agency && r.id === uu.id) await env.ACCOUNTS.delete('cad:um:' + olde); } catch (e2) {} }
+      }
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
@@ -1554,7 +1562,10 @@ async function cadApi(request, env, url) {
       const nm = String(b.name || '').trim().slice(0, 40);
       if (nm.length < 2) return cj({ error: 'unit name required' }, 400);
       const id = 'U' + (st.units.length + 1) + '-' + Math.floor(Math.random() * 90 + 10);
-      st.units.push({ id: id, name: nm, cs: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: '', calls: [], p: [], lat: null, lng: null, seen: 0 });
+      const ue = String(b.email || '').trim().toLowerCase().slice(0, 80);
+      if (ue && ue.indexOf('@') < 0) return cj({ error: 'bad email' }, 400);
+      st.units.push({ id: id, name: nm, cs: nm, type: ['medic', 'engine', 'patrol', 'delivery', 'responder', 'supervisor', 'tow truck', 'ambulance', 'police', 'sheriff', 'fire truck', 'community response unit', 'community service unit', 'swat', 'roadside service vehicle'].indexOf(b.type) >= 0 ? b.type : 'responder', st: 'offduty', email: ue, calls: [], p: [], lat: null, lng: null, seen: 0 });
+      if (ue) await cadSetUnitRef(env, ue, agency, id);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
     }
