@@ -1406,7 +1406,7 @@ async function cadApi(request, env, url) {
     const isResp = (acct.roles || []).indexOf('responder') >= 0;
     const selfU = (st.units || []).filter(function (x) { return x.id === String(b.unitId || ''); })[0];
     const respSelf = isResp && kind === 'assign' && selfU && selfU.email === acct.e;
-    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
+    if (!isDispatch && !(isResp && (kind === 'note' || kind === 'catt' || kind === 'msgsin' || kind === 'msgsread' || kind === 'sightsave' || kind === 'sightlist' || kind === 'sightget' || kind === 'sightev' || kind === 'sightevget' || kind.indexOf('rec') === 0)) && !respSelf) return cj({ error: 'dispatcher role required' }, 403);
     if (kind === 'drvproof') {
       const uid = String(b.unitId || '');
       const unit = (st.units || []).filter(function (x) { return x.id === uid; })[0];
@@ -1697,6 +1697,43 @@ async function cadApi(request, env, url) {
       try { s = JSON.parse(await env.ACCOUNTS.get('sight:' + agency + ':' + String(b.id || '')) || 'null'); } catch (e) { s = null; }
       if (s) return cj({ ok: true, scan: s });
       return cj({ error: 'scan not found' }, 404);
+    }
+    if (kind === 'sightev') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      const c = st.calls.filter(function (x) { return x.id === String(b.callId || ''); })[0];
+      if (!c) return cj({ error: 'call not found' }, 404);
+      const clip = function (k, n) { return String(b[k] || '').replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, n); };
+      const ev = { id: 'E' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), callId: c.id, agency: agency, by: acct.n, at: Date.now(), name: clip('name', 80), dob: clip('dob', 24), addr: clip('addr', 160), lic: clip('lic', 40), vmake: clip('vmake', 40), vmodel: clip('vmodel', 60), vcolor: clip('vcolor', 24), vplate: String(b.vplate || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8), notes: clip('notes', 1000), lat: Number(b.lat) || null, lng: Number(b.lng) || null, atts: [] };
+      const photos = Array.isArray(b.photos) ? b.photos.slice(0, 4) : [];
+      for (let pi = 0; pi < photos.length; pi++) {
+        let data = String(photos[pi] || '');
+        if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
+        if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) continue;
+        if (data.length > 2800000) continue;
+        const at2 = Date.now();
+        const aid = 'A' + at2.toString(36) + Math.floor(Math.random() * 46656).toString(36);
+        const asize = Math.floor(data.length * 3 / 4);
+        try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: 'photo', mime: 'image/jpeg', data: data, by: acct.n, at: at2, size: asize, sight: ev.id })); } catch (e2) { continue; }
+        c.atts = (c.atts || []).filter(function (x) { return x && x.id; });
+        c.atts.push({ id: aid, k: 'photo', mime: 'image/jpeg', by: acct.n, at: at2, size: asize });
+        c.atts = c.atts.slice(-24);
+        ev.atts.push(aid);
+      }
+      const hasP = ev.atts.length, hasId = (ev.name || ev.dob || ev.addr || ev.lic) ? 1 : 0, hasV = (ev.vmake || ev.vmodel || ev.vcolor || ev.vplate) ? 1 : 0, hasN = ev.notes ? 1 : 0;
+      if (!hasP && !hasId && !hasV && !hasN) return cj({ error: 'nothing to save' }, 400);
+      try { await env.ACCOUNTS.put('sightev:' + agency + ':' + ev.id, JSON.stringify(ev)); } catch (e3) { return cj({ error: 'could not store evidence' }, 500); }
+      c.sightev = (c.sightev || []).filter(function (x) { return x && x.id; });
+      c.sightev.push({ id: ev.id, at: ev.at, by: ev.by, p: hasP, idf: hasId, veh: hasV, nt: hasN });
+      c.sightev = c.sightev.slice(-40);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st, ev: { id: ev.id, at: ev.at, atts: ev.atts } });
+    }
+    if (kind === 'sightevget') {
+      if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
+      let ev2 = null;
+      try { ev2 = JSON.parse(await env.ACCOUNTS.get('sightev:' + agency + ':' + String(b.id || '')) || 'null'); } catch (e) { ev2 = null; }
+      if (ev2) return cj({ ok: true, ev: ev2 });
+      return cj({ error: 'evidence not found' }, 404);
     }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
