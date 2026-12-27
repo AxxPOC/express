@@ -3537,6 +3537,7 @@ async function chatApi(request, env, url) {
     arr.push(msg);
     await chatSave(env, arr);
     await env.ACCOUNTS.put('chat:rl:' + ip, String(rlN + 1), { expirationTtl: 60 });
+    try { if (CTX && CTX.waitUntil) CTX.waitUntil(aiThreadCall(env, cid, name, text)); } catch (eTC) {}
     try { if (CTX && CTX.waitUntil) CTX.waitUntil(aiDispatch(env, msg)); } catch (eAI) {}
     return chatJson({ ok: true, cid: cid, id: msg.id }, 200, mo);
   }
@@ -3569,7 +3570,31 @@ async function chatApi(request, env, url) {
   if (path === '/api/chat/recent') {
     if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
     const arr = await chatLoad(env);
-    return chatJson({ ok: true, messages: arr.slice(-200), unread: arr.filter(function (m) { return m.from === 'visitor' && m.status === 'new'; }).length }, 200, mo);
+    const calls = {};
+    try { const l = await env.ACCOUNTS.list({ prefix: 'chat:call:' }); for (const k of l.keys) { const v = await env.ACCOUNTS.get(k.name); if (v) calls[k.name.slice(10)] = v; } } catch (e) {}
+    return chatJson({ ok: true, messages: arr.slice(-200), unread: arr.filter(function (m) { return m.from === 'visitor' && m.status === 'new'; }).length, calls: calls }, 200, mo);
+  }
+  if (path === '/api/chat/clear' && request.method === 'POST') {
+    if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
+    const cid = String(b.cid || '').slice(0, 24);
+    const all = b.all ? 1 : 0;
+    if (!all && !cid) return chatJson({ error: 'missing chat id' }, 400, mo);
+    let arr = await chatLoad(env);
+    const before = arr.length;
+    const keys = [];
+    if (all) { try { const l = await env.ACCOUNTS.list({ prefix: 'chat:call:' }); for (const k of l.keys) keys.push(k.name); } catch (e) {} try { const l2 = await env.ACCOUNTS.list({ prefix: 'chat:ai:' }); for (const k of l2.keys) keys.push(k.name); } catch (e) {} try { const l3 = await env.ACCOUNTS.list({ prefix: 'chat:end:' }); for (const k of l3.keys) keys.push(k.name); } catch (e) {} }
+    else { keys.push('chat:call:' + cid, 'chat:ai:' + cid, 'chat:end:' + cid); }
+    if (all) arr = []; else arr = arr.filter(function (m) { return m.cid !== cid; });
+    await chatSave(env, arr);
+    const callIds = [];
+    for (const k of keys) {
+      if (k.indexOf('chat:call:') === 0) { const v = await env.ACCOUNTS.get(k); if (v) callIds.push(v); }
+      try { await env.ACCOUNTS.delete(k); } catch (e) {}
+    }
+    let delCalls = 0;
+    if (all) delCalls = await aiDelCall(env, '', 1);
+    else for (const cId of callIds) delCalls += await aiDelCall(env, cId, 0);
+    return chatJson({ ok: true, removed: before - arr.length, callsRemoved: delCalls }, 200, mo);
   }
   if (path === '/api/chat/read' && request.method === 'POST') {
     if (!acct) return chatJson({ error: 'not signed in' }, 401, mo);
@@ -3619,17 +3644,57 @@ function aiPhone(t) { const m = String(t).match(/(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3
 function aiEmail(t) { const m = String(t).match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/); return m ? m[0].toLowerCase() : ''; }
 function aiNeed(t) { if (/flat tire|tire blew|tire is flat|blew out/.test(t)) return 'flat tire'; if (/jump ?start|jump it|dead battery|battery is dead/.test(t)) return 'jump start'; if (/\btow(ing)?\b/.test(t)) return 'tow'; if (/out of gas|no gas|out of fuel/.test(t)) return 'fuel delivery'; if (/locked (my |the )?keys (in|out of my) car|locked out of my car|car lockout/.test(t)) return 'vehicle lockout'; return ''; }
 function aiJoin(a) { if (!a.length) return ''; if (a.length === 1) return a[0]; return a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
-const AI_CAD_AG = 'axx'; // Jacobus's CAD account reads agency 'axx' (/api/cad/me); calls must land where he sees them
+const AI_CAD_AG = 'axx-public-operations-center'; // Jacobus's production CAD agency; website chat calls must land there, not the test agency 'axx'
 async function aiCreateCall(env, st, c) {
   try {
     const ag = AI_CAD_AG;
     const cst = await cadState(env, ag);
+    const mapKey = c.cid ? 'chat:call:' + String(c.cid).slice(0, 24) : '';
+    let call = null;
+    if (mapKey) { const prev = await env.ACCOUNTS.get(mapKey); if (prev) call = (cst.calls || []).filter(function (x) { return x.id === prev; })[0] || null; }
+    if (call) {
+      call.type = String(c.type || call.type || 'other');
+      call.prio = cadPrio(c.prio || call.prio || '3');
+      if (c.addr) call.addr = String(c.addr).slice(0, 200);
+      if (c.notes) call.notes = String(c.notes).slice(0, 600);
+      if (c.cf) call.cf = String(c.cf).trim().slice(0, 40);
+      if (c.cp) call.cp = String(c.cp).trim().slice(0, 30);
+      await cadSave(env, cst, ag);
+      return call.id;
+    }
     cst.seq = cst.seq || {}; cst.seq.call = (cst.seq.call || 1000) + 1;
-    const call = { id: 'C-' + cst.seq.call, type: String(c.type || 'other'), prio: cadPrio(c.prio || '3'), addr: String(c.addr || '').slice(0, 200), notes: String(c.notes || '').slice(0, 600), cf: String(c.cf || '').trim().slice(0, 40), cl: '', cp: String(c.cp || '').trim().slice(0, 30), ce: String(c.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: st.n, assigned: [] };
+    call = { id: 'C-' + cst.seq.call, type: String(c.type || 'other'), prio: cadPrio(c.prio || '3'), addr: String(c.addr || '').slice(0, 200), notes: String(c.notes || '').slice(0, 600), cf: String(c.cf || '').trim().slice(0, 40), cl: '', cp: String(c.cp || '').trim().slice(0, 30), ce: String(c.ce || '').trim().toLowerCase().slice(0, 80), status: 'open', openedAt: Date.now(), by: st.n, assigned: [] };
     cst.calls.push(call);
     await cadSave(env, cst, ag);
+    if (mapKey) { try { await env.ACCOUNTS.put(mapKey, call.id); } catch (eM) {} }
     return call.id;
   } catch (e) { return ''; }
+}
+async function aiThreadCall(env, cid, name, text) {
+  try {
+    const arr = await chatLoad(env);
+    const c = { type: 'chat', prio: '3', addr: '', notes: ('Website chat: ' + String(text || '')).slice(0, 600), cf: String(name || '').trim().slice(0, 40), cp: '', cid: String(cid || '').slice(0, 24) };
+    if (arr.filter(function (m) { return m.cid === c.cid; }).length === 1) { await aiCreateCall(env, { n: 'Website chat' }, c); return; }
+    const mapKey = 'chat:call:' + c.cid;
+    const prev = await env.ACCOUNTS.get(mapKey);
+    if (!prev) return;
+    const st = await cadState(env, AI_CAD_AG);
+    const call = (st.calls || []).filter(function (x) { return x.id === prev; })[0];
+    if (call && String(call.type || '') === 'chat') { call.notes = c.notes; if (c.cf) call.cf = c.cf; await cadSave(env, st, AI_CAD_AG); }
+  } catch (e) {}
+}
+async function aiDelCall(env, callId, all) {
+  try {
+    const st = await cadState(env, AI_CAD_AG);
+    const gone = [];
+    st.calls = (st.calls || []).filter(function (c) {
+      const hit = all ? true : c.id === callId;
+      if (hit && String(c.type || '') === 'chat' && String(c.status || 'open') === 'open' && !(c.assigned || []).length) { gone.push(c.id); return false; }
+      return true;
+    });
+    if (gone.length) await cadSave(env, st, AI_CAD_AG);
+    return gone.length;
+  } catch (e) { return 0; }
 }
 async function aiOrderLookup(env, email, oid) {
   if (!email) return null;
@@ -3653,6 +3718,7 @@ async function aiDispatch(env, msg) {
     for (let j = i + 1; j < arr.length; j++) { if (arr[j].cid === msg.cid && arr[j].from === 'dispatch') return; }
     let st = await aiGetState(env, msg.cid);
     if (!st) st = { n: aiPickName(msg.cid), slots: {}, flow: '', step: '', intro: 0, callId: '', hold: 0, tries: 0, created: Date.now() };
+    st.cid = msg.cid;
     if (st.human || st.hold) { await aiSetState(env, msg.cid, st); return; }
     const rep = await aiHandle(env, st, msg);
     await aiSetState(env, msg.cid, st);
@@ -3674,21 +3740,21 @@ async function aiFinishRoadside(env, st, name, qn) {
   else if (s.roll === 'maybe') notes += ' | Roll status unconfirmed: $60 DNR fee included pending crew check';
   notes += ' | Callback: ' + (s.ph || 'via web chat') + (qn ? ' | ' + qn : '') + (s.miles ? ' | Trip: ' + s.miles + ' mi' : '') + ' | via website chat';
   notes = notes.slice(0, 600);
-  const id = await aiCreateCall(env, st, { type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { cid: st.cid, type: type, prio: '3', addr: s.loc || '', notes: notes, cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   if (s.quote) st.invOffer = 1;
   return 'You are all set' + (name ? ', ' + name : '') + '. I am sending help your way now and they will be there as soon as they can. Your call for service number is ' + id + '.' + (s.loc ? ' We have it at ' + s.loc + '.' : '') + (s.ph ? ' We will reach you at ' + s.ph + '.' : '') + ' Stay somewhere safe and keep your phone close.' + (s.quote ? ' One more thing: if you want to settle this call online, I can put together your invoice and a secure payment link right now. Want me to put that together?' : '');
 }
 async function aiFinishLock(env, st, name) {
   const s = st.slots;
-  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { cid: st.cid, type: 'service', prio: '3', addr: s.loc || '', notes: ('Locksmith request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   return 'The locksmith call is logged at ' + (s.loc || 'the address you gave') + (s.ph ? ', and we will reach you at ' + s.ph : '') + '. A dispatcher will reach out shortly with your quote and get the locksmith rolling. Nothing is scheduled until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
 }
 async function aiFinishSec(env, st, name) {
   const s = st.slots;
   const welfare = /welfare|check on|well ?being/.test(String(s.det || ''));
-  const id = await aiCreateCall(env, st, { type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { cid: st.cid, type: 'security', prio: welfare ? '2' : '3', addr: s.loc || '', notes: ('Security/check request: ' + (s.det || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   return 'The request is logged' + (id ? ' and your call for service number is ' + id : '') + '. A dispatcher will reach out shortly to walk you through the details and any cost. Nothing is scheduled until you approve it.';
 }
@@ -4123,28 +4189,28 @@ function rsQuote(env, st, name) {
 }
 function rsNoQuoteDecline(env, st, name) {
   const s = st.slots; const qn = s.quote ? 'Quote: offered ' + s.quote + ', not accepted' : 'Quote: not accepted';
-  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | ' + qn + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+  return aiCreateCall(env, st, { cid: st.cid, type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | ' + qn + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
     st.flow = ''; st.step = ''; st.callId = id;
     return 'Understood, no problem. I have everything a dispatcher needs and they will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' to talk through the quote. Nothing rolls until you approve a price.' + (id ? ' Your call for service number is ' + id + '.' : '');
   });
 }
 function rsNoQuoteGeneric(env, st, name) {
   const s = st.slots;
-  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || (s.need || 'see chat')) + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+  return aiCreateCall(env, st, { cid: st.cid, type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: ' + (s.veh || (s.need || 'see chat')) + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
     st.flow = ''; st.step = ''; st.callId = id;
     return 'Thanks. That need is priced case by case, so I have logged everything and a dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your quote. Nothing rolls until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
   });
 }
 function rsNoQuoteTire(env, st, name) {
   const s = st.slots;
-  return aiCreateCall(env, st, { type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tire change, no spare available, tow or repair needed | Vehicle: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+  return aiCreateCall(env, st, { cid: st.cid, type: 'roadside', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tire change, no spare available, tow or repair needed | Vehicle: ' + (s.veh || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
     st.flow = ''; st.step = ''; st.callId = id;
     return 'Thanks for letting me know. Without a spare this becomes a tow or a roadside repair, and pricing depends on the situation. A dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your quote. Nothing rolls until you approve it.' + (id ? ' Your call for service number is ' + id + '.' : '');
   });
 }
 function rsTowHandoff(env, st, name) {
   const s = st.slots;
-  return aiCreateCall(env, st, { type: 'towing', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tow | Vehicle: ' + (s.veh || 'see chat') + (s.towto ? ' | Tow destination: ' + s.towto : '') + (s.gate ? ' | Gate/base access: yes' : '') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
+  return aiCreateCall(env, st, { cid: st.cid, type: 'towing', prio: '3', addr: s.loc || '', notes: ('Vehicle/need: tow | Vehicle: ' + (s.veh || 'see chat') + (s.towto ? ' | Tow destination: ' + s.towto : '') + (s.gate ? ' | Gate/base access: yes' : '') + ' | Callback: ' + (s.ph || 'via web chat') + ' | Quote: pending with dispatcher | via website chat').slice(0, 600), cf: name, cp: s.ph || '' }).then(function (id) {
     st.flow = ''; st.step = ''; st.callId = id;
     return 'You are all set' + (name ? ', ' + name : '') + (id ? ', and your call for service number is ' + id + '.' : '.') + ' Towing is $150 base plus per-mile charges after the first 10 unloaded miles, and it varies by vehicle size, so a dispatcher will reach out shortly' + (s.ph ? ' at ' + s.ph : ' here') + ' with your exact quote for the tow to ' + s.towto + '. Nothing rolls until you approve that quote.';
   });
@@ -4159,7 +4225,7 @@ function aiAssist(t) {
 }
 async function aiFinishAssist(env, st, name) {
   const s = st.slots;
-  const id = await aiCreateCall(env, st, { type: 'service', prio: '3', addr: s.loc || '', notes: ('Public assistance referral: ' + (s.need || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
+  const id = await aiCreateCall(env, st, { cid: st.cid, type: 'service', prio: '3', addr: s.loc || '', notes: ('Public assistance referral: ' + (s.need || 'see chat') + ' | Callback: ' + (s.ph || 'via web chat') + ' | via website chat').slice(0, 600), cf: name, cp: s.ph || '' });
   st.flow = ''; st.step = ''; st.callId = id;
   return 'You are all set' + (name ? ', ' + name : '') + '. I logged the request' + (id ? ' and your call for service number is ' + id + '.' : '.') + ' A dispatcher will follow up' + (s.ph ? ' at ' + s.ph : ' here') + ' to help connect you.';
 }
