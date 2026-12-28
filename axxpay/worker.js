@@ -2350,7 +2350,7 @@ async function cadApi(request, env, url) {
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null } });
     }
     if (kind === 'msgsend' || kind === 'msgsin' || kind === 'msgsread' || kind === 'msgusers') return await cadMsg(env, cj, b, acct, agency, isAdminRole, kind);
-    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany' || kind === 'recext' || kind === 'recimp') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
+    if (kind === 'recsave' || kind === 'recsearch' || kind === 'recbycall' || kind === 'recdel' || kind === 'recattach' || kind === 'recget' || kind === 'recupd' || kind === 'reclink' || kind === 'recunlink' || kind === 'recassocs' || kind === 'recph' || kind === 'recany' || kind === 'recext' || kind === 'recimp' || kind === 'frsearch' || kind === 'frcfg' || kind === 'frext') return await cadRecords(env, cj, b, acct, agency, isAdminRole, kind);
     if (kind === 'calldelete') {
       if (agency !== AXX_PROD_AG || String(acct.e || '').toLowerCase() !== 'ytwolf32@gmail.com') return cj({ error: 'Only Chief J. Brandt can delete archived calls' }, 403);
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
@@ -2413,6 +2413,9 @@ async function recEnc(env,obj){const ks=await cadRecKeys(env);if(!ks)return null
 async function recDec(env,blob){const ks=await cadRecKeys(env);if(!ks)return null;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64ToBytes(blob.i)},ks.aes,b64ToBytes(blob.c));return JSON.parse(new TextDecoder().decode(pt));}catch(e){return null;}}
 function recNormName(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim();}
 function recPub(e){const c=Object.assign({},e);delete c.by;delete c.upby;return c;}
+function fpDec(sv){try{if(typeof sv!=='string'||!/^[A-Za-z0-9+/=]+$/.test(sv))return null;const bin=atob(sv);if(bin.length!==512)return null;const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const f=new Float32Array(u.buffer);if(f.length!==128)return null;for(let i=0;i<128;i++){if(!isFinite(f[i]))return null;}return f;}catch(e){return null;}}
+function fpEncW(f){let bin='';const u=new Uint8Array(f.buffer,f.byteOffset,128*4);for(let i=0;i<u.length;i++)bin+=String.fromCharCode(u[i]);return btoa(bin);}
+function fpcos(a,b){let d=0,na=0,nb=0;for(let i=0;i<128;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}const nn=Math.sqrt(na)*Math.sqrt(nb);return nn>0?d/nn:0;}
 function recSmClean(v){if(!Array.isArray(v))return [];return v.slice(0,10).map(function(x){return {k:String((x&&x.k)||'').trim().slice(0,30),u:String((x&&x.u)||'').trim().slice(0,200)};}).filter(function(x){return x.u;});}
 var RKINDS=['subject','vehicle','address','business'];
 function recHay(rk,e){var s='';if(rk==='subject')s=[e.n,e.fn,e.mn,e.ln,e.inv,e.dob,e.dl,e.st,e.ht,e.sx,e.ey,e.hr,e.dm,e.desc,e.adrn].join(' ');else if(rk==='vehicle')s=[e.plate,e.vin,e.yr,e.mk,e.md,e.cl,e.st,e.dm,e.note,e.ownn].join(' ');else if(rk==='business')s=[e.n,e.t,e.tel,e.em,e.web,e.addr,e.ownn,e.note,(e.sm||[]).map(function(x){return x.k+' '+x.u;}).join(' ')].join(' ');else s=[e.addr,e.st,e.note].join(' ');return recNormName(s+' '+(e.pubn||''));}
@@ -2805,8 +2808,62 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const aid='A'+at3.toString(36)+Math.floor(Math.random()*46656).toString(36);
     try{await env.ACCOUNTS.put('cadatt:'+agency+':rec:'+aid,JSON.stringify({k:'photo',mime:mime,data:data,by:acct.n,at:at3,size:Math.floor(data.length*3/4)}));}catch(e3){return cj({error:'could not store photo'},500);}
     ent.ph=aid;ent.up=at3;ent.upby=acct.n;
+    if(Array.isArray(b.fps)){const fps2=[];for(const fs of b.fps.slice(0,6)){const f=fpDec(String(fs||''));if(f)fps2.push(fpEncW(f));}if(fps2.length)ent.fps=fps2;}
     if(!(await recPut(rk2,rec)))return cj({error:'could not store record'},500);
     return cj({ok:true,ph:aid,entry:ent});
+  }
+  if(kind==='frsearch'){
+    const canFr=isAdminRole||((acct.roles||[]).indexOf('dispatch')>=0);
+    if(!canFr)return cj({error:'dispatcher or admin role required'},403);
+    let ds=[];
+    try{ds=(Array.isArray(b.ds)?b.ds:[]).slice(0,4).map(function(x){return fpDec(String(x||''));}).filter(Boolean);}catch(e0){}
+    if(!ds.length)return cj({error:'No face data received'},400);
+    const idx=await idxGet('recidx:subject');
+    const ms=[];let scanned=0;
+    for(let i=0;i<idx.length&&scanned<400;i++){
+      const rec=await recGet(idx[i].k);if(!rec||rec.t!=='subject')continue;
+      const es=rec.entries||[];scanned++;
+      let done=false;
+      for(let e2=es.length-1;e2>=0&&!done;e2--){
+        const fps=(es[e2].fps||[]).map(fpDec).filter(Boolean);
+        if(!fps.length)continue;
+        let best=-1;
+        for(const q of ds){for(const f of fps){const s2=fpcos(q,f);if(s2>best)best=s2;}}
+        if(best>0.35)ms.push({k:idx[i].k,e:es[e2].id,n:es[e2].n||'person',sim:Math.round(best*1000)/1000});
+        done=true;
+      }
+    }
+    ms.sort(function(a,c){return c.sim-a.sim;});
+    const hits=ms.slice(0,12).map(function(x){return{k:x.k,e:x.e,n:x.n,p:Math.max(0,Math.min(100,Math.round((x.sim-0.4)/0.45*100)))};});
+    return cj({ok:true,hits:hits,scanned:scanned});
+  }
+  if(kind==='frcfg'){
+    if(!isAdminRole)return cj({error:'admin role required'},403);
+    const ck='cad:agcfg:'+agency;
+    if(b.set){
+      const frurl=String(b.frurl||'').trim().slice(0,300),frkey=String(b.frkey||'').trim().slice(0,200);
+      if(frurl&&!/^https:\/\//.test(frurl))return cj({error:'External FR URL must start with https://'},400);
+      await env.ACCOUNTS.put(ck,JSON.stringify({frurl:frurl,frkey:frkey}));
+      return cj({ok:true,frurl:frurl});
+    }
+    let cfg=null;try{cfg=JSON.parse(await env.ACCOUNTS.get(ck)||'null');}catch(e){}
+    return cj({ok:true,frurl:(cfg&&cfg.frurl)||'',haskey:!!(cfg&&cfg.frkey)});
+  }
+  if(kind==='frext'){
+    const canFr=isAdminRole||((acct.roles||[]).indexOf('dispatch')>=0);
+    if(!canFr)return cj({error:'dispatcher or admin role required'},403);
+    let cfg=null;try{cfg=JSON.parse(await env.ACCOUNTS.get('cad:agcfg:'+agency)||'null');}catch(e){}
+    if(!cfg||!cfg.frurl)return cj({ok:true,unconfigured:true});
+    let img=String(b.img||'');
+    if(img.indexOf('base64,')>=0)img=img.slice(img.indexOf('base64,')+7);
+    if(!img||img.length>2800000)return cj({error:'bad image'},400);
+    let r2=null;
+    try{
+      r2=await fetch(cfg.frurl,{method:'POST',headers:Object.assign({'content-type':'application/json'},cfg.frkey?{'authorization':'Bearer '+cfg.frkey}:{}),body:JSON.stringify({image:'data:image/jpeg;base64,'+img,agency:agency,by:acct.n}),signal:AbortSignal.timeout(20000)});
+    }catch(e){return cj({error:'External FR service did not respond'},502);}
+    let txt='';try{txt=await r2.text();}catch(e){}
+    if(txt.length>20000)txt=txt.slice(0,20000);
+    return cj({ok:true,status:r2.status,res:txt});
   }
   return cj({error:'unknown action'},400);
 }
