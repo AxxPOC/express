@@ -2423,13 +2423,18 @@ async function cadApi(request, env, url) {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
       const ak = String(b.ak || '');
-      if (['photo', 'video', 'audio'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
+      if (['photo', 'video', 'audio', 'link'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
       let data = String(b.data || '');
-      if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
-      if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) return cj({ error: 'bad attachment data' }, 400);
-      const cap = ak === 'video' ? 12500000 : 2800000;
-      if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : (ak === 'audio' ? 'Recording is too large' : 'Photo is too large') }, 413);
-      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : ak === 'audio' ? 'audio/webm' : 'image/jpeg')).slice(0, 60);
+      if (ak === 'link') {
+        data = data.trim().slice(0, 800);
+        if (!/^https?:\/\//i.test(data)) return cj({ error: 'Evidence link must start with http' }, 400);
+      } else {
+        if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
+        if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) return cj({ error: 'bad attachment data' }, 400);
+        const cap = ak === 'video' ? 12500000 : 2800000;
+        if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : (ak === 'audio' ? 'Recording is too large' : 'Photo is too large') }, 413);
+      }
+      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : ak === 'audio' ? 'audio/webm' : ak === 'link' ? 'text/uri-list' : 'image/jpeg')).slice(0, 60);
       const at2 = Date.now();
       const aid = 'A' + at2.toString(36) + Math.floor(Math.random() * 46656).toString(36);
       const asize = Math.floor(data.length * 3 / 4);
@@ -2440,7 +2445,7 @@ async function cadApi(request, env, url) {
       c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null });
       c.atts = c.atts.slice(-24);
       c.custody = (c.custody || []); const clbl = String(b.label || '').trim().slice(0, 60);
-      c.custody.push({ at: at2, by: acct.n, act: 'added', what: (clbl ? clbl + ': ' : '') + (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
+      c.custody.push({ at: at2, by: acct.n, act: 'added', what: (clbl ? clbl + ': ' : '') + (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : ak === 'link' ? 'Evidence link' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null } });
     }
