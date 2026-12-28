@@ -2371,16 +2371,16 @@ async function cadApi(request, env, url) {
       if (mine0 && mine0.st === 'pending') return cj({ ok: true, st: 'pending' });
       if (mine0 && mine0.st === 'denied') { mine0.st = 'pending'; mine0.by = acct.n; mine0.at = Date.now(); }
       else {
-        let an0 = agency; try { const ar0 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + agency) || 'null'); if (ar0 && ar0.name) an0 = ar0.name; } catch (eq1) {}
-        rq0.push({ ag: agency, an: an0, by: acct.n, at: Date.now(), st: 'pending' });
+        let an0 = agency, ty0 = ''; try { const ar0 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + agency) || 'null'); if (ar0 && ar0.name) an0 = ar0.name; if (ar0 && ar0.ty) ty0 = ar0.ty; } catch (eq1) {}
+        rq0.push({ ag: agency, an: an0, name: an0, atype: ty0, by: acct.n, at: Date.now(), st: 'pending' });
       }
       await env.ACCOUNTS.put('cadshreqs', JSON.stringify(rq0.slice(-100)));
       return cj({ ok: true, st: 'pending' });
     }
-    if (kind === 'shreqdecide') {
+    if (kind === 'shdec') {
       if (!(agency === AXX_PROD_AG && String(acct.e || '').toLowerCase() === 'ytwolf32@gmail.com')) return cj({ error: 'Only Chief J. Brandt can decide shared-database access' }, 403);
-      const dag = String(b.ag || '').trim().toLowerCase().slice(0, 32);
-      const dec = String(b.decide || '') === 'approve' ? 'approved' : 'denied';
+      const dag = String(b.agency || '').trim().toLowerCase().slice(0, 32);
+      const dec = (b.ok === true || b.ok === 'true' || b.ok === 1) ? 'approved' : 'denied';
       let rq1 = []; try { rq1 = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eq2) {}
       const hit = rq1.filter(function (x) { return x && x.ag === dag; }).pop() || null;
       if (!hit) return cj({ error: 'No request from that agency' }, 404);
@@ -2391,6 +2391,33 @@ async function cadApi(request, env, url) {
         if (fl.indexOf(dag) < 0) { fl.push(dag); await env.ACCOUNTS.put('cadshfull', JSON.stringify(fl.slice(-200))); }
       }
       return cj({ ok: true, st: dec, ag: dag });
+    }
+    if (kind === 'intcfg') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const ik = 'cad:intcfg:' + agency;
+      if (b.set) {
+        const iid = String(b.iid || '').trim().toLowerCase().slice(0, 40);
+        if (!/^[a-z0-9-]{2,40}$/.test(iid)) return cj({ error: 'bad integration id' }, 400);
+        const on = !!b.on;
+        let cfg = {}; try { cfg = JSON.parse(await env.ACCOUNTS.get(ik) || '{}'); } catch (eI0) {}
+        const cur = cfg[iid] || { f: {} };
+        const f = {};
+        const fo = (b.fields && typeof b.fields === 'object') ? b.fields : {};
+        Object.keys(fo).slice(0, 12).forEach(function (k2) { const kk = String(k2).replace(/[^a-z0-9]/gi, '').slice(0, 24); if (kk) f[kk] = String(fo[k2] || '').slice(0, 500); });
+        Object.keys(f).forEach(function (kk) { if (!f[kk] && cur.f && cur.f[kk]) f[kk] = cur.f[kk]; });
+        cfg[iid] = { on: on, f: f, by: acct.n, at: Date.now() };
+        await env.ACCOUNTS.put(ik, JSON.stringify(cfg));
+        if (['aws-rekognition', 'azure-face', 'compreface', 'custom-fr'].indexOf(iid) >= 0) {
+          const u = f.frurl || f.url || '', kk3 = f.frkey || f.key || f.secret || '';
+          if (on && u) await env.ACCOUNTS.put('cad:agcfg:' + agency, JSON.stringify({ frurl: u, frkey: kk3 }));
+          else if (!on) { try { const c2 = JSON.parse(await env.ACCOUNTS.get('cad:agcfg:' + agency) || '{}'); if (c2 && c2.frurl === u) await env.ACCOUNTS.put('cad:agcfg:' + agency, JSON.stringify({})); } catch (eI1) {} }
+        }
+        return cj({ ok: true, iid: iid, on: on });
+      }
+      let cfg = {}; try { cfg = JSON.parse(await env.ACCOUNTS.get(ik) || '{}'); } catch (eI2) {}
+      const out = {};
+      Object.keys(cfg).forEach(function (k4) { const c = cfg[k4] || {}; const f2 = c.f || {}; out[k4] = { on: !!c.on, at: c.at || 0, url: f2.frurl || f2.url || '', haskey: !!(f2.key || f2.secret || f2.frkey) }; });
+      return cj({ ok: true, ints: out });
     }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
