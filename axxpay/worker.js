@@ -2618,7 +2618,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     for(let i=0;i<want.length&&out.length<40;i++){
       const rec=await recGet(want[i]);if(!rec)continue;
       let es=rec.entries.slice().reverse();
-      if(!shFull){es=es.filter(function(x){return String(x.ag||'')===agency;});}
+      if(!shFull){es=es.filter(function(x){return String(x.ag||'')===agency;});if(!es.length)continue;}
       if(stq){es=es.filter(function(x){return String(x.st||'').toUpperCase()===stq;});if(!es.length)continue;}
       out.push({key:want[i],t:rec.t,entries:es.slice(0,25).map(recPub)});
     }
