@@ -1019,7 +1019,7 @@ export class CadDO {
       this.mem.set(k, b.v);
       try { const set = this.subs.get(k); if (set && set.size) { const msg = this.enc.encode('data: ' + JSON.stringify({ rev: (b.v && b.v.rev) || 0, ts: (b.v && b.v.ts) || 0 }) + '\n\n'); set.forEach(function (c) { try { c.enqueue(msg); } catch (e) { set.delete(c); } }); } } catch (e2) {}
       if (b.rk) this.mem.set(b.rk, String(b.v && b.v.rev || 0));
-      try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {}
+      if (!b.nk) { try { await this.env.ACCOUNTS.put(k, JSON.stringify(b.v)); } catch (e) {} }
       if (b.rk) { try { await this.env.ACCOUNTS.put(b.rk, String(b.v && b.v.rev || 0)); } catch (e) {} }
       return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
     }
@@ -1150,6 +1150,20 @@ async function cadSave(env, st, ag, keep) {
   }
 }
 
+/* ===== CAD radio (PTT, DO-backed ephemeral state, per agency) ===== */
+function radKey(ag) { return 'cad:radio:' + ag; }
+async function radGet(env, ag) { let v = null; try { const r = await cadStub(env, ag).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: radKey(ag) }) }); if (r.ok) v = await r.json(); } catch (e) { v = null; } return (v && typeof v === 'object') ? v : null; }
+async function radPut(env, ag, v) { try { await cadStub(env, ag).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: radKey(ag), v: v, nk: 1 }) }); } catch (e) {} }
+function radPrune(v) {
+  const now = Date.now();
+  const on = {};
+  for (const k in (v.on || {})) { const p = v.on[k]; if (p && now - (p.ts || 0) < 65000) { if (p.talk && now - (p.talkAt || 0) > 4000) p.talk = 0; on[k] = p; } }
+  v.on = on;
+  const sig = {};
+  for (const k in (v.sig || {})) { if (on[k]) { sig[k] = (v.sig[k] || []).filter(function (m) { return now - (m.ts || 0) < 300000; }).slice(-40); } }
+  v.sig = sig;
+}
+function radTalker(v) { for (const k in (v.on || {})) { if (v.on[k].talk) return k; } return ''; }
 async function cadEnsureAdminPerson(env, acct, ag) {
   if (!acct || (acct.roles || []).indexOf('admin') < 0) return null;
   try {
@@ -1450,6 +1464,53 @@ async function cadApi(request, env, url) {
   if (path === '/api/cad/action') {
     const kind = String(b.kind || '');
     const st = await cadState(env, agency);
+    if (kind === 'radiojoin' || kind === 'radiopoll' || kind === 'radiosig' || kind === 'radiotalk' || kind === 'radioleave' || kind === 'radiolist') {
+      if (!isDispatch && (acct.roles || []).indexOf('responder') < 0) return cj({ error: 'radio is for dispatchers and responders' }, 403);
+      let v = await radGet(env, agency); if (!v || typeof v !== 'object' || !v.on) v = { on: {}, sig: {} };
+      radPrune(v);
+      const cid = String(b.cid || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
+      if (kind === 'radiojoin') {
+        if (!cid) return cj({ error: 'bad cid' }, 400);
+        v.on[cid] = { e: acct.e, n: acct.n, r: (acct.roles || [])[0] || '', ts: Date.now(), talk: 0, talkAt: 0, link: 0 };
+        const peers = Object.keys(v.on).filter(function (x) { return x !== cid; }).map(function (x) { return { cid: x, n: v.on[x].n, e: v.on[x].e, ts: v.on[x].ts || 0 }; });
+        await radPut(env, agency, v);
+        return cj({ ok: true, cid: cid, peers: peers, talk: radTalker(v) });
+      }
+      if (kind === 'radiolist') return cj({ ok: true, on: Object.keys(v.on).map(function (x) { return { cid: x, n: v.on[x].n, e: v.on[x].e, r: v.on[x].r, talk: v.on[x].talk ? 1 : 0, link: v.on[x].link || 0, ts: v.on[x].ts || 0 }; }), talk: radTalker(v) });
+      const me = v.on[cid];
+      if (!me) return cj({ ok: true, gone: 1 });
+      if (kind === 'radiopoll') {
+        me.ts = Date.now();
+        if (b.link != null) me.link = Math.max(0, Math.min(9, Number(b.link) | 0));
+        const out = { ok: true, on: Object.keys(v.on).map(function (x) { return { cid: x, n: v.on[x].n, e: v.on[x].e, r: v.on[x].r, talk: v.on[x].talk ? 1 : 0, link: v.on[x].link || 0, ts: v.on[x].ts || 0 }; }), sig: (v.sig[cid] || []), talk: radTalker(v) };
+        v.sig[cid] = [];
+        await radPut(env, agency, v);
+        return cj(out);
+      }
+      if (kind === 'radiosig') {
+        const to = String(b.to || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
+        if (!to || !v.on[to] || to === cid) return cj({ error: 'peer gone' }, 404);
+        v.sig[to] = v.sig[to] || [];
+        v.sig[to].push({ f: cid, d: b.d, ts: Date.now() });
+        while (v.sig[to].length > 40) v.sig[to].shift();
+        await radPut(env, agency, v);
+        return cj({ ok: true });
+      }
+      if (kind === 'radiotalk') {
+        if (b.talk) {
+          const cur = radTalker(v);
+          if (cur && cur !== cid) return cj({ error: 'busy', who: (v.on[cur] && v.on[cur].n) || '' });
+          me.talk = 1; me.talkAt = Date.now();
+        } else { me.talk = 0; }
+        await radPut(env, agency, v);
+        return cj({ ok: true, talk: radTalker(v) });
+      }
+      if (kind === 'radioleave') {
+        delete v.on[cid]; delete v.sig[cid];
+        await radPut(env, agency, v);
+        return cj({ ok: true });
+      }
+    }
     if (kind === 'unitstatus') {
       const unit = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
       if (!unit) return cj({ error: 'unit not found' }, 404);
