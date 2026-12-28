@@ -816,7 +816,13 @@ var WZDX_STATES = [
   { st: 'IN', name: 'INDOT',    url: 'https://in.carsprogram.org/carsapi_v1/api/wzdx' },
   { st: 'KY', name: 'KYTC',     url: 'https://storage.googleapis.com/kytc-its-2020-openrecords/public/feeds/WZDx/kytc_wzdx_v4.1.geojson' },
   { st: 'IA', name: 'Iowa DOT', url: 'https://iowa-atms.cloud-q-free.com/api/rest/dataprism/wzdx/wzdxfeed' },
-  { st: 'ID', name: 'ITD',      url: 'https://511.idaho.gov/api/wzdx' }
+  { st: 'ID', name: 'ITD',      url: 'https://511.idaho.gov/api/wzdx' },
+  { st: 'KS', name: 'KDOT',     url: 'https://kscars.kandrive.gov/carsapi_v1/api/wzdx' },
+  { st: 'OK', name: 'ODOT',     url: 'https://oktraffic.org/api/Geojsons/workzones?&access_token=feOPynfHRJ5sdx8tf3IN5yOsGz89TAUuzHsN3V0jo1Fg41LcpoLhIRltaTPmDngD' },
+  { st: 'MN', name: 'MnDOT',    url: 'https://mn.carsprogram.org/carsapi_v1/api/wzdx' },
+  { st: 'MO', name: 'MoDOT',    url: 'https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json' },
+  { st: 'SD', name: 'SDDOT',    url: 'https://sd.cdn.iteris-atis.com/wzdx/sd_wzdx_v1.geojson' },
+  { st: 'ND', name: 'NDDOT',    url: 'https://travelfiles.dot.nd.gov/geojson_nc/wzdx_geojson.json' }
 ];
 function cdotPts(g) {
   try {
