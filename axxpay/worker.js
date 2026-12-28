@@ -1455,7 +1455,13 @@ async function cadApi(request, env, url) {
     let pblob = { blips: [] };
     try { pblob = JSON.parse(await env.ACCOUNTS.get('map:blips') || '{"blips":[]}'); } catch (e) {}
     const blips = (pblob.blips || []).filter(function (x) { return !x.clr; }).concat(await cdotBlips(env, CTX)).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }).slice(0, 40);
-    return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency } });
+    const shFullS = await cadShFull(env, agency);
+    let agRecS = null; try { agRecS = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + agency) || 'null'); } catch (eS0) {}
+    let shreqsS = []; try { shreqsS = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eS1) {}
+    let shfeedS = []; try { shfeedS = JSON.parse(await env.ACCOUNTS.get('cadshfeed') || '[]'); } catch (eS2) {}
+    const mineS = shreqsS.filter(function (x) { return x && x.ag === agency; }).pop() || null;
+    const isChiefS = (agency === AXX_PROD_AG && String(acct.e || '').toLowerCase() === 'ytwolf32@gmail.com');
+    return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency }, sh: shFullS ? 'full' : 'sharing', agencyType: (agRecS && agRecS.ty) || '', shmine: mineS ? mineS.st : null, shreqs: isChiefS ? shreqsS.filter(function (x) { return x && x.st === 'pending'; }) : undefined, shfeed: shFullS ? shfeedS.filter(function (x) { return x && x.ag && x.ag !== agency; }).slice(-25).reverse() : [] });
   }
   if (path === '/api/cad/rev') {
     const st2 = await cadState(env, agency);
@@ -1946,6 +1952,10 @@ async function cadApi(request, env, url) {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
       c.status = 'closed'; c.closedAt = Date.now(); c.closedBy = acct.n;
+      try { let agN0 = agency; try { const ar0 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + agency) || 'null'); if (ar0 && ar0.name) agN0 = ar0.name; } catch (ae0) {}
+        let sf0 = []; try { sf0 = JSON.parse(await env.ACCOUNTS.get('cadshfeed') || '[]'); } catch (ae1) {}
+        sf0.push({ id: c.id, ag: agency, an: agN0, ty: c.type, pr: c.prio, ar: c.addr, t: c.closedAt });
+        await env.ACCOUNTS.put('cadshfeed', JSON.stringify(sf0.slice(-100))); } catch (fe0) {}
       (c.assigned || []).forEach(function(uid) {
         const u2 = st.units.filter(function(x) { return x.id === uid; })[0];
         if (u2) { u2.calls = (u2.calls || []).filter(function(y) { return y !== c.id; }); if (!(u2.calls || []).length && (u2.st === 'onscene' || u2.st === 'enroute')) u2.st = 'available'; }
@@ -2354,6 +2364,34 @@ async function cadApi(request, env, url) {
       let lst = []; try { lst = JSON.parse(await env.ACCOUNTS.get('casesharedin:' + agency) || '[]'); } catch (e9) {}
       return cj({ ok: true, list: lst });
     }
+    if (kind === 'shreq') {
+      if (await cadShFull(env, agency)) return cj({ ok: true, st: 'approved' });
+      let rq0 = []; try { rq0 = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eq0) {}
+      const mine0 = rq0.filter(function (x) { return x && x.ag === agency; }).pop() || null;
+      if (mine0 && mine0.st === 'pending') return cj({ ok: true, st: 'pending' });
+      if (mine0 && mine0.st === 'denied') { mine0.st = 'pending'; mine0.by = acct.n; mine0.at = Date.now(); }
+      else {
+        let an0 = agency; try { const ar0 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + agency) || 'null'); if (ar0 && ar0.name) an0 = ar0.name; } catch (eq1) {}
+        rq0.push({ ag: agency, an: an0, by: acct.n, at: Date.now(), st: 'pending' });
+      }
+      await env.ACCOUNTS.put('cadshreqs', JSON.stringify(rq0.slice(-100)));
+      return cj({ ok: true, st: 'pending' });
+    }
+    if (kind === 'shreqdecide') {
+      if (!(agency === AXX_PROD_AG && String(acct.e || '').toLowerCase() === 'ytwolf32@gmail.com')) return cj({ error: 'Only Chief J. Brandt can decide shared-database access' }, 403);
+      const dag = String(b.ag || '').trim().toLowerCase().slice(0, 32);
+      const dec = String(b.decide || '') === 'approve' ? 'approved' : 'denied';
+      let rq1 = []; try { rq1 = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eq2) {}
+      const hit = rq1.filter(function (x) { return x && x.ag === dag; }).pop() || null;
+      if (!hit) return cj({ error: 'No request from that agency' }, 404);
+      hit.st = dec; hit.decidedBy = acct.n; hit.decidedAt = Date.now();
+      await env.ACCOUNTS.put('cadshreqs', JSON.stringify(rq1.slice(-100)));
+      if (dec === 'approved') {
+        let fl = []; try { fl = JSON.parse(await env.ACCOUNTS.get('cadshfull') || '[]'); } catch (eq3) {}
+        if (fl.indexOf(dag) < 0) { fl.push(dag); await env.ACCOUNTS.put('cadshfull', JSON.stringify(fl.slice(-200))); }
+      }
+      return cj({ ok: true, st: dec, ag: dag });
+    }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
@@ -2463,7 +2501,14 @@ async function spfBrFetch(env,url){
   }catch(e){}
   return null;
 }
+async function cadShFull(env, ag){
+  if (ag === 'axx' || ag === AXX_PROD_AG) return true;
+  let l = [];
+  try { l = JSON.parse(await env.ACCOUNTS.get('cadshfull') || '[]'); } catch (e) {}
+  return l.indexOf(ag) >= 0;
+}
 async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
+  const shFull = await cadShFull(env, agency);
   const ks=await cadRecKeys(env);
   if(!ks)return cj({error:'Records key not configured yet'},503);
   const idxGet=async function(k2){try{return JSON.parse(await env.ACCOUNTS.get(k2)||'[]');}catch(e){return [];}};
@@ -2573,6 +2618,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     for(let i=0;i<want.length&&out.length<40;i++){
       const rec=await recGet(want[i]);if(!rec)continue;
       let es=rec.entries.slice().reverse();
+      if(!shFull){es=es.filter(function(x){return String(x.ag||'')===agency;});}
       if(stq){es=es.filter(function(x){return String(x.st||'').toUpperCase()===stq;});if(!es.length)continue;}
       out.push({key:want[i],t:rec.t,entries:es.slice(0,25).map(recPub)});
     }
@@ -2852,7 +2898,7 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
     const ms=[];let scanned=0;
     for(let i=0;i<idx.length&&scanned<400;i++){
       const rec=await recGet(idx[i].k);if(!rec||rec.t!=='subject')continue;
-      const es=rec.entries||[];scanned++;
+      let es=rec.entries||[];if(!shFull){es=es.filter(function(x){return String(x.ag||'')===agency;});}scanned++;
       let done=false;
       for(let e2=es.length-1;e2>=0&&!done;e2--){
         const fps=(es[e2].fps||[]).map(fpDec).filter(Boolean);
