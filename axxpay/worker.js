@@ -1017,6 +1017,24 @@ export class CadDO {
       });
       return new Response(stream, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' } });
     }
+    if (up.pathname === '/frame') {
+      if (!this.frames) this.frames = new Map();
+      if (req.method === 'GET') {
+        const ag = up.searchParams.get('ag') || '';
+        const un = up.searchParams.get('u') || '';
+        const now = Date.now();
+        for (const [fk, fv] of this.frames) { if (now - (fv.ts || 0) > 120000) this.frames.delete(fk); }
+        if (un) { const f = this.frames.get(ag + '|' + un) || null; return new Response(JSON.stringify(f), { headers: { 'content-type': 'application/json' } }); }
+        const list = [];
+        for (const [fk, fv] of this.frames) { if (ag && fk.indexOf(ag + '|') !== 0) continue; list.push({ unit: fv.unit, by: fv.by, mode: fv.mode, ts: fv.ts, call: fv.call || '', b: fv.b || '' }); }
+        return new Response(JSON.stringify({ ok: true, list: list }), { headers: { 'content-type': 'application/json' } });
+      }
+      let fb = {}; try { fb = await req.json(); } catch (e) { return new Response(JSON.stringify({ error: 'bad request' }), { status: 400 }); }
+      const fk2 = String(fb.ag || '') + '|' + String(fb.unit || 'unit');
+      this.frames.set(fk2, { b: String(fb.b || ''), mode: String(fb.mode || ''), ts: Date.now(), unit: String(fb.unit || 'unit'), by: String(fb.by || ''), call: String(fb.call || '') });
+      if (this.frames.size > 40) { let ok0 = null, ot = Infinity; for (const [fk3, fv3] of this.frames) { if ((fv3.ts || 0) < ot) { ot = fv3.ts || 0; ok0 = fk3; } } if (ok0) this.frames.delete(ok0); }
+      return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json' } });
+    }
     let b = {}; try { b = await req.json(); } catch (e) { return new Response(JSON.stringify({ error: 'bad request' }), { status: 400 }); }
     const isSave = b.op === 'save' || (up.pathname === '/save');
     const k = String(b.k || '');
@@ -1516,6 +1534,25 @@ async function cadApi(request, env, url) {
         await radPut(env, agency, v);
         return cj({ ok: true });
       }
+    }
+    if (kind === 'sightpush' || kind === 'sightcams' || kind === 'sightpull') {
+      if (!isDispatch && (acct.roles || []).indexOf('responder') < 0) return cj({ error: 'no access' }, 403);
+      if (kind === 'sightpush') {
+        const fdata = String(b.b || '');
+        if (!fdata) return cj({ error: 'no frame' }, 400);
+        if (fdata.length > 280000) return cj({ error: 'frame too large' }, 413);
+        const funit = (String(b.unit || '').slice(0, 40)) || acct.n;
+        try { await cadStub(env, agency).fetch('https://cad.do/frame', { method: 'POST', body: JSON.stringify({ ag: agency, unit: funit, b: fdata, mode: String(b.mode || '').slice(0, 20), by: acct.n, call: String(b.call || '').slice(0, 40) }) }); } catch (e) {}
+        return cj({ ok: true });
+      }
+      if (kind === 'sightcams') {
+        let clist = [];
+        try { const cr = await cadStub(env, agency).fetch('https://cad.do/frame?ag=' + encodeURIComponent(agency)); if (cr.ok) { const cj2 = await cr.json(); clist = (cj2 && cj2.list) || []; } } catch (e) {}
+        return cj({ ok: true, list: clist });
+      }
+      let cfr = null;
+      try { const cr2 = await cadStub(env, agency).fetch('https://cad.do/frame?ag=' + encodeURIComponent(agency) + '&u=' + encodeURIComponent(String(b.unit || ''))); if (cr2.ok) cfr = await cr2.json(); } catch (e) {}
+      return cj({ ok: true, f: cfr });
     }
     if (kind === 'unitstatus') {
       const unit = st.units.filter(function(x) { return x.id === String(b.unitId || ''); })[0];
