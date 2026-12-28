@@ -1251,7 +1251,7 @@ async function cadCaseCompile(env, st, agency, c) {
   const tl = [];
   tl.push({ at: c.openedAt || 0, kind: 'opened', txt: 'Call opened - ' + (c.type || '') + (c.addr ? ' - ' + c.addr : ''), by: c.by || '' });
   (c.notesLog || []).forEach(function (n) { tl.push({ at: n.at, kind: 'note', txt: n.txt, by: n.by || '' }); });
-  (c.atts || []).forEach(function (a) { tl.push({ at: a.at, kind: 'att', txt: (a.k === 'video' ? 'Video clip' : a.k === 'audio' ? 'Voice note' : 'Photo') + ' added' + (a.lat && a.lng ? ' (GPS ' + a.lat + ', ' + a.lng + ')' : ''), by: a.by || '', aid: a.id, ak: a.k }); });
+  (c.atts || []).forEach(function (a) { tl.push({ at: a.at, kind: 'att', txt: (a.k === 'video' ? 'Video clip' : a.k === 'audio' ? 'Voice note' : a.k === 'doc' ? 'Document' : 'Photo') + ' added' + (a.lat && a.lng ? ' (GPS ' + a.lat + ', ' + a.lng + ')' : ''), by: a.by || '', aid: a.id, ak: a.k }); });
   (c.sights || []).forEach(function (s4) { tl.push({ at: s4.at, kind: 'scan', txt: 'Plate scan ' + s4.plate, by: s4.by || '', sid: s4.id }); });
   (c.sightev || []).forEach(function (s5) { tl.push({ at: s5.at, kind: 'evid', txt: 'Evidence pack ' + s5.id + (s5.idf ? ' (ID captured)' : '') + (s5.veh ? ' (vehicle)' : ''), by: s5.by || '', eid: s5.id }); });
   (c.stmts || []).forEach(function (s6) { tl.push({ at: s6.at, kind: 'stmt', txt: 'Witness statement - ' + s6.name, by: s6.by || '', wid: s6.id }); });
@@ -2122,6 +2122,17 @@ async function cadApi(request, env, url) {
       if (c) { c.notesLog = c.notesLog || []; c.notesLog.push({ at: Date.now(), by: acct.n, txt: String(b.txt || '').slice(0, 300) }); c.notesLog = c.notesLog.slice(-30); await cadSave(env, st, agency); return cj({ ok: true, state: st }); }
       return cj({ error: 'call not found' }, 404);
     }
+    if (kind === 'logdel') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const c2 = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c2) return cj({ error: 'call not found' }, 404);
+      const at = Number(b.at) || 0;
+      const i0 = (c2.notesLog || []).findIndex(function(n) { return Number(n.at) === at; });
+      if (i0 < 0) return cj({ error: 'entry not found' }, 404);
+      c2.notesLog.splice(i0, 1);
+      await cadSave(env, st, agency);
+      return cj({ ok: true, state: st });
+    }
     if (kind === 'sightsave') {
       if (!env.ACCOUNTS) return cj({ error: 'storage not ready' }, 503);
       const plate = String(b.plate || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -2498,7 +2509,7 @@ async function cadApi(request, env, url) {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
       const ak = String(b.ak || '');
-      if (['photo', 'video', 'audio', 'link'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
+      if (['photo', 'video', 'audio', 'link', 'doc'].indexOf(ak) < 0) return cj({ error: 'bad attachment type' }, 400);
       let data = String(b.data || '');
       if (ak === 'link') {
         data = data.trim().slice(0, 800);
@@ -2507,20 +2518,21 @@ async function cadApi(request, env, url) {
         if (data.indexOf('base64,') >= 0) data = data.slice(data.indexOf('base64,') + 7);
         if (!data || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 80))) return cj({ error: 'bad attachment data' }, 400);
         const cap = ak === 'video' ? 12500000 : 2800000;
-        if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : (ak === 'audio' ? 'Recording is too large' : 'Photo is too large') }, 413);
+        if (data.length > cap) return cj({ error: ak === 'video' ? 'Video is too large, keep clips under about 9 MB' : (ak === 'audio' ? 'Recording is too large' : (ak === 'doc' ? 'PDF is too large, keep it under 2 MB' : 'Photo is too large')) }, 413);
       }
-      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : ak === 'audio' ? 'audio/webm' : ak === 'link' ? 'text/uri-list' : 'image/jpeg')).slice(0, 60);
+      const mime = String(b.mime || (ak === 'video' ? 'video/mp4' : ak === 'audio' ? 'audio/webm' : ak === 'link' ? 'text/uri-list' : ak === 'doc' ? 'application/pdf' : 'image/jpeg')).slice(0, 60);
+      if (ak === 'doc' && mime.indexOf('application/pdf') !== 0) return cj({ error: 'Attach a PDF file' }, 400);
       const at2 = Date.now();
       const aid = 'A' + at2.toString(36) + Math.floor(Math.random() * 46656).toString(36);
       const asize = Math.floor(data.length * 3 / 4);
       const alat = Number(b.lat), alng = Number(b.lng);
       const aloc = (isFinite(alat) && isFinite(alng) && Math.abs(alat) <= 90 && Math.abs(alng) <= 180) ? { lat: Math.round(alat * 1e5) / 1e5, lng: Math.round(alng * 1e5) / 1e5 } : null;
-      try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: ak, mime: mime, data: data, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null })); } catch (e2) { return cj({ error: 'could not store attachment' }, 500); }
+      try { await env.ACCOUNTS.put('cadatt:' + agency + ':' + c.id + ':' + aid, JSON.stringify({ k: ak, mime: mime, data: data, fn: String(b.fn || '').trim().slice(0, 90) || null, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null })); } catch (e2) { return cj({ error: 'could not store attachment' }, 500); }
       c.atts = (c.atts || []).filter(function (x) { return x && x.id; });
-      c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null });
+      c.atts.push({ id: aid, k: ak, mime: mime, fn: String(b.fn || '').trim().slice(0, 90) || null, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null });
       c.atts = c.atts.slice(-24);
       c.custody = (c.custody || []); const clbl = String(b.label || '').trim().slice(0, 60);
-      c.custody.push({ at: at2, by: acct.n, act: 'added', what: (clbl ? clbl + ': ' : '') + (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : ak === 'link' ? 'Evidence link' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
+      c.custody.push({ at: at2, by: acct.n, act: 'added', what: (clbl ? clbl + ': ' : '') + (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : ak === 'link' ? 'Evidence link' : ak === 'doc' ? 'Document' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null } });
     }
