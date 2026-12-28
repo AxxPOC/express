@@ -1390,6 +1390,9 @@ async function cadApi(request, env, url) {
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
     const an = String(b.agencyName || '').trim().slice(0, 60) || ag;
+    const atyRaw = String(b.atype || '').trim().toLowerCase().slice(0, 24);
+    const ATYPES = ['law-enforcement','security','fire','medical','towing','roadside','delivery','loss-prevention','other'];
+    const aty = ATYPES.indexOf(atyRaw) >= 0 ? atyRaw : 'other';
     const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || ''), nm = String(b.name || '').trim().slice(0, 40);
     if (!ag || ag.length < 2) return cj({ error: 'Agency name is required' }, 400);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return cj({ error: 'Enter a valid email' }, 400);
@@ -1404,7 +1407,7 @@ async function cadApi(request, env, url) {
     rec.tokens[tok] = new Date().toISOString();
     await cadPut(env, rec);
     await env.ACCOUNTS.put('ct:' + tok, email);
-    await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, created: new Date().toISOString() }));
+    await env.ACCOUNTS.put('cad:ag:' + ag, JSON.stringify({ ag: ag, name: an, ty: aty, created: new Date().toISOString() }));
     const pp0 = await cadEnsureAdminPerson(env, { e: email, n: nm, roles: ['dispatch', 'admin'] }, ag);
     if (pp0) { rec.p = pp0.id; await cadPut(env, rec); }
     return cj({ ok: true, token: tok, name: nm, email: email, roles: rec.roles, agency: ag, agencyName: an });
@@ -2325,6 +2328,32 @@ async function cadApi(request, env, url) {
       const comp = await cadCaseCompile(env, st, agency, c);
       return cj({ ok: true, casefile: comp });
     }
+    if (kind === 'caseshare') {
+      const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
+      if (!c || !c.case) return cj({ error: 'no case file yet' }, 404);
+      const toAg = String(b.toAg || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+      if (!toAg) return cj({ error: 'Enter the agency name to share with' }, 400);
+      if (toAg === agency) return cj({ error: 'That is your own agency' }, 400);
+      let agn7 = null; try { agn7 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + toAg) || 'null'); } catch (e7) {}
+      if (!agn7 || !agn7.ag) return cj({ error: 'That agency is not on the CAD' }, 404);
+      c.case.shared = (c.case.shared || []).filter(function(x) { return x && x.ag; });
+      if (!c.case.shared.filter(function(x) { return x.ag === toAg; }).length) {
+        c.case.shared.push({ ag: toAg, by: acct.n, at: Date.now() });
+        c.case.shared = c.case.shared.slice(-10);
+        let lst = []; try { lst = JSON.parse(await env.ACCOUNTS.get('casesharedin:' + toAg) || '[]'); } catch (e8) {}
+        if (!lst.filter(function(x) { return x && x.ag === agency && x.callId === c.id; }).length) {
+          lst.push({ ag: agency, callId: c.id, key: c.case.key, at: Date.now(), by: acct.n, title: String(c.notes || c.addr || c.id || '').slice(0, 80) });
+          await env.ACCOUNTS.put('casesharedin:' + toAg, JSON.stringify(lst.slice(-40)));
+        }
+        c.custody = (c.custody || []); c.custody.push({ at: Date.now(), by: acct.n, act: 'share', what: 'Case shared with ' + toAg }); c.custody = c.custody.slice(-200);
+        await cadSave(env, st, agency);
+      }
+      return cj({ ok: true, shared: c.case.shared });
+    }
+    if (kind === 'casesharedin') {
+      let lst = []; try { lst = JSON.parse(await env.ACCOUNTS.get('casesharedin:' + agency) || '[]'); } catch (e9) {}
+      return cj({ ok: true, list: lst });
+    }
     if (kind === 'catt') {
       const c = st.calls.filter(function(x) { return x.id === String(b.callId || ''); })[0];
       if (!c) return cj({ error: 'call not found' }, 404);
@@ -2345,7 +2374,8 @@ async function cadApi(request, env, url) {
       c.atts = (c.atts || []).filter(function (x) { return x && x.id; });
       c.atts.push({ id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null });
       c.atts = c.atts.slice(-24);
-      c.custody = (c.custody || []); c.custody.push({ at: at2, by: acct.n, act: 'added', what: (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
+      c.custody = (c.custody || []); const clbl = String(b.label || '').trim().slice(0, 60);
+      c.custody.push({ at: at2, by: acct.n, act: 'added', what: (clbl ? clbl + ': ' : '') + (ak === 'photo' ? 'Photo' : ak === 'video' ? 'Video clip' : 'Voice note') + ' ' + aid + (aloc ? ' (GPS ' + aloc.lat + ', ' + aloc.lng + ')' : '') }); c.custody = c.custody.slice(-200);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st, att: { id: aid, k: ak, mime: mime, by: acct.n, at: at2, size: asize, lat: aloc ? aloc.lat : null, lng: aloc ? aloc.lng : null } });
     }
