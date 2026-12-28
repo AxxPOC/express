@@ -1160,6 +1160,7 @@ async function cadState(env, ag) {
   if (!st || typeof st !== 'object') st = { units: [], calls: [], seq: { call: 1000 }, ts: 0 };
   st.units = Array.isArray(st.units) ? st.units.slice(0, 120) : [];
   st.calls = Array.isArray(st.calls) ? st.calls.slice(-200) : [];
+  st.comm = Array.isArray(st.comm) ? st.comm.slice(-300) : [];
   st.agencies = Array.isArray(st.agencies) ? st.agencies.slice(0, 300) : [];
   st.stations = Array.isArray(st.stations) ? st.stations.slice(0, 60) : [];
   return st;
@@ -1387,6 +1388,21 @@ async function cadApi(request, env, url) {
   }
 
   let b; try { b = await request.json(); } catch (e) { b = {}; }
+  if (path === '/api/cad/public' && request.method === 'POST') {
+    const pag = String(b.agency || AXX_PROD_AG).trim().toLowerCase().slice(0, 60);
+    let agok = false; try { agok = !!(await env.ACCOUNTS.get('cad:ag:' + pag)); } catch (ep0) {}
+    if (!agok) return cj({ error: 'Unknown agency' }, 404);
+    const what = String(b.what || '').trim().slice(0, 800);
+    const where = String(b.where || '').trim().slice(0, 200);
+    if (what.length < 5 || where.length < 3) return cj({ error: 'Please describe what happened and where.' }, 400);
+    const st = await cadState(env, pag);
+    st.comm = st.comm || [];
+    st.seq = st.seq || {}; st.seq.comm = (st.seq.comm || 5000) + 1;
+    st.comm.push({ id: 'R-' + st.seq.comm, at: Date.now(), type: String(b.type || 'other').slice(0, 40), what: what, where: where, name: String(b.name || '').trim().slice(0, 60), phone: String(b.phone || '').trim().slice(0, 30), status: 'new' });
+    st.comm = st.comm.slice(-300);
+    await cadSave(env, st, pag);
+    return cj({ ok: true, id: 'R-' + st.seq.comm });
+  }
   if (path === '/api/cad/signup') {
     const ag = String(b.agency || '').trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
     const an = String(b.agencyName || '').trim().slice(0, 60) || ag;
@@ -1617,6 +1633,7 @@ async function cadApi(request, env, url) {
       const roles = (Array.isArray(b.roles) ? b.roles : []).filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; });
       st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
       const p = { id: 'P' + st.seq.p, n: nm, cs: String(b.cs || '').trim().slice(0, 24), ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
+      p.rk = String(b.rk || '').trim().slice(0, 40); p.ti = String(b.ti || '').trim().slice(0, 60);
       st.personnel.push(p);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
@@ -1632,7 +1649,7 @@ async function cadApi(request, env, url) {
       if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return cj({ error: 'Enter a valid email' }, 400);
       if (p.lu && em !== p.e) return cj({ error: 'This person already signs in with ' + p.e + '; delete the login before changing the email' }, 400);
       const roles = Array.isArray(b.roles) ? b.roles.filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; }) : (p.roles || []);
-      p.n = nm; p.cs = String(b.cs == null ? p.cs : b.cs).trim().slice(0, 24); p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles;
+      p.n = nm; p.cs = String(b.cs == null ? p.cs : b.cs).trim().slice(0, 24); p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles; p.rk = String(b.rk == null ? (p.rk || '') : b.rk).trim().slice(0, 40); p.ti = String(b.ti == null ? (p.ti || '') : b.ti).trim().slice(0, 60);
       if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) { a2.n = nm; if (roles.length) a2.roles = roles; await cadPut(env, a2); } } catch (e2) {} }
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
@@ -2372,6 +2389,56 @@ async function cadApi(request, env, url) {
       });
       return cj({ ok: true, list: list });
     }
+    if (kind === 'analytics') {
+      const cs = st.calls || [];
+      const now = Date.now();
+      const day8 = function (t) { return new Date(t - 7 * 3600000).toISOString().slice(0, 10); };
+      const days = []; const dayMap = {};
+      for (let i = 13; i >= 0; i--) { const d = day8(now - i * 86400000); const o = { d: d, n: 0 }; days.push(o); dayMap[d] = o; }
+      let open = 0, closed = 0, today = 0, d7 = 0, d30 = 0, closeSum = 0, closeN = 0;
+      const byType = {}, byPrio = {}, byAddr = {};
+      cs.forEach(function (c) {
+        if (c.status === 'closed') closed++; else open++;
+        byType[c.type || 'other'] = (byType[c.type || 'other'] || 0) + 1;
+        byPrio[c.prio || 'P3'] = (byPrio[c.prio || 'P3'] || 0) + 1;
+        const db = dayMap[day8(c.at || now)]; if (db) db.n++;
+        const age = now - (c.at || now);
+        if (age < 86400000) today++;
+        if (age < 7 * 86400000) d7++;
+        if (age < 30 * 86400000) d30++;
+        if (c.status === 'closed' && c.closedAt) { closeSum += (c.closedAt - c.at); closeN++; }
+        const ad = String(c.addr || '').trim().toLowerCase(); if (ad) byAddr[ad] = (byAddr[ad] || 0) + 1;
+      });
+      const top = Object.keys(byAddr).map(function (k) { return { a: k, n: byAddr[k] }; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 5);
+      const types = Object.keys(byType).map(function (k) { return { t: k, n: byType[k] }; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 8);
+      return cj({ ok: true, a: { total: cs.length, open: open, closed: closed, today: today, d7: d7, d30: d30, avgClose: closeN ? Math.round(closeSum / closeN / 60000) : null, closeN: closeN, byType: types, byPrio: byPrio, days: days, top: top, ts: now } });
+    }
+    if (kind === 'commreports') {
+      return cj({ ok: true, list: (st.comm || []).slice(-200).reverse(), formUrl: 'https://cad.axxpoc.com/report.html' });
+    }
+    if (kind === 'commaccept') {
+      const r = (st.comm || []).filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!r) return cj({ error: 'report not found' }, 404);
+      if (r.status !== 'new') return cj({ error: 'already ' + r.status }, 400);
+      let ctype = String(r.type || 'other');
+      const lt = ctype.toLowerCase(); if (CALL_TYPES.indexOf(lt) >= 0) ctype = lt;
+      st.seq = st.seq || {}; st.seq.call = (st.seq.call || 1000) + 1;
+      const c = { id: 'C-' + st.seq.call, type: ctype, prio: cadPrio(b.prio), addr: String(r.where || '').slice(0, 200), notes: '[community report ' + r.id + (r.name ? ' from ' + r.name : '') + (r.phone ? ' · ' + r.phone : '') + '] ' + String(r.what || '').slice(0, 600), status: 'open', openedAt: Date.now(), by: acct.n, assigned: [] };
+      cadStSeed(st, agency);
+      const s5 = cadStByName(st, 'Vanguard Station');
+      if (s5) { c.station = s5.id; c.stn = s5.name; }
+      st.calls.push(c);
+      r.status = 'accepted'; r.callId = c.id; r.by = acct.n;
+      await cadSave(env, st, agency);
+      return cj({ ok: true, call: c });
+    }
+    if (kind === 'commdismiss') {
+      const r2 = (st.comm || []).filter(function (x) { return x.id === String(b.id || ''); })[0];
+      if (!r2) return cj({ error: 'report not found' }, 404);
+      r2.status = 'dismissed'; r2.by = acct.n;
+      await cadSave(env, st, agency);
+      return cj({ ok: true });
+    }
     if (kind === 'shreq') {
       if (await cadShFull(env, agency)) return cj({ ok: true, st: 'approved' });
       let rq0 = []; try { rq0 = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eq0) {}
@@ -2529,6 +2596,12 @@ var RKINDS=['subject','vehicle','address','business'];
 function recHay(rk,e){var s='';if(rk==='subject')s=[e.n,e.fn,e.mn,e.ln,e.inv,e.dob,e.dl,e.st,e.ht,e.sx,e.ey,e.hr,e.dm,e.desc,e.adrn].join(' ');else if(rk==='vehicle')s=[e.plate,e.vin,e.yr,e.mk,e.md,e.cl,e.st,e.dm,e.note,e.ownn].join(' ');else if(rk==='business')s=[e.n,e.t,e.tel,e.em,e.web,e.addr,e.ownn,e.note,(e.sm||[]).map(function(x){return x.k+' '+x.u;}).join(' ')].join(' ');else s=[e.addr,e.st,e.note].join(' ');return recNormName(s+' '+(e.pubn||''));}
 async function recIdxH(env,rk,e){if(rk==='subject'){return {hn:await recHmac(env,'n:'+e.n),hd:e.dob?await recHmac(env,'d:'+e.dob):'',hl:e.dl?await recHmac(env,'l:'+e.dl):'',hs:await recHmac(env,'s:'+((e.n.split(' ').pop()||'').slice(0,40)))};}if(rk==='vehicle'){return {hp:e.plate?await recHmac(env,'p:'+e.plate):'',hv:e.vin?await recHmac(env,'v:'+e.vin):''};}if(rk==='business'){return {hb:await recHmac(env,'n:'+e.n),ha:e.addr?await recHmac(env,'a:'+recNormAddr(e.addr)):''};}return {ha:await recHmac(env,'a:'+recNormAddr(e.addr))};}
 function recNormId(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function fzNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
+function fzLev(a,b,cap){if(a===b)return 0;const la=a.length,lb=b.length;if(Math.abs(la-lb)>cap)return cap+1;const d=[];for(let i=0;i<=la;i++){d.push(new Array(lb+1).fill(0));d[i][0]=i;}for(let j=0;j<=lb;j++)d[0][j]=j;for(let i=1;i<=la;i++){let rowMin=d[i][0];for(let j=1;j<=lb;j++){let v=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,d[i-2][j-2]+1);d[i][j]=v;if(v<rowMin)rowMin=v;}if(rowMin>cap)return cap+1;}return d[la][lb];}
+function fzCap(n){return n<=3?0:(n<=5?1:(n<=8?2:3));}
+function fzTokHit(qt,tt){if(!qt)return 1;if(qt===tt)return 4;if(tt.indexOf(qt)===0)return 3;if(qt.length>=3&&tt.indexOf(qt)>=0)return 2;const cap=fzCap(qt.length);if(cap&&fzLev(qt,tt,cap)<=cap)return 1;return 0;}
+function fzScore(qtext,hay){const q=fzNorm(qtext);if(!q)return 1;const h=fzNorm(hay);if(!h)return 0;const qt=q.split(' '),ht=h.split(' ');let total=0;for(let i=0;i<qt.length;i++){let best=0;for(let j=0;j<ht.length;j++){const s2=fzTokHit(qt[i],ht[j]);if(s2>best)best=s2;if(best===4)break;}if(!best)return 0;total+=best;}return total;}
+
 function recNormDob(s){let t=String(s||'').trim();let m=t.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);if(m){let y=m[3].length===2?(Number(m[3])<30?2000+Number(m[3]):1900+Number(m[3])):Number(m[3]);return y+'-'+('0'+Number(m[1])).slice(-2)+'-'+('0'+Number(m[2])).slice(-2);}m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+('0'+Number(m[2])).slice(-2)+'-'+('0'+Number(m[3])).slice(-2);return recNormName(t);}
 function recNormAddr(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 async function spfBrFetch(env,url){
@@ -2633,25 +2706,25 @@ async function cadRecords(env,cj,b,acct,agency,isAdminRole,kind){
       const wl=dl?await recHmac(env,'l:'+dl):'',wd=(dob&&dob!==recNormName(b.dob))?await recHmac(env,'d:'+dob):'';
       const wn=nm?await recHmac(env,'n:'+nm):'',ws=nm?await recHmac(env,'s:'+nm.split(' ').pop()):'';
       want=idx.filter(function(x){return (wl&&x.hl===wl)||(wd&&x.hd===wd)||(wn&&x.hn===wn)||(!wl&&!wd&&ws&&x.hs===ws);}).map(function(x){return x.k;});
-      if(!want.length){const words=nm.split(' ').filter(Boolean);want=await recScan(idx,'subject',function(es){return es.some(function(x){const hay=recHay('subject',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;if(dob&&(x.dob||'')===dob)return true;if(dl&&(x.dl||'')===dl)return true;return false;});});}
+      if(!want.length){want=await recScan(idx,'subject',function(es){return es.some(function(x){const hay=recHay('subject',x);if(nm&&fzScore(nm,hay)>0)return true;if(dob&&(x.dob||'')===dob)return true;if(dl&&(x.dl||'')===dl)return true;return false;});});}
     }else if(rk==='vehicle'){
       const plate=recNormId(b.plate).slice(0,12),vin=recNormId(b.vin).slice(0,24);
       const wp=plate?await recHmac(env,'p:'+plate):'',wv2=vin?await recHmac(env,'v:'+vin):'';
       const mkm=recNormName(b.mk),mdm=recNormName(b.md);
       if(!wp&&!wv2&&!mkm&&!mdm)return cj({error:'Enter a plate, a VIN, a make or a model'},400);
       want=idx.filter(function(x){return (wp&&x.hp===wp)||(wv2&&x.hv===wv2);}).map(function(x){return x.k;});
-      if(!want.length){const words=[mkm,mdm].filter(Boolean).join(' ').split(' ').filter(Boolean);want=await recScan(idx,'vehicle',function(es){return es.some(function(x){if(wp&&String(x.plate||'')===plate)return true;if(wv2&&String(x.vin||'')===vin)return true;var hay=recHay('vehicle',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;return false;});});}
+      if(!want.length){want=await recScan(idx,'vehicle',function(es){return es.some(function(x){if(wp){const p2=String(x.plate||'').toUpperCase().replace(/[^A-Z0-9]/g,'');const pcap=fzCap(plate.length);if(p2===plate||(plate.length>=3&&p2.indexOf(plate)>=0)||(pcap&&fzLev(plate,p2,pcap)<=pcap))return true;}if(wv2&&String(x.vin||'')===vin)return true;const hay=recHay('vehicle',x);if((mkm||mdm)&&fzScore([mkm,mdm].filter(Boolean).join(' '),hay)>0)return true;return false;});});}
     }else if(rk==='address'){
       const addr=recNormName(b.addr);if(!addr)return cj({error:'Enter an address'},400);
       const wa=await recHmac(env,'a:'+recNormAddr(addr));
       want=idx.filter(function(x){return x.ha===wa;}).map(function(x){return x.k;});
-      if(!want.length){const words=recNormAddr(addr).split(' ');want=await recScan(idx,'address',function(es){return es.some(function(x){const hay=recHay('address',x);return words.every(function(w){return hay.indexOf(w)>=0;});});});}
+      if(!want.length){want=await recScan(idx,'address',function(es){return es.some(function(x){const hay=recHay('address',x);return !!addr&&fzScore(addr,hay)>0;});});}
     }else if(rk==='business'){
       const bn=recNormName(b.n);
       if(!bn)return cj({error:'Enter a business name'},400);
       const wb=await recHmac(env,'n:'+bn);
       want=idx.filter(function(x){return x.hb===wb;}).map(function(x){return x.k;});
-      if(!want.length){const words=bn.split(' ').filter(Boolean);want=await recScan(idx,'business',function(es){return es.some(function(x){const hay=recHay('business',x);if(words.length&&words.every(function(w){return hay.indexOf(w)>=0;}))return true;return false;});});}
+      if(!want.length){want=await recScan(idx,'business',function(es){return es.some(function(x){const hay=recHay('business',x);return !!bn&&fzScore(bn,hay)>0;});});}
     }
     const stq=recNormId(b.st).slice(0,20);
     const out=[];
