@@ -2364,6 +2364,14 @@ async function cadApi(request, env, url) {
       let lst = []; try { lst = JSON.parse(await env.ACCOUNTS.get('casesharedin:' + agency) || '[]'); } catch (e9) {}
       return cj({ ok: true, list: lst });
     }
+    if (kind === 'caselist') {
+      const list = (st.calls || []).filter(function (x) { return x && x.case; }).sort(function (p, q) { return ((q.case && q.case.at) || 0) - ((p.case && p.case.at) || 0); }).slice(0, 200).map(function (c) {
+        return { id: c.id, num: c.num || '', type: c.type || '', addr: c.addr || '', notes: String(c.notes || '').slice(0, 120), status: c.status, openedAt: c.openedAt || 0, closedAt: c.closedAt || 0,
+          case: { at: (c.case && c.case.at) || 0, by: (c.case && c.case.by) || '', views: (c.case && c.case.views) || 0, shared: ((c.case && c.case.shared) || []).map(function (y) { return y.ag; }).filter(Boolean) },
+          n: { att: (c.atts || []).length, stmt: (c.stmts || []).length, scan: (c.sights || []).length, ev: (c.sightev || []).length }, ckDone: Object.keys((c.case && c.case.ck) || {}).length };
+      });
+      return cj({ ok: true, list: list });
+    }
     if (kind === 'shreq') {
       if (await cadShFull(env, agency)) return cj({ ok: true, st: 'approved' });
       let rq0 = []; try { rq0 = JSON.parse(await env.ACCOUNTS.get('cadshreqs') || '[]'); } catch (eq0) {}
