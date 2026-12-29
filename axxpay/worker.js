@@ -1548,7 +1548,20 @@ async function cadApi(request, env, url) {
     v.sig = v.sig || {}; v.calls = v.calls || {}; v.on = v.on || {};
     const nowP = Date.now();
     Object.keys(v.on).forEach(function (k2) { if (nowP - (v.on[k2].ts || 0) > 75000) { delete v.on[k2]; delete v.sig[k2]; } });
-    Object.keys(v.calls).forEach(function (k2) { const c2 = v.calls[k2]; if (!c2 || nowP - (c2.at || 0) > 21600000 || (c2.st === 'ended' && nowP - (c2.et || c2.ts || 0) > 600000)) delete v.calls[k2]; });
+    const timedOut = [];
+    Object.keys(v.calls).forEach(function (k2) { const c2 = v.calls[k2];
+      if (c2 && c2.st === 'ring' && nowP - (c2.at || 0) > 60000) { c2.st = 'ended'; c2.et = nowP; c2.missed = 1; timedOut.push(c2); }
+      if (!c2 || nowP - (c2.at || 0) > 21600000 || (c2.st === 'ended' && nowP - (c2.et || c2.ts || 0) > 600000)) delete v.calls[k2]; });
+    if (timedOut.length) {
+      timedOut.forEach(function (c2) {
+        pushTo(c2.from, { t: 'end', call: { id: c2.id, dur: 0 } });
+        (c2.toE || []).forEach(function (em) { pushTo(em, { t: 'end', call: { id: c2.id, dur: 0 } }); });
+      });
+      try { const hkT = 'cad:phone:hist:' + agency; let hT = []; try { hT = JSON.parse(await env.ACCOUNTS.get(hkT) || '[]'); } catch (eT) { hT = []; }
+        timedOut.forEach(function (c2) { hT.unshift({ id: c2.id, at: c2.at, from: c2.from, fromN: c2.fromN, to: (c2.toE || []).slice(0, 10), toN: c2.toN, dur: 0, missed: 1, ansN: '', ansE: '' }); });
+        while (hT.length > 300) hT.pop();
+        await env.ACCOUNTS.put(hkT, JSON.stringify(hT)); } catch (eT2) {}
+    }
     const myCids = Object.keys(v.on).filter(function (k2) { return v.on[k2].e === acct.e; });
     const putP = function () { try { cadStub(env, agency).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: 'cad:phone:' + agency, v: v, nk: 1 }) }); } catch (e3) {} };
     const pushTo = function (email, d) { Object.keys(v.on).forEach(function (k2) { if (v.on[k2].e === email) { v.sig[k2] = v.sig[k2] || []; v.sig[k2].push({ f: 'sys', d: d, ts: Date.now() }); while (v.sig[k2].length > 60) v.sig[k2].shift(); } }); };
@@ -1602,10 +1615,11 @@ async function cadApi(request, env, url) {
       if (!cS) return cj({ ok: true, gone: 1 });
       const toRaw = String(b.to || '').trim().toLowerCase().slice(0, 60);
       let toCid = v.on[toRaw] ? toRaw : Object.keys(v.on).filter(function (k2) { return v.on[k2].e === toRaw; })[0] || '';
+      if (!toCid) { const otherE = cS.from === acct.e ? (cS.ansE || '') : cS.from; if (otherE) toCid = Object.keys(v.on).filter(function (k2) { return v.on[k2].e === otherE; })[0] || ''; }
       if (!toCid) return cj({ ok: true, gone: 1 });
       v.sig[toCid] = v.sig[toCid] || [];
-      v.sig[toCid].push({ f: myCids[0] || acct.e, d: b.d, ts: Date.now() });
-      while (v.sig[toS2].length > 80) v.sig[toS2].shift();
+      v.sig[toCid].push({ f: acct.e, d: b.d, ts: Date.now() });
+      while (v.sig[toCid].length > 80) v.sig[toCid].shift();
       putP();
       return cj({ ok: true });
     }
