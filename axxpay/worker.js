@@ -1479,7 +1479,7 @@ async function cadApi(request, env, url) {
       const ownP = stP.personnel.filter(function (p) { return p.e === acct.e; })[0] || null;
       if (ownP) { ownP.phot = phP; ownP.lu = Date.now(); await cadSave(env, stP, agency); }
     } catch (eP) {}
-    return cj({ ok: true, ph: phP });
+    return cj({ ok: true, phot: phP });
   }
   if (path === '/api/cad/state') {
     const st = await cadState(env, agency);
