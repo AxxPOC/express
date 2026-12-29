@@ -1539,6 +1539,108 @@ async function cadApi(request, env, url) {
     if (!raw) return cj({ error: 'attachment not found' }, 404);
     return cj({ ok: true, att: JSON.parse(raw) });
   }
+  if (path.indexOf('/api/cad/phone/') === 0) {
+    const pk = path.slice('/api/cad/phone/'.length);
+    const st = await cadState(env, agency);
+    st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+    let v = null; try { const r0 = await cadStub(env, agency).fetch('https://cad.do/get', { method: 'POST', body: JSON.stringify({ k: 'cad:phone:' + agency }) }); if (r0.ok) v = await r0.json(); } catch (e0) { v = null; }
+    if (!v || typeof v !== 'object') v = { on: {}, calls: {}, sig: {}, seq: 0 };
+    v.sig = v.sig || {}; v.calls = v.calls || {}; v.on = v.on || {};
+    const nowP = Date.now();
+    Object.keys(v.on).forEach(function (k2) { if (nowP - (v.on[k2].ts || 0) > 75000) { delete v.on[k2]; delete v.sig[k2]; } });
+    Object.keys(v.calls).forEach(function (k2) { const c2 = v.calls[k2]; if (!c2 || nowP - (c2.at || 0) > 21600000 || (c2.st === 'ended' && nowP - (c2.et || c2.ts || 0) > 600000)) delete v.calls[k2]; });
+    const myCids = Object.keys(v.on).filter(function (k2) { return v.on[k2].e === acct.e; });
+    const putP = function () { try { cadStub(env, agency).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: 'cad:phone:' + agency, v: v, nk: 1 }) }); } catch (e3) {} };
+    const pushTo = function (email, d) { Object.keys(v.on).forEach(function (k2) { if (v.on[k2].e === email) { v.sig[k2] = v.sig[k2] || []; v.sig[k2].push({ f: 'sys', d: d, ts: Date.now() }); while (v.sig[k2].length > 60) v.sig[k2].shift(); } }); };
+    if (pk === 'join') {
+      const cid = String(b.cid || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40) || ('C' + Date.now().toString(36));
+      v.on[cid] = { e: acct.e, n: acct.n, ts: Date.now() };
+      putP();
+      return cj({ ok: true, cid: cid });
+    }
+    if (pk === 'poll') {
+      const cidQ = String(b.cid || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
+      if (cidQ) { if (v.on[cidQ]) v.on[cidQ].ts = Date.now(); else v.on[cidQ] = { e: acct.e, n: acct.n, ts: Date.now() }; }
+      const sig = (cidQ && v.sig[cidQ]) ? v.sig[cidQ] : []; if (cidQ) v.sig[cidQ] = [];
+      const mine = Object.keys(v.calls).filter(function (k2) { const c2 = v.calls[k2]; return c2 && (c2.from === acct.e || (c2.toE || []).indexOf(acct.e) >= 0); }).map(function (k2) { const c2 = v.calls[k2]; return { id: c2.id, st: c2.st, fromN: c2.fromN, fromE: c2.from, toN: c2.toN, ansN: c2.ansN || '', ansE: c2.ansE || '', ts: c2.ts, at: c2.at }; });
+      const roster = Object.keys(v.on).map(function (k2) { return { e: v.on[k2].e, n: v.on[k2].n }; });
+      putP();
+      return cj({ ok: true, sig: sig, calls: mine, roster: roster });
+    }
+    if (pk === 'state') {
+      const dir = st.personnel.filter(function (p) { return p && p.n; }).map(function (p) { return { id: p.id, n: p.n, rk: p.rk || '', ph: p.ph || '', e: p.e || '', on: !!(p.e && Object.keys(v.on).some(function (k2) { return v.on[k2].e === p.e; })) }; });
+      let cfg = null; try { cfg = JSON.parse(await env.ACCOUNTS.get('cad:phone:cfg:' + agency) || 'null'); } catch (e4) { cfg = null; }
+      if (!cfg) cfg = { main: '', greet: '', menu: [{ k: '1', label: 'Dispatch', to: 'dispatch' }, { k: '2', label: 'Officer directory', to: 'directory' }], pstn: '' };
+      let hist = []; try { hist = JSON.parse(await env.ACCOUNTS.get('cad:phone:hist:' + agency) || '[]'); } catch (e5) { hist = []; }
+      hist = hist.filter(function (h2) { return h2 && (h2.from === acct.e || (h2.to || []).indexOf(acct.e) >= 0); }).slice(0, 100);
+      return cj({ ok: true, cfg: cfg, dir: dir, hist: hist, online: myCids.length > 0, roles: acct.roles || [] });
+    }
+    if (pk === 'config') {
+      if (!isAdminRole) return cj({ error: 'Only admins can change phone settings' }, 403);
+      const cfgC = { main: String(b.main || '').trim().slice(0, 30), greet: String(b.greet || '').trim().slice(0, 200), menu: [{ k: '1', label: String(b.m1 || 'Dispatch').trim().slice(0, 60) || 'Dispatch', to: 'dispatch' }, { k: '2', label: String(b.m2 || 'Officer directory').trim().slice(0, 60) || 'Officer directory', to: 'directory' }], pstn: String(b.pstn || '').trim().slice(0, 80) };
+      await env.ACCOUNTS.put('cad:phone:cfg:' + agency, JSON.stringify(cfgC));
+      return cj({ ok: true, cfg: cfgC });
+    }
+    if (pk === 'call') {
+      if (myCids.length === 0) return cj({ error: 'Open the Phone tab first so your screen can receive calls' }, 400);
+      const busy = Object.keys(v.calls).filter(function (k2) { const c2 = v.calls[k2]; return c2 && c2.st !== 'ended' && (c2.from === acct.e || (c2.toE || []).indexOf(acct.e) >= 0); })[0];
+      if (busy) return cj({ error: 'You are already on a call' }, 400);
+      const toS = String(b.to || '').trim();
+      let toE = [], toN = '';
+      if (toS === 'dispatch') { st.personnel.forEach(function (p) { if (p && (p.roles || []).indexOf('dispatch') >= 0 && p.e && p.e !== acct.e) { toE.push(p.e); if (!toN) toN = p.n; } }); toN = toN || 'Dispatch'; }
+      else { const tp = st.personnel.filter(function (p) { return p && p.id === toS; })[0]; if (!tp) return cj({ error: 'Person not found' }, 404); if (tp.e && tp.e === acct.e) return cj({ error: "You can't call yourself" }, 400); toE = tp.e ? [tp.e] : []; toN = tp.n; }
+      if (!toE.length) return cj({ error: 'No CAD line to ring for that person yet - they need a CAD login' }, 404);
+      v.seq = (v.seq || 0) + 1;
+      const call = { id: 'P' + v.seq, from: acct.e, fromN: acct.n, to: toS, toE: toE, toN: toN, st: 'ring', ts: nowP, at: nowP };
+      v.calls[call.id] = call;
+      toE.forEach(function (em) { pushTo(em, { t: 'ring', call: { id: call.id, fromN: acct.n, fromE: acct.e, toN: toN } }); });
+      putP();
+      return cj({ ok: true, call: { id: call.id, toN: toN, st: 'ring' } });
+    }
+    if (pk === 'signal') {
+      const cS = v.calls[String(b.id || '')];
+      if (!cS) return cj({ ok: true, gone: 1 });
+      const toRaw = String(b.to || '').trim().toLowerCase().slice(0, 60);
+      let toCid = v.on[toRaw] ? toRaw : Object.keys(v.on).filter(function (k2) { return v.on[k2].e === toRaw; })[0] || '';
+      if (!toCid) return cj({ ok: true, gone: 1 });
+      v.sig[toCid] = v.sig[toCid] || [];
+      v.sig[toCid].push({ f: myCids[0] || acct.e, d: b.d, ts: Date.now() });
+      while (v.sig[toS2].length > 80) v.sig[toS2].shift();
+      putP();
+      return cj({ ok: true });
+    }
+    if (pk === 'answer') {
+      const cA = v.calls[String(b.id || '')];
+      if (!cA) return cj({ error: 'Call is gone' }, 404);
+      if (cA.st !== 'ring') return cj({ ok: true, st: cA.st });
+      if ((cA.toE || []).indexOf(acct.e) < 0) return cj({ error: 'Not your call' }, 403);
+      cA.st = 'active'; cA.ansE = acct.e; cA.ansN = acct.n; cA.ts = Date.now();
+      pushTo(cA.from, { t: 'answer', call: { id: cA.id, ansN: acct.n, ansE: acct.e } });
+      (cA.toE || []).forEach(function (em) { if (em !== acct.e) pushTo(em, { t: 'elsewhere', call: { id: cA.id, ansN: acct.n } }); });
+      putP();
+      return cj({ ok: true, call: { id: cA.id, st: 'active', fromN: cA.fromN } });
+    }
+    if (pk === 'end') {
+      const cE = v.calls[String(b.id || '')];
+      if (!cE) return cj({ ok: true });
+      const wasRing = cE.st === 'ring';
+      const durE = cE.st === 'active' ? Math.max(1, Math.round((nowP - (cE.ts || 0)) / 1000)) : 0;
+      const missedE = wasRing && cE.from !== acct.e ? 1 : 0;
+      cE.st = 'ended'; cE.et = nowP; cE.dur = durE;
+      pushTo(cE.from, { t: 'end', call: { id: cE.id, dur: durE } });
+      (cE.toE || []).forEach(function (em) { pushTo(em, { t: 'end', call: { id: cE.id, dur: durE } }); });
+      putP();
+      try {
+        const hk = 'cad:phone:hist:' + agency;
+        let h = []; try { h = JSON.parse(await env.ACCOUNTS.get(hk) || '[]'); } catch (e6) { h = []; }
+        h.unshift({ id: cE.id, at: cE.at, from: cE.from, fromN: cE.fromN, to: (cE.toE || []).slice(0, 10), toN: cE.toN, dur: durE, missed: missedE, ansN: cE.ansN || '', ansE: cE.ansE || '' });
+        while (h.length > 300) h.pop();
+        await env.ACCOUNTS.put(hk, JSON.stringify(h));
+      } catch (e7) {}
+      return cj({ ok: true });
+    }
+    return cj({ error: 'Unknown phone action' }, 404);
+  }
   if (path === '/api/cad/action') {
     const kind = String(b.kind || '');
     const st = await cadState(env, agency);
