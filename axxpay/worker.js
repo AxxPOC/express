@@ -1387,6 +1387,19 @@ async function cadApi(request, env, url) {
     return new Response(cadCaseHtml(compV, ref.agencyName || ref.ag, mediaV), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
   }
 
+  if (path === '/api/cad/badge') {
+    const bag = String(new URL(request.url).searchParams.get('a') || '').trim().toLowerCase();
+    const bid = String(new URL(request.url).searchParams.get('i') || '').trim();
+    if (!bag || !bid) return cj({ error: 'Missing badge reference' }, 400);
+    let bagN = bag, bdph = '', bdem = '';
+    try { const br = await env.ACCOUNTS.get('cad:ag:' + bag); if (br) { const bj = JSON.parse(br); bagN = bj.name || bag; bdph = bj.dph || ''; bdem = bj.dem || ''; } } catch (e) {}
+    const bst = await cadState(env, bag);
+    const bp = (bst.personnel || []).filter(function (x) { return x && x.id === bid; })[0];
+    if (!bp) return cj({ error: 'Badge not found' }, 404);
+    let bph = bp.phot || '';
+    if (!bph && bp.e) { try { const ba = await cadAcct(env, bp.e); if (ba && ba.phot) bph = ba.phot; } catch (e) {} }
+    return cj({ ok: true, n: bp.n || '', rk: bp.rk || '', ti: bp.ti || '', bg: bp.bg || '', cs: bp.cs || '', phot: bph, ph: bp.ph || '', e: bp.e || '', agn: bagN, dph: bdph, dem: bdem });
+  }
   if (path === '/api/cad/idpub') return cj({ error: 'ID lookup is disabled' }, 404);
 
   let b; try { b = await request.json(); } catch (e) { b = {}; }
@@ -1493,7 +1506,7 @@ async function cadApi(request, env, url) {
     let shfeedS = []; try { shfeedS = JSON.parse(await env.ACCOUNTS.get('cadshfeed') || '[]'); } catch (eS2) {}
     const mineS = shreqsS.filter(function (x) { return x && x.ag === agency; }).pop() || null;
     const isChiefS = (agency === AXX_PROD_AG && String(acct.e || '').toLowerCase() === 'ytwolf32@gmail.com');
-    return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency, phot: acct.phot || '' }, sh: shFullS ? 'full' : 'sharing', agencyType: (agRecS && agRecS.ty) || '', shmine: mineS ? mineS.st : null, shreqs: isChiefS ? shreqsS.filter(function (x) { return x && x.st === 'pending'; }) : undefined, shfeed: shFullS ? shfeedS.filter(function (x) { return x && x.ag && x.ag !== agency; }).slice(-25).reverse() : [] });
+    return cj({ ok: true, state: st, blips: blips, me: { name: acct.n, email: acct.e, roles: acct.roles, agency: agency, phot: acct.phot || '' }, sh: shFullS ? 'full' : 'sharing', agencyType: (agRecS && agRecS.ty) || '', agname: (agRecS && agRecS.name) || '', dph: (agRecS && agRecS.dph) || '', dem: (agRecS && agRecS.dem) || '', shmine: mineS ? mineS.st : null, shreqs: isChiefS ? shreqsS.filter(function (x) { return x && x.st === 'pending'; }) : undefined, shfeed: shFullS ? shfeedS.filter(function (x) { return x && x.ag && x.ag !== agency; }).slice(-25).reverse() : [] });
   }
   if (path === '/api/cad/rev') {
     const st2 = await cadState(env, agency);
@@ -1640,6 +1653,15 @@ async function cadApi(request, env, url) {
       await env.ACCOUNTS.delete('cad:' + em);
       return cj({ ok: true, state: st });
     }
+    if (kind === 'agset') {
+      if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
+      const agKey = 'cad:ag:' + agency;
+      let aj = {}; try { aj = JSON.parse(await env.ACCOUNTS.get(agKey) || '{}'); } catch (e) {}
+      if (b.dph != null) aj.dph = String(b.dph || '').trim().slice(0, 40);
+      if (b.dem != null) aj.dem = String(b.dem || '').trim().toLowerCase().slice(0, 80);
+      await env.ACCOUNTS.put(agKey, JSON.stringify(aj));
+      return cj({ ok: true, dph: aj.dph || '', dem: aj.dem || '' });
+    }
     if (kind === 'pnew') {
       if (!isAdminRole) return cj({ error: 'admin role required' }, 403);
       const nm = String(b.name || '').trim().slice(0, 40);
@@ -1650,6 +1672,7 @@ async function cadApi(request, env, url) {
       st.seq = st.seq || {}; st.seq.p = (st.seq.p || 0) + 1;
       const p = { id: 'P' + st.seq.p, n: nm, cs: String(b.cs || '').trim().slice(0, 24), ph: String(b.ph || '').trim().slice(0, 24), e: String(b.e || '').trim().toLowerCase().slice(0, 80), roles: roles, lu: 0, created: Date.now() };
       p.rk = String(b.rk || '').trim().slice(0, 40); p.ti = String(b.ti || '').trim().slice(0, 60);
+      p.bg = String(b.bg || '').trim().slice(0, 24);
       st.personnel.push(p);
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
@@ -1666,6 +1689,9 @@ async function cadApi(request, env, url) {
       if (p.lu && em !== p.e) return cj({ error: 'This person already signs in with ' + p.e + '; delete the login before changing the email' }, 400);
       const roles = Array.isArray(b.roles) ? b.roles.filter(function (x) { return ['dispatch', 'admin', 'responder', 'driver'].indexOf(x) >= 0; }) : (p.roles || []);
       p.n = nm; p.cs = String(b.cs == null ? p.cs : b.cs).trim().slice(0, 24); p.ph = String(b.ph == null ? p.ph : b.ph).trim().slice(0, 24); p.e = em; p.roles = roles; p.rk = String(b.rk == null ? (p.rk || '') : b.rk).trim().slice(0, 40); p.ti = String(b.ti == null ? (p.ti || '') : b.ti).trim().slice(0, 60);
+      p.bg = String(b.bg == null ? (p.bg || '') : b.bg).trim().slice(0, 24);
+      const bphIn = b.phot == null ? null : String(b.phot || '');
+      if (bphIn !== null) { if (bphIn !== '' && !/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+\/=]+$/.test(bphIn)) return cj({ error: 'Pick a photo file (PNG, JPG or WebP)' }, 400); if (bphIn.length > 200000) return cj({ error: 'Photo is too large - pick a smaller one' }, 400); p.phot = bphIn; }
       if (p.lu) { try { const a2 = await cadAcct(env, p.e); if (a2 && a2.p === p.id) { a2.n = nm; if (roles.length) a2.roles = roles; await cadPut(env, a2); } } catch (e2) {} }
       await cadSave(env, st, agency);
       return cj({ ok: true, state: st });
