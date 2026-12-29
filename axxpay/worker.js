@@ -1387,6 +1387,22 @@ async function cadApi(request, env, url) {
     return new Response(cadCaseHtml(compV, ref.agencyName || ref.ag, mediaV), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
   }
 
+  if (path === '/api/cad/idpub' && request.method === 'GET') {
+    const agq = String(url.searchParams.get('a') || '').trim().toLowerCase().slice(0, 60);
+    const pid = String(url.searchParams.get('i') || '').trim().slice(0, 48);
+    if (!agq || !pid) return cj({ error: 'Missing card reference' }, 400);
+    let agRaw = null; try { agRaw = await env.ACCOUNTS.get('cad:ag:' + agq); } catch (eA) {}
+    if (!agRaw) return cj({ error: 'Unknown agency' }, 404);
+    let agn = ''; try { agn = JSON.parse(agRaw).name || ''; } catch (eN) {}
+    const stI = await cadState(env, agq);
+    const plI = Array.isArray(stI.personnel) ? stI.personnel : [];
+    const pI = plI.filter(function (x) { return x && x.id === pid; })[0];
+    if (!pI) return cj({ error: 'No matching ID card' }, 404);
+    const rlI = Array.isArray(pI.roles) ? pI.roles : [];
+    const frI = rlI.indexOf('responder') >= 0 || rlI.indexOf('dispatch') >= 0;
+    return cj({ ok: true, card: { n: String(pI.n || '').slice(0, 60), rk: String(pI.rk || '').slice(0, 40), ti: String(pI.ti || '').slice(0, 60), cs: String(pI.cs || '').slice(0, 24), roles: rlI, agency: agq, agencyName: agn || agq, fr: frI, ver: new Date().toISOString() } });
+  }
+
   let b; try { b = await request.json(); } catch (e) { b = {}; }
   if (path === '/api/cad/public' && request.method === 'POST') {
     const pag = String(b.agency || AXX_PROD_AG).trim().toLowerCase().slice(0, 60);
