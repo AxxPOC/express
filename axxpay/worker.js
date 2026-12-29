@@ -1563,12 +1563,12 @@ async function cadApi(request, env, url) {
         await env.ACCOUNTS.put(hkT, JSON.stringify(hT)); } catch (eT2) {}
     }
     const myCids = Object.keys(v.on).filter(function (k2) { return v.on[k2].e === acct.e; });
-    const putP = function () { try { cadStub(env, agency).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: 'cad:phone:' + agency, v: v, nk: 1 }) }); } catch (e3) {} };
+    const putP = async function () { try { await cadStub(env, agency).fetch('https://cad.do/save', { method: 'POST', body: JSON.stringify({ op: 'save', k: 'cad:phone:' + agency, v: v, nk: 1 }) }); } catch (e3) {} };
     const pushTo = function (email, d) { Object.keys(v.on).forEach(function (k2) { if (v.on[k2].e === email) { v.sig[k2] = v.sig[k2] || []; v.sig[k2].push({ f: 'sys', d: d, ts: Date.now() }); while (v.sig[k2].length > 60) v.sig[k2].shift(); } }); };
     if (pk === 'join') {
       const cid = String(b.cid || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40) || ('C' + Date.now().toString(36));
       v.on[cid] = { e: acct.e, n: acct.n, ts: Date.now() };
-      putP();
+      await putP();
       return cj({ ok: true, cid: cid });
     }
     if (pk === 'poll') {
@@ -1577,7 +1577,7 @@ async function cadApi(request, env, url) {
       const sig = (cidQ && v.sig[cidQ]) ? v.sig[cidQ] : []; if (cidQ) v.sig[cidQ] = [];
       const mine = Object.keys(v.calls).filter(function (k2) { const c2 = v.calls[k2]; return c2 && (c2.from === acct.e || (c2.toE || []).indexOf(acct.e) >= 0); }).map(function (k2) { const c2 = v.calls[k2]; return { id: c2.id, st: c2.st, fromN: c2.fromN, fromE: c2.from, toN: c2.toN, ansN: c2.ansN || '', ansE: c2.ansE || '', ts: c2.ts, at: c2.at }; });
       const roster = Object.keys(v.on).map(function (k2) { return { e: v.on[k2].e, n: v.on[k2].n }; });
-      putP();
+      await putP();
       return cj({ ok: true, sig: sig, calls: mine, roster: roster });
     }
     if (pk === 'state') {
@@ -1607,7 +1607,7 @@ async function cadApi(request, env, url) {
       const call = { id: 'P' + v.seq, from: acct.e, fromN: acct.n, to: toS, toE: toE, toN: toN, st: 'ring', ts: nowP, at: nowP };
       v.calls[call.id] = call;
       toE.forEach(function (em) { pushTo(em, { t: 'ring', call: { id: call.id, fromN: acct.n, fromE: acct.e, toN: toN } }); });
-      putP();
+      await putP();
       return cj({ ok: true, call: { id: call.id, toN: toN, st: 'ring' } });
     }
     if (pk === 'signal') {
@@ -1620,7 +1620,7 @@ async function cadApi(request, env, url) {
       v.sig[toCid] = v.sig[toCid] || [];
       v.sig[toCid].push({ f: acct.e, d: b.d, ts: Date.now() });
       while (v.sig[toCid].length > 80) v.sig[toCid].shift();
-      putP();
+      await putP();
       return cj({ ok: true });
     }
     if (pk === 'answer') {
@@ -1631,7 +1631,7 @@ async function cadApi(request, env, url) {
       cA.st = 'active'; cA.ansE = acct.e; cA.ansN = acct.n; cA.ts = Date.now();
       pushTo(cA.from, { t: 'answer', call: { id: cA.id, ansN: acct.n, ansE: acct.e } });
       (cA.toE || []).forEach(function (em) { if (em !== acct.e) pushTo(em, { t: 'elsewhere', call: { id: cA.id, ansN: acct.n } }); });
-      putP();
+      await putP();
       return cj({ ok: true, call: { id: cA.id, st: 'active', fromN: cA.fromN } });
     }
     if (pk === 'end') {
@@ -1643,7 +1643,7 @@ async function cadApi(request, env, url) {
       cE.st = 'ended'; cE.et = nowP; cE.dur = durE;
       pushTo(cE.from, { t: 'end', call: { id: cE.id, dur: durE } });
       (cE.toE || []).forEach(function (em) { pushTo(em, { t: 'end', call: { id: cE.id, dur: durE } }); });
-      putP();
+      await putP();
       try {
         const hk = 'cad:phone:hist:' + agency;
         let h = []; try { h = JSON.parse(await env.ACCOUNTS.get(hk) || '[]'); } catch (e6) { h = []; }
