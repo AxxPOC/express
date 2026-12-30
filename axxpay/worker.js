@@ -1137,6 +1137,21 @@ function cadStName(st, id) { const s = (st.stations || []).filter(function (x) {
 function cadStByName(st, nm) { return (st.stations || []).filter(function (x) { return String(x.name).toLowerCase() === String(nm || '').toLowerCase(); })[0] || null; }
 async function cadAcct(env, email) { const raw = await env.ACCOUNTS.get('cad:' + email); return raw ? JSON.parse(raw) : null; }
 async function cadPut(env, a) { await env.ACCOUNTS.put('cad:' + a.e, JSON.stringify(a)); }
+function twEsc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;'); }
+function twXml(body, status) { return new Response(body, { status: status || 200, headers: { 'Content-Type': 'text/xml; charset=utf-8', 'Cache-Control': 'no-store' } }); }
+async function twHash(s) { const d = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(String(s || '').toLowerCase())); let h = ''; const u = new Uint8Array(d); for (let i = 0; i < u.length; i++) h += ('0' + u[i].toString(16)).slice(-2); return h.slice(0, 12); }
+async function twSigOk(env, request, tf) {
+  const tok = String(env.TWILIO_AUTH_TOKEN || '');
+  if (!tok) return true;
+  try {
+    let data = request.url;
+    Object.keys(tf).sort().forEach(function (k) { data += k + tf[k]; });
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(tok), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
+    let raw = ''; for (let i = 0; i < sig.length; i++) raw += String.fromCharCode(sig[i]);
+    return btoa(raw) === String(request.headers.get('x-twilio-signature') || '');
+  } catch (e) { return true; }
+}
 async function cadAuth(env, tok) {
   if (!tok || !env.ACCOUNTS) return null;
   const email = await env.ACCOUNTS.get('ct:' + tok);
@@ -1403,6 +1418,52 @@ async function cadApi(request, env, url) {
   if (path === '/api/cad/idpub') return cj({ error: 'ID lookup is disabled' }, 404);
 
   let b; try { b = await request.json(); } catch (e) { b = {}; }
+  if (path === '/api/cad/phone/twilio/voice') {
+    const tf = {};
+    try { new URLSearchParams(await request.text()).forEach(function (v, k) { tf[k] = v; }); } catch (eT) {}
+    if (!await twSigOk(env, request, tf)) return twXml('<?xml version="1.0" encoding="UTF-8"?><Response><Hangup/></Response>', 403);
+    const nrm = function (s) { return String(s || '').replace(/\D/g, ''); };
+    const to = String(tf.To || '').replace('client:', '');
+    const digits = String(tf.Digits || '').trim();
+    let ag = env.TWILIO_DISPATCH_AG || AXX_PROD_AG;
+    try {
+      const cA = JSON.parse(await env.ACCOUNTS.get('cad:phone:cfg:' + AXX_PROD_AG) || 'null');
+      const cB = JSON.parse(await env.ACCOUNTS.get('cad:phone:cfg:' + CAD_LEGACY_AG) || 'null');
+      const tl = nrm(to).slice(-10);
+      const hit = function (c) { return !!(c && ((nrm(c.pstn) && nrm(c.pstn).slice(-10) === tl) || (nrm(c.main) && nrm(c.main).slice(-10) === tl))); };
+      if (hit(cB)) ag = CAD_LEGACY_AG; else if (hit(cA)) ag = AXX_PROD_AG;
+    } catch (eA) {}
+    const st = await cadState(env, ag);
+    st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
+    let cfg = null; try { cfg = JSON.parse(await env.ACCOUNTS.get('cad:phone:cfg:' + ag) || 'null'); } catch (eC) { cfg = null; }
+    if (!cfg) cfg = { main: '', greet: '', menu: [{ k: '1', label: 'Dispatch', to: 'dispatch' }, { k: '2', label: 'Officer directory', to: 'directory' }], pstn: '' };
+    const m1 = (cfg.menu[0] && cfg.menu[0].label) || 'Dispatch', m2 = (cfg.menu[1] && cfg.menu[1].label) || 'Officer directory';
+    const act = '/api/cad/phone/twilio/voice';
+    const say = function (t) { return '<Say voice="Polly.Joanna">' + twEsc(t) + '</Say>'; };
+    const head = '<?xml version="1.0" encoding="UTF-8"?><Response>';
+    if (digits === '1') {
+      const idents = [];
+      for (const p of st.personnel) { if (p && (p.roles || []).indexOf('dispatch') >= 0 && p.e) idents.push('axx-' + await twHash(p.e)); }
+      if (!idents.length) return twXml(head + say('No dispatchers are available right now. Goodbye.') + '</Response>');
+      const dial = '<Dial timeout="60">' + idents.map(function (i) { return '<Client>' + twEsc(i) + '</Client>'; }).join('') + '</Dial>';
+      return twXml(head + say('Connecting you to dispatch.') + dial + say('All dispatchers are busy right now. Goodbye.') + '</Response>');
+    }
+    if (digits === '2') {
+      const dir = st.personnel.filter(function (p) { return p && p.n && p.ph; }).slice(0, 8);
+      if (!dir.length) return twXml(head + say('No officers are listed in the directory yet. Goodbye.') + '</Response>');
+      let lines = '';
+      for (const p of dir) lines += say(p.n + '.') + say(nrm(p.ph).split('').join(', '));
+      return twXml(head + say('Officer directory.') + lines + '</Response>');
+    }
+    if (!digits) {
+      let agname = ''; try { const aj = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + ag) || 'null'); if (aj && aj.name) agname = aj.name; } catch (eN) {}
+      const menuSay = say('You have reached ' + (agname || 'dispatch') + '. For ' + m1 + ', press 1. For ' + m2 + ', press 2.');
+      return twXml(head + (cfg.greet ? say(cfg.greet) : '') + menuSay + '<Gather numDigits="1" timeout="8" action="' + act + '"/>' + say('Goodbye.') + '</Response>');
+    }
+    let agname2 = ''; try { const aj2 = JSON.parse(await env.ACCOUNTS.get('cad:ag:' + ag) || 'null'); if (aj2 && aj2.name) agname2 = aj2.name; } catch (eN2) {}
+    const menuSay2 = say('You have reached ' + (agname2 || 'dispatch') + '. For ' + m1 + ', press 1. For ' + m2 + ', press 2.');
+    return twXml(head + menuSay2 + '<Gather numDigits="1" timeout="8" action="' + act + '"/>' + say('Goodbye.') + '</Response>');
+  }
   if (path === '/api/cad/public' && request.method === 'POST') {
     const pag = String(b.agency || AXX_PROD_AG).trim().toLowerCase().slice(0, 60);
     let agok = false; try { agok = !!(await env.ACCOUNTS.get('cad:ag:' + pag)); } catch (ep0) {}
@@ -1654,6 +1715,21 @@ async function cadApi(request, env, url) {
       return cj({ ok: true });
     }
     return cj({ error: 'Unknown phone action' }, 404);
+  }
+  if (path === '/api/cad/phone/twilio/token') {
+    const sidK = String(env.TWILIO_API_KEY_SID || ''), secK = String(env.TWILIO_API_KEY_SECRET || '');
+    if (!sidK || !secK || !env.TWILIO_ACCOUNT_SID) return cj({ error: 'Phone line not configured yet' }, 503);
+    const acctSid = String(env.TWILIO_ACCOUNT_SID);
+    const ident = 'axx-' + await twHash(acct.e);
+    const nowI = Math.floor(Date.now() / 1000);
+    const b64u = function (o) { return btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+    const payload = { jti: sidK + '-' + nowI, iss: sidK, sub: acctSid, nbf: nowI, exp: nowI + 3600, grants: { identity: ident, voice: { incoming: { allow: true } } } };
+    const data = b64u({ alg: 'HS256', typ: 'JWT', cty: 'twilio-fpa;v=1' }) + '.' + b64u(payload);
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secK), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
+    let raw = ''; for (let i = 0; i < sig.length; i++) raw += String.fromCharCode(sig[i]);
+    const sigB = btoa(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return cj({ ok: true, token: data + '.' + sigB, identity: ident });
   }
   if (path === '/api/cad/action') {
     const kind = String(b.kind || '');
