@@ -1650,7 +1650,7 @@ async function cadApi(request, env, url) {
     if (!raw) return cj({ error: 'attachment not found' }, 404);
     return cj({ ok: true, att: JSON.parse(raw) });
   }
-  if (path.indexOf('/api/cad/phone/') === 0) {
+  if (path.indexOf('/api/cad/phone/') === 0 && path.indexOf('/api/cad/phone/twilio/') !== 0) {
     const pk = path.slice('/api/cad/phone/'.length);
     const st = await cadState(env, agency);
     st.personnel = Array.isArray(st.personnel) ? st.personnel : [];
