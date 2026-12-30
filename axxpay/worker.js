@@ -1417,7 +1417,7 @@ async function cadApi(request, env, url) {
   }
   if (path === '/api/cad/idpub') return cj({ error: 'ID lookup is disabled' }, 404);
 
-  let b; try { b = await request.json(); } catch (e) { b = {}; }
+  let b; try { b = await request.clone().json(); } catch (e) { b = {}; }
   if (path === '/api/cad/phone/twilio/voice') {
     const tf = {};
     try { new URLSearchParams(await request.text()).forEach(function (v, k) { tf[k] = v; }); } catch (eT) {}
